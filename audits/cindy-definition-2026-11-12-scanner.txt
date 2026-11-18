@@ -1,0 +1,18 @@
+Sanitized Cindy v0.1.121 scanner evidence, 2026-11-12 UTC
+
+Artifact: GitHub release cindy-0.1.121-linux-x64-global.deb, 199686896 bytes
+SHA-256: b756663c3f30d6cf8a75d4d8ea38336842689a504b682d62c6dd3d6ba01e0663
+Nix SRI: sha256-t1ZmPD8w1s+KddTY6jgzaEJomlBLaC1ixt09a6AeBmM=
+Scanner: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Version: 0.76.2
+Vulnerability DB: schema 2; UpdatedAt 2026-11-12T12:59:19.777478911Z; DownloadedAt 2026-11-12T14:55:09.490485497Z; NextUpdate 2026-11-13T12:59:19.777478511Z
+
+Exact scanner commands run:
+1. nu -c 'let s = "/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy"; ^$s fs --scanners vuln,secret --format json --output /tmp/cindy-trivy.json --cache-dir /tmp/cindy-trivy-cache /tmp/cindy-extracted out+err> /tmp/cindy-trivy-run.log; print $env.LAST_EXIT_CODE'
+   Exit status 0. Scope: hash-verified Debian data archive extracted as regular files. Results 0; Trivy identified 0 language-specific files. ASAR remained opaque.
+2. nu -c 'let s = "/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy"; ^$s fs --scanners vuln,secret --skip-db-update --format json --output /tmp/cindy-asar-trivy.json --cache-dir /tmp/cindy-trivy-cache /tmp/cindy-asar-extracted out+err> /tmp/cindy-asar-trivy-run.log; print $env.LAST_EXIT_CODE'
+   Exit status 0. Scope: 8730 regular packed entries extracted as data from the verified app.asar. Results 0; Trivy identified 0 language-specific files. Secret scanning warned that a 25 MB bundled JavaScript file was large, but did not report a secret.
+3. nu -c 'let s = "/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy"; ^$s sbom --scanners vuln --skip-db-update --format json --output /tmp/cindy-sbom-trivy.json --cache-dir /tmp/cindy-trivy-cache /tmp/cindy-bundled-sbom.json out+err> /tmp/cindy-sbom-trivy-run.log; print $env.LAST_EXIT_CODE'
+   Exit status 0. Scope: CycloneDX 1.5 SBOM derived without executing code from 252 package.json files in verified packed and unpacked release contents; 150 unique name/version components, 10 manifests without valid name/version. Trivy warned a third-party SBOM may be inaccurate. Results: 0 CRITICAL, 21 HIGH, 22 MEDIUM, 4 LOW, 0 UNKNOWN; 47 noncritical matches total. These are untriaged dependency-version matches, not confirmed reachable exploits.
+
+No raw scanner JSON, suspected secret value, or personal data is included here. Exit status 0 is a scanner-success status, not a no-findings assertion; no nonzero severity threshold was set.

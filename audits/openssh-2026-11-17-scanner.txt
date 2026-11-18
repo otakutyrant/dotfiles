@@ -1,0 +1,12 @@
+OpenSSH 10.5p1 installed-output vulnerability scan — 2026-11-17 UTC
+
+Tool: Trivy 0.72.0, from /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0
+Exact command run inside the existing trusted sandbox:
+nu -c '/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output openssh-scanner.raw.json --cache-dir /home/otakutyrant/tmp/trivy-openssh-cache --no-progress /nix/store/43zp0r021jgfnxpp2zmvm59ivfl85w3k-openssh-10.5p1; print $env.LAST_EXIT_CODE'
+
+Exit status: 0 (the final Nu print returned 0).
+Database: version 2; UpdatedAt 2026-11-17T06:59:44.233351399Z; DownloadedAt 2026-11-17T12:49:47.37079201Z.
+Scanner log: vulnerability DB downloaded from mirror.gcr.io/aquasec/trivy-db:2; vulnerability scanning enabled; "Number of language-specific files num=0".
+JSON evidence: CreatedAt 2026-11-17T12:49:47.374683009Z; ArtifactType filesystem; ArtifactName is the exact installed output above; no Results field; zero package targets and zero findings.
+
+Coverage: PARTIAL. Trivy inspected the actual Nix output path but did not identify OpenSSH as a supported OS or language package. Its empty result supplies no vulnerability assurance for OpenSSH or linked libraries. No lifecycle scripts or upstream code were run. The raw JSON was reduced to this sanitized evidence.

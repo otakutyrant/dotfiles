@@ -1,0 +1,14 @@
+Scanner: Trivy 0.76.2
+Binary: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Retrieval time: 2026-11-14T14:36:05Z (UTC; checked immediately after scans)
+Database: not applicable; secret-only scan, with --offline-scan. No vulnerability DB was downloaded or consulted.
+
+Exact invocation (Nushell, from checkout root):
+nu -c 'let p = "/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy"; for f in ["home/options/programs/codex.nix" "home/files/AGENTS.md" "home/files/Projects/AGENTS.md"] { let r = (^$p fs --scanners secret --offline-scan --skip-version-check --quiet --format json $f | complete); let parsed = (try { $r.stdout | from json } catch { {} }); let results = ($parsed.Results? | default []); let secrets = ($results | each {|x| $x.Secrets? | default [] } | flatten | length); print {file: $f, exit_code: $r.exit_code, target: ($parsed.ArtifactName? | default ""), result_count: ($results | length), secret_count: $secrets, stderr: ($r.stderr | str substring 0..300)} }'
+
+Sanitized results:
+- home/options/programs/codex.nix: exit 0; target matched; result_count 0; secret_count 0; stderr empty.
+- home/files/AGENTS.md: exit 0; target matched; result_count 0; secret_count 0; stderr empty.
+- home/files/Projects/AGENTS.md: exit 0; target matched; result_count 0; secret_count 0; stderr empty.
+
+Coverage: Trivy secret-pattern scan of the exact three source files. Nix configuration semantics, package vulnerabilities, dependency locks, installed skills, and Codex runtime behavior are not covered by this scanner mode. Zero matches is not proof that no sensitive data exists.

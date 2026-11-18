@@ -1,0 +1,33 @@
+Scanner evidence for module/lib/wrap-with-fcitx-qt.nix
+UTC date: 2026-11-14
+Target: lib/wrap-with-fcitx-qt.nix
+Target SHA-256: 13f8ceeef0a5f87459ce82b9b0645e575d76d89495a07ba782a43328d5b48f45
+Target size: 1744 bytes
+
+Version command actually run:
+nu -c '^/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy --version'
+Version output: Version: 0.76.2
+Version-command exit status: 0
+
+Scan command actually run:
+nu -c 'let result = (^/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --no-progress --format json lib/wrap-with-fcitx-qt.nix | complete); print $"EXIT_CODE=($result.exit_code)"; print $"STDERR=($result.stderr)"; print $"STDOUT=($result.stdout)"'
+Scan result exit status: 0
+Trivy report CreatedAt: 2026-11-14T15:31:25.967341285Z
+Database date: not applicable; secret-only scan did not use a vulnerability database.
+
+Sanitized scan stderr:
+2026-11-14T15:31:25Z INFO [secret] Secret scanning is enabled
+2026-11-14T15:31:25Z INFO [secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-14T15:31:25Z INFO Number of language-specific files num=0
+
+Sanitized scan JSON:
+{
+  "SchemaVersion": 2,
+  "Trivy": { "Version": "0.76.2" },
+  "ReportID": "01a1daaf-548f-7531-a535-5021b633d975",
+  "CreatedAt": "2026-11-14T15:31:25.967341285Z",
+  "ArtifactName": "lib/wrap-with-fcitx-qt.nix",
+  "ArtifactType": "filesystem"
+}
+
+Coverage: Trivy secret scanner on this exact file; no Results or secret findings in its output. It did not provide Nix semantic analysis, package/dependency vulnerability coverage, build-artifact inspection, or runtime validation. The zero language-specific file count is not a completed dependency scan.

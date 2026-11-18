@@ -1,0 +1,23 @@
+polkit 127 external scanner evidence — 2026-11-17 UTC
+
+Tool: Trivy 0.72.0
+Executable: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Run location: the dedicated Codex sandbox, from the trusted dotfiles checkout.
+
+Exact commands run (Nushell invoked the executable without a shell script):
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --cache-dir /home/otakutyrant/tmp/polkit-trivy-cache --output /home/otakutyrant/tmp/polkit-trivy-results.json /nix/store/j3p0ihpnzyd4cmyr2ils1sf0hb7s5h29-polkit-127
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --cache-dir /home/otakutyrant/tmp/polkit-trivy-cache --output /home/otakutyrant/tmp/polkit-trivy-bin-results.json /nix/store/j60ficc8brjjf89bphgh2v69bzdn3l06-polkit-127-bin
+
+DB: mirror.gcr.io/aquasec/trivy-db:2; download completed 2026-11-17T16:54:11Z.
+DB metadata: UpdatedAt 2026-11-17T13:00:16.23116094Z; DownloadedAt
+2026-11-17T16:54:11.705645304Z; NextUpdate 2026-11-18T13:00:16.23116036Z.
+
+Exit status: 0 for both artifact scans. Output creation times: 16:54:11Z and
+16:55:11Z. Both JSON files identify the requested filesystem artifact but have
+no Results field. Trivy logged "Number of language-specific files num=0" for
+each. No OS package inventory was found in these Nix store outputs. Thus the
+scanner evaluated zero identified dependency packages and its empty result is
+partial coverage, not a clean vulnerability result. The full JSON evidence and
+database cache remain under /home/otakutyrant/tmp/polkit-trivy-*. No secrets or
+credential material were scanned.

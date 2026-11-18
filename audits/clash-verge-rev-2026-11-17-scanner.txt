@@ -1,0 +1,8 @@
+Scanner: Trivy 0.72.0
+Target: /nix/store/lzc6sna0pgc7zwm95kgj0imnx96pj3i0-clash-verge-rev-2.4.7
+Exact command executed through Nu at 2026-11-17T06:55:40Z:
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output trivy-output.json /nix/store/lzc6sna0pgc7zwm95kgj0imnx96pj3i0-clash-verge-rev-2.4.7
+Exit status: 0 (completed 2026-11-17T06:56:17Z).
+Vulnerability database: version 2; UpdatedAt 2026-11-17T01:05:25.260481643Z; DownloadedAt 2026-11-17T06:56:17.294521248Z; NextUpdate 2026-11-18T01:05:25.260481302Z. Source: mirror.gcr.io/aquasec/trivy-db:2.
+Sanitized log evidence: [vuln] Vulnerability scanning is enabled; Number of language-specific files num=0.
+JSON results: no Results field, hence zero detected packages and zero vulnerability records. This is empty ecosystem input, not a clean dependency scan. The output contains compiled Rust and Go binaries whose dependency locks and vendored packages are not present in the installed tree. Coverage is partial.

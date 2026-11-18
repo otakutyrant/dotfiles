@@ -1,0 +1,25 @@
+Entity: module/nixos/hardware-configuration.nix
+SHA-256: 2e3612b1a961e7fa07b52d1eb28f64ac492022d8c4bd4f221f94b7e2f11d5b0e
+Date (UTC): 2026-11-17
+Execution context: existing dedicated Codex sandbox; scanner invoked from Nu in checkout root.
+
+Scanner: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Provenance: pinned flake.lock nixpkgs revision cd4ea8d57de16f4810bc5f14207bac45fbf19f67; package.nix declares 0.72.0. The binary was substituted from cache.nixos.org via Nix. No lock update or system evaluation/activation.
+Exact realization command: nix build --no-link --print-out-paths github:NixOS/nixpkgs/cd4ea8d57de16f4810bc5f14207bac45fbf19f67#trivy
+Realization exit status: 0
+
+Exact first scanner invocation (Nu external command, with scanner variable set to the path above):
+  ^$scanner fs --scanners secret,misconfig --format json nixos/hardware-configuration.nix
+Start: 2026-11-17T02:53:06Z
+Exit status: 0
+Sanitized output: ArtifactName=nixos/hardware-configuration.nix; ArtifactType=filesystem; CreatedAt=2026-11-17T02:53:10.442177741Z; no Results array.
+Log: secret scanning enabled; misconfiguration scanning enabled; checks bundle downloaded at 02:53:06-10Z; detected config files=0; language-specific files=0.
+Checks bundle version/database date: not reported by Trivy; retrieval time 2026-11-17T02:53:06-10Z. No vulnerability database was used for this secret/misconfiguration scan.
+
+Exact coverage confirmation invocation (same Nu variable):
+  ^$scanner fs --scanners secret --skip-version-check --debug --format json nixos/hardware-configuration.nix
+Run: 2026-11-17T02:53:25Z
+Exit status: 0
+Sanitized debug evidence: Using streaming scanner file_path="hardware-configuration.nix"; scanChunk content_len=950 num_rules=105; no Results array.
+
+Coverage: secret rules scanned the exact 950-byte module. Trivy recognized zero Nix configuration files, so it supplied no NixOS misconfiguration assessment. Neither run assessed the live boot chain, disk encryption state, device identity at runtime, or dependencies. Scanner result is not proof of system safety.

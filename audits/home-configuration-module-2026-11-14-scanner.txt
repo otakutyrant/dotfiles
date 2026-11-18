@@ -1,0 +1,10 @@
+Scanner: Trivy 0.76.2
+Target: home/configuration.nix
+Target SHA-256: 29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab
+Exact scanner command (run from this checkout):
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --config "" --secret-config "" --ignorefile "" --skip-db-update --skip-check-update --disable-telemetry --skip-version-check --format json home/configuration.nix
+Run time (Trivy CreatedAt): 2026-11-14T14:26:31.283056599Z
+Exit status: 0
+Sanitized result: ArtifactName=home/configuration.nix; ArtifactType=filesystem; Trivy.Version=0.76.2; no Results field (zero reported findings).
+Diagnostic: secret scanning enabled; number of language-specific files=0.
+Coverage: secret-pattern scanning of the exact source file. No vulnerability database or checks bundle was retrieved or used; database date is not applicable. Trivy did not provide Nix dependency vulnerability or Nix misconfiguration coverage. No dependency safety conclusion follows from this result.

@@ -1,0 +1,24 @@
+Root flake integration scanner evidence
+UTC date: 2026-11-12
+Source SHA-256: 5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d
+Tool: Trivy 0.76.2
+Tool path: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+
+Exact scanner commands (run from this workspace through Nushell):
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --offline-scan --format json --output scanner-flake.json flake.nix
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --offline-scan --format json --output scanner-lock.json flake.lock
+
+Both commands ran at 2026-11-12 16:03:21 UTC and exited 0. Each emitted
+"[secret] Secret scanning is enabled" and "Number of language-specific files
+num=0". Each JSON result has zero Results and zero reported secrets. The
+retained `flake-module-2026-11-13-scanner-flake.json` and
+`flake-module-2026-11-13-scanner-lock.json` contain no secret excerpts.
+
+Coverage: Trivy secret rules against the exact flake.nix and flake.lock files.
+The offline secret scan required no vulnerability database; DB version/date and
+retrieval time are not applicable. No vulnerability scanner assessed Nix flake
+inputs or their transitive dependencies. Zero Results therefore does not imply
+Nix lock vulnerability coverage or safety of referenced packages.
+
+The repository had no .git metadata in this copied source snapshot. The worker
+could verify the content SHA-256, but not an enclosing Git commit or clean tree.

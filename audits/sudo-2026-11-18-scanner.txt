@@ -1,0 +1,21 @@
+sudo 1.9.17p2 external vulnerability scan — 2026-11-17 UTC
+
+Tool: Trivy 0.72.0
+Execution environment: current audit sandbox; no upstream source or package binary was executed. The original launcher invocation was not available to this resumed worker.
+Exact target: /nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2
+Target SHA-256 (NAR): sha256-3P73iq/DkESYv/qJ67dnsG0IpFIgZHTOsVHPDbWElkc=
+
+Exact scanner command executed by Nushell after setting root and scanner variables:
+^$scanner fs --scanners vuln --no-progress --cache-dir /home/otakutyrant/tmp/trivy-sudo-audit-cache --format json $root
+root=/nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2
+scanner=/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+
+Exit status: 0
+DB repository: mirror.gcr.io/aquasec/trivy-db:2
+DB schema: 2
+DB UpdatedAt: 2026-11-17T13:00:16.23116094Z
+DB DownloadedAt: 2026-11-17T17:16:49.586826815Z
+Scanner log: vulnerability scanning enabled; number of language-specific files = 0.
+Machine output: sudo-trivy-result.json (Results absent; zero detected package inputs and zero assessed vulnerabilities).
+
+Coverage: PARTIAL. Trivy's filesystem analyzer did not recognize Nix store package metadata or dependency manifests in this output. Exit 0 and an empty Results array do not establish a clean vulnerability scan of sudo or its linked libraries. The scan did operate on the exact output path and fetched a live vulnerability DB, but vulnerability conclusions in sudo-report.md rest on manual source, derivation, and configuration review.

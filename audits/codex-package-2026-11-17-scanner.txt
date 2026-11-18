@@ -1,0 +1,27 @@
+Entity: package/codex base upstream CLI 0.163.0
+Audit UTC date: 2026-11-17
+Sandbox: existing Bubblewrap worker namespace (PID 1 bwrap); /nix/store read-only; dedicated checkout writable; unrelated ~/Projects absent. Launcher invocation was outside this worker's visibility, so no exact outer launcher command is claimed.
+Trivy executable: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Trivy version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+Trivy version output: Version: 0.72.0
+Source input: audit-upstream-0.163.0/source/codex-rs/Cargo.lock
+Source commit: 83086188ae0614bd882818ff1aa23f3194962012
+Source tree NAR hash: sha256-Fa9dfiGJy+uqSF4A0EM6AQQhhjQdu+jfhKzqXid9PNA=
+Cargo.lock SHA-256: 17cdd862471774ba7aef836aaf0a0a3ed76bd23e503b1fc7278c89d1f2719d03
+
+Exact scan command (run through Nu):
+nu --no-config-file -c '^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output audit-upstream-0.163.0/trivy-cargo.json --cache-dir audit-upstream-0.163.0/trivy-cache audit-upstream-0.163.0/source/codex-rs/Cargo.lock'
+Start observed in Trivy log: 2026-11-17T07:05:10Z
+End observed: 2026-11-17T07:06:19Z
+Exit status: 0
+Database source: mirror.gcr.io/aquasec/trivy-db:2
+DB metadata: Version 2; UpdatedAt 2026-11-17T01:05:25.260481643Z; DownloadedAt 2026-11-17T07:06:19.887118376Z; NextUpdate 2026-11-18T01:05:25.260481302Z.
+Input detected: 1 Cargo language file; 1,474 package records; 35 advisories: CRITICAL 1, HIGH 16, MEDIUM 14, LOW 4. Non-critical advisories skipped in aggregate: 34.
+Critical record: CVE-2026-115905 / GHSA-m665-v7pm-7grj; pkg:cargo/zip@2.4.2; fixed in 9.0.5; GHSA severity CRITICAL, CVSS 4.0 score 9.4. See audit-worker-report.md for call-path triage and prerequisites.
+Raw JSON retained in audit-upstream-0.163.0/trivy-cargo.json. It contains vulnerability metadata, package names and paths, no known credentials; this text is the sanitized evidence summary.
+
+Exact installed-output scan command (run through Nu with same DB cache):
+nu --no-config-file -c '^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output audit-upstream-0.163.0/trivy-output.json --cache-dir audit-upstream-0.163.0/trivy-cache --skip-db-update /nix/store/03h8zqzsxqrvlr143r5h2vzzx8mhqp95-codex-0.163.0'
+End observed: 2026-11-17T07:07:51Z
+Exit status: 0
+Input detected: 0 language-specific files; 0 result records. Empty dependency input is incomplete native-binary coverage, not a clean scan. Raw JSON retained in audit-upstream-0.163.0/trivy-output.json.

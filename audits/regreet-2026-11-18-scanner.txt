@@ -1,0 +1,24 @@
+ReGreet 0.3.0 dependency scan — 2026-11-17 UTC
+
+Scanner: OSV-Scanner 2.3.3 (osv-scalibr 0.4.2), from
+/nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner
+
+Exact scan command:
+/nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan source --lockfile /home/otakutyrant/tmp/regreet-audit-source-20261118/ReGreet-0.3.0/Cargo.lock --format json --output /home/otakutyrant/tmp/regreet-audit-source-20261118/osv-scan.json --no-call-analysis=rust
+
+Exit status: 1 (findings). The scanner reported 263 packages from one Cargo.lock.
+Result file: /home/otakutyrant/tmp/regreet-audit-source-20261118/osv-scan.json
+Result file modification time: 2026-11-17 17:07:17.250534531 +0000.
+Database: live OSV lookup during that scan; the scanner did not report a
+database snapshot timestamp. The result contains advisory modification times,
+but these are not a database snapshot date.
+
+Coverage: upstream 0.3.0 Cargo.lock (SHA256
+de1a0262f1ab65d91856a4232c1072b54b12beb10188afbab02bbc229ad41df9),
+263 locked crates. No Rust call analysis, source execution, build, or installed
+binary/dependency closure scan. The lockfile result is a dependency lead list,
+not proof that any affected API is reachable in the installed greeter.
+
+High-risk scanner leads: none substantiated for this installed greeter.
+The scan listed 15 advisories across 13 packages. Noncritical findings were
+skipped in aggregate, without individual remediation or reporting.

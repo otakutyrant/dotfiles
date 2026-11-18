@@ -1,0 +1,15 @@
+Scanner: Trivy 0.76.2 (`/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy`)
+Input: extracted contents of `/nix/store/dxnqalpkzaifs8w1n0az69zqfxmhc0w1-chatgpt_26.917.71314_amd64.deb`
+Input SHA-256 (Nix SRI): sha256-hR7Ci2W94v8dqfN9zfW24gqRXHVo+LLOmTwAQo8BiuU=
+Extraction command: /nix/store/jkmh2dsa9hrr5zif0xbf8pd562rs0jp4-dpkg-1.23.7/bin/dpkg-deb -x /nix/store/dxnqalpkzaifs8w1n0az69zqfxmhc0w1-chatgpt_26.917.71314_amd64.deb /tmp/chatgpt-audit-extracted-20261112
+
+Vulnerability command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners vuln --format json --output /tmp/chatgpt-trivy-20261112.json --cache-dir /tmp/chatgpt-trivy-cache-20261112 /tmp/chatgpt-audit-extracted-20261112
+Exit status: 0
+Sanitized output: vulnerability scanning enabled; number of language-specific files = 0; JSON Results = 0; vulnerabilities = 0.
+
+Secret command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json --output /tmp/chatgpt-trivy-secrets-20261112.json --cache-dir /tmp/chatgpt-trivy-cache-20261112 /tmp/chatgpt-audit-extracted-20261112
+Exit status: 0
+Sanitized output: secret scanning enabled; number of language-specific files = 0; JSON Results = 0; secrets = 0.
+
+Vulnerability DB: schema version 2; updated 2026-11-12T12:59:19.777478911Z; downloaded 2026-11-12T14:30:51.602047964Z; next update 2026-11-13T12:59:19.777478511Z.
+Limitations: Trivy did not identify dependency manifests or analyze CVEs in the Electron/Codex native binaries or app.asar. Zero findings is a coverage limit, not proof of no vulnerabilities or secrets. No dynamic execution was performed. Other architectures were not scanned.

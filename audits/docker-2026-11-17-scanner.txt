@@ -1,0 +1,24 @@
+Docker 29.9.1 sandbox scanner evidence (UTC, 2026-11-17)
+
+Scanner: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+Version output: Version: 0.72.0
+
+Command 1 (executed inside nu):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output trivy-output.json --cache-dir .trivy-cache /nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1
+Exit status: 0
+Result CreatedAt: 2026-11-17T07:59:15.361717534Z
+DB source: mirror.gcr.io/aquasec/trivy-db:2; artifact download completed 2026-11-17T07:59:15Z.
+DB metadata: Version 2; UpdatedAt 2026-11-17T06:59:44.233351399Z; DownloadedAt 2026-11-17T07:59:15.358620255Z; NextUpdate 2026-11-18T06:59:44.233351009Z.
+Detected language-specific files: 1.
+Result: libexec/docker/docker, class lang-pkgs, type gobinary; 15 vulnerability records, 0 CRITICAL.
+
+Command 2 (executed inside nu):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output trivy-daemon-output.json --cache-dir .trivy-cache --skip-db-update /nix/store/h44rqmm13iidj6fmynqm9l6sb4wjba3a-moby-29.9.1
+Exit status: 0
+Result CreatedAt: 2026-11-17T08:00:02.139992946Z
+DB: same downloaded database as command 1.
+Detected language-specific files: 2.
+Results: libexec/docker/docker-proxy, 17 vulnerability records, 0 CRITICAL; libexec/docker/dockerd, 22 vulnerability records, 0 CRITICAL. Both class lang-pkgs, type gobinary.
+
+Coverage: Trivy inspected embedded Go dependency metadata in the installed CLI and its linked daemon output. It did not establish coverage for symlinked containerd, runc, tini, Buildx, Compose, host service configuration, or vulnerabilities without matching Go metadata. Exit 0 is a scanner execution result, not proof of safety. Non-critical records were skipped in this bounded audit and are intentionally not itemized here.

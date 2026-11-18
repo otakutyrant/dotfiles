@@ -1,0 +1,14 @@
+Entity: module/nixos/options/nix.nix
+Target SHA-256: 7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc
+Scanner: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Exact invocation (Nushell):
+nu -c '^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners misconfig,secret --format json --no-progress nixos/options/nix.nix | complete'
+Report creation time (UTC): 2026-11-17T03:05:33.936131023Z
+Process exit: 0 (Trivy result's exit_code; Nu invocation also exited 0)
+Report ID: 01a1e777-8bf0-71fb-ba87-941f0055d105
+Artifact name/type: nixos/options/nix.nix / filesystem
+Sanitized JSON result: SchemaVersion=2; Trivy.Version=0.72.0; no Results field.
+Sanitized stderr: misconfiguration scanning enabled; checks bundle updated; secret scanning enabled; language-specific files=0; detected config files=0.
+Checks bundle: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058; downloaded 2026-11-17T03:05:33.573736107Z (reported by `trivy --version --format json`).
+Vulnerability DB: not loaded or used for this misconfig/secret invocation; DB retrieval time not applicable.
+Coverage: the secret scanner scanned the exact plaintext target with built-in rules and reported no matches. This is heuristic secret detection, not proof that no secret exists. Trivy identified zero supported configuration files, so the misconfiguration scanner did not evaluate Nix settings. No package or dependency vulnerability coverage was obtained from this exact-file scan.

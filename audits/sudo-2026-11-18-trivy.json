@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.72.0"
+  },
+  "ReportID": "01a1ea82-e633-7add-aaa4-8d5d30311013",
+  "CreatedAt": "2026-11-17T17:16:49.587712763Z",
+  "ArtifactName": "/nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2",
+  "ArtifactType": "filesystem"
+}

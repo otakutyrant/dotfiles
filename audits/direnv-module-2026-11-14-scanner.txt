@@ -1,0 +1,11 @@
+Scanner: Trivy 0.76.2, /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Run date: 2026-11-14 UTC; completed by 14:40:26 UTC.
+Exact commands:
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret,misconfig --no-progress --format json --output scanner-module.json home/options/programs/direnv.nix
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret,misconfig --no-progress --format json --output scanner-envrc.json .envrc
+Exit status: 0 for each command.
+Artifact hashes:
+  home/options/programs/direnv.nix  SHA-256 431505f0d9484673646602b58001e7510299ce7affb248a75a171a4e1f04ca70
+  .envrc                            SHA-256 0f1290b5405769ac8ae4e8bd867c08b6fd03f751d3410dbb55f34f325a3535d3
+Sanitized results: JSON ArtifactName matched each requested path; report timestamps were 2026-11-14T14:40:25.905155137Z and 2026-11-14T14:40:26.228891281Z; neither report had a Results array. Trivy logged secret scanning enabled and "Detected config files num=0" for both scans. The first run downloaded its misconfiguration checks bundle at approximately 14:40:21–14:40:25 UTC; the second used that cached bundle. No vulnerability database was used or updated for these secret/misconfiguration scans; a vulnerability DB date is therefore not applicable. The worker's network policy was not independently verified; the successful checks-bundle download demonstrates outbound access.
+Coverage limit: secret detection was invoked for both exact files. Trivy has no recognized Nix module or .envrc misconfiguration rules in this scan, and these files do not provide a dependency lock or package artifact for vulnerability scanning. Empty Results do not establish that direnv execution or flake evaluation is safe.

@@ -1,0 +1,33 @@
+Scanner evidence — 2026-11-17 UTC (sanitized)
+
+Target: /nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32
+Target NAR: sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=
+Upstream: anomalyco/opencode tag v2.0.32, commit 843a6c514e606b436a7fe713422ace0a93ad3d61
+Root bun.lock SHA256: 9d78379cd264584a495440a217b9d2ecab524c9a56f7f8b4b5bed3926daa330d
+
+Exact scanner commands (executed in the trusted outer sandbox; no lifecycle scripts):
+1. /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output /home/otakutyrant/tmp/opencode-artifact-trivy.json --cache-dir /home/otakutyrant/tmp/opencode-trivy-cache-20261117 /nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32
+   Exit 0; 2026-11-17 12:25:19 UTC; zero language-specific files and no Results. This provides no dependency coverage for the bundled executable.
+2. /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output /home/otakutyrant/tmp/opencode-lock-trivy.json --cache-dir /home/otakutyrant/tmp/opencode-trivy-cache-20261117 /home/otakutyrant/tmp/opencode-audit-v2.0.32/bun.lock
+   Exit 0; 2026-11-17 12:25:43 UTC; zero language-specific files and no Results. File-target scan did not cover this lock.
+2a. /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output /home/otakutyrant/tmp/opencode-source-trivy.json --cache-dir /home/otakutyrant/tmp/opencode-trivy-cache-20261117 /home/otakutyrant/tmp/opencode-audit-v2.0.32
+   Exit 0; 2026-11-17 12:25:50 UTC; three language files detected, but root bun.lock omitted. Development dependencies suppressed; results were from other monorepo locks.
+3. /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --include-dev-deps --format json --output /home/otakutyrant/tmp/opencode-source-all-trivy.json --cache-dir /home/otakutyrant/tmp/opencode-trivy-cache-20261117 /home/otakutyrant/tmp/opencode-audit-v2.0.32
+   Exit 0; 2026-11-17 12:26:04 UTC; three language files detected, but root bun.lock omitted. Results concern other monorepo locks, not the selected CLI.
+4. /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan --lockfile /home/otakutyrant/tmp/opencode-audit-v2.0.32/bun.lock --format json --all-packages --output /home/otakutyrant/tmp/opencode-osv-root.json
+   Failed before output: API 400 invalid hash at query index 672; parsed 3,288 lock packages. No vulnerability conclusion.
+5. /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan --lockfile /home/otakutyrant/tmp/opencode-audit-v2.0.32/bun.lock --data-source native --format json --all-packages --output /home/otakutyrant/tmp/opencode-osv-root-native.json
+   Failed with the same API 400 invalid hash at query index 672. No vulnerability conclusion.
+6. /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan --lockfile /home/otakutyrant/tmp/opencode-audit-v2.0.32/bun.lock --offline-vulnerabilities --download-offline-databases --format json --all-packages --output /home/otakutyrant/tmp/opencode-osv-root-offline.json
+   Exit 1 (findings); finished about 2026-11-17 12:29 UTC. Parsed 3,288 lock entries; output lists 2,640 package/version records, 70 affected package/version records, 377 advisory instances (224 distinct IDs). Six distinct IDs scored >=9.0, nine package/version instances. Other findings skipped in aggregate.
+
+Trivy 0.72.0 DB UpdatedAt 2026-11-17T06:59:44Z; DownloadedAt 2026-11-17T12:25:19Z from mirror.gcr.io/aquasec/trivy-db:2. OSV Scanner 2.3.3 (osv-scalibr 0.4.2) npm offline DB downloaded about 2026-11-17 12:28 UTC to /home/otakutyrant/.cache/osv-scanner/npm/all.zip; ZIP SHA256 e3d1db473298396066e47c6444f97a2dcc295411878cf3bac8374db8d4be3ce3. Its source update timestamp was not exposed by the scanner.
+
+Critical-score lock leads (presence and reachability in installed binary unverified):
+- seroval 1.3.2/1.5.6: GHSA-mv8w-475r-vwqw, GHSA-p6vx-979v-rg4c (9.8)
+- astro 5.7.13/7.1.3: GHSA-26w7-cxv4-gfx2 (9.8)
+- storybook and @storybook/addon-vitest 10.4.4: GHSA-f2ph-cmg5-wxc8 (9.4)
+- fast-xml-parser 5.2.5: GHSA-m7jm-9gc2-mpf2 (9.3)
+- dompurify 3.4.14: GHSA-cg2g-xh64-v4q7 (9.2)
+
+The root monorepo lock contains development and unrelated workspace packages. The Nix recipe builds packages/cli with selected workspace filters and bundles an ELF. No scanner produced an installed-executable SBOM; lock findings cannot be asserted as installed or reachable. Full scanner JSON remains under ~/tmp; this file intentionally excludes noncritical individual findings.

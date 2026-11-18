@@ -1,0 +1,19 @@
+Entity: module/nixos/options/networking.nix
+Target SHA-256: 75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d
+Scanner: Trivy 0.72.0 (/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy)
+Execution context: dedicated sandbox checkout; no repository code executed.
+
+Secret scan, 2026-11-17 03:00:20 UTC:
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format json nixos/options/networking.nix
+Exit status: 0
+ArtifactName: nixos/options/networking.nix; ArtifactType: filesystem; JSON SchemaVersion: 2; Results field absent (zero findings).
+The debug repeat at 03:00:45 UTC used the exact command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --debug --format json nixos/options/networking.nix
+Exit status: 0. Sanitized debug evidence: file_path="networking.nix"; content_len=1142; num_rules=105; "Using streaming scanner" and "scanChunk called". Trivy used built-in secret rules; no secret database or checks bundle was fetched for this scan. Three Maven-specific rules were skipped because the Nix file did not meet their file criteria. There was no custom trivy-secret.yaml or .trivyignore.
+
+Nix misconfiguration scan, 2026-11-17 03:00:45–03:00:48 UTC:
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners misconfig --format json nixos/options/networking.nix
+Exit status: 0. Sanitized evidence: "Detected config files num=0"; JSON contains no Results field. This is no Nix policy coverage, not a clean policy scan.
+Checks bundle downloaded at 2026-11-17T03:00:48.484004572Z; metadata MajorVersion 2; digest sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058. The bundle was not applied to this Nix file because no supported configuration file was detected.
+
+Coverage limits: The secret rules inspected the exact 1,142-byte target, but pattern-based secret scanning cannot establish absence of credentials. Trivy's misconfiguration scanner did not parse Nix policy; no dependency lockfile or release artifact belongs to this single local module. No vulnerability database scan was performed.

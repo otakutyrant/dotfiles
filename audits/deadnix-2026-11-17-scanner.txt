@@ -1,0 +1,24 @@
+Entity: package/deadnix 1.3.2
+Scanner: Trivy 0.72.0
+Executable: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Execution boundary: current codex-sandbox worker; upstream/repository code not executed
+Vulnerability DB schema version: 2
+DB UpdatedAt: 2026-11-17T06:59:44.233351399Z
+DB DownloadedAt: 2026-11-17T07:22:06.80726529Z
+DB NextUpdate: 2026-11-18T06:59:44.233351009Z
+
+Pass 1 (actual installed output):
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output /tmp/deadnix-trivy.json /nix/store/9x7fsnlpdiw59hd39k35x5qxn4vya7ks-deadnix-1.3.2
+UTC: started 2026-11-17T07:18:45Z; report CreatedAt 2026-11-17T07:22:06.807582344Z
+Exit status: 0
+Sanitized evidence: Trivy logged "Number of language-specific files num=0"; JSON Results count 0.
+Coverage: No dependency coverage from this pass. The binary has a .dep-v0 section, but Trivy fs did not recognize it as a language file.
+
+Pass 2 (source dependency lock):
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output /tmp/deadnix-lock-trivy.json .audit-deadnix-source
+UTC: 2026-11-17T07:22:34Z; report CreatedAt 2026-11-17T07:22:34.120543979Z
+Exit status: 0
+Sanitized evidence: Trivy logged "Number of language-specific files num=1" and "[cargo] Detecting vulnerabilities"; JSON target Cargo.lock, class lang-pkgs, type cargo, Packages count 41, Vulnerabilities count 0, critical count 0.
+Coverage: Nonempty, supported Cargo.lock from upstream tag v1.3.2. Tag archive NAR hash sha256-Lx49eqWINMTi3jgacSUHQ0SAU7jWlqaO2ZMrER+Bd/A= matches the pinned nixpkgs fetch hash. All 31 name/version pairs in the installed binary's .dep-v0 metadata occur in this 41-package lock. This checks known advisories for lockfile packages; it does not scan the binary's own code or prove source-to-binary equivalence.
+
+Noncritical findings: skipped in aggregate as requested. Full raw Trivy JSON was kept only in temporary sandbox paths during review; this file preserves sanitized evidence.

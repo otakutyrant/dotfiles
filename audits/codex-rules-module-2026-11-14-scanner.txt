@@ -1,0 +1,18 @@
+Scanner: Trivy 0.76.2, /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Retrieval time: 2026-11-14 14:30:58 UTC (initial scans); debug confirmation at 14:31:23 and 14:31:43 UTC.
+Database: not applicable. Secret-only offline scans used --skip-db-update; no vulnerability database was retrieved or queried.
+Working directory: /home/otakutyrant/tmp/dotfiles-audit-codex-rules-20261114
+
+Exact initial commands (each exited 0):
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --offline-scan --skip-db-update --format json home/options/programs/codex-rules.nix
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --offline-scan --skip-db-update --format json home/files/codex/safety.rules
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --offline-scan --skip-db-update --format json home/files/libexec/copy_codex_rules.nu
+
+Exact debug confirmation commands (each exited 0):
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --debug --scanners secret --offline-scan --skip-db-update --format json home/files/codex/safety.rules
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --debug --scanners secret --offline-scan --skip-db-update --format json home/options/programs/codex-rules.nix
+/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --debug --scanners secret --offline-scan --skip-db-update --format json home/files/libexec/copy_codex_rules.nu
+
+Sanitized evidence: each JSON report identified its respective ArtifactName and ArtifactType=filesystem, with no Results field (zero secret findings). Debug logs showed '[secret] Using streaming scanner' and 'scanChunk called' for each file (two chunks each), confirming content coverage. The log's 'Number of language-specific files num=0' refers to dependency analyzers, not skipped secret scanning. Trivy applies 105 secret rules with format-specific exclusions. No source content or potential secret values are retained here.
+
+Coverage: secret detection in the three named artifacts only. No dependency lock or package artifact was in the requested scope; no vulnerability, misconfiguration, or semantic policy scan was claimed from Trivy.

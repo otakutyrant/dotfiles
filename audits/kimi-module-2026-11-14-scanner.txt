@@ -1,0 +1,26 @@
+Scanner: Trivy 0.76.2
+Executable: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Exact command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json --no-progress home/options/programs/kimi.nix
+Working directory: /home/otakutyrant/tmp/dotfiles-audit-kimi-module-20261114
+Started (UTC): 2026-11-14T14:47:11Z
+Finished (UTC): 2026-11-14T14:47:11Z
+Exit status: 0
+Database date/retrieval: Not applicable. This was Trivy's generic file secret scanner; no vulnerability database was queried. Scan retrieval time: 2026-11-14T14:47:11Z.
+Coverage: Actual target file home/options/programs/kimi.nix, SHA-256 9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698. Generic secret-pattern scanning only. No dependency or Nix policy coverage is claimed.
+
+Sanitized stdout:
+{
+  "SchemaVersion": 2,
+  "Trivy": { "Version": "0.76.2" },
+  "ReportID": "01a1da86-d1c6-786e-9a80-fe57285d2c72",
+  "CreatedAt": "2026-11-14T14:47:11.046553829Z",
+  "ArtifactName": "home/options/programs/kimi.nix",
+  "ArtifactType": "filesystem"
+}
+
+Sanitized stderr:
+2026-11-14T14:47:11Z INFO [secret] Secret scanning is enabled
+2026-11-14T14:47:11Z INFO [secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-14T14:47:11Z INFO Number of language-specific files num=0
+
+Interpretation: No secret match was emitted. The language-specific file count is not a count of generic text files and does not imply dependency coverage.

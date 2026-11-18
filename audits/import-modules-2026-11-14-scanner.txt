@@ -1,0 +1,26 @@
+Scanner evidence — module/lib/import-modules.nix
+UTC start/end: 2026-11-14T15:26:50+0000 / 2026-11-14T15:26:50+0000
+Tool: Trivy 0.76.2
+Binary: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Version command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy --version
+Exact scan command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --no-progress --format json lib/import-modules.nix
+Working directory: /home/otakutyrant/tmp/dotfiles-audit-import-modules-20261114
+Exit status: 0
+Scan type: filesystem secret scan of the named helper file. No vulnerability or misconfiguration scanner was enabled.
+Database: no vulnerability database was used for this secret-only scan; database date is not applicable.
+Coverage limit: Trivy reported zero language-specific files. This scan does not cover Nix flake dependencies, derivations, or the evaluated NixOS/Home Manager configuration.
+
+Sanitized stdout:
+{
+  "SchemaVersion": 2,
+  "Trivy": { "Version": "0.76.2" },
+  "ReportID": "01a1daab-2058-791a-aaae-871b5f5ec2a6",
+  "CreatedAt": "2026-11-14T15:26:50.456597687Z",
+  "ArtifactName": "lib/import-modules.nix",
+  "ArtifactType": "filesystem"
+}
+
+Sanitized stderr:
+2026-11-14T15:26:50Z INFO [secret] Secret scanning is enabled
+2026-11-14T15:26:50Z INFO [secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-11-14T15:26:50Z INFO Number of language-specific files num=0

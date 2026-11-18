@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   tyrantSkills,
   ...
@@ -6,8 +7,8 @@
 
 let
   # Intentionally use unstable for bleeding-edge Codex releases and features.
-  # Keep Codex's mutable config.toml under Codex's control while overriding the
-  # new one-row-per-event scroll default for every CLI invocation.
+  # Keep Codex's mutable config.toml under Codex's control while applying
+  # repository-owned CLI defaults to every invocation.
   codexWithFasterScrolling = pkgs.symlinkJoin {
     name = "codex-with-faster-scrolling";
     # Home Manager uses the package version to distinguish modern TOML Codex
@@ -16,10 +17,14 @@ let
     version = pkgs.unstable.codex.version;
     paths = [ pkgs.unstable.codex ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
+    # Sequential audits prepare dedicated checkouts under ~/tmp. Give the outer
+    # workspace-write Codex session that tree; codex-sandbox still enforces the
+    # worker's separate Bubblewrap boundary.
     # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
     postBuild = ''
       wrapProgram $out/bin/codex \
-        --add-flags "--config tui.mouse_scroll_speed=3.0"
+        --add-flags "--config tui.mouse_scroll_speed=3.0" \
+        --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\"]'"
     '';
   };
 in

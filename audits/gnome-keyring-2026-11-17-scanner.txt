@@ -1,0 +1,7 @@
+Scanner: Trivy 0.72.0
+UTC run: 2026-11-17T11:51:07Z to 2026-11-17T11:51:29Z
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy filesystem --scanners vuln --format json --output trivy-result.json /nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0
+Exit status: 0
+Database: Trivy DB schema 2, UpdatedAt 2026-11-17T06:59:44.233351399Z, DownloadedAt 2026-11-17T11:51:29.259537657Z, NextUpdate 2026-11-18T06:59:44.233351009Z. Download source reported by Trivy: mirror.gcr.io/aquasec/trivy-db:2.
+Sanitized evidence: Trivy reported "Number of language-specific files num=0". JSON report identified the requested artifact as type "filesystem" and contained no Results array. No supported package or dependency input was recognized; zero vulnerability entries therefore provides no vulnerability coverage. This scan is partial, not clean.
+No lifecycle scripts or package code were run.

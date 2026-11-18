@@ -1,0 +1,12 @@
+Scanner: Trivy 0.72.0
+Target: /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Target NAR hash: sha256-5OkxCBGdgyKf90BTcTq01akLC7yZ2hROF/v0hYhheYA=
+UTC initial run: 2026-11-17T03:43:54Z to 2026-11-17T03:44:16Z
+Exact initial command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln,secret --format json --quiet /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Exit status: 0
+Database: vulnerability DB version 2; UpdatedAt 2026-11-17 01:05:25.260481643 UTC; DownloadedAt 2026-11-17 03:44:16.762032797 UTC (Trivy --version after initial run).
+Repeat command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln,secret --format json --quiet --skip-db-update /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Repeat exit status: 0; report CreatedAt 2026-11-17T03:44:29.55711565Z.
+Sanitized repeat JSON fields: SchemaVersion=2; Trivy.Version=0.72.0; ArtifactType=filesystem; ArtifactName=target above; Results field absent.
+Coverage: Trivy traversed the installed filesystem for its selected vulnerability and secret scanners. It recognized no package or dependency target in this Nix output and produced no result entries. This is not clean dependency coverage. No secret finding was emitted. Source tarball, Nix store closure, and transitive dependencies were not vulnerability-scanned by this command.
+Prior attempt at 2026-11-17T03:43:46Z with --skip-db-update exited 1 because the DB was not yet installed; it is not counted as a scan.

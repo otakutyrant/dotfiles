@@ -1,0 +1,11 @@
+Target: nixos/options/boot.nix
+Target SHA-256: 87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6
+Tool: Trivy 0.72.0
+UTC scan interval: 2026-11-17 02:56:49–02:56:53 UTC
+Exact command (run from checkout root through Nu):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret,misconfig --format json --disable-telemetry --no-progress nixos/options/boot.nix
+Exit status: 0
+Checks bundle: Trivy reported an update and downloaded the default trivy-checks:2 bundle during this scan. Retrieval time: 2026-11-17 02:56:49–02:56:53 UTC. The bundle's embedded publication time was not reported.
+Sanitized output: JSON Results was an empty array. Trivy logged "Number of language-specific files num=0" and "Detected config files num=0".
+Coverage: Secret scanning was enabled and ran on the exact file; zero secrets were reported. Misconfiguration scanning was enabled but did not recognize this Nix file as a supported policy configuration, so zero misconfiguration findings provide no Nix policy coverage. No package/dependency vulnerability scan was performed because the target is a Nix module, not a dependency lockfile or package artifact.
+Evidence handling: No raw secret matches or unrelated repository content are retained here.

@@ -1,0 +1,13 @@
+Clipcat definition audit — sanitized external-scanner evidence
+Date/time (UTC): started 2026-11-17T17:36:03+00:00; finished 2026-11-17T17:36:06+00:00
+Input: patched Clipcat v0.25.0 Cargo.lock, SHA256 56578f5a8aae3d5d8cd1e4d1151a1270d69cdf32e4dddbad88e510bde50f9182
+Scanner: OSV-Scanner 2.7.1, osv-scalibr 0.5.3, commit 02f96a40691c2d155fdda799af436e111231e365
+Scanner binary: official v2.7.1 linux_amd64 release asset; SHA256 fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8, matching the release SHA256SUMS asset
+Isolation: trusted dotfiles Bubblewrap launcher, --no-nix-daemon, launched from retained upstream source workspace; no host-home, session sockets, or upstream code execution
+Exact scanner command inside sandbox: ./osv-scanner_linux_amd64 scan source --lockfile Cargo.lock --no-resolve --format json --all-packages --output-file scan.json
+Exit status: 1 (advisories present)
+Scanner stderr: Scanned Cargo.lock file and found 630 packages; 1 Extract call; no parse or network error reported
+Coverage: 630 Cargo.lock entries; OSV online advisory lookup at 2026-11-17T17:36 UTC. Scanner did not expose a database snapshot ID or update timestamp. No call analysis, dependency resolution, builds, or lifecycle scripts.
+Aggregate result: 23 affected package entries, 27 distinct advisory IDs, 29 package/advisory occurrences. Noncritical findings aggregate-skipped. No critical or high-risk finding established for this local definition under its reviewed Linux clipboard path.
+Raw JSON retained only in upstream workspace: clipcat-0.25.0/scan.json, SHA256 027d78af9f003cc5d2b13ace4da2ec1b0d65f57b02f0709c84a1618e804e8ca4
+Scanner documentation: https://google.github.io/osv-scanner/usage/scan-source

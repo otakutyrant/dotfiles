@@ -1,0 +1,18 @@
+Entity: module/home/options/services/gnome-keyring.nix
+Target: home/options/services/gnome-keyring.nix
+Target SHA-256: 6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5
+Scanner: Trivy 0.76.2
+Command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json home/options/services/gnome-keyring.nix
+Start: 2026-11-14 15:23:23 +00:00
+End: 2026-11-14 15:23:23 +00:00
+Exit status: 0
+Coverage: Trivy secret scanner processed the actual Nix module file. It reported no findings and zero language-specific dependency files. This is a real content scan, not a tool-presence check. The module owns no static files in the checkout; its D-Bus service files are package-provided Nix store artifacts. Trivy does not provide a Nix module dependency vulnerability scan through this file scan, so dependency vulnerability coverage is unsupported here. No vulnerability database was downloaded or queried; database date is not applicable. Retrieval time for scan result: 2026-11-14 15:23:23 UTC.
+
+Sanitized result:
+  SchemaVersion: 2
+  Trivy.Version: 0.76.2
+  CreatedAt: 2026-11-14T15:23:23.426449191Z
+  ArtifactName: home/options/services/gnome-keyring.nix
+  ArtifactType: filesystem
+  Results: absent (zero reported findings)
+  Stderr: secret scanning enabled; number of language-specific files = 0

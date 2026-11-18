@@ -1,0 +1,11 @@
+Entity: definition/home/pkgs/nutstore.nix
+Date: 2026-11-18 CST
+Declaration SHA256: 62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63
+Declared source hash: sha256-sG3NrWTP1joKztkNddzz8x1xPVg9qZIKlKI7tIw/2xI=
+External scanner: not run
+Command: none
+Database retrieval time: none
+Exit status: not applicable
+Coverage: no scanner coverage. The existing Nix store source archive was hashed as data with `nix hash file` and matched the declared hash; its member names were listed. Installed output was hashed as data with `nix hash path` (sha256-6hzCsL7Who2dQq130AuZBpmuUDLWle0ZgXpbF3M8+s8=).
+Reason: first required sandbox worker was interrupted for shell-policy violations; replacement trusted sandbox launch was denied by the execution permission boundary.
+Status: blocked, not a clean scan

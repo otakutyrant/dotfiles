@@ -1,0 +1,10 @@
+Target: nixos/configuration.nix
+Target SHA-256: 282d3cc73fd02479b3a6e6b715ff3aa77a7c8c178ffb26c7b9c9c1ae569db33b
+Sandbox: current process is inside Bubblewrap; /proc/1/comm = bwrap; /nix/store is mounted read-only.
+Requested scanner: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Requested version: 0.76.2 (from path only; executable version unverified)
+UTC attempt time: 2026-11-17T02:43:21+0000
+Exact attempted scanner command: env /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json nixos/configuration.nix
+Exit status: 127
+Sanitized stderr: env: ‘/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy’: No such file or directory
+Coverage: none; scanner did not start or read the target. No database retrieval occurred. This is not a completed external scan.

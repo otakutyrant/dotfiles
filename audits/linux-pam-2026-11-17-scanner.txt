@@ -1,0 +1,11 @@
+
+Scanner: Trivy 0.72.0
+UTC run: 2026-11-17 12:03:55–12:04:17
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format table --output scanner-evidence.txt /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2
+Exit status: 0
+Vulnerability DB schema: 2
+DB UpdatedAt: 2026-11-17 06:59:44.233351399 UTC
+DB DownloadedAt: 2026-11-17 12:04:17.370005738 UTC
+Sanitized scanner log: Number of language-specific files num=0; Supported files for scanner(s) not found, scanners=[vuln].
+Report summary: target -, type -, vulnerabilities -. Legend: - means not scanned.
+Coverage: None for vulnerability matching. The installed Nix output has no Trivy-recognized OS package database or language dependency manifest. This is an empty input and does not establish a clean result.

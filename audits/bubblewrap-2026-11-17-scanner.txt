@@ -1,0 +1,14 @@
+Entity: package/bubblewrap 0.12.0
+Source artifact: /nix/store/b0x99wa552lsf97jz7zwcv4f89xz14bp-source
+Source NAR hash: sha256-VnhJ5bej3/GTHcU8+AkyR7f3J0KKDuoc94SFxo4grhk=
+Scanner: Trivy 0.72.0
+Scanner path: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+UTC invocation time: 2026-11-17T03:55:28Z
+Trivy report CreatedAt: 2026-11-17T03:55:28.875850899Z
+Database/bundle time: No vulnerability database used. Secret rules bundled with Trivy 0.72.0; no separate rule timestamp reported.
+Exact command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format json --output scanner-trivy-raw.json /nix/store/b0x99wa552lsf97jz7zwcv4f89xz14bp-source
+Exit status: 0
+Coverage: Secret patterns in fetched upstream source tree. No Nix dependency vulnerability coverage; Trivy reported zero language-specific files.
+Sanitized stderr: [secret] Secret scanning is enabled; Number of language-specific files num=0.
+Sanitized JSON summary: SchemaVersion=2; Trivy.Version=0.72.0; ArtifactType=filesystem; ArtifactName=/nix/store/b0x99wa552lsf97jz7zwcv4f89xz14bp-source; Results absent; secret matches=0.
+Limit: A successful secret scan does not establish a clean dependency or binary vulnerability assessment.

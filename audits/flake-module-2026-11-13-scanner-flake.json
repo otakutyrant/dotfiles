@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a1d07f-d605-7c69-bc4f-e40e751aa9ae",
+  "CreatedAt": "2026-11-12T16:03:21.221814108Z",
+  "ArtifactName": "flake.nix",
+  "ArtifactType": "filesystem"
+}

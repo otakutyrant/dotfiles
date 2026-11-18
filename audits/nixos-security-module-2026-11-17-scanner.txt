@@ -1,0 +1,18 @@
+Entity: module/nixos/options/security.nix
+Target SHA-256: 0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6
+Tool: Trivy 0.72.0
+Exact scanner command (inside this checkout):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret,misconfig --skip-check-update --offline-scan --disable-telemetry --no-progress --format json nixos/options/security.nix
+Scan report CreatedAt (UTC): 2026-11-17T03:09:11.189286094Z
+Exit status: 0
+Report artifact name/type: nixos/options/security.nix / filesystem
+Report ID: 01a1e77a-dc95-7456-a54b-58038836d846
+Results: no Results array or findings in JSON output.
+Sanitized scanner diagnostics:
+  [misconfig] Misconfiguration scanning is enabled.
+  [checks-client] No downloadable checks were loaded because --skip-check-update is enabled; existing cache was checked.
+  [misconfig] Embedded checks used because the checks-bundle cache did not exist.
+  [secret] Secret scanning is enabled.
+  Number of language-specific files: 0.
+  Detected config files: 0.
+Coverage: Trivy's built-in secret rules scanned the exact target file and reported no secret findings. The secret rule-set revision is not separately reported by Trivy. No vulnerability database was fetched or used; no DB retrieval time applies. The embedded misconfiguration checks did not recognize this Nix module, so their zero findings provide no Nix policy coverage. No dependency/artifact vulnerability scan was performed for this module.

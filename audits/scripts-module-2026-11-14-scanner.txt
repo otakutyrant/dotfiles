@@ -1,0 +1,19 @@
+Audit scanner evidence — 2026-11-14 UTC
+
+Tool: Trivy 0.76.2
+Executable: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Method: filesystem secret scanner; JSON output was parsed in memory and only sanitized counts were retained. Empty --config and --secret-config arguments disabled checkout-controlled scanner configuration. No repository code was executed.
+
+Exact scanner commands (run from /home/otakutyrant/tmp/dotfiles-audit-scripts-module-20261114 through Nushell external-command invocation):
+1. /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json --skip-version-check --config "" --secret-config "" home/files/bin
+2. /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json --skip-version-check --config "" --secret-config "" home/files/libexec/codeql.nu
+3. /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret --format json --skip-version-check --config "" --secret-config "" home/files/libexec/nvidia-settings.nu
+
+Results:
+- home/files/bin: retrieval/run time 2026-11-14T15:18:37Z; exit 0; JSON ArtifactName home/files/bin; Results 0; secret findings 0. Directory contained five regular executable script inputs at review time: codex-sandbox, kimi-sandbox, l, page, sandbox.
+- home/files/libexec/codeql.nu: retrieval/run time 2026-11-14T15:18:44Z; exit 0; JSON ArtifactName matched target; Results 0; secret findings 0.
+- home/files/libexec/nvidia-settings.nu: retrieval/run time 2026-11-14T15:18:44Z; exit 0; JSON ArtifactName matched target; Results 0; secret findings 0.
+
+All three runs logged "Secret scanning is enabled" and "Number of language-specific files num=0". That count concerns language-specific dependency analysis; these were secret-only scans. Trivy's secret scanner uses bundled rules and did not fetch a vulnerability database in these invocations, so there is no database date. The run timestamps above are the scanner log times. No raw secret content or unrelated files were retained.
+
+Coverage limits: this scanner searches for recognized embedded secrets in the seven actual owned script/template inputs. It does not evaluate Nix, render replaceVars templates, prove absence of secrets, analyze command injection or sandbox policy, or assess package dependencies and upstream binaries. Those matters received manual static review only where within this entity's scope.

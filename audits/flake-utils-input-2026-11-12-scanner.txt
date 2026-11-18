@@ -1,0 +1,20 @@
+Artifact: ./source (21 regular files; no symlinks or AGENTS.md found)
+Claimed revision: 11707dc2f618dd54ca8739b309ec4fc024de578b (no .git metadata to verify revision independently)
+NAR command: nix hash path ./source
+NAR result: sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI= (matches supplied lock hash)
+Nix version: 2.34.9
+Trivy binary: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Trivy version command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy --version
+Trivy version output: Version: 0.76.2
+
+Exact scan command 1 (run in workspace through Nushell):
+nu -c '^/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners secret,misconfig --offline-scan --skip-check-update --disable-telemetry --skip-version-check --format json --output /tmp/flake-utils-trivy-source.json ./source; print $"exit_status=($env.LAST_EXIT_CODE)"'
+Trivy exit status: 0; Nushell exit status: 0. JSON CreatedAt: 2026-11-12T15:58:07.953224526Z. Results: 0. Log: secret scanning enabled; misconfiguration scanning enabled; no downloaded checks cache, so embedded checks used; 0 detected config files and 0 language-specific files.
+
+Exact scan command 2 (run in workspace through Nushell):
+nu -c '^/nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners vuln --offline-scan --disable-telemetry --skip-version-check --format json --output /tmp/flake-utils-trivy-vuln.json ./source; print $"exit_status=($env.LAST_EXIT_CODE)"'
+Trivy exit status: 0; Nushell exit status: 0. JSON CreatedAt: 2026-11-12T15:58:51.12556415Z. Results: 0. Log: 0 language-specific files. Vulnerability DB was downloaded from mirror.gcr.io/aquasec/trivy-db:2 (database retrieval only; source was not uploaded).
+
+Vulnerability DB metadata after scan: schema Version 2; UpdatedAt 2026-11-12T12:59:19.777478911Z; DownloadedAt 2026-11-12T15:58:51.12511447Z; NextUpdate 2026-11-13T12:59:19.777478511Z.
+
+Coverage: secret scanner inspected local source content and reported no matches. Misconfiguration scanner detected no supported config files; embedded checks had no Nix assessment. Vulnerability scanner detected no supported dependency manifests, including neither source/flake.lock nor source/examples/check-utils/flake.lock. Zero findings cannot be interpreted as a Nix dependency vulnerability clearance. Manual static inspection covered Nix sources, both locks, templates, workflow, README, and source inventory; it did not execute upstream code or validate downstream builds.

@@ -1,0 +1,28 @@
+Entity: package/autostart-clash-verge
+Artifact: /nix/store/0xa7saa1g2gl9j8lgay2sjpijmcqs58r-autostart-clash-verge
+Artifact NAR hash: sha256-Ozi0dWEXO7fWw/1AAn/RtlCXIQXY/N+W6evDAK8c40Y=
+Tool: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+Version output: Version: 0.72.0
+
+Secret scan command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format json --disable-telemetry --offline-scan --skip-version-check --debug /nix/store/0xa7saa1g2gl9j8lgay2sjpijmcqs58r-autostart-clash-verge
+Started: 2026-11-17T03:49:04+00:00
+Ended: 2026-11-17T03:49:04+00:00
+Exit status: 0
+Database/bundle: No vulnerability DB or checks bundle was required or downloaded. Trivy 0.72.0 built-in secret rules were used; their separate publication time was not reported.
+Sanitized evidence: [secret] Secret scanning is enabled; [fs] Analyzing root=<artifact>; [secret] Using streaming scanner file_path=etc/xdg/autostart/clash-verge.desktop; scanChunk content_len=234 num_rules=105; JSON ArtifactType=filesystem, Results absent. Three Maven-specific rules were skipped as inapplicable to this file. No secret match was reported. No package manifests or OS packages were detected in the artifact.
+Coverage: Real secret-pattern scan of the exact desktop file. Does not evaluate Exec safety, XDG activation, application dependencies, or the separate application.
+
+Misconfiguration scan command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners misconfig --format json --disable-telemetry --offline-scan --skip-version-check --skip-check-update --debug /nix/store/0xa7saa1g2gl9j8lgay2sjpijmcqs58r-autostart-clash-verge
+Started: 2026-11-17T03:50:12+00:00
+Ended: 2026-11-17T03:50:12+00:00
+Exit status: 0
+Database/bundle: No downloadable checks bundle was loaded because --skip-check-update was set and no cache existed; Trivy fell back to 563 embedded checks and 17 embedded libraries. Embedded bundle publication time was not reported.
+Sanitized evidence: [misconfig] Misconfiguration scanning is enabled; [rego] Embedded checks are loaded count=563; enabled scanners=azure-arm,cloudformation,dockerfile,helm,kubernetes,terraform,terraformplan-json,terraformplan-snapshot,ansible; Detected config files num=0; JSON Results absent.
+Coverage: None for the .desktop format. Exit 0 and zero results must not be read as a clean misconfiguration assessment.
+
+Additional format validation:
+desktop-file-validate /nix/store/0xa7saa1g2gl9j8lgay2sjpijmcqs58r-autostart-clash-verge/etc/xdg/autostart/clash-verge.desktop
+Exit status: 0; stdout/stderr empty. This is desktop syntax validation, not a security scanner.

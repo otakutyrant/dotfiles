@@ -1,0 +1,25 @@
+Scanner: Trivy 0.72.0
+Target: /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2
+UTC retrieval: 2026-11-17 08:48:43.466837858 UTC
+Vulnerability DB: schema 2; UpdatedAt 2026-11-17 06:59:44.233351399 UTC; NextUpdate 2026-11-18 06:59:44.233351009 UTC
+Exact vulnerability-scan CLI command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format table /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2
+Exit status: 0
+Sanitized output (download progress omitted):
+  2026-11-17T08:48:43Z INFO [vulndb] Artifact successfully downloaded repo="mirror.gcr.io/aquasec/trivy-db:2"
+  2026-11-17T08:48:43Z INFO [vuln] Vulnerability scanning is enabled
+  2026-11-17T08:48:43Z INFO Number of language-specific files num=0
+  2026-11-17T08:48:43Z WARN [report] Supported files for scanner(s) not found. scanners=[vuln]
+  Report Summary: Target -, Type -, Vulnerabilities - (not scanned)
+Coverage: none for GCR's compiled ELF/library content; no recognized dependency lock, package database, or SBOM in the output. This is a partial scan, not a clean result.
+
+Exact secret-scan CLI command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format table /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2
+UTC time: 2026-11-17 08:49:46 UTC
+Exit status: 0
+Sanitized output:
+  2026-11-17T08:49:46Z INFO [secret] Secret scanning is enabled
+  2026-11-17T08:49:46Z INFO Number of language-specific files num=0
+  2026-11-17T08:49:46Z INFO [report] No issues detected with scanner(s). scanners=[secret]
+  Report Summary: Target -, Type -, Secrets - (not scanned)
+Coverage: no recognized scannable files were reported; this does not establish absence of secrets.

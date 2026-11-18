@@ -1,0 +1,12 @@
+Entity: package/codex-with-faster-scrolling 0.163.0
+Target: /nix/store/99y4hiy4wjdhj0430mzi4iparj9b4c0k-codex-with-faster-scrolling/bin/codex
+Target SHA-256: 8b793104a28795fbd71b2ea6e612d406704d1f2926ceaf7598bf2e940bf4601c
+UTC scan time: 2026-11-17T07:13:10Z
+Scanner: ShellCheck 0.11.0
+Rules: ShellCheck 0.11.0 built-in Bash analysis rules; no external database or database retrieval time applies.
+Exact scanner command: shellcheck --shell=bash --format=gcc /nix/store/99y4hiy4wjdhj0430mzi4iparj9b4c0k-codex-with-faster-scrolling/bin/codex
+Exit status: 0
+Sanitized stdout: (empty)
+Sanitized stderr: (empty)
+Coverage: Actual generated wrapper script, parsed as Bash. Does not scan the base ELF binary, its dependencies, or runtime behavior.
+Execution boundary: Scanner ran in the supplied isolated session, which exposed a private home and a read-only /nix/store. The trusted launcher invocation was not visible from inside this session.

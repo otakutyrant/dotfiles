@@ -1,0 +1,12 @@
+Entity: package/kimi-code 2.0.2
+UTC scan start: 2026-11-17 11:58:23
+UTC scan completion: 2026-11-17 11:59:01
+Tool: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Exact command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output /tmp/kimi-trivy.json /tmp/kimi-code-0523bafb39101d471683f4f53e052767f3add2ef/pnpm-lock.yaml
+Exit status: 0 (Trivy default exit policy; vulnerabilities were found).
+DB: schema 2; UpdatedAt 2026-11-17 06:59:44 UTC; DownloadedAt 2026-11-17 11:59:01 UTC.
+Input: upstream revision 0523bafb39101d471683f4f53e052767f3add2ef pnpm-lock.yaml; SHA-256 7b9643cee40805bdb4ce191dc8271f5729d3055f1e3dff7c62fcbc1cee68aea9.
+Coverage: one pnpm lockfile, 1,140 resolved packages; development/test dependencies suppressed by Trivy. This is the full upstream workspace lock, not a generated SBOM of the installed SEA. The installed output contains no separate lockfile or package metadata. An empty input was not counted as a scan.
+Sanitized result: 216 advisory matches: 4 critical-rated, 79 high, 109 medium, 24 low. These are database matches, not confirmed reachable vulnerabilities in the installed binary. Critical-rated leads require conditions not established by this review: DOMPurify's specific DOM/template options; attacker-controlled protobuf definitions; Express trust-proxy configuration using a mapped IPv6 subnet; or a crafted archive reaching node-tar extraction. The observed runtime tar use downloads a fixed-name ripgrep archive and verifies a pinned SHA-256 before extraction. Noncritical findings were skipped in aggregate.
+Installed output identity: /nix/store/zwyskxdg5gkj6dlqb65kyvsgvxwspb4s-kimi-code-2.0.2; `nix hash path` returned sha256-oj7i8Ip5ESjj7b/rqroDrxio1lx3cJqZJH1px8YrCdE=.

@@ -1,0 +1,22 @@
+Audit target: nixos/options/users.nix
+Target SHA-256: ff96869a363fd21cf96156f00301333dfa13763f4a0aee3da5a13d85b27d58f5
+Environment: current dedicated audit worker session inside an isolated workspace; host Projects tree and ~/.local/bin were not mounted.
+Scanner: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Version output: Version: 0.72.0
+
+Secret scan
+UTC start/finish: 2026-11-17T03:12:57Z / 2026-11-17T03:12:57Z
+Exact scanner command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format json --output trivy-result.json nixos/options/users.nix
+Environment override: TRIVY_CACHE_DIR=/home/otakutyrant/tmp/dotfiles-audit-nixos-users-20261117/.trivy-cache
+Exit status: 0
+Sanitized evidence: Trivy logged "[secret] Secret scanning is enabled". JSON artifact name was "nixos/options/users.nix", type "filesystem", with no Results field and no reported secrets. CreatedAt: 2026-11-17T03:12:57.434169641Z.
+Coverage: built-in Trivy secret rules applied to the exact target. No vulnerability DB or policy checks bundle is used for this secret-only scan; no DB date applies. An empty result is not proof that the file cannot contain secrets.
+
+Nix policy capability check on the same exact target
+UTC start/finish: 2026-11-17T03:13:18Z / 2026-11-17T03:13:22Z
+Exact scanner command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners misconfig --format json --output trivy-config-result.json nixos/options/users.nix
+Environment override: TRIVY_CACHE_DIR=/home/otakutyrant/tmp/dotfiles-audit-nixos-users-20261117/.trivy-cache
+Exit status: 0
+Checks bundle: metadata Digest sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058; DownloadedAt 2026-11-17T03:13:22.573296779Z; MajorVersion 2.
+Sanitized evidence: Trivy logged "[misconfig] Misconfiguration scanning is enabled", "Number of language-specific files num=0", and "Detected config files num=0". JSON artifact name was "nixos/options/users.nix", type "filesystem", with no Results field. CreatedAt: 2026-11-17T03:13:22.941692542Z.
+Coverage: no Nix policy coverage. Zero detected config files is an unsupported-input result, not a clean policy scan. This did not scan dependencies or evaluate Nix.

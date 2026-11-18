@@ -1,0 +1,30 @@
+Kimi Code pinned-lock scanner evidence — 2026-11-12 UTC
+
+Input: pinned-lock/pnpm-lock.yaml, extracted as data with:
+  git -C upstream-kimi-code show 0523bafb39101d471683f4f53e052767f3add2ef:pnpm-lock.yaml > pinned-lock/pnpm-lock.yaml
+Git blob: 72aa08c5cf90a6493e45b1ae3f944e4f1d3a71b6
+SHA-256: 7b9643cee40805bdb4ce191dc8271f5729d3055f1e3dff7c62fcbc1cee68aea9
+Size: 637897 bytes; pnpm lockfileVersion 9.0; 1897 integrity entries; 0 tarball URL entries.
+
+Scanner: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy
+Version command: /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy --version
+Version output: Version: 0.76.2
+Vulnerability DB metadata: Version 2; UpdatedAt 2026-11-12T12:59:19.777478911Z; DownloadedAt 2026-11-12T15:30:48.481020115Z; NextUpdate 2026-11-13T12:59:19.777478511Z.
+Network: scanner downloaded Trivy DB from mirror.gcr.io/aquasec/trivy-db:2; no project code ran or was uploaded.
+
+Initial exact command:
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners vuln --format json --output trivy-lock.json pinned-lock/pnpm-lock.yaml
+Exit status: 0. Output: trivy-lock.json. Coverage: the pinned pnpm lock, with development and test dependencies suppressed by Trivy default. One language-specific file. Findings: 210 (4 critical, 79 high, 104 medium, 23 low).
+
+Full exact command:
+  /nix/store/0sw1rsgfc77laf7y87n6m6xc05bvxsb3-trivy-0.76.2/bin/trivy fs --scanners vuln --include-dev-deps --format json --output trivy-lock-all.json pinned-lock/pnpm-lock.yaml
+Exit status: 0. Output: trivy-lock-all.json. Coverage: the pinned pnpm lock including development dependencies, all workspaces; one language-specific file. Findings: 277 (5 critical, 104 high, 137 medium, 31 low). Trivy was not given --exit-code 1, so status 0 does not mean no vulnerabilities.
+
+Critical advisory evidence from full scan (package, installed version, fixed version):
+  GHSA-cg2g-xh64-v4q7  dompurify  3.4.7   3.4.17
+  CVE-2026-41242       protobufjs 7.5.4  7.5.5 (also 8.0.1 or 6.11.6)
+  CVE-2026-90711       proxy-addr 2.0.7  2.0.8
+  CVE-2026-9277        shell-quote 1.8.3  1.8.4
+  CVE-2026-59873       tar        7.5.13 7.5.19
+
+These are lockfile matches, not proof that the affected code is bundled, reachable, or exploitable in the Nix output. The scan did not inspect the generated SEA executable, source code behavior, installed binaries, or native assets. Non-critical findings are recorded only as an aggregate count: 272.

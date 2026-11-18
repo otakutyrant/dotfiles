@@ -1,0 +1,19 @@
+Entity: package/chatgpt 26.917.71314
+Audited artifact: /nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314
+Artifact NAR hash: sha256-WwC/aPBOdyuIlHavaeDjVdHKEzTDdRKrQnhMcDmJgUY=
+Scanner: Trivy 0.72.0 (/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy)
+UTC start: 2026-11-17T04:01:38Z
+Exact command (run from this checkout through Nushell):
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output scanner-raw.json --no-progress /nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314
+UTC finish: 2026-11-17T04:02:06Z
+Exit status: 0
+Vulnerability DB: schema 2; UpdatedAt 2026-11-17T01:05:25.260481643Z; DownloadedAt 2026-11-17T04:02:06.478415869Z; NextUpdate 2026-11-18T01:05:25.260481302Z.
+DB source logged by Trivy: mirror.gcr.io/aquasec/trivy-db:2.
+Sanitized scanner log:
+  [vulndb] Need to update DB
+  [vulndb] Downloading vulnerability DB...
+  [vulndb] Artifact successfully downloaded
+  [vuln] Vulnerability scanning is enabled
+  Number of language-specific files: 0
+Sanitized JSON result: SchemaVersion 2; Trivy.Version 0.72.0; CreatedAt 2026-11-17T04:02:06.500061784Z; ArtifactType filesystem; ArtifactName is the audited artifact above; no Results key.
+Coverage: Trivy traversed the exact installed output, but identified no supported language-specific dependency input. Bundled Electron/ASAR contents and native binaries are not established as vulnerability-covered. This is a partial scan, not a clean dependency assessment.

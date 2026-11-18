@@ -1,0 +1,15 @@
+Entity: package/mpv-with-scripts 0.41.0
+Installed output: /nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0
+NAR hash verified with `nix hash path`: sha256-yDw94VrobsO0Ux0tAzjdT7uf90/Tl2Ze63xNxzrHWOE=
+Scanner: Trivy 0.72.0
+Exact scan command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output scanner-results.json /nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0
+Start: 2026-11-17T12:09:59Z
+End: 2026-11-17T12:10:21Z
+Exit status: 0
+DB version: 2
+DB UpdatedAt: 2026-11-17 06:59:44.233351399 +0000 UTC
+DB DownloadedAt: 2026-11-17 12:10:21.842762842 +0000 UTC
+Observed log: vulnerability scanning enabled; Number of language-specific files num=0.
+Observed JSON: SchemaVersion=2; Results count=0.
+Coverage: EMPTY. Trivy did not identify a supported package inventory in this Nix output, so no dependency or ELF vulnerability conclusion follows. This is a partial scan, not a clean scan.
+Raw JSON was inspected and removed after this sanitized evidence was recorded.

@@ -1,0 +1,12 @@
+Scanner: Trivy 0.72.0
+Start (UTC): 2026-11-17T12:15:44Z
+Finish (UTC): 2026-11-17T12:16:17Z
+Exact scanner command:
+  /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output trivy-results.json --cache-dir trivy-cache --timeout 5m /nix/store/5np0yidzrnyjbb243hvgqpgpss865p0n-nix-2.34.9
+Exit status: 0
+DB repository: mirror.gcr.io/aquasec/trivy-db:2
+DB UpdatedAt: 2026-11-17T06:59:44.233351399Z
+DB DownloadedAt: 2026-11-17T12:16:17.908669049Z
+Sanitized scanner messages: vulnerability scanning enabled; number of language-specific files: 0.
+Result JSON: trivy-results.json (Results absent; no package inventory).
+Coverage: empty input. The supplied installed output is a symlink-assembled Nix package and Trivy did not identify its C++ component libraries or dependency graph. This is a completed scanner invocation but not a completed vulnerability scan of dependencies. No clean finding is inferred.

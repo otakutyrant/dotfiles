@@ -1,0 +1,21 @@
+systemd 260.5 bounded scanner evidence — 2026-11-17 UTC
+
+Target: /nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5
+Target NAR hash, computed with `nix hash path`: sha256-yY+7W03NuapBUvmlJE8w3LeRiy8PwlOGAqCudQMUP6c=
+Scanner: Anchore Grype 0.122.0 (Git commit 4419483072181b643c3efde0fd15b9113d88887f)
+Scanner release archive SHA-256: e697e6f7224637df87e267e4318cc027feae99a8e1b80280241d32b9ee5d4920
+Scanner ran inside the trusted outer sandbox. Archive and scanner cache remain under ~/tmp/systemd-audit-inputs-20261118.
+Database: Grype schema v6.1.10, built 2026-11-17T06:20:58Z; retrieved during this run before 2026-11-17T17:26:46Z. Status valid.
+Database source: https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-11-17T00:22:24Z_1794896458.tar.zst
+
+1. Exact installed output filesystem scan
+Command: GRYPE_DB_CACHE_DIR=/home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype-db /home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype dir:/nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5 --output json --file /home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype-artifact.json --fail-on high
+Exit: 0. Matches: 0. CycloneDX output had no components, so this scan has empty package input and does not establish vulnerability coverage. Grype warned that it derived a directory artifact ID from the path because no name/version was supplied.
+
+2. Version CPE scan
+Input: cpe:2.3:a:systemd_project:systemd:260.5:*:*:*:*:*:*:*
+Basis: pinned nixpkgs recipe's `meta.identifiers.cpeParts`, `version = "260.5"`, and matching installed-output NAR hash.
+Command: GRYPE_DB_CACHE_DIR=/home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype-db /home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype cpes:/home/otakutyrant/tmp/systemd-audit-inputs-20261118/systemd.cpes --output json --file /home/otakutyrant/tmp/systemd-audit-inputs-20261118/grype-cpe.json --fail-on high
+Exit: 0. Matches: 0. CycloneDX output confirmed one component: systemd 260.5 with that CPE. This is genuine nonempty version-metadata coverage; it does not account for NixOS patches, enabled units, or advisories absent from Grype's database.
+
+Sanitized summary only: no user data, credential content, or unrelated scanner findings retained here.

@@ -1,0 +1,24 @@
+Scanner: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+Version output: Version: 0.72.0
+Sandbox: current trusted launcher environment; shared network used to retrieve the Trivy DB. No gateway-only network claim.
+Vulnerability DB schema version: 2
+DB UpdatedAt: 2026-11-17T06:59:44.233351399Z
+DB DownloadedAt: 2026-11-17T07:50:18.739574096Z
+DB NextUpdate: 2026-11-18T06:59:44.233351009Z
+DB repository reported by Trivy: mirror.gcr.io/aquasec/trivy-db:2
+
+Installed-output scan
+UTC start: 2026-11-17T07:49:56+00:00
+Exact scanner command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --severity CRITICAL --list-all-pkgs --format json --cache-dir .trivy-cache --output trivy-raw.json /nix/store/nv7alwg77k9p5961zvijn60k7kscli76-direnv-2.37.1
+UTC end: 2026-11-17T07:50:18+00:00
+Exit: 0
+Sanitized result: Trivy reported `Number of language-specific files num=0`; JSON `Results` was empty. This is an empty dependency input and provides no vulnerability coverage for the installed binary.
+
+Source lockfile scan
+UTC start: 2026-11-17T07:51:15+00:00
+Exact scanner command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --severity CRITICAL --list-all-pkgs --format json --cache-dir .trivy-cache --output trivy-source-raw.json source-review/direnv-2.37.1
+UTC end: 2026-11-17T07:51:15+00:00
+Exit: 0
+Sanitized result: one `gomod` result for `go.mod`, five package records (root module plus four external modules), zero critical vulnerabilities. Severity filter was CRITICAL; lower severities were not individually assessed or reported.
+Coverage: the exact v2.37.1 source tree whose NAR hash equals the pinned recipe source hash. The installed binary's embedded module versions agree with `go.mod`. This scan does not cover Go standard-library vulnerabilities or prove binary-to-source equivalence.

@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a1d07f-d629-7259-9b43-c1cd26283aaa",
+  "CreatedAt": "2026-11-12T16:03:21.257154894Z",
+  "ArtifactName": "flake.lock",
+  "ArtifactType": "filesystem"
+}
