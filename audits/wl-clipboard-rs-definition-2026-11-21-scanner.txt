@@ -1,0 +1,12 @@
+OSV-Scanner evidence — wl-clipboard-rs v0.9.4
+UTC retrieval: 2026-11-20 19:06:16–19:06:18 (online OSV query; advisory records modified 2026-11-11 and 2026-11-17)
+Sandbox workspace: /home/otakutyrant/tmp/wl-clipboard-rs-audit-v0.9.4
+Tool: osv-scanner 2.7.0, osv-scalibr 0.5.3, obtained with Nix.
+Exact version command: nu -c 'nix shell nixpkgs#osv-scanner --command osv-scanner --version'
+Exact scan command: nu -c 'print $"scan_started=(date now)"; nix shell nixpkgs#osv-scanner --command osv-scanner scan source --lockfile Cargo.lock --format json --output-file /home/otakutyrant/tmp/dotfiles-audit-wl-clipboard-rs-definition-20261121/scanner-raw.json; print $"scan_exit=($env.LAST_EXIT_CODE)"; print $"scan_finished=(date now)"'
+Exact exit-verification command: nu -c 'let run = (do { nix shell nixpkgs#osv-scanner --command osv-scanner scan source --lockfile Cargo.lock --format json } | complete); print $"exit=($run.exit_code)"; print $"stdout_bytes=($run.stdout | str length)"; print $"stderr=($run.stderr)"'
+Exit status from exit-verification run: 1 (advisories found). The first run stopped before printing its final Nu status because the scanner exited nonzero; it wrote scanner-raw.json.
+Input: tagged upstream Cargo.lock, SHA256 429b63299fa88624ad1d79bf2bcd5f7e8431d942bc5c6b421d1c4421962f06fc, 125 nonempty package entries.
+Scanner stderr: "Scanned /home/otakutyrant/tmp/wl-clipboard-rs-audit-v0.9.4/Cargo.lock file and found 125 packages".
+Result: 2 affected locked packages, 2 distinct advisory IDs. RUSTSEC-2026-0543: chrono 0.4.45, informational unmaintained. RUSTSEC-2026-0486 / GHSA-jh2m-fhpj-3vr7: rustix 1.1.5, unsound zero-length buffer in six xattr APIs; fixed in 1.1.6. No CVSS score was supplied in these records.
+Raw machine-readable results: scanner-raw.json. No call analysis was enabled; enabling Rust call analysis can execute build scripts. No dependency build, test, or lifecycle script was run for this scan.

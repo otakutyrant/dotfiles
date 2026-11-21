@@ -1,0 +1,12 @@
+Scanner: Trivy 0.72.0
+Binary: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Retrieval time: 2026-11-18T04:38:40.940424891Z (scanner report CreatedAt)
+Database: not applicable to secret-only offline scan; no vulnerability database was consulted.
+Input: home/options/programs/codex.nix, SHA-256 5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17
+
+Exact command from checkout root:
+nu -c '/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --offline-scan --skip-version-check --quiet --format json home/options/programs/codex.nix'
+
+Exit status: 0
+Sanitized result: ArtifactName matched the exact input file; ArtifactType was filesystem; no Results or secret matches were reported. ReportID 01a1ecf3-282c-7677-a1c5-11f8ef835fc7.
+Coverage: secret-pattern scan of this Nix source file only. No Nix semantic, dependency vulnerability, generated-wrapper, activation, or Codex runtime coverage. Zero matches is not proof that the source is free of sensitive data.

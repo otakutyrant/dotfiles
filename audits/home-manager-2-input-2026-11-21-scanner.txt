@@ -1,0 +1,15 @@
+Entity: input/home-manager_2
+UTC date: 2026-11-21
+Source: github:nix-community/home-manager/24f2190587513b9c2f73db112a17844ae912d965
+Expected and observed NAR: sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=
+Source copy: /home/otakutyrant/tmp/home-manager-2-source-24f21905 (same NAR hash)
+
+Tool: Trivy 0.76.2, obtained with `nix run nixpkgs#trivy -- --version` (exit 0).
+Database: UpdatedAt 2026-11-21T01:10:48.358484358Z; DownloadedAt 2026-11-21T03:25:59.431281591Z, from local Trivy db/metadata.json after download from mirror.gcr.io/aquasec/trivy-db:2.
+
+Exact final scan command, run inside the trusted codex-sandbox from this checkout:
+nu -c 'nix run nixpkgs#trivy -- fs --scanners vuln,secret,license --format json --output scanner-raw.json /home/otakutyrant/tmp/home-manager-2-source-24f21905; print (open scanner-raw.json | get Results? | default [] | length)'
+Exit status: 0. Trivy log: vulnerability, secret and license scanning enabled; "Number of language-specific files num=0". Printed result count: 0.
+Raw JSON: scanner-raw.json, ReportID 01a1fc24-338b-7a14-b0bb-e7998973c170, CreatedAt 2026-11-21T03:26:33.355661764Z. It has no Results key.
+
+Earlier scans of the exact store source with `--scanners vuln` and `--scanners vuln,secret`, and of the hash-identical copy with `--scanners vuln,secret,license`, also returned zero results. The final JSON supersedes their output; earlier stdout/stderr remains in the worker transcript. The source contains a nonempty Nix flake.lock and Nix modules, but Trivy did not recognize a supported language package file. Thus the vulnerability DB scan provides no Nix dependency vulnerability coverage. No secret or license findings were emitted; the JSON gives no per-file accounting, so source coverage by those scanners cannot be confirmed. This is a partial scan, not evidence that the dependencies or source are clean.

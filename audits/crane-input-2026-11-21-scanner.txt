@@ -1,0 +1,12 @@
+Entity: input/crane
+Scan time (UTC): 2026-11-20 19:14:13 to approximately 19:14:15
+Tool: OSV-Scanner 2.3.3; osv-scalibr 0.4.2; Nix store executable /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner
+Exact command issued from checkout root:
+nu -c 'let started = (date now | format date "%Y-%m-%dT%H:%M:%SZ"); print $started; /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan source --lockfile /nix/store/pm2i73p0kgw8i4z4nnfwaixq83026l1f-source/pkgs/crane-utils/Cargo.lock --format json --output scanner-raw.json; print $env.LAST_EXIT_CODE; date now | format date "%Y-%m-%dT%H:%M:%SZ" | print'
+Process exit: 1 (vulnerability found). Nushell stopped after the nonzero external command, before the later print statements.
+Scanner diagnostic: "Scanned .../pkgs/crane-utils/Cargo.lock file and found 21 packages"; one file and one extraction call.
+Input: exact pinned crane source at NAR hash sha256-VFkNyxHxkqGp8gf8kfFMW1j6XeBy609kv6TE9uF/0Js=; Cargo.lock SHA-256 9cbabca312731269d256ef5bd84cab9beb788a1c6c4fb3795e97200f7c2532d5.
+Raw output: scanner-raw.json (preserved in this checkout).
+Sanitized result: one advisory, RUSTSEC-2026-0190, anyhow 1.0.94; affected API anyhow::Error::downcast_mut, fixed at 1.0.103. OSV response provided no CVSS or max severity. No downcast_mut call was found in crane-utils/src. This is dependency inventory coverage, not call-graph or exploit validation.
+Database: live OSV lookup during the above UTC interval; scanner did not expose a database snapshot date. Advisory modified timestamp in raw response: 2026-06-29T14:15:03Z. No offline database was used.
+Coverage: nonempty supported Cargo.lock for the crane-utils Rust executable, 21 packages. The Nix library and its Nix flake input graph are not represented by this Cargo.lock and were reviewed manually. No build scripts or upstream project code were run for the scan.

@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a1fc24-338b-7a14-b0bb-e7998973c170",
+  "CreatedAt": "2026-11-21T03:26:33.355661764Z",
+  "ArtifactName": "/home/otakutyrant/tmp/home-manager-2-source-24f21905",
+  "ArtifactType": "filesystem"
+}

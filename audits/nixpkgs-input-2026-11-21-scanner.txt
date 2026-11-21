@@ -1,0 +1,12 @@
+Scanner: Trivy 0.72.0, executable /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Retrieval/run UTC: 2026-11-21T03:38:52Z
+Exact command (run through nu -c):
+^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret --format json --output scanner-raw.json --skip-version-check /nix/store/x605rbj3d9bjxd3zdnqy0iphq7g6ly50-source/pkgs/build-support/fetchurl
+Exit status: 0
+Input: six nonempty source files in pkgs/build-support/fetchurl at the verified NAR; no dependency lock or binary artifact.
+Database freshness: not applicable to Trivy secret rules. --skip-version-check suppressed update check; no vulnerability database was retrieved or used.
+Sanitized scanner console output:
+2026-11-21T03:38:52Z INFO [secret] Secret scanning is enabled
+2026-11-21T03:38:52Z INFO [secret] Please see Trivy's scanner/secret documentation for faster secret detection
+2026-11-21T03:38:52Z INFO Number of language-specific files num=0
+Raw JSON: scanner-raw.json. It contains metadata and no Results entries. This does not establish vulnerability or Nix dependency coverage.

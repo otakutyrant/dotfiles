@@ -1,0 +1,14 @@
+Entity: definition/home/pkgs/wdotool.nix
+Date: 2026-11-18 UTC
+Input: cushycush/wdotool Cargo.lock at 662d7079b669de164797f46fd437c0cf7854bf82
+Input SHA256: d20f46db857034f800ac26846a1a933ce697d96210fc33209135995320b9307b
+Scanner: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Exact scan command (inside nu -c):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output /home/otakutyrant/tmp/wdotool-upstream-662d7079/trivy.json /home/otakutyrant/tmp/wdotool-upstream-662d7079/Cargo.lock
+Exit status: 0
+Trivy report CreatedAt: 2026-11-18T04:59:53.357247333Z
+Database UpdatedAt: 2026-11-17T19:04:24.303581049Z
+Database DownloadedAt: 2026-11-18T04:59:53.354105673Z
+Database source logged by Trivy: mirror.gcr.io/aquasec/trivy-db:2
+Coverage: Cargo.lock recognized as cargo/lang-pkgs; 169 packages; 0 reported vulnerabilities.
+Limit: Vulnerability database coverage does not establish absence of unpublished issues or verify source code. Cargo hash was not independently reconstructed because vendoring/building was excluded.

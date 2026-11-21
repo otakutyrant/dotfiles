@@ -1,0 +1,19 @@
+Entity: input/home-manager
+Date: 2026-11-21 UTC
+Status: external secret scan completed; overall audit remains partial.
+
+Execution boundary: this audit worker was already running inside the coordinator's trusted codex-sandbox launcher. The launcher is not expected to be available inside the worker's sandbox. No upstream source code or tooling was executed.
+
+Exact input: /nix/store/gmspkbrpghnlal7rjsbbvb9cb2zzzw07-source
+Locked revision: 7bfff44b465909f69a442701293bc0badcf476dc
+Locked NAR hash: sha256-/1nNBbA7PrSQpTc9Qazkhl4kIPg+TNl0CjxS3UQJKlw=
+Input check: local flake.lock has the same locked revision and NAR hash; prior nix flake prefetch returned that identity for this store path. The tree contained 4,305 regular files at scan time (`find <exact input> -type f`), so the scan target was nonempty. Trivy did not report a per-file processed count; 4,305 is the input-tree count, not a claimed scanner processed count.
+
+Scanner invocation, exactly as run inside a Nushell command at 2026-11-21 03:19:42 UTC:
+^nix run nixpkgs#trivy -- fs --scanners secret --format json --output scanner-raw.json /nix/store/gmspkbrpghnlal7rjsbbvb9cb2zzzw07-source
+Nushell captured the process with `| complete`; scanner/Nix process exit_code: 0. Nix fetched Trivy and runtime paths before the scan. The invocation logged `[secret] Secret scanning is enabled` at 2026-11-21T03:20:20Z and `Number of language-specific files num=0`.
+Tool/version: Trivy 0.76.2, confirmed by `^nix run nixpkgs#trivy -- --version` (exit 0) and scanner JSON metadata.
+Database/retrieval time: secret-only scan; no vulnerability database was requested or reported. The scanner output was created at 2026-11-21T03:20:20.100383588Z. Tool retrieval occurred between the command start and scan output creation on 2026-11-21. No database freshness claim applies.
+Raw JSON: scanner-raw.json (274 bytes). It identifies the exact source path as a filesystem artifact, SchemaVersion 2, Trivy 0.76.2, and the creation time above. It has no Results array, so no secret findings were reported. No high or critical finding was identified by this scan; there were no lower-severity scanner findings to aggregate.
+
+Coverage and limitations: This is a real Trivy secret scan against the nonempty pinned source artifact. It does not assess Nix dependency vulnerabilities, binary packages, transitive dependencies, activation behavior, or every source-code path. Trivy reported zero language-specific files. The scan's empty Results array is limited to its enabled secret scanner and is not proof of overall safety. The audit remains partial for those unscanned areas and the limits already recorded in audit-worker-report.md.

@@ -1,0 +1,18 @@
+Entity: definition/home/pkgs/nutstore.nix
+Definition SHA256: 62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63
+Archive: /nix/store/yrsnp747xgikz98s2havzkb170q3qs58-nutstore_linux_dist_x86_64.tar.gz
+Archive SHA256: b06dcdad64cfd63a0aced90d75dcf3f31d713d583da9920a94a23bb48c3fdb12
+Archive SRI: sha256-sG3NrWTP1joKztkNddzz8x1xPVg9qZIKlKI7tIw/2xI=
+
+Tool: Trivy 0.72.0 (/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy)
+Vulnerability DB version 2, updated 2026-11-17 19:04:24 UTC, downloaded 2026-11-18 04:47:34 UTC.
+Initial archive extraction: tar -xzf /nix/store/yrsnp747xgikz98s2havzkb170q3qs58-nutstore_linux_dist_x86_64.tar.gz -C .audit-archive
+Initial scan: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output trivy-result.json .audit-archive
+Time: 2026-11-18 04:47:18-04:47:34 UTC; exit 0. Input: 617-entry extracted vendor archive. Result: zero recognized language-specific files; no vulnerability Results. This is an unsupported/empty scan, not a clean result.
+
+Dependency input: 33 pom.properties files extracted from the actual 25,115,596-byte nutstore_client-6.4.3.jar, then mapped to exact Maven purls in nutstore-jar-components.cdx.json. Extraction command: /nix/store/xskccvjphsv5kin0j6a5w82wcsl3q9yr-unzip-6.0/bin/unzip -qq .audit-archive/lib/nutstore_client-6.4.3.jar "META-INF/maven/*" -d .audit-jar; exit 0.
+Attempted direct POM scan: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --format json --output trivy-jar-result.json .audit-jar
+Time: 2026-11-18 04:48:34-04:48:38 UTC; exit 1. Maven repository returned HTTP 429 while resolving a parent POM. No coverage credited.
+Successful dependency scan: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy sbom --scanners vuln --skip-db-update --format json --output trivy-sbom-result.json nutstore-jar-components.cdx.json
+Time: 2026-11-18 04:49:02 UTC; exit 0. Input: 33 exact Maven component versions from embedded JAR metadata. Scanner recognized one Java dependency input and 33 packages. Result: 120 vulnerability matches (19 critical, 65 high, 33 medium, 3 low). High/critical matches are itemized in audit-worker-report.md. Scanner output is trivy-sbom-result.json. Severity is scanner severity, not an assessment that an application code path is reachable.
+Coverage limit: embedded Maven metadata may omit shaded libraries and cannot show whether a vulnerable class or attack path is used. The bundled JRE, native libraries, Python code, and front-end bundles are not covered by the Maven SBOM. The archive hash authenticates the pinned bytes to the Nix definition but is not a publisher signature.

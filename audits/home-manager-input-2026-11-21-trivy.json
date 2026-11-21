@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.76.2"
+  },
+  "ReportID": "01a1fc1e-8184-75d6-a804-93f7ea6281ff",
+  "CreatedAt": "2026-11-21T03:20:20.100383588Z",
+  "ArtifactName": "/nix/store/gmspkbrpghnlal7rjsbbvb9cb2zzzw07-source",
+  "ArtifactType": "filesystem"
+}

@@ -65,7 +65,7 @@
       "version": "sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17",
       "location": "home/options/programs/codex.nix",
       "contexts": "local module/helper",
-      "audit": "pending re-audit after 2026-11-18 sandbox writable-roots change; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
+    "audit": "2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
       "id": "module/home/options/programs/direnv.nix",
@@ -317,7 +317,7 @@
       "version": "0.163.0",
       "location": "home/options/programs/codex.nix",
       "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex",
-      "audit": "pending re-audit after 2026-11-18 wrapper argument change; prior 2026-11-17 / 0.163.0 / /nix/store/99y4hiy4wjdhj0430mzi4iparj9b4c0k-codex-with-faster-scrolling; completed; ledger.md#2026-11-17--packagecodex-with-faster-scrolling",
+    "audit": "2026-11-18 / 0.163.0 / /nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling / sha256-ujmUzxWCMkfX/9DaKI6A+LmdrEJ8JXZ9Jp6IvXugcuU=; completed with high finding; ledger.md#2026-11-18--packagecodex-with-faster-scrolling; prior 2026-11-17 / 0.163.0 / /nix/store/99y4hiy4wjdhj0430mzi4iparj9b4c0k-codex-with-faster-scrolling; completed; ledger.md#2026-11-17--packagecodex-with-faster-scrolling",
       "variants": [
         {
           "name": "codex-with-faster-scrolling",
@@ -742,7 +742,7 @@
       "version": "sha256:62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63",
       "location": "home/pkgs/nutstore.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-11-18 / sha256:62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63; blocked; ledger.md#2026-11-18--definitionhomepkgsnutstorenix"
+    "audit": "2026-11-18 / sha256:62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63; critical-found, partial dependency coverage; ledger.md#2026-11-18--definitionhomepkgsnutstorenix-resumed; prior blocked record ledger.md#2026-11-18--definitionhomepkgsnutstorenix"
     },
     {
       "id": "definition/home/pkgs/wdotool.nix",
@@ -750,7 +750,7 @@
       "version": "sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6",
       "location": "home/pkgs/wdotool.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-18 / sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6; partial with high finding; ledger.md#2026-11-18--definitionhomepkgswdotoolnix"
     },
     {
       "id": "definition/home/pkgs/wkeys.nix",
@@ -758,7 +758,7 @@
       "version": "sha256:e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e",
       "location": "home/pkgs/wkeys.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / sha256:e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e; completed with build dependency high advisories; ledger.md#2026-11-21--definitionhomepkgswkeysnix-resumed"
     },
     {
       "id": "definition/home/pkgs/wl-clipboard-rs.nix",
@@ -766,7 +766,7 @@
       "version": "sha256:3d053a398351c79613f33bf606a3757b307533ed10090aecab1eef069ae86bf3",
       "location": "home/pkgs/wl-clipboard-rs.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / sha256:3d053a398351c79613f33bf606a3757b307533ed10090aecab1eef069ae86bf3; completed; ledger.md#2026-11-21--definitionhomepkgswl-clipboard-rsnix"
     },
     {
       "id": "input/crane",
@@ -774,7 +774,7 @@
       "version": "4b6527687cfd20da3c2ef8287e01b74c2d6c705b",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / revision 4b6527687cfd20da3c2ef8287e01b74c2d6c705b, NAR sha256-VFkNyxHxkqGp8gf8kfFMW1j6XeBy609kv6TE9uF/0Js=; completed static scope; ledger.md#2026-11-21--inputcrane"
     },
     {
       "id": "input/home-manager",
@@ -782,7 +782,7 @@
       "version": "7bfff44b465909f69a442701293bc0badcf476dc",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / revision 7bfff44b465909f69a442701293bc0badcf476dc, NAR sha256-/1nNBbA7PrSQpTc9Qazkhl4kIPg+TNl0CjxS3UQJKlw=; partial static and secret-scan coverage; ledger.md#2026-11-21--inputhome-manager"
     },
     {
       "id": "input/home-manager_2",
@@ -790,7 +790,7 @@
       "version": "24f2190587513b9c2f73db112a17844ae912d965",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / revision 24f2190587513b9c2f73db112a17844ae912d965, NAR sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=; partial source, consumer and scanner coverage; ledger.md#2026-11-21--inputhome-manager_2"
     },
     {
       "id": "input/nixpkgs",
@@ -798,7 +798,7 @@
       "version": "cd4ea8d57de16f4810bc5f14207bac45fbf19f67",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-11-21 / revision cd4ea8d57de16f4810bc5f14207bac45fbf19f67, NAR sha256-vhe2jyvRCgufWPqDuDq1S3t3ypE+ka46IFutV02xKso=; partial source and scanner coverage; ledger.md#2026-11-21--inputnixpkgs"
     },
     {
       "id": "input/nixpkgs-unstable",

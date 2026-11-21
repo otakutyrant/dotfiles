@@ -1,0 +1,12 @@
+# Scanner evidence — wkeys definition audit
+
+Retrieval time (UTC): 2026-11-20 18:57:00–18:57:03; repeat completed about 18:59 UTC.
+Tool: OSV-Scanner 2.7.0; OSV-SCALIBR 0.5.3 (nixpkgs#osv-scanner).
+Exact command (run from upstream checkout): nix run nixpkgs#osv-scanner -- scan --lockfile Cargo.lock --format json --all-packages --output-file /home/otakutyrant/tmp/dotfiles-audit-wkeys-definition-20261118/scanner-raw.json
+Exit status: 1 (vulnerabilities found). Stderr confirmed Cargo.lock was scanned and 715 packages found.
+Lockfile SHA256: 1010976cfd54ad635a86963e2e94679e4544df8e61391e37edc0bb2cd668a756.
+Coverage: 715 locked packages from the full workspace; 28 package-version records with matches; 34 advisory records; 27 distinct advisory IDs. The workspace includes the unbuilt COSMIC applet, so lockfile membership alone does not establish inclusion in the wkeys binary.
+High-score advisories: quick-xml 0.37.5, RUSTSEC-2026-0194 and RUSTSEC-2026-0195; each CVSS 3.1 AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H (7.5). quick-xml is pulled through wayland-scanner 0.31.7; the vulnerable parsers require crafted XML input. No runtime XML parsing path was found in wkeys.
+Other matches: aggregate only; no critical advisory identified. Several RustSec entries have no published score in scanner output; this scan does not prove absence of risk.
+Raw scanner JSON: scanner-raw.json (SHA256 a3680e96c08cbf06bd3c66d8c83fabac30356e312bc9b6594d05aabb3f381472).
+Scanner data source: OSV online query through the scanner at retrieval time; no separate database snapshot date was supplied.

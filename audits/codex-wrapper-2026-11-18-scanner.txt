@@ -1,0 +1,15 @@
+Entity: package/codex-with-faster-scrolling 0.163.0
+Artifact: /nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling/bin/codex
+Artifact SHA-256: c1b852ff3c2b456ccb8a39464187f7ca02ca544131537c6af1bdaf3f2d592e67
+Output nix hash path: sha256-ujmUzxWCMkfX/9DaKI6A+LmdrEJ8JXZ9Jp6IvXugcuU=
+UTC scan time: 2026-11-18T04:43:33Z
+Scanner: ShellCheck 0.11.0
+Version command: nu -c 'let p = "/nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling/bin/codex"; print (^shellcheck --version); print (date now | format date "%Y-%m-%dT%H:%M:%SZ"); print (^shellcheck --shell=bash --format=gcc $p | complete)'
+Exact scanner invocation within Nushell: ^shellcheck --shell=bash --format=gcc $p
+Resolved scanner argv: shellcheck --shell=bash --format=gcc /nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling/bin/codex
+Exit status: 0
+Sanitized stdout: empty
+Sanitized stderr: empty
+Rules/database: ShellCheck built-in Bash analysis; no external vulnerability database or retrieval date applies.
+Coverage: The exact generated Bash wrapper script. ShellCheck does not analyze the base ELF, Codex's runtime behavior, its dependencies, or the effective permissions of a running process.
+Boundary: Scanner ran in the current supplied isolated session. The trusted launcher invocation and mount/network enforcement were not observable from within this session; no stronger isolation claim is made.
