@@ -21,7 +21,7 @@ Builds using crane execute Cargo, dependency build scripts and project-controlle
 
 ## Scanner and findings
 
-OSV-Scanner 2.3.3 scanned the real, nonempty `pkgs/crane-utils/Cargo.lock` (21 packages) through a live OSV lookup at 2026-11-20 19:14:13 UTC. It exited 1 and wrote [`scanner-raw.json`](scanner-raw.json). Exact command, version, input digest, retrieval time, sanitized result and limitations are in [`scanner-evidence.txt`](scanner-evidence.txt). The scan did not run Cargo, build scripts, or the upstream executable. It covers that Rust utility's lockfile, not the Nix library, transitive flake graph, or a built artifact.
+OSV-Scanner 2.3.3 scanned the real, nonempty `pkgs/crane-utils/Cargo.lock` (21 packages) through a live OSV lookup at 2026-11-20 19:14:13 UTC. It exited 1 and wrote [raw JSON](crane-input-2026-11-21-osv.json). Exact command, version, input digest, retrieval time, sanitized result and limitations are in [scanner evidence](crane-input-2026-11-21-scanner.txt). The scan did not run Cargo, build scripts, or the upstream executable. It covers that Rust utility's lockfile, not the Nix library, transitive flake graph, or a built artifact.
 
 **High findings: none identified. Critical findings: none identified.** One lower or unscored dependency advisory was found in aggregate: `RUSTSEC-2026-0190` affects locked `anyhow` 1.0.94 and is fixed in 1.0.103. The response supplies no CVSS or max severity. Its affected `Error::downcast_mut` API has no reference in `pkgs/crane-utils/src`, while the utility does use `Error::context`; reachability was not proven. This is not evidence that the advisory can be exploited in the selected nu-lint path. No other lower-priority source concern was expanded into an individual finding.
 

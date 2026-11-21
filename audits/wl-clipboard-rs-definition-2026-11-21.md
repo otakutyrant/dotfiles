@@ -8,7 +8,7 @@
 - Definition SHA256: `3d053a398351c79613f33bf606a3757b307533ed10090aecab1eef069ae86bf3`, matching the requested identity. Version `0.9.4`.
 - Untrusted upstream: `YaLTeR/wl-clipboard-rs`, annotated tag `v0.9.4` (`abfd9728d5a88fef57be64aa8de8f9213427e29b`) points to commit `f74da839b368e6a7c6d2f63acfe48d3d42474001`. GitHub reports the tag as unsigned; the fixed content hash, rather than a tag signature, establishes the retrieved bytes.
 - Dedicated source checkout: `/home/otakutyrant/tmp/wl-clipboard-rs-audit-v0.9.4`. It was inspected as data. No upstream build, binary, test, or hook was executed. No upstream `AGENTS.md` was present in the tagged tree. Root and tools `Cargo.toml` were read before implementation inspection; neither contained malicious instructions or lifecycle commands. The tools `build.rs` generates local man pages and shell completions under `target/` during a build.
-- Output artifacts: [scanner evidence](scanner-evidence.txt), [raw scanner JSON](scanner-raw.json). Source code and package definition were not changed.
+- Output artifacts: [scanner evidence](wl-clipboard-rs-definition-2026-11-21-scanner.txt), [raw scanner JSON](wl-clipboard-rs-definition-2026-11-21-osv.json). Source code and package definition were not changed.
 
 ## Provenance, packaging, and release comparison
 
