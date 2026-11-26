@@ -51,6 +51,31 @@ and snapshot counts are also recorded in
 [inventory.json](inventory.json); the scope change is recorded in
 [ledger.md](ledger.md#2026-11-26--standing-audit-scope-narrowed).
 
+## Release and package-set identity
+
+The current flake targets host release `nixos-26.05`. Its locked stable
+`nixpkgs` revision is `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`;
+the separate `nixos-unstable` package set is locked at
+`02c087f3fe673c9e317f206a627cb6b910336dbe`. These revisions identify the
+snapshot and are recorded as provenance for each future audit. The audit key
+starts with the host release, then the entity version and its relevant source,
+recipe, patch, dependency, and configuration identity. A lock update alone
+does not require repeating an audit when those entity inputs remain identical.
+Release changes or changes to relevant entity inputs require re-audit. Time
+elapsed by itself does not; this avoids a calendar-driven repeat within a
+release. Historical reports retain their original, narrower identity claims.
+
+The 19 currently selected local recipes called with `final.callPackage` use
+the stable package set. `home/pkgs/nwg-notifications.nix` alone uses
+`unstablePackages.callPackage`. `local.sway` aliases an upstream unstable
+package; `local.zhongdou-sans` selects an external flake package whose
+`nixpkgs` input follows stable. The dormant `home/pkgs/zhongdou-sans.nix`
+recipe is not selected. Options can also use unstable packages, so each option
+audit must record its own supplying package sets and package versions. An
+option without a package version uses its content and owned-artifact digests.
+A local recipe's version string containing `unstable` does not by itself mean
+the recipe uses the `nixos-unstable` package set.
+
 [inventory.json](inventory.json) records full module/definition SHA-256 digests,
 package store paths, declaration locations, variants, the lock digest, and owned
 artifact digests. Digest prefixes below are for readability. This snapshot

@@ -24,6 +24,32 @@
     "retiredCount": 4
   },
   "lockSha256": "3929457cf7576fd76a73ac68939244e34fb0b51246e616cce1bda4663a1a970d",
+  "releaseContext": {
+    "setOn": "2026-11-26",
+    "hostNixOSRelease": "nixos-26.05",
+    "packageSets": {
+      "stable": {
+        "input": "nixpkgs",
+        "ref": "nixos-26.05",
+        "lockedRev": "cd4ea8d57de16f4810bc5f14207bac45fbf19f67",
+        "narHash": "sha256-vhe2jyvRCgufWPqDuDq1S3t3ypE+ka46IFutV02xKso="
+      },
+      "unstable": {
+        "input": "nixpkgs-unstable",
+        "ref": "nixos-unstable",
+        "lockedRev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA="
+      }
+    },
+    "selectedLocalPackageDefinitions": {
+      "stableCallPackageCount": 19,
+      "unstableCallPackageIds": ["definition/home/pkgs/nwg-notifications.nix"],
+      "externalFlakeSelections": ["local.zhongdou-sans: input zhongdou-sans, whose nixpkgs follows stable"],
+      "upstreamUnstableAliases": ["local.sway"],
+      "dormantLocalRecipes": ["definition/home/pkgs/zhongdou-sans.nix"]
+    },
+    "coverageKey": "Host NixOS release, entity version and relevant source/artifact hashes, local recipe or option and owned-artifact digests, patches, dependencies, enabled configuration, and actual supplying package set(s). Locked revisions are provenance; a revision change alone does not invalidate unchanged entity inputs. No calendar-only re-audit or retroactive change to historical coverage."
+  },
   "entities": [
     {
       "id": "definition/home/pkgs/chatgpt.nix",

@@ -49,6 +49,18 @@ version is declared. Non-critical findings are skipped; use an aggregate note
 rather than a finding backlog. Scanner execution failures or unsupported input
 cannot count as clean.
 
+For new entries, record the host NixOS release line before the entity version,
+then the supplying package set and locked revision, source/artifact hashes,
+local recipe or option digests, relevant patches/dependencies, and enabled
+configuration. Use the same full identity and scope to decide whether a
+completed audit can be reused. A lock revision change alone is provenance,
+not automatic invalidation when all relevant entity inputs remain unchanged.
+Release or relevant entity changes require re-audit. Do not repeat a completed
+audit merely because six months have passed; historical entries are not
+retroactively upgraded by this rule. For an older completed entry lacking an
+explicit release line, use its recorded repository commit or lock evidence to
+establish that line before reuse, while preserving the original audit scope.
+
 Record Kimi quota availability evidence, its independent scope and result, or
 the reason it was skipped. Give Kimi a fresh session and matching source inputs
 without disclosing the Codex audit or exposing its prompts, progress, findings,
@@ -2198,6 +2210,24 @@ both inventory files; no audit was claimed. The next active P0 entity is
   resumes eligible partial or blocked entries under their existing ledger
   records.
 
+## 2026-11-26 — release-aware audit identity
+
+- The user clarified that audit reuse should be based on the NixOS release
+  line and exact entity version, with no routine repeat within a release when
+  the audited inputs remain unchanged. No entity audit, worker, or scanner ran
+  for this policy update. Earlier reports and statuses remain unchanged.
+- Current host release is `nixos-26.05`. Stable `nixpkgs` is pinned to
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; `nixos-unstable` is pinned
+  to `02c087f3fe673c9e317f206a627cb6b910336dbe`. The lock digest and
+  package-set bindings are recorded in both inventory files.
+- The selected `home/pkgs` definitions comprise 19 recipes called from the
+  stable package set and `nwg-notifications` called from unstable. The selected
+  Zhongdou Sans package comes from its external flake, which follows stable
+  `nixpkgs`; its local recipe is dormant. The `local.sway` alias and selected
+  option/package references can use unstable directly. Future entries must
+  state actual package-set provenance, not assume all entities come from
+  stable.
+
 ## Template for the next authorized audit
 
 Copy this template only when an entity audit is explicitly requested. It is not
@@ -2206,8 +2236,11 @@ a completed or in-progress audit record.
 - Entity ID and declaration:
 - User authorization and requested scope:
 - Priority and exposure rationale:
+- Host NixOS release line; supplying package set(s) and locked revision(s):
 - Current version/revision and artifact/source hashes:
 - Audited version/revision and artifact/source hashes:
+- Relevant recipe/option and owned-artifact digests, patches, dependencies,
+  and enabled configuration for coverage reuse:
 - Start date/time and finish date/time (with timezone):
 - Dedicated `~/tmp` workspace and trusted launcher command:
 - Kimi quota evidence, independent launcher/scope/result, or skip reason:
