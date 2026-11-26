@@ -215,6 +215,10 @@ new coverage or broaden its original scope.
   source revision, priority, and status. Record the date and exact audited
   version or revision for every completed or partial audit, linking its ledger
   entry. Never invent dates or mark an unaudited version as covered.
+- For an entity that has never been audited, keep only its latest version and
+  identity in both inventory files. Overwrite earlier unaudited values without
+  adding version-change or inventory-maintenance history. Once an audit starts,
+  preserve its exact audited identity and outcome in the ledger and reports.
 - Update affected rows in the same change as a declaration. Archive removed
   entities in place by marking their inventory entries retired and recording the
   removal date. Preserve their existing ledger entries, audit results, reports,

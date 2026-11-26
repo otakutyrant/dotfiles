@@ -1,10 +1,10 @@
 # Security audit inventory
 
-Reconciled: 2026-11-12; audit statuses updated through 2026-11-18. Inventory
-preparation alone does not authorize an audit. The user requested sequential
-audits of the full queue on 2026-11-12 and explicitly directed continuation
-after critical findings; see [ledger.md](ledger.md). Within each tier, IDs sort alphabetically for a
-deterministic queue.
+Initially reconciled: 2026-11-12; scope and identities updated 2026-11-26.
+Inventory preparation alone does not authorize an audit. The user requested
+sequential audits of the full queue on 2026-11-12 and explicitly directed
+continuation after critical findings; see [ledger.md](ledger.md). Within each
+tier, IDs sort alphabetically for a deterministic queue.
 
 - P0: execution/trust boundaries, credentials, agents, and privileged controls.
 - P1: network services/clients, development execution, and desktop data access.
@@ -27,7 +27,7 @@ individually audited.
 
 ## Current standalone audit queue
 
-On 2026-11-26, the user narrowed the standing audit request to currently
+The standing audit request, narrowed on 2026-11-26, covers currently
 declared packages and repository-owned options. This table remains the complete
 inventory and preserves all earlier audit statuses. A row marked `pending` is
 eligible for the active queue only when it meets one of these rules:
@@ -82,77 +82,13 @@ artifact digests. Digest prefixes below are for readability. This snapshot
 reflects the working tree, including pre-existing local edits, rather than
 proving which generation is active. Refresh both inventory files together when
 declarations or owned artifacts change; preserve retired rows and audit history
-on later updates.
+on later updates. For an entity that has never been audited, replace its old
+version and identity with the latest values without recording interim changes.
+Keep audited identities and results in the ledger and reports.
 
-On 2026-11-18, the Codex wrapper gained a CLI setting that adds `~/tmp` to the
-outer `workspace-write` session's writable roots. The changed Codex module and
-wrapper output were re-audited on their new identities. Their earlier reports
-remain linked and cover only the previous identities.
-
-The ReGreet stylesheet snapshot uses 45% opacity behind the whole left column,
-which spans the screen height. Its full digest is in the desktop module's owned
-sources in `inventory.json`. The wallpaper snapshot removes the bottom-right
-game close icon; the original Nutstore image is preserved.
-
-The former `home/files/codex/default.rules` source was retired on 2026-10-31;
-its rules now belong to `home/options/programs/codex-rules.nix`. The JSON
-snapshot preserves its last digest under `retiredOwnedArtifacts`.
-
-On 2026-10-31, the Neovim theme configuration was reduced to Alabaster alone.
-Its owned artifact digest was refreshed in the JSON snapshot; the owning
-`module/home/options/programs/neovim.nix` entity remains pending.
-
-On 2026-11-03, Typora 1.14.9 was declared in the GUI package group. Its package
-identity and the owning module digest were added or refreshed together; both
-remain pending audit.
-
-On 2026-11-03, the Walker module gained an activation hook to refresh an already
-running Elephant after profile and desktop-link updates. Its module digest was
-refreshed; its audit status remains pending.
-
-On 2026-11-05, the explicit-only `review-command-permissions` skill was declared
-and the `tyrant-skills` input advanced to its published revision. The existing
-convention skill declaration followed its published rename from `tyrant-agents`
-to `project-agents-md`. The Codex module digest, skill input, its Home Manager
-and nixpkgs inputs, and lock digest were refreshed together; their audit status
-remains pending.
-
-On 2026-11-06, the saved allows for `sandbox`, `xdg-open`, `elephant query`, and
-`swaymsg reload` were declared in the Codex rules module. Its digest was
-refreshed; audit status remains pending.
-
-On 2026-11-06, Codex command policy also allowed all `ironbar` and `readlink`
-invocations and expanded `systemctl --user` to every subcommand. The rules
-module digest was refreshed; audit status remains pending.
-
-The last column records audit date / audited version and coverage status. A dash
-means no audit is recorded in the current baseline. The user-requested reset
-made every entity pending before this sequential audit began. See
-[ledger.md](ledger.md) for completion requirements.
-
-On 2026-11-05, ChatGPT's package gained optional Codex-home and Electron-profile
-paths supplied by Home Manager through its existing launcher wrapper. The local
-package definition and development module digests and the ChatGPT home package
-identity were refreshed together; all remain pending audit.
-
-On 2026-11-05, CodeQL and NVIDIA Settings launchers moved to templates with Home
-Manager-provided XDG fallbacks. CodeQL now calls its declared package directly;
-NVIDIA Settings retains the active system driver's executable. The XDG session
-variables and Cargo PATH now derive from Home Manager's canonical paths.
-Affected module and owned-source digests were refreshed; prior launcher sources
-are preserved under `retiredOwnedArtifacts`. Audit status remains pending.
-
-On 2026-11-07, the Bluetooth module pinned upstream Linux commit
-ac043b566ac3e7e27a58a6c9a3411e59466a0658 to initialize the onboard RTL8821CE
-(13d3:3558) and load its installed firmware. The module digest was refreshed;
-its patch remains in the owning module scope, pending audit.
-
-On 2026-11-12, the lock digest and all local module and definition digests were
-checked against the working tree. Four owned source digests had changed since
-the earlier snapshot: `home/files/AGENTS.md`, `home/files/bin/page`,
-`home/files/bin/sandbox`, and `home/files/libexec/start-desktop-session.sh`.
-Their full digests were refreshed in `inventory.json`; their owning entities
-remain pending audit.
+The last column records audit date, audited identity, and coverage status. A
+dash means no audit is recorded. See [ledger.md](ledger.md) for the evidence and
+completion requirements.
 
 | Priority | Stable entity ID                                          | Current version / digest prefix            | Declaration / context                                                                                                                                                                                          | Last audit date / version; status                                                                                             |
 | -------- | --------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
@@ -517,9 +453,3 @@ remain pending audit.
 | P3       | `package/shared-mime-info`                                | `2.4`                                      | home, system/fonts                                                                                                                                                                                             | — / —; pending                                                                                                                |
 | P3       | `package/sound-theme-freedesktop`                         | `0.8`                                      | system/fonts                                                                                                                                                                                                   | — / —; pending                                                                                                                |
 | P3       | `package/zhongdou-sans`                                   | `3.001`                                    | nixos/modules/desktop.nix,                                                                                                                                                                                     | — / —; pending                                                                                                                |
-
-The 2026-11-06 desktop environment migration adds the shared static defaults
-helper and the public login/session startup artifacts. PAM, the personal profile
-and systemd now have explicit environment ownership; graphical services start
-after display variables are published. Affected digests were refreshed; audit
-status remains pending.

@@ -1,6 +1,7 @@
 {
   "reconciled": "2026-11-12",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
+  "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
     "scopeSetOn": "2026-11-26",
     "basis": "Current locally declared packages and repository-owned home/options and nixos/options files; existing audit results retained for all entities.",
