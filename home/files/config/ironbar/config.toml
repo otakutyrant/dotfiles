@@ -31,10 +31,12 @@ name = "gpu-status"
 cmd = "nu @gpuStatus@"
 interval = 5000
 
-# No Pro 2 battery widget: in X mode over Bluetooth, xpadneo recognizes HID
-# battery report 0x04 but receives no value or power_supply node. An active
-# HIDIOCGINPUT(0x04) returned EIO and BlueZ logged a GET_REPORT timeout.
-# S mode did expose a level, but caused excessive rumble and trigger issues.
+# The Pro 2 battery level was meant to appear in Ironbar so it could be charged
+# before it died unexpectedly during play. That widget could not get a reliable
+# reading in X mode over Bluetooth: xpadneo recognized HID battery report 0x04
+# but received no value or power_supply node. HIDIOCGINPUT(0x04) returned EIO
+# and BlueZ logged a GET_REPORT timeout. S mode exposed a level, but caused
+# excessive rumble and trigger issues.
 
 [[monitors.DP-3.end]]
 type = "clock"
