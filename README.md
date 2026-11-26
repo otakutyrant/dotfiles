@@ -227,8 +227,8 @@ applications and desktop entries are managed through
 from the pinned `tyrant-skills` input. Global instructions and workspace routing
 are maintained as source files under `home/files`, while
 [command policy](home/options/programs/codex-rules.nix) declares tool rules and
-checks that referenced tool packages are installed. Codex and Kimi have trusted
-sandbox launchers for working with untrusted repositories.
+checks that referenced tool packages are installed. Codex, Kimi, and Grok Build
+have trusted sandbox launchers for working with untrusted repositories.
 
 Security review is part of repository maintenance. The ordered
 [audit inventory](audits/inventory.md) and its

@@ -524,6 +524,10 @@ in
           justification = "Run the trusted outer sandbox; repository trust and containment requirements still apply";
         }
         {
+          pattern = [ "grok-sandbox" ];
+          justification = "Run Grok Build through the trusted outer sandbox";
+        }
+        {
           pattern = [
             "nh"
             "home"

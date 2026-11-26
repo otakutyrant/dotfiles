@@ -43,8 +43,10 @@ than repository content, owns the isolation policy.
 
 - Run `codex-sandbox` for an interactive Codex session.
 - Run `kimi-sandbox` for an interactive Kimi Code session.
+- Run `grok-sandbox` for an interactive Grok Build session.
 - Run `codex-sandbox exec "<prompt>"` for bounded Codex delegation.
 - Run `kimi-sandbox exec "<prompt>"` for bounded Kimi Code delegation.
+- Run `grok-sandbox exec "<prompt>"` for bounded Grok Build delegation.
 - Run `sandbox <agent-command>` when using the generic launcher.
 
 The wrappers forward ordinary agent arguments, and their `exec` forms normalize

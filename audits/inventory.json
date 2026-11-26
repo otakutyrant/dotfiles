@@ -17,10 +17,10 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 20,
-      "options": 44,
-      "declaredPackages": 157
+      "options": 45,
+      "declaredPackages": 158
     },
-    "currentEligibleCount": 221,
+    "currentEligibleCount": 223,
     "currentContextOnlyCount": 136,
     "retiredCount": 4
   },
@@ -103,10 +103,10 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82",
+      "version": "sha256:740b1a57b8a2a5b36bdefd597fa282cb265f4df8d653ed6afb38dd4001ed747a",
       "location": "home/options/programs/codex-rules.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
+      "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
       "id": "module/home/options/programs/codex.nix",
@@ -114,7 +114,7 @@
       "version": "sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17",
       "location": "home/options/programs/codex.nix",
       "contexts": "local module/helper",
-    "audit": "2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
+      "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
       "id": "module/home/options/programs/direnv.nix",
@@ -125,12 +125,20 @@
       "audit": "2026-11-14 / sha256:431505f0d9484673646602b58001e7510299ce7affb248a75a171a4e1f04ca70; completed; ledger.md#2026-11-14--modulehomeoptionsprogramsdirenvnix"
     },
     {
+      "id": "module/home/options/programs/grok.nix",
+      "priority": 0,
+      "version": "sha256:16a8d6ae191c0b0d456133474046bd9736149a1ee265897c7ee57617a2eca18c",
+      "location": "home/options/programs/grok.nix",
+      "contexts": "local module/helper; Grok Build package, credentials, and sandbox state",
+      "audit": "— / —; pending"
+    },
+    {
       "id": "module/home/options/programs/kimi.nix",
       "priority": 0,
       "version": "sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698",
       "location": "home/options/programs/kimi.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
+      "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
     },
     {
       "id": "module/home/options/scripts.nix",
@@ -467,6 +475,23 @@
           "declarations": [
             "home/options/services/gnome-keyring.nix"
           ]
+        }
+      ]
+    },
+    {
+      "id": "package/grok-build",
+      "priority": 0,
+      "version": "1.0.50",
+      "location": "home/options/programs/grok.nix",
+      "contexts": "Grok Build coding agent from pinned nixpkgs-unstable; prebuilt xAI binary, sandboxed CLI",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "grok-build",
+          "path": "/nix/store/mqbbfhbvg9xna6jsh9ri3kkq65rbr01k-grok-build-1.0.50",
+          "version": "1.0.50",
+          "scope": "Home Manager package",
+          "declarations": ["home/options/programs/grok.nix"]
         }
       ]
     },
@@ -2327,7 +2352,7 @@
     {
       "id": "module/home/options/env.nix",
       "priority": 2,
-      "version": "sha256:3f8c3bb3101879238564b4475ead468c693302fee5d64b034fb415c92ed313ab",
+      "version": "sha256:435e3a2d0107eabbfa7c49fdb7b1afa418b3a730f6e74b9d0fa97e9ae289f0c8",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -6367,7 +6392,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "c58f86d3817471d71da8a3bab3691ad1e2918afcc758b005bbc6826bb0656aef"
+      "sha256": "dcb6a79d94f903366883c71fab9dd5159b946415fe32995195421af0d375ff69"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -6404,6 +6429,10 @@
     {
       "path": "home/files/bin/codex-sandbox",
       "sha256": "6d835c5662140b80c99e04d6cd3cb2fab9d3da39a37af31fac0fce124297f80f"
+    },
+    {
+      "path": "home/files/bin/grok-sandbox",
+      "sha256": "4bf8a6536a114b1fcdc94d9f8e20376c3d54e3fd1eefe3633cc48fe909299685"
     },
     {
       "path": "home/files/bin/kimi-sandbox",
