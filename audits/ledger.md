@@ -3,8 +3,14 @@
 This ledger preserves audit progress and evidence across version changes and
 workspace cleanup. Inventory maintenance is allowed without an audit request;
 auditing an entity requires an explicit user request. No new audit was started
-on 2026-10-31. The ordered queue is [inventory.md](inventory.md), with exact
-identities and declaration details in [inventory.json](inventory.json).
+on 2026-10-31. The ordered inventory is [inventory.md](inventory.md), with
+exact identities, declaration details, and the current queue selector in
+[inventory.json](inventory.json).
+
+The 2026-11-26 standing-scope clarification below supersedes earlier directions
+to process every pending inventory row. Historical entries and their stated
+next steps remain intact as records, even when those entities are no longer
+eligible for the active standalone queue.
 
 ## Status and evidence rules
 
@@ -2167,6 +2173,30 @@ both inventory files; no audit was claimed. The next active P0 entity is
 - `nix flake prefetch --json` returned the exact locked revision and NAR hash. The untrusted upstream source had no `AGENTS.md`; root `flake.nix` and `default.nix` were inspected as data before source review, with no malicious control instruction identified. The worker reviewed selected flake outputs, package import and overlay paths, fetch/build hooks, and Nix substitute/trust settings against this dotfiles checkout's direct use. No high or critical issue was substantiated in that bounded review; non-critical observations were skipped in aggregate.
 - [Trivy 0.72.0 evidence](nixpkgs-input-2026-11-21-scanner.txt) records the exact secret-scan command, run time, exit 0, and six nonempty upstream `pkgs/build-support/fetchurl` source files; [raw JSON](nixpkgs-input-2026-11-21-trivy.json) SHA256 `a67a1b7edc427fdac88e2b5e6ab113c5e5d30ea9d22a3e0bb84fc9e34df01ccb` contains no `Results` entries. No vulnerability database was used. The scan does not cover Nix dependencies, other package definitions, or built artifacts; `num=0` language-specific files is not dependency coverage.
 - [Report](nixpkgs-input-2026-11-21.md). Remaining work: concrete package closure and artifact identity/signature checks, supported dependency vulnerability scanning, unreviewed source, and live build/daemon behavior if authorized. The dedicated workspace is retained because coverage is partial. Next sequential pending entity: `input/nixpkgs-unstable` at its distinct locked revision.
+
+## 2026-11-26 — standing audit scope narrowed
+
+- The user clarified that the standing sequential audit concerns currently
+  declared packages and repository-owned `home/options` and `nixos/options`,
+  rather than every inventoried upstream input, helper, or generated closure
+  output. No new entity audit, sandbox worker, or scanner was run for this scope
+  change.
+- Active standalone queue: current `home/pkgs` definitions except the dormant
+  Zhongdou recipe; option files under `home/options` and `nixos/options`; and
+  package rows with a recorded local declaration or selecting location. Review
+  automatically selected packages and owned artifacts in their option's scope.
+  Retired rows are excluded. The exact selection rule and counts are in both
+  [inventory.md](inventory.md#current-standalone-audit-queue) and
+  [inventory.json](inventory.json).
+- As of this scope change, 221 current entities qualify for standalone audit
+  (20 definitions, 44 options, 157 declared packages), 136 current entities
+  are context only, and 4 are retired. Prior completed,
+  partial, blocked, and critical audit statuses, reports, evidence, and links
+  are preserved. In particular, the earlier `input/nixpkgs` partial report
+  remains historical evidence; `input/nixpkgs-unstable` is no longer the next
+  queue item. Future selection follows priority within the narrowed scope and
+  resumes eligible partial or blocked entries under their existing ledger
+  records.
 
 ## Template for the next authorized audit
 

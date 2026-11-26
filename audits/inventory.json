@@ -1,6 +1,28 @@
 {
   "reconciled": "2026-11-12",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
+  "auditQueue": {
+    "scopeSetOn": "2026-11-26",
+    "basis": "Current locally declared packages and repository-owned home/options and nixos/options files; existing audit results retained for all entities.",
+    "include": [
+      {
+        "idPrefix": "definition/home/pkgs/",
+        "excludeIds": ["definition/home/pkgs/zhongdou-sans.nix"]
+      },
+      { "idPrefix": "module/home/options/" },
+      { "idPrefix": "module/nixos/options/" },
+      { "idPrefix": "package/", "requireNonemptyLocation": true }
+    ],
+    "excludeRetired": true,
+    "currentEligibleByType": {
+      "definitions": 20,
+      "options": 44,
+      "declaredPackages": 157
+    },
+    "currentEligibleCount": 221,
+    "currentContextOnlyCount": 136,
+    "retiredCount": 4
+  },
   "lockSha256": "3929457cf7576fd76a73ac68939244e34fb0b51246e616cce1bda4663a1a970d",
   "entities": [
     {

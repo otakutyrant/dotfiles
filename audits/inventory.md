@@ -25,6 +25,32 @@ scripts, patches, and application configuration; runtime-managed editor plugins
 and transitive dependencies are reviewed within that scope, not asserted
 individually audited.
 
+## Current standalone audit queue
+
+On 2026-11-26, the user narrowed the standing audit request to currently
+declared packages and repository-owned options. This table remains the complete
+inventory and preserves all earlier audit statuses. A row marked `pending` is
+eligible for the active queue only when it meets one of these rules:
+
+- A current `definition/home/pkgs/` package definition. The dormant
+  `definition/home/pkgs/zhongdou-sans.nix` recipe is context only.
+- A `module/home/options/` or `module/nixos/options/` file. Its scripts,
+  patches, application configuration, and packages selected automatically by
+  its options are reviewed in that option's scope.
+- A `package/` row with a nonempty local declaration or selecting location.
+  Package rows inferred only from a generated system or Home Manager closure
+  remain context, not separate audits.
+
+Retired rows never enter the queue. Flake inputs, configuration entrypoints,
+other helpers, and inferred closure outputs remain in the inventory for
+provenance but are outside the standalone queue. Existing completed, partial,
+blocked, and critical results remain exactly as recorded. At this scope reset,
+221 current entities are eligible (20 definitions, 44 options, 157 declared
+packages), 136 current entities are context only, and 4 are retired. The rule
+and snapshot counts are also recorded in
+[inventory.json](inventory.json); the scope change is recorded in
+[ledger.md](ledger.md#2026-11-26--standing-audit-scope-narrowed).
+
 [inventory.json](inventory.json) records full module/definition SHA-256 digests,
 package store paths, declaration locations, variants, the lock digest, and owned
 artifact digests. Digest prefixes below are for readability. This snapshot

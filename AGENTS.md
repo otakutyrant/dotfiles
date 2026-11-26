@@ -168,6 +168,17 @@ the user explicitly requests multiple entities audited in parallel. Codex and
 Kimi may audit the same entity concurrently under the workflow below; inventory
 preparation alone does not authorize an audit.
 
+The user's current standing audit scope, clarified on 2026-11-26, is the
+currently declared packages and repository-owned `home/options` and
+`nixos/options` files. The active queue includes package rows with a recorded
+local declaration or selecting location, currently selected `home/pkgs`
+definitions, and those option files. Review scripts, patches, application
+configuration, and packages automatically selected by an option within its
+owning entity's scope. Keep inferred closure outputs, dormant definitions,
+flake inputs, configuration entrypoints, and other helpers in the inventory as
+context, but do not queue them for standalone audits. Preserve every earlier
+audit result and evidence link for entities now outside the active queue.
+
 ### Keep the inventory complete and ordered
 
 - Reconcile the inventory against both NixOS and standalone Home Manager,
