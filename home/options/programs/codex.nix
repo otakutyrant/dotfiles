@@ -44,8 +44,6 @@ in
     skills.tyrant-agent-md-specification = "${tyrantSkills}/tyrant-agent-md-specification";
     skills.prompts-as-comments = "${tyrantSkills}/prompts-as-comments";
     skills.review-command-permissions = "${tyrantSkills}/review-command-permissions";
-    skills.tyrant-module-layers = "${tyrantSkills}/tyrant-module-layers";
-    skills.tyrant-project-layers = "${tyrantSkills}/tyrant-project-layers";
   };
 
   # Keep project routing below ~/Projects instead of loading it in every Codex
