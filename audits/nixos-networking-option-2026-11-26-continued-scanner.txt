@@ -1,0 +1,24 @@
+Entity: module/nixos/options/networking.nix
+Target SHA-256: 75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d
+Execution: dedicated sandbox checkout, 2026-11-26 UTC; no NixOS build or activation.
+
+Scanner acquisition: Trivy v0.72.0 release archive from https://github.com/aquasecurity/trivy/releases/download/v0.72.0/trivy_0.72.0_Linux-64bit.tar.gz, downloaded into .audit-scanner/ inside the sandbox. Archive SHA-256 bbb64b9695866ce4a7a8f5c9592002c5961cab378577fa3f8a040df362b9b2ea matched the v0.72.0 release checksums file. `.audit-scanner/trivy --version` returned Version: 0.72.0, exit 0. An attempted `nix copy --from https://cache.nixos.org /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0` stalled and was interrupted; it supplied no scan evidence. No scanner source was built.
+
+Secret scan:
+Command: .audit-scanner/trivy fs --scanners secret --debug --format json --cache-dir .audit-scanner/cache nixos/options/networking.nix
+Scan time: 2026-11-26T13:09:01Z (JSON CreatedAt 2026-11-26T13:09:01.773619698Z).
+Exit: 0.
+Sanitized evidence: JSON SchemaVersion 2, Trivy Version 0.72.0, ArtifactName nixos/options/networking.nix, ArtifactType filesystem, no Results field. Debug log: streaming scanner on networking.nix; scanChunk content_len=1142 num_rules=105. Three Maven-specific rules were skipped because the Nix file did not match their file criteria. No secret config was detected. Secret rules are embedded; there is no vulnerability database date for this mode. Coverage: pattern-based secrets in the exact file only; an absent result cannot prove absence of credentials.
+
+Misconfiguration attempt:
+Command: .audit-scanner/trivy fs --scanners misconfig --skip-check-update --debug --format json --cache-dir .audit-scanner/cache nixos/options/networking.nix
+Scan time: 2026-11-26T13:09:33Z (JSON CreatedAt 2026-11-26T13:09:33.730292999Z).
+Exit: 0.
+Sanitized evidence: "Detected config files num=0"; JSON has no Results field. The empty local policy cache caused fallback to embedded checks; `--skip-check-update` prevented a checks-bundle download, so no external policy database date applies. Coverage: none for Nix policy. Exit 0 must not be read as a Nix misconfiguration pass. The prior 2026-11-17 Trivy attempt likewise detected zero supported config files even after downloading its checks bundle.
+
+Read-only effective-option evaluation (independent of Trivy):
+Command: nix eval --no-update-lock-file --impure --json --expr 'let c = (builtins.getFlake (toString ./.)).nixosConfigurations.nixos.config; in { firewallEnable = c.networking.firewall.enable; globalTCP = c.networking.firewall.allowedTCPPorts; globalUDP = c.networking.firewall.allowedUDPPorts; wifi = c.networking.firewall.interfaces.wlp7s0; localSendEnabled = c.programs.localsend.enable; localSendOpenFirewall = c.programs.localsend.openFirewall; networkManagerEnabled = c.networking.networkmanager.enable; networkManagerDNS = c.networking.networkmanager.dns; nameservers = c.networking.nameservers; resolvedEnabled = c.services.resolved.enable; systemdResolvConf = c.networking.resolvconf.enable; }'
+Exit: 0. Result: firewallEnable=true; globalTCP=[53317]; globalUDP=[53317]; wifi.allowedTCPPorts=[53317]; wifi.allowedUDPPorts=[53317]; localSendEnabled=true; localSendOpenFirewall=true; networkManagerEnabled=true; networkManagerDNS="none"; nameservers=["223.5.5.5","223.6.6.6","119.29.29.29","180.76.76.76","8.8.8.8","1.1.1.1"]; resolvedEnabled=false; systemdResolvConf=true.
+Definition-location evaluation: `options.programs.localsend.openFirewall.definitionsWithLocations` gives true from the locked stable nixpkgs `nixos/modules/programs/localsend.nix`. Both global port-list definition locations include that file with [53317]. The module source declares `openFirewall` default true and conditionally adds the port to global TCP/UDP lists.
+
+Limits: No package dependency vulnerability scan, Nix-aware policy scan, runtime firewall/resolver inspection, LocalSend behavior test, build, or activation. No database retrieval was used by the completed secret scan. Scanner downloads and temporary logs were held in .audit-scanner/ and removed after evidence extraction.

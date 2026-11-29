@@ -1,0 +1,15 @@
+LocalSend firewall remediation: read-only Nix evaluation
+Date: 2026-11-29 CST
+Repository: /home/otakutyrant/Projects/dotfiles
+Host release line: nixos-26.05
+Stable nixpkgs lock revision: 5b31ff946309736077f0c4ee23bb85d0a0a1c181
+Changed NixOS desktop module SHA-256: 199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5
+
+Command (with XDG_CACHE_HOME set to a dedicated /tmp cache):
+nix eval --json --impure --expr 'let c = (builtins.getFlake (toString ./. )).nixosConfigurations.nixos.config; in { openFirewall = c.programs.localsend.openFirewall; globalTCP = c.networking.firewall.allowedTCPPorts; globalUDP = c.networking.firewall.allowedUDPPorts; wifiTCP = c.networking.firewall.interfaces.wlp7s0.allowedTCPPorts; wifiUDP = c.networking.firewall.interfaces.wlp7s0.allowedUDPPorts; }'
+
+Exit status: 0
+Output:
+{"globalTCP":[],"globalUDP":[],"openFirewall":false,"wifiTCP":[53317],"wifiUDP":[53317]}
+
+This checks evaluated configuration only. It does not inspect activated firewall rules or live LocalSend reachability.

@@ -2228,6 +2228,65 @@ both inventory files; no audit was claimed. The next active P0 entity is
   state actual package-set provenance, not assume all entities come from
   stable.
 
+## 2026-11-26 — `module/nixos/options/networking.nix` (continuation)
+
+- Authorization: the user requested completion of all 24 partial audits and
+  explicitly allowed parallel subagents. This entry continues one entity.
+- Started 2026-11-26 17:22 CST; final status is recorded below.
+- Host release and supplying package set: `nixos-26.05`, stable `nixpkgs` locked
+  at `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`.
+- Current target SHA-256:
+  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`,
+  matching the prior partial report. Scope includes the effective firewall,
+  interface naming, resolver policy, and narrow LocalSend context.
+- Dedicated checkout:
+  `~/tmp/dotfiles-audit-nixos-networking-20261126`, cloned from the trusted
+  dotfiles repository at current `HEAD`. The required Codex worker was launched
+  with `codex-sandbox --no-nix-daemon exec` from this checkout. Scanner,
+  evidence, outcome, and cleanup are recorded below.
+- Outcome on 2026-11-26: **partial, one high-severity finding**. The exact
+  `nixos-26.05` evaluation showed `programs.localsend.openFirewall = true` and
+  global TCP/UDP `53317` allowances in addition to the intended Wi-Fi-only
+  allowances. The locked upstream LocalSend module defaults `openFirewall` to
+  true. This expands inbound exposure to every firewall interface whenever the
+  LocalSend service is running; application exploitation or unwanted transfer
+  requires a reachable listener and an additional weakness or interaction.
+  See [report](nixos-networking-option-2026-11-26-continued.md) and
+  [scanner/evaluation evidence](nixos-networking-option-2026-11-26-continued-scanner.txt).
+  Set `programs.localsend.openFirewall = false`, then verify global port lists
+  are empty and inspect deployed rules before relying on the interface boundary.
+- Trivy 0.72.0 scanned the 1,142-byte exact target for secret patterns with
+  exit 0 and no matches; its Nix policy scan detected zero supported files, so
+  there is no Nix policy or dependency-vulnerability scanner coverage. No
+  activation or runtime firewall test was performed. Non-critical observations
+  were skipped in aggregate. Optional Kimi review was skipped because no quota
+  status was available without a model-call probe. Retain the incomplete
+  workspace at `~/tmp/dotfiles-audit-nixos-networking-20261126`.
+
+## 2026-11-29 — LocalSend firewall remediation
+
+- Authorization: user requested the LocalSend configuration fix, audit report
+  update, and commit; uinput is deferred.
+- Previous `module/nixos/options/networking.nix` audit remains **partial** for
+  its exact `nixos-26.05` identity, with high finding NW-2026-11-26-01. That
+  historical result is preserved in the [report](nixos-networking-option-2026-11-26-continued.md)
+  and [scanner evidence](nixos-networking-option-2026-11-26-continued-scanner.txt).
+- Changed declaration: `nixos/modules/desktop.nix` SHA-256
+  `199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5`
+  now sets `programs.localsend.openFirewall = false`. The Wi-Fi-only rule in
+  `nixos/options/networking.nix` retains SHA-256
+  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`.
+  Current release line is `nixos-26.05`; stable nixpkgs lock revision is
+  `5b31ff946309736077f0c4ee23bb85d0a0a1c181`.
+- Read-only Nix evaluation exited 0: LocalSend's global firewall option is
+  false, global TCP/UDP allowlists are empty, and `wlp7s0` TCP/UDP allowlists
+  each contain only 53317. The exact command and output are in
+  [remediation evidence](nixos-networking-option-2026-11-29-remediation-eval.txt).
+  This verifies the fix in the proposed configuration only. No activation or
+  live firewall test occurred.
+- Status: finding mitigated in current source; full re-audit and deployment
+  verification remain pending. `package/localsend` itself remains unaudited.
+
 ## Template for the next authorized audit
 
 Copy this template only when an entity audit is explicitly requested. It is not

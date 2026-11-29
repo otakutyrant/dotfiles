@@ -202,7 +202,7 @@
       "version": "sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d",
       "location": "nixos/options/networking.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-17 / sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial; ledger.md#2026-11-17--modulenixosoptionsnetworkingnix"
+      "audit": "2026-11-26 / sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, high finding; 2026-11-29 proposed-config remediation verified, pending full re-audit and deployment; ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
     },
     {
       "id": "module/nixos/options/nix.nix",
@@ -1419,7 +1419,7 @@
       "id": "package/localsend",
       "priority": 1,
       "version": "1.17.0",
-      "location": "home/options/services/localsend.nix, ",
+      "location": "home/options/services/localsend.nix; nixos/modules/desktop.nix",
       "contexts": "declaration: localsend, system/fonts",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2464,7 +2464,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:75619e417457c39ac72c754923014f27b72f5c3851bfd18f1e11e4a1039612ed",
+      "version": "sha256:199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending",
