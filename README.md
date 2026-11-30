@@ -74,14 +74,19 @@ The desktop brings together:
   input through the native Wayland frontend.
 
 Sarasa Fixed SC supplies the text face, Zhongdou Sans contributes CJK
-punctuation, and Blobmoji supplies color emoji. Adwaita icons provide a common
-visual vocabulary for GTK applications.
+punctuation, and Blobmoji supplies color emoji.
 
 GNOME Text Editor serves prose editing, while Neovim handles code. Neovim
 delegates formatting to external tools that use project-local configuration
-where available. Its
+where available.
+
+### Themes
+
+GTK 2/3 applications use the light adw-gtk3 theme, while GTK 4 follows the light
+color preference. Papirus-Light supplies desktop icons, and Bibata-Modern-Ice is
+the 24 px cursor in Sway and GTK. Neovim's
 [theme configuration](home/files/config/nvim/lua/plugins/themes.lua) uses
-Alabaster as the sole theme.
+Alabaster.
 
 ### Vim-style controls
 
