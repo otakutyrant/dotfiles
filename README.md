@@ -63,7 +63,7 @@ The desktop brings together:
 
 - Ironbar for workspaces, tray icons, and system information, including a
   Nushell helper for NVIDIA GPU statistics.
-- Walker with Elephant for application launching and selection menus.
+- Rofi for application launching and selection menus.
 - Wayshot and Waysip for screenshots, with captures saved under
   `~/Pictures/Screenshots` and copied to the clipboard.
 - Clipcat for clipboard history, wl-clipboard-rs for clipboard access, and

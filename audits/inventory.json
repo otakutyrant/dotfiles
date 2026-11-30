@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-11-12",
+  "reconciled": "2026-11-30",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -17,12 +17,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 20,
-      "options": 45,
-      "declaredPackages": 158
+      "options": 44,
+      "declaredPackages": 157
     },
-    "currentEligibleCount": 223,
-    "currentContextOnlyCount": 136,
-    "retiredCount": 4
+    "currentEligibleCount": 221,
+    "currentContextOnlyCount": 134,
+    "retiredCount": 10
   },
   "lockSha256": "3929457cf7576fd76a73ac68939244e34fb0b51246e616cce1bda4663a1a970d",
   "releaseContext": {
@@ -103,7 +103,7 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:740b1a57b8a2a5b36bdefd597fa282cb265f4df8d653ed6afb38dd4001ed747a",
+      "version": "sha256:0f370226efddb8fcbe6ed656b25223bf31fe4d21320f1149b2b694615feb7ca8",
       "location": "home/options/programs/codex-rules.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
@@ -941,7 +941,7 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:cbb9df44967d903132db8d085fc457271b6cefe97f54bef6692dd15e43f9a00e",
+      "version": "sha256:f467520c515f4e61f5266d4b5af3541cc327489454176c3991a9018ad988c5df",
       "location": "home/modules/development.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -949,7 +949,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:4a1d4be88214e9dc76b98abd41a2dec8a1ada68734c1764f179fca9b208d333a",
+      "version": "sha256:eb81f15c1554ac657d39fd6d20c1b04d33fee9c855e844bbb86b7dbbd4151836",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1072,7 +1072,7 @@
       "version": "sha256:fb0d64f31660c60a3c7c2ab458e293d840474d828618514ccdf177c8cf9edeb5",
       "location": "home/options/services/walker.nix",
       "contexts": "local module/helper",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (Rofi replaces the Walker service)"
     },
     {
       "id": "module/nixos/modules/development.nix",
@@ -1202,7 +1202,7 @@
       "version": "2.21.0",
       "location": "",
       "contexts": "system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (Rofi replaces the Walker backend)",
       "variants": [
         {
           "name": "elephant",
@@ -1784,6 +1784,23 @@
       ]
     },
     {
+      "id": "package/rofi",
+      "priority": 1,
+      "version": "2.0.0",
+      "location": "home/modules/gui-clients.nix",
+      "contexts": "declaration: rofi, home; Wayland application and clipboard menus",
+      "audit": "\u2014 / \u2014; pending",
+      "variants": [
+        {
+          "name": "rofi",
+          "path": "/nix/store/yj06x6p853pxx8fq12sq1fgzcqn88kdj-rofi-2.0.0",
+          "version": "2.0.0",
+          "scope": "home",
+          "declarations": ["home/modules/gui-clients.nix"]
+        }
+      ]
+    },
+    {
       "id": "package/rqbit",
       "priority": 1,
       "version": "9.0.1",
@@ -2049,7 +2066,7 @@
       "version": "2.16.2",
       "location": "home/modules/gui-clients.nix, ",
       "contexts": "declaration: walker, home",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (replaced by Rofi)",
       "variants": [
         {
           "name": "walker",
@@ -2344,7 +2361,7 @@
     {
       "id": "module/home/modules/cli-utilities.nix",
       "priority": 2,
-      "version": "sha256:cf1cd06c9dacd34faac0e44ecdbb60f13d349aea90f317e6b84002703c891e31",
+      "version": "sha256:f251cc2e0a02583f8e31164f82b00b9f81c47cdbc0c281d6c6932e8b0d748ce8",
       "location": "home/modules/cli-utilities.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -2464,7 +2481,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5",
+      "version": "sha256:7d1c58f602a1531bdca8297517556899edb2708bdf56800d3d4f30dd619be4c6",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending",
@@ -3441,8 +3458,8 @@
       "id": "package/gnused",
       "priority": 2,
       "version": "4.10",
-      "location": "",
-      "contexts": "system/fonts",
+      "location": "home/modules/cli-utilities.nix",
+      "contexts": "declaration: gnused, home; system/font closure",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
@@ -3450,6 +3467,13 @@
           "path": "/nix/store/0s17nja4n8b63by0nlg1m31mxn2bq1g1-gnused-4.10",
           "version": "4.10",
           "scope": "system/fonts"
+        },
+        {
+          "name": "gnused",
+          "path": "/nix/store/r3fwyjb1k9v7y6qd5l2jq1sx3b46dx2y-gnused-4.10",
+          "version": "4.10",
+          "scope": "home",
+          "declarations": ["home/modules/cli-utilities.nix"]
         }
       ]
     },
@@ -4832,8 +4856,8 @@
       "id": "package/prettier",
       "priority": 2,
       "version": "3.8.3",
-      "location": "flake.nix",
-      "contexts": "declaration: prettier",
+      "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix",
+      "contexts": "declaration: prettier, development shell and home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
@@ -4844,6 +4868,13 @@
           "declarations": [
             "flake.nix"
           ]
+        },
+        {
+          "name": "prettier",
+          "path": "/nix/store/2lda5iggil1cgj0n91ib698g2kvk7009-prettier-3.8.3",
+          "version": "3.8.3",
+          "scope": "home",
+          "declarations": ["home/modules/development.nix", "home/options/programs/codex-rules.nix"]
         }
       ]
     },
@@ -5093,12 +5124,29 @@
       ]
     },
     {
+      "id": "package/scc",
+      "priority": 2,
+      "version": "3.7.0",
+      "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
+      "contexts": "declaration: scc, home and Codex rules",
+      "audit": "\u2014 / \u2014; pending",
+      "variants": [
+        {
+          "name": "scc",
+          "path": "/nix/store/894rh4hjsj32b31iwgzgw99qvvmz5w3g-scc-3.7.0",
+          "version": "3.7.0",
+          "scope": "home",
+          "declarations": ["home/modules/cli-utilities.nix", "home/options/programs/codex-rules.nix"]
+        }
+      ]
+    },
+    {
       "id": "package/sd",
       "priority": 2,
       "version": "1.1.0",
       "location": "home/modules/cli-utilities.nix, ",
       "contexts": "declaration: sd, home",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (replaced by GNU sed)",
       "variants": [
         {
           "name": "sd",
@@ -5386,7 +5434,7 @@
       "version": "14.0.0",
       "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, ",
       "contexts": "declaration: tokei, home",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (replaced by SCC)",
       "variants": [
         {
           "name": "tokei",
@@ -5883,7 +5931,7 @@
       "version": "0.21.0",
       "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
       "contexts": "declaration: yamlfmt, home",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-11-30 (replaced by Prettier)",
       "variants": [
         {
           "name": "yamlfmt",
@@ -6464,7 +6512,7 @@
     },
     {
       "path": "home/files/config/clipcat/clipcat-menu.toml",
-      "sha256": "3d7547d92ecb36d6bb453ad6e04487e1c00ed7fbfe5c30d103346bc30591d454"
+      "sha256": "91b5ba35aedf30f27be2d56123fa9843e3b897baff8cb3762f92478b7f76de90"
     },
     {
       "path": "home/files/config/clipcat/clipcatctl.toml",
@@ -6520,7 +6568,7 @@
     },
     {
       "path": "home/files/config/nvim/lua/plugins/editing.lua",
-      "sha256": "90b36cd01ba0bbf46b41f8625e7898de419a95c3d24ce51e115bf13c4296f0c4"
+      "sha256": "295014638032ff77af027925557dc940a52cb4834673c55cee0e83e05364ea7e"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/filetypes.lua",
@@ -6556,7 +6604,7 @@
     },
     {
       "path": "home/files/config/sway/config",
-      "sha256": "0e8f91946e119c6ff131c3fe46540901348d3e5f2c49bad317cb68e083270220"
+      "sha256": "c42e705b45b9463d951518895b6473509e5c9b2db923f22845f72b3cb307a3bd"
     },
     {
       "path": "home/files/config/wired/wired.ron",
@@ -6592,7 +6640,7 @@
     },
     {
       "path": "home/files/libexec/start-desktop-session.sh",
-      "sha256": "60698b14722524211e109697adfe77442d0bd381f2bb0adfa0bdd00e757b7435"
+      "sha256": "17c7d4a78ab0d632c0b1d66d4047576366663142c54c53671706a9360a881078"
     },
     {
       "path": "home/files/rime/default.custom.yaml",

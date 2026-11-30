@@ -370,10 +370,10 @@ in
           ];
         }
         {
-          packages = [ pkgs.tokei ];
+          packages = [ pkgs.scc ];
           rules = [
             {
-              pattern = [ "tokei" ];
+              pattern = [ "scc" ];
               justification = "Read-only source analysis and reporting";
             }
           ];
@@ -429,7 +429,7 @@ in
           packages = [
             pkgs.stylua
             pkgs.nixfmt
-            pkgs.yamlfmt
+            pkgs.prettier
             pkgs.taplo
           ];
           rules = [
@@ -438,14 +438,14 @@ in
                 [
                   "stylua"
                   "nixfmt"
-                  "yamlfmt"
+                  "prettier"
                 ]
               ];
               justification = "Allow language diagnostics, automatic fixes, and in-place source formatting";
               match = [
                 "stylua ."
                 "nixfmt flake.nix"
-                "yamlfmt ."
+                "prettier --write ."
               ];
             }
             {
@@ -496,15 +496,6 @@ in
           pattern = [ "xdg-open" ];
           justification = "Open files and URLs through the configured desktop handlers";
           match = [ "xdg-open https://example.com" ];
-        }
-        {
-          pattern = [
-            "elephant"
-            "query"
-          ];
-          justification = "Query the configured Elephant providers";
-          match = [ "elephant query 'files;documents;10;false'" ];
-          notMatch = [ "elephant activate 'files;example;open;;'" ];
         }
         {
           # The full reload prefix is intentionally allowed, including trailing

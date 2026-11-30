@@ -57,7 +57,7 @@
     pkgs.nixfmt
 
     ## YAML
-    pkgs.yamlfmt
+    pkgs.prettier # Formats YAML and the other web formats configured in Neovim.
     pkgs.yaml-language-server
 
     ## TOML

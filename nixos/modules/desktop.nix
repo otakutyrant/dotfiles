@@ -18,14 +18,6 @@
     extraOptions = [ "--unsupported-gpu" ];
   };
 
-  # Walker uses Elephant as its application and provider backend.
-  services.elephant.enable = true;
-  # Inherit the user manager's PATH so Elephant can launch desktop entries from
-  # both the system and Home Manager profiles.
-  systemd.user.services.elephant.environment.PATH = lib.mkForce null;
-  # Sway imports its live Wayland environment and restarts Elephant itself.
-  systemd.user.services.elephant.wantedBy = [ ];
-
   # A graphical greeter keeps login readable at the center display's native
   # resolution. Its isolated Sway config must not start user-session services.
   programs.regreet = {

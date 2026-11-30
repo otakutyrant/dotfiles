@@ -11,5 +11,5 @@ emit_stderr = false
 level = "INFO"
 
 [custom_finder]
-program = "walker"
-args = ["--dmenu", "--exit", "--placeholder", "Clipcat"]
+program = "rofi"
+args = ["-dmenu", "-p", "Clipcat"]

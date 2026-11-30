@@ -11,7 +11,7 @@ in
   # GUI applications that do not belong to the GNOME client group.
   home.packages = [
     config.programs.kitty.package # GPU-accelerated terminal emulator.
-    pkgs.walker # Rust/Wayland application launcher and dmenu-compatible picker.
+    pkgs.rofi # Wayland application launcher and dmenu-compatible picker.
     (withFcitxQt {
       package = pkgs.wpsoffice-cn;
       executables = [

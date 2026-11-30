@@ -32,9 +32,9 @@
     pkgs.page # Pager, based on Neovim.
     pkgs.ouch # Archiver.
     pkgs.vimv # Batch files renamer, based on Neovim.
-    pkgs.tokei # Source code lines counter.
+    pkgs.scc # Source code lines counter.
     pkgs.local.tree # Treer, optimized for document comments.
-    pkgs.sd # Steam EDitor, search and replace, an alternative to sed.
+    pkgs.gnused # Maintained stream editor for in-place text replacement.
     pkgs.macchina # System information shower, an alternative to lsb-release.
     pkgs.local.clipcat # Clipboard manager, with robust large-image publishing on Wayland.
     # The service needs rqbit 9 network options absent from 26.05's rqbit 8.

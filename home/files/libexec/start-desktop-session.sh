@@ -9,4 +9,3 @@ set -eu
 @dbusUpdate@ --systemd @environmentNames@ PATH DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
 @systemctl@ --user start sway-session.target
 @systemctl@ --user start xdg-autostart-if-no-desktop-manager.target
-@systemctl@ --user restart elephant.service
