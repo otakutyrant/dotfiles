@@ -539,6 +539,19 @@ in
           match = [ "nix build --no-link .#checks.x86_64-linux.default" ];
         }
         {
+          # Eval can write files with --write-to, commit lock-file changes with
+          # --commit-lock-file, or rewrite store paths with --repair. Prompt for
+          # the whole subcommand because these options can follow other flags.
+          pattern = [
+            "nix"
+            "eval"
+          ];
+          decision = "prompt";
+          justification = "Review eval expressions and options that can write files, commit lock files, or repair store paths";
+          match = [ "nix eval --json .#homeConfigurations.otakutyrant.config.gtk.theme.name" ];
+          notMatch = [ "nix build .#homeConfigurations.otakutyrant.activationPackage" ];
+        }
+        {
           # Leading flags cannot restrict trailing commands or shell hooks.
           pattern = [
             "nix"

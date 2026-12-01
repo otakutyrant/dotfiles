@@ -103,7 +103,7 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:0f370226efddb8fcbe6ed656b25223bf31fe4d21320f1149b2b694615feb7ca8",
+      "version": "sha256:908561ee09f87a28ee594948dc38b978ef58ae078607cfa6d0e402cc7cc87c11",
       "location": "home/options/programs/codex-rules.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
