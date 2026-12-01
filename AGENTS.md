@@ -20,13 +20,19 @@ Selene, StyLua, LuaLS, upstream nu-lint, nufmt, nixfmt, Statix, and Deadnix
 choices are project-specific selections for languages without convention
 defaults.
 
-Use Nushell for commands and scripts. sh and Bash are prohibited except for
-direnv's `.envrc`, Nix stdenv build and wrapper phases, Home Manager activation
-interfaces, greetd's POSIX login profile and shared generated environment, the
-approved POSIX desktop-session entry, and the sandbox's explicit shell
-compatibility test. Keep narrow justifications beside permitted executable
-entrypoints. The desktop-session exception preserves the shared sourced login
-environment and ordered startup; it does not permit general shell automation.
+Use Nushell syntax for command pipelines and scripts. The project session
+normally starts in Nushell with `.envrc` loaded. Run commands directly; do not
+add `nu -c` or `direnv exec .` by default. Use `nu -c` only when the command
+surface needs Nushell parsing, and use `direnv exec .` from the project root
+only when `.envrc` has not loaded and a flake tool is missing from `PATH`.
+
+sh and Bash are prohibited except for direnv's `.envrc`, Nix stdenv build and
+wrapper phases, Home Manager activation interfaces, greetd's POSIX login profile
+and shared generated environment, the approved POSIX desktop-session entry, and
+the sandbox's explicit shell compatibility test. Keep narrow justifications
+beside permitted executable entrypoints. The desktop-session exception preserves
+the shared sourced login environment and ordered startup; it does not permit
+general shell automation.
 
 # Workflows
 
