@@ -1,4 +1,4 @@
-#!/usr/bin/env -S nu --stdin
+#!/usr/bin/env nu
 
 # Wrap the real Neovim-backed `page` so piped text is fully collected before
 # `page` starts. This avoids typing search keys while `page` is still appending
@@ -13,9 +13,12 @@ def --wrapped main [...args: string] {
         | first
     )
 
-    if $in == null {
+    if (is-terminal --stdin) {
         ^$real_page ...$args
-    } else {
-        $in | collect | ^$real_page ...$args
+        return
     }
+
+    # Collect the one-shot stdin stream once before forwarding it to page.
+    let input = open --raw /dev/stdin | collect
+    $input | ^$real_page ...$args
 }
