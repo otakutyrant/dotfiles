@@ -66,7 +66,7 @@ in
     TERMINFO_DIRS = "${pkgs.kitty}/lib/kitty/terminfo";
 
     # Sandboxed GUI packages such as WeChat cannot discover Nix-store cursor
-    # themes through their FHS filesystem.  Expose Bibata's icon directory so
+    # themes through their FHS filesystem. Expose the selected cursor directory so
     # they use the configured 24px cursor instead of a large fallback cursor.
     XCURSOR_PATH = "${config.home.pointerCursor.package}/share/icons";
 

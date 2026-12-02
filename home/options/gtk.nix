@@ -18,10 +18,15 @@ in
 
   gtk = {
     enable = true;
+    colorScheme = "light";
+    theme = {
+      package = pkgs.adw-gtk3;
+      name = "adw-gtk3";
+    };
     # Provide a desktop-wide icon theme for applications launched by Sway.
     iconTheme = {
-      package = pkgs.adwaita-icon-theme;
-      name = "Adwaita";
+      package = pkgs.papirus-icon-theme;
+      name = "Papirus-Light";
     };
     gtk3 = {
       # Keep sidebar bookmarks alphabetical by displayed name, not full path.

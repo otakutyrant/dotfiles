@@ -49,9 +49,9 @@ in
   # Source desktop-environment files that do not have a more focused Home
   # Manager option while retaining their standard XDG locations.
   xdg.configFile."mimeapps.list".source = ../files/config/mimeapps.list;
-  xdg.configFile."sway" = {
-    source = ../files/config/sway;
-    recursive = true;
+  xdg.configFile."sway/config".source = renderTemplate ../files/config/sway/config {
+    cursorTheme = config.home.pointerCursor.name;
+    cursorSize = toString config.home.pointerCursor.size;
   };
   xdg.configFile."ironbar/config.toml".source = renderTemplate ../files/config/ironbar/config.toml {
     gpuStatus = "${home}/.local/libexec/gpu_status.nu";

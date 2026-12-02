@@ -4,6 +4,10 @@
 exec --no-startup-id "$HOME/.local/libexec/start-desktop-session"
 exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 
+# The compositor owns the pointer over desktop surfaces. Use the same theme
+# and size as GTK and wrapped clients such as WeChat.
+seat * xcursor_theme @cursorTheme@ @cursorSize@
+
 # Set the win key as master key.
 set $mod Mod4
 

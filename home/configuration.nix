@@ -39,8 +39,9 @@ in
   # Xwayland clients inherit XCURSOR_THEME and XCURSOR_SIZE; avoid generating
   # legacy ~/.Xresources and ~/.icons copies for the same theme.
   home.pointerCursor = {
+    enable = true;
     package = pkgs.bibata-cursors;
-    name = "Bibata-Modern-Classic";
+    name = "Bibata-Modern-Ice";
     size = 24;
     gtk.enable = true;
     dotIcons.enable = false;
