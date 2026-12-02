@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -12,14 +13,19 @@
     pkgs.python3Packages.pynvim
 
     ## Agent
-    # Install Kimi Code CLI from MoonshotAI's own flake because it is not
-    # provided by the pinned NixOS 26.05 nixpkgs package set. It provides the
-    # `kimi` command and replaces the legacy Python-based kimi-cli.
+    # Install the locally packaged Kimi Code CLI. It provides the `kimi`
+    # command and replaces the legacy Python-based kimi-cli.
     config.programs.codex.package # Codex CLI.
-    (pkgs.local.chatgpt.override {
-      codexHome = config.home.sessionVariables.CODEX_HOME;
-      userDataPath = "${config.xdg.configHome}/Codex";
-    }) # ChatGPT desktop app; retain the existing Electron profile.
+    ((pkgs.chatgpt.override { codex = null; }).overrideAttrs (previous: {
+      # GUI launches may lack the shell's CODEX_HOME. Keep the existing
+      # Electron profile when switching to the release's ChatGPT package.
+      # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
+      postFixup = ''
+        gappsWrapperArgs+=(--set-default CODEX_HOME ${lib.escapeShellArg config.home.sessionVariables.CODEX_HOME})
+        gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
+      ''
+      + (previous.postFixup or "");
+    })) # ChatGPT desktop app; retain the existing Electron profile.
     pkgs.local.cindy # Cindy desktop agent (international edition).
     # Intentionally use unstable for bleeding-edge OpenCode releases and features.
     pkgs.unstable.opencode # Open AI harness.
@@ -36,7 +42,7 @@
     ## TypeScript
     pkgs.typescript
     # Stay on pnpm 10 for Kimi Code compatibility while receiving security fixes.
-    pkgs.pnpm_10_latest # NPM package manager.
+    pkgs.pnpm_10 # NPM package manager.
     pkgs.typescript-language-server
     pkgs.vscode-langservers-extracted
     pkgs.tailwindcss-language-server

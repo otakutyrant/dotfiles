@@ -6,6 +6,23 @@
 
 let
   withFcitxQt = pkgs.callPackage ../../lib/wrap-with-fcitx-qt.nix { };
+  # Keep the released BGR888 stride fix and Nushell completion until both are
+  # available from the pinned nixpkgs package.
+  wayshot = pkgs.wayshot.overrideAttrs (previous: {
+    version = "1.7.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "waycrate";
+      repo = "wayshot";
+      rev = "v1.7.1-wayshot";
+      hash = "sha256-UXDOK3GD1v+ZiNQ98Q22TnU+bSLAliiskAj4iCThRFY=";
+    };
+    cargoHash = "sha256-abkedmr1tbrPVa1yp8mIlOciVbmAqN3A6Tz7HVGn5SY=";
+    # no-bash-allow: Nix stdenv runs the completion installation phase through its shell interface.
+    postInstall = (previous.postInstall or "") + ''
+      installShellCompletion --cmd wayshot \
+        --nushell <($out/bin/wayshot --completions nushell)
+    '';
+  });
 in
 {
   # GUI applications that do not belong to the GNOME client group.
@@ -55,7 +72,7 @@ in
     pkgs.local.nutstore # Sync client.
     pkgs.waytrogen # Wallpaper chooser, Rust-powered.
     pkgs.pwvucontrol # Graphical mixer for PipeWire, Rust-powered.
-    pkgs.local.photocraft # Rust image editor with layered PSD support.
+    pkgs.photocraft # Rust image editor with layered PSD support.
     pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
     pkgs.local.nmrs # GTK4 NetworkManager frontend.
     pkgs.qbittorrent # Bittorrent client.
@@ -64,13 +81,11 @@ in
     pkgs.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
     pkgs.swayidle # Idle timeout manager used by the Home Manager service.
     pkgs.swaylock # Screen locker invoked by Sway key bindings and idle timeouts.
-    # Build upstream wayshot with the merged BGR888 stride fix before nixpkgs
-    # updates its older 1.4.6 package.
-    pkgs.local.wayshot
+    wayshot
     # Rust selector used for click-to-monitor and drag-to-region screenshots.
     pkgs.local.waysip
     # Provides wl-copy/wl-paste and wl-clip, which is similar to xclip on Wayland.
-    pkgs.local.wl-clipboard-rs
+    pkgs.wl-clipboard-rs
     # Used to send Ctrl+V after selecting a Clipcat item from the menu.
     pkgs.local.wdotool
     pkgs.awww # Rust wallpaper daemon used by Waytrogen.

@@ -36,9 +36,8 @@
     pkgs.local.tree # Treer, optimized for document comments.
     pkgs.gnused # Maintained stream editor for in-place text replacement.
     pkgs.macchina # System information shower, an alternative to lsb-release.
-    pkgs.local.clipcat # Clipboard manager, with robust large-image publishing on Wayland.
-    # The service needs rqbit 9 network options absent from 26.05's rqbit 8.
-    pkgs.unstable.rqbit # BitTorrent client, an alternative to Fragments or qBittorrent.
+    pkgs.clipcat # Clipboard manager with Wayland history support.
+    pkgs.rqbit # BitTorrent client, an alternative to Fragments or qBittorrent.
 
     # Media tools, Rust-powered
     pkgs.local.imageflow # Image tool, an alternative to ImageMagick.

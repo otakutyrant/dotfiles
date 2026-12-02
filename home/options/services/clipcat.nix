@@ -5,8 +5,8 @@
   # files from the XDG option module authoritative.
   services.clipcat = {
     enable = true;
-    # Use the build whose embedded wl-clipboard-rs tolerates abandoned reads.
-    package = pkgs.local.clipcat;
+    # Use the release package for the clipboard history service.
+    package = pkgs.clipcat;
     daemonSettings = { };
     ctlSettings = { };
     menuSettings = { };

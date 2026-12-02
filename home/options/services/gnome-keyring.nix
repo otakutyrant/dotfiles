@@ -16,10 +16,14 @@ in
 
   # Publish activation files in the user's standard D-Bus search directory so
   # first-use password prompts also work without GNOME or a NixOS rebuild.
+  # GCR 3 provides SystemPrompter, the graphical unlock dialog GNOME Keyring
+  # invokes when an application needs a secret and no full GNOME session runs.
+  # The explicit ABI package keeps that D-Bus service after nixpkgs removed the
+  # ambiguous `gcr` attribute.
   xdg.dataFile."dbus-1/services/org.freedesktop.secrets.service".source =
     "${keyring}/share/dbus-1/services/org.freedesktop.secrets.service";
   xdg.dataFile."dbus-1/services/org.gnome.keyring.SystemPrompter.service".source =
-    "${pkgs.gcr}/share/dbus-1/services/org.gnome.keyring.SystemPrompter.service";
+    "${pkgs.gcr_3}/share/dbus-1/services/org.gnome.keyring.SystemPrompter.service";
 
   # Reload newly installed activation files before starting the keyring. NixOS
   # can activate Home Manager before login, when no user bus exists; the next

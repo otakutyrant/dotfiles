@@ -126,7 +126,6 @@ in
           packages = [
             pkgs.shellcheck
             pkgs.actionlint
-            pkgs.hadolint
             pkgs.difftastic
           ];
           rules = [
@@ -134,7 +133,6 @@ in
               pattern = [
                 [
                   "shellcheck"
-                  "hadolint"
                   "difft"
                 ]
               ];
@@ -165,7 +163,7 @@ in
           # checks are reproducible without activating this Home Manager profile.
           packages = [
             pkgs.deadnix
-            pkgs.local.nufmt
+            pkgs.nufmt
             pkgs.statix
             pkgs.desktop-file-utils
             pkgs.selene
@@ -389,7 +387,7 @@ in
           ];
         }
         {
-          packages = [ pkgs.pnpm_10_latest ];
+          packages = [ pkgs.pnpm_10 ];
           rules = [
             {
               pattern = [

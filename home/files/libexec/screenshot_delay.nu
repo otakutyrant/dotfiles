@@ -62,7 +62,9 @@ def main [
             exit 0
         }
         try {
-            ^wayshot --silent $file -g $geometry
+            # Wayshot 1.7 uses -G for a supplied geometry; -g now opens its
+            # interactive selector and would ignore WaySip's chosen region.
+            ^wayshot --silent $file -G $geometry
         } catch {
             exit 0
         }

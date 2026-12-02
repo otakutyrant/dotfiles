@@ -6,6 +6,21 @@
 }:
 
 let
+  # Upstream 0.173.0 is newer than the pinned unstable recipe's 0.172.0.
+  # Retain nixpkgs' build and runtime fixes until its package catches up.
+  codexLatest = pkgs.unstable.codex.overrideAttrs (
+    finalAttrs: _previous: {
+      version = "0.173.0";
+      buildCommit = "1920a2494b8717bb64337a9b49a3fac4af586109";
+      src = pkgs.fetchFromGitHub {
+        owner = "openai";
+        repo = "codex";
+        rev = finalAttrs.buildCommit;
+        hash = "sha256-zkDGLrm3Axi1raJlliepPzeS9PU2VwnlddFnrSr63x4=";
+      };
+      cargoHash = "sha256-yG1XYjACXbsDMaNe8rHYKJxi7NbGg09kJMb72FfwTvA=";
+    }
+  );
   # Intentionally use unstable for bleeding-edge Codex releases and features.
   # Keep Codex's mutable config.toml under Codex's control while applying
   # repository-owned CLI defaults to every invocation.
@@ -14,8 +29,8 @@ let
     # Home Manager uses the package version to distinguish modern TOML Codex
     # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
     # it across the wrapper or home.preferXdgDirectories silently has no effect.
-    version = pkgs.unstable.codex.version;
-    paths = [ pkgs.unstable.codex ];
+    inherit (codexLatest) version;
+    paths = [ codexLatest ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     # Sequential audits prepare dedicated checkouts under ~/tmp. Give the outer
     # workspace-write Codex session that tree; codex-sandbox still enforces the
@@ -61,10 +76,9 @@ in
     pkgs.shellcheck # Codex uses ShellCheck to lint maintained sh and Bash scripts.
     pkgs.shfmt # Codex uses shfmt to format maintained sh and Bash scripts.
     pkgs.actionlint # Codex uses actionlint to validate GitHub Actions workflows.
-    pkgs.hadolint # Codex uses hadolint to lint Dockerfiles.
     pkgs.difftastic # Codex uses the `difft` binary for syntax-aware code review.
     pkgs.deadnix
-    pkgs.local.nufmt
+    pkgs.nufmt
     pkgs.statix
     pkgs.desktop-file-utils
     pkgs.selene

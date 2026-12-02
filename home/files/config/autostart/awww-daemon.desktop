@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Waytrogen Restore
-Exec=@waytrogen@ --restore
+Name=Awww Wallpaper
+Exec=@awwwDaemon@
 Terminal=false
 NoDisplay=true

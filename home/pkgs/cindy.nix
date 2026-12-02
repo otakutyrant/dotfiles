@@ -31,6 +31,7 @@
   libXext,
   libXfixes,
   libXrandr,
+  libXtst,
   nspr,
   nss,
   pango,
@@ -44,12 +45,12 @@
 # native Node modules rather than substituting a different Electron ABI.
 stdenv.mkDerivation rec {
   pname = "cindy";
-  version = "0.1.121";
+  version = "0.1.153";
 
   # Select the international edition explicitly, regardless of host locale.
   src = fetchurl {
     url = "https://github.com/makecindy/cindy/releases/download/v${version}/cindy-${version}-linux-x64-global.deb";
-    hash = "sha256-t1ZmPD8w1s+KddTY6jgzaEJomlBLaC1ixt09a6AeBmM=";
+    hash = "sha256-e56Gdjm3bONTygqaIGc4nokZwIn28ctM6NmeGxRmQi8=";
   };
 
   nativeBuildInputs = [
@@ -81,6 +82,7 @@ stdenv.mkDerivation rec {
     libXext
     libXfixes
     libXrandr
+    libXtst
     nspr
     nss
     pango

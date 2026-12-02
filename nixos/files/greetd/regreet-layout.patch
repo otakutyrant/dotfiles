@@ -172,7 +172,7 @@
 +                                add_css_class: "cancel-action",
 +                            },
 +
-@@ -72,5 +184,30 @@
+@@ -72,5 +184,34 @@
 -
 -                    #[template]
 -                    attach[0, 1, 1, 1] = &EntryLabel {
@@ -189,17 +189,21 @@
 +                    set_spacing: 15,
 +
 +                    gtk::Frame {
-+                        /// Notification bar for error messages
-+                        #[name = "error_info"]
++                        inline_css: "
++                            border: none;
++                        ",
++
++                        /// Notification bar for messages
++                        #[name = "notif_info"]
 +                        gtk::InfoBar {
 +                            // During init, the info bar closing animation is shown. To hide that, make
 +                            // it invisible. Later, the code will permanently make it visible, so that
 +                            // `InfoBar::set_revealed` will work properly with animations.
 +                            set_visible: false,
-+                            set_message_type: gtk::MessageType::Error,
++                            set_message_type: gtk::MessageType::Info,
 +
-+                            /// The actual error message
-+                            #[name = "error_label"]
++                            /// The actual notification message
++                            #[name = "notif_label"]
 +                            gtk::Label {
 +                                set_halign: gtk::Align::Center,
 +                                set_margin_top: 10,
@@ -208,7 +212,7 @@
 +                                set_margin_end: 10,
 +                            },
 +                        }
-@@ -79,56 +216,4 @@
+@@ -79,56 +220,4 @@
 -                    /// Label for the sessions widget
 -                    #[name = "session_label"]
 -                    #[template]
@@ -269,12 +273,12 @@
 +                    gtk::Box {
 +                        set_halign: gtk::Align::Center,
 +                        set_homogeneous: true,
-@@ -137,2 +222,2 @@
+@@ -137,2 +226,2 @@
 -                        /// Button to cancel password entry
 -                        #[name = "cancel_button"]
 +                        /// Button to reboot
 +                        #[name = "reboot_button"]
-@@ -141,5 +226,14 @@
+@@ -141,5 +230,14 @@
 -                            set_label: "Cancel",
 -                        },
 -
@@ -294,7 +298,7 @@
 +
 +                        /// Button to power-off
 +                        #[name = "poweroff_button"]
-@@ -148,3 +242,10 @@
+@@ -148,3 +246,10 @@
 -                            set_label: "Login",
 -                            set_receives_default: true,
 -                            add_css_class: "suggested-action",
@@ -308,10 +312,7 @@
 +                                },
 +                                gtk::Label { set_label: "Power Off" },
 +                            },
-@@ -153,64 +253,0 @@
--                },
--            },
--
+@@ -156,67 +260,0 @@
 -            /// Clock widget
 -            #[name = "clock_frame"]
 -            add_overlay = &gtk::Frame {
@@ -337,17 +338,21 @@
 -                set_spacing: 15,
 -
 -                gtk::Frame {
--                    /// Notification bar for error messages
--                    #[name = "error_info"]
+-                    inline_css: "
+-                        border: none;
+-                    ",
+-
+-                    /// Notification bar for messages
+-                    #[name = "notif_info"]
 -                    gtk::InfoBar {
 -                        // During init, the info bar closing animation is shown. To hide that, make
 -                        // it invisible. Later, the code will permanently make it visible, so that
 -                        // `InfoBar::set_revealed` will work properly with animations.
 -                        set_visible: false,
--                        set_message_type: gtk::MessageType::Error,
+-                        set_message_type: gtk::MessageType::Info,
 -
--                        /// The actual error message
--                        #[name = "error_label"]
+-                        /// The actual notification message
+-                        #[name = "notif_label"]
 -                        gtk::Label {
 -                            set_halign: gtk::Align::Center,
 -                            set_margin_top: 10,
@@ -373,32 +378,38 @@
 -                    #[name = "poweroff_button"]
 -                    #[template]
 -                    EndButton { set_label: "Power Off" },
+-                },
+-            },
 --- a/src/gui/widget/clock.rs
 +++ b/src/gui/widget/clock.rs
-@@ -120 +120,5 @@
+@@ -178 +178,5 @@
 -        gtk::Label {
 +        // A newline in the configured format separates the prominent time
 +        // from its smaller date; both retain the configured Sarasa face.
 +        gtk::Box {
 +            set_orientation: gtk::Orientation::Vertical,
 +            set_spacing: 12,
-@@ -123,2 +127,12 @@
+@@ -180,4 +184,15 @@
+-            set_justify: gtk::Justification::Center,
+-
 -            #[watch]
--            set_text: &model.current_time
+-            set_markup: &model.current_time
++
 +            gtk::Label {
 +                add_css_class: "clock-time",
++                set_justify: gtk::Justification::Center,
 +                #[watch]
-+                set_text: model.current_time.split_once('\n')
++                set_markup: model.current_time.split_once('\n')
 +                    .map_or(model.current_time.as_str(), |(time, _)| time),
 +            },
 +            gtk::Label {
 +                add_css_class: "clock-date",
++                set_justify: gtk::Justification::Center,
 +                #[watch]
-+                set_text: model.current_time.split_once('\n')
++                set_markup: model.current_time.split_once('\n')
 +                    .map_or("", |(_, date)| date),
 +            },
 --- a/src/gui/component.rs
 +++ b/src/gui/component.rs
-@@ -137,0 +138,2 @@
-+                    #[track(model.updates.changed(Updates::message()))]
-+                    set_visible: !model.updates.message.is_empty(),
+@@ -182,0 +183 @@
++                    set_visible: !model.config.get_default_message().is_empty(),

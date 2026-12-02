@@ -12,6 +12,7 @@ seat * xcursor_theme Adwaita 24
 default_border none
 for_window [app_id="apps.regreet"] fullscreen enable
 
-# The greeter has no desktop portal services. Release the display when ReGreet
-# hands the authenticated session to greetd.
-exec "GDK_DEBUG=no-portals @regreet@; @swaymsg@ exit"
+# The greeter has no desktop portal services. Its GTK Vulkan renderer crashed
+# inside NVIDIA's EGL library on 26.11, so use Cairo for this login UI only.
+# Release the display when ReGreet hands the session to greetd.
+exec "GDK_DEBUG=no-portals GSK_RENDERER=cairo @regreet@; @swaymsg@ exit"

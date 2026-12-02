@@ -75,16 +75,17 @@ in
   };
 
   # Start programs through XDG autostart when they have no Home Manager or
-  # NixOS service option. Waytrogen needs --restore, and the editor entry keeps
-  # opening the configured scratchpad file on login.
+  # NixOS service option. Start awww once so it restores its per-monitor cache;
+  # Waytrogen 1.0.1 can rewrite its saved wallpaper list to empty on login.
+  # The editor entry keeps opening the configured scratchpad file.
   xdg.autostart = {
     enable = true;
     entries = [ "${pkgs.wechat}/share/applications/wechat.desktop" ];
   };
-  xdg.configFile."autostart/waytrogen-restore.desktop".source =
-    renderTemplate ../files/config/autostart/waytrogen-restore.desktop
+  xdg.configFile."autostart/awww-daemon.desktop".source =
+    renderTemplate ../files/config/autostart/awww-daemon.desktop
       {
-        waytrogen = "${pkgs.waytrogen}/bin/waytrogen";
+        awwwDaemon = "${pkgs.awww}/bin/awww-daemon";
       };
   xdg.configFile."autostart/gnome-text-editor-scratchpad.desktop".source =
     renderTemplate ../files/config/autostart/gnome-text-editor-scratchpad.desktop

@@ -10,20 +10,21 @@
   # Home Manager, while NixOS provides the compositor and session integration.
   programs.sway = {
     enable = true;
-    # Stable NixOS 26.05 still provides Sway 1.11. Sway 1.12 re-applies output
-    # constraints when GTK repositions a layer-shell popup, keeping Ironbar's
-    # sliding tray submenus on-screen above a bottom bar.
-    package = pkgs.local.sway;
+    # Sway 1.12 re-applies output constraints when GTK repositions a layer-shell
+    # popup, keeping Ironbar's sliding tray submenus on-screen above a bottom bar.
+    package = pkgs.sway;
     extraPackages = [ ];
     extraOptions = [ "--unsupported-gpu" ];
   };
 
   # A graphical greeter keeps login readable at the center display's native
   # resolution. Its isolated Sway config must not start user-session services.
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
-    # Keep the reference layout in ReGreet: a transparent left column with a
-    # large clock above the form. CSS alone cannot change GTK alignments.
+    # ReGreet's settings and CSS can style widgets but cannot move them. This
+    # patch changes only the GTK widget layout: it places the clock, login form,
+    # and power actions in one transparent left column without changing login
+    # or authentication behavior.
     package = pkgs.regreet.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ ../files/greetd/regreet-layout.patch ];
     });
@@ -50,15 +51,15 @@
   };
 
   environment.etc."greetd/sway-config".source = pkgs.replaceVars ../files/greetd/sway-config {
-    regreet = lib.getExe config.programs.regreet.package;
-    swaymsg = "${pkgs.local.sway}/bin/swaymsg";
+    regreet = lib.getExe config.services.displayManager.regreet.package;
+    swaymsg = "${pkgs.sway}/bin/swaymsg";
   };
 
   services.greetd = {
     enable = true;
     settings.default_session = {
       # Use the same compositor and NVIDIA flag as the authenticated session.
-      command = "${pkgs.dbus}/bin/dbus-run-session ${pkgs.local.sway}/bin/sway --unsupported-gpu --config /etc/greetd/sway-config";
+      command = "${pkgs.dbus}/bin/dbus-run-session ${pkgs.sway}/bin/sway --unsupported-gpu --config /etc/greetd/sway-config";
       user = "greeter";
     };
   };

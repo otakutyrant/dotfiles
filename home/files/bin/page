@@ -1,4 +1,4 @@
-#!/usr/bin/env nu
+#!/usr/bin/env -S nu --stdin
 
 # Wrap the real Neovim-backed `page` so piped text is fully collected before
 # `page` starts. This avoids typing search keys while `page` is still appending
