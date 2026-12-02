@@ -1,0 +1,8 @@
+#!/usr/bin/env nu
+
+# Run QQ from unstable on demand without adding it to the user profile.
+def --wrapped main [...args: string] {
+    with-env {NIXPKGS_ALLOW_UNFREE: "1"} {
+        exec nix run --impure "github:NixOS/nixpkgs/nixos-unstable#qq" -- ...$args
+    }
+}

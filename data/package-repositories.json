@@ -1309,17 +1309,6 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
-    "package": "package/qq",
-    "version": "3.2.34-2026-09-24",
-    "declaration": "home/modules/gui-clients.nix, home/options/xdg.nix",
-    "repository": null,
-    "mapping": "unmapped",
-    "homepage": "https://im.qq.com/index/",
-    "sourceUrl": "https://qqdl.gtimg.cn/qqfile/QQNTV2/9.9.36/release/9ee04bef/QQ_3.2.34_260924_amd64_01.deb",
-    "licenseStatus": "unfree",
-    "licenseSource": "nixpkgs meta.license"
-  },
-  {
     "package": "package/regreet",
     "version": "0.3.0 + layout patch",
     "declaration": "nixos/modules/desktop.nix; nixos/files/greetd/regreet-layout.patch",
