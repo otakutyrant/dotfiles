@@ -19,6 +19,7 @@
 
   # A graphical greeter keeps login readable at the center display's native
   # resolution. Its isolated Sway config must not start user-session services.
+  # The ReGreet module enables AccountsService for login account details.
   services.displayManager.regreet = {
     enable = true;
     # ReGreet's settings and CSS can style widgets but cannot move them. This
@@ -187,14 +188,19 @@
   # session. These are system D-Bus or hardware-facing services.
   services.libinput.enable = true;
   services.gvfs.enable = true;
+  # UDisks2 lets file managers such as Nautilus mount and eject drives.
   services.udisks2.enable = true;
+  # Tumbler generates file thumbnails for clients using the D-Bus interface.
   services.tumbler.enable = true;
+  # Zeitgeist logs desktop activity for applications that query recent usage.
   services.zeitgeist.enable = true;
 
   xdg.portal = {
+    # xdg-desktop-portal exposes the D-Bus API and routes requests to backends.
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
+      # The wlroots backend handles Sway screen sharing and screenshots.
       xdg-desktop-portal-wlr
     ];
     config.common.default = [ "gtk" ];

@@ -15,6 +15,7 @@
       };
     }
   ];
+  # BlueZ provides the Bluetooth daemon used by clients such as Blueman.
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;

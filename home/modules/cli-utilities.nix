@@ -30,7 +30,7 @@
     config.programs.starship.package # Cross-shell command prompt.
     pkgs.local.nur # Task runner.
     pkgs.page # Pager, based on Neovim.
-    pkgs.ouch # Archiver.
+    pkgs.ouch # Archive compression and extraction, also used for Yazi previews.
     pkgs.vimv # Batch files renamer, based on Neovim.
     pkgs.scc # Source code lines counter.
     pkgs.local.tree # Treer, optimized for document comments.

@@ -70,7 +70,7 @@
     pkgs.taplo
 
     ## SAST
-    pkgs.codeql
+    pkgs.codeql # Static analysis for source-code security reviews.
 
     ## Command sandbox
     # sandbox constructs a minimal filesystem view for untrusted projects.
