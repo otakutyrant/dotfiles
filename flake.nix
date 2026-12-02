@@ -4,8 +4,10 @@
   # Inputs are pinned in flake.lock so rebuilds remain reproducible.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    # Keep an unstable package set available for selected fast-moving tools
-    # without moving the whole system away from the stable NixOS channel.
+    # Track the latest releases of rapidly evolving AI agents and their clients
+    # through unstable. Prefer stable for other packages to retain audited
+    # versions longer. Review each stable package once per audited identity,
+    # and re-audit when an urgent security update changes that identity.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
     # so the lock records the tested source revision instead of an opaque path

@@ -57,8 +57,8 @@ in
         (toString config.home.pointerCursor.size)
       ];
     }) # WeChat bundles the Fcitx Qt plugin but only enables it via QT_IM_MODULE.
-    # The pinned 26.05 QQ installer URL returns HTTP 404.
-    pkgs.unstable.qq # QQ messaging client with native Wayland input support.
+    # Keep QQ on stable. The pinned installer URL has returned HTTP 404.
+    pkgs.qq # QQ messaging client with native Wayland input support.
     pkgs.ticktick # Time management client.
     pkgs.typora # Markdown editor and reader; includes its desktop entry.
     (withFcitxQt {
