@@ -1,0 +1,18 @@
+Grok Build 1.0.97 scanner record — 2026-12-02 UTC
+
+Tool: Trivy 0.76.2, /nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy
+Vulnerability DB v2: UpdatedAt 2026-12-02T01:05:16.495951898Z; downloaded 2026-12-02T07:26:46.673020755Z from mirror.gcr.io/aquasec/trivy-db:2. Telemetry was disabled; no artifact was uploaded.
+
+Actual installed-artifact scan (exact command; exit 0):
+/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy filesystem --scanners vuln --format json --output /home/otakutyrant/tmp/grok-1097-trivy.json --cache-dir /home/otakutyrant/tmp/grok-1097-trivy-cache --disable-telemetry --no-progress /nix/store/wpc6hc8jqgjpmcw9p7fcnrvk23cqxnq6-grok-build-1.0.97
+Result: zero language-specific files and no Results array. This provides no dependency coverage.
+
+Component extraction (exact command; exit 0):
+python3 /home/otakutyrant/tmp/grok-1097-extract-sbom.py
+Input: official ELF. Regex extracted versioned Cargo registry source paths. Output: CycloneDX 1.5 SBOM at /home/otakutyrant/tmp/grok-1097-cargo.cdx.json with 471 distinct Cargo name/version pairs. Script and SBOM are retained under ~/tmp. This is an inferred inventory, not a vendor SBOM or proof that each crate path is reachable.
+
+Inventory scan (exact command; exit 0):
+/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy sbom --scanners vuln --format json --output /home/otakutyrant/tmp/grok-1097-cargo-trivy.json --cache-dir /home/otakutyrant/tmp/grok-1097-trivy-cache --skip-db-update --disable-telemetry --no-progress /home/otakutyrant/tmp/grok-1097-cargo.cdx.json
+Result: 471 Cargo components, one critical advisory match for zip 3.0.0 (CVE-2026-115905), and five noncritical matches skipped in aggregate. Trivy warns that a third-party SBOM can produce inaccurate detection. Exit 0 is Trivy's default even when matches occur; no reachability test was performed.
+
+Coverage: only crate name/version strings that survived in the stripped ELF. The inventory can omit crates without retained paths and include unused or build-only crates. Proprietary code, server components, runtime-loaded plugins, and actual call paths were not scanned.

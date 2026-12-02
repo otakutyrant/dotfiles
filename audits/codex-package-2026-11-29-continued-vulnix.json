@@ -1,0 +1,237 @@
+[
+ {
+  "name": "brotli-1.2.0",
+  "pname": "brotli",
+  "version": "1.2.0",
+  "derivation": "/nix/store/imj8k40hz32xyii3l9db2h4nw33ynxf4-brotli-1.2.0.drv",
+  "affected_by": [
+   "CVE-2026-111497"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-111497": 9.8
+  },
+  "description": {
+   "CVE-2026-111497": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1."
+  }
+ },
+ {
+  "name": "codex-0.163.0",
+  "pname": "codex",
+  "version": "0.163.0",
+  "derivation": "/nix/store/qph3vnf2rvk02wsd4pr8bzk4gk66gm5q-codex-0.163.0.drv",
+  "affected_by": [
+   "CVE-2021-43635"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2021-43635": 6.1
+  },
+  "description": {
+   "CVE-2021-43635": "A Cross Site Scripting (XSS) vulnerability exists in Codex before 1.4.0 via Notebook/Page name field, which allows malicious users to execute arbitrary code via a crafted http code in a .json file."
+  }
+ },
+ {
+  "name": "gcc-16.2.0",
+  "pname": "gcc",
+  "version": "16.2.0",
+  "derivation": "/nix/store/zwiwmjr7hfk6vh8lhyg01g5mdyk2wl9i-gcc-16.2.0.drv",
+  "affected_by": [
+   "CVE-2023-4039"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-4039": 4.8
+  },
+  "description": {
+   "CVE-2023-4039": "**DISPUTED**A failure in the -fstack-protector feature in GCC-based toolchains \nthat target AArch64 allows an attacker to exploit an existing buffer \noverflow in dynamically-sized local variables in your application \nwithout this being detected. This stack-protector failure only applies \nto C99-style dynamically-sized local variables or those created using \nalloca(). The stack-protector operates as intended for statically-sized \nlocal variables.\n\nThe default behavior when the stack-protector \ndetects an overflow is to terminate your application, resulting in \ncontrolled loss of availability. An attacker who can exploit a buffer \noverflow without triggering the stack-protector might be able to change \nprogram flow control to cause an uncontrolled loss of availability or to\n go further and affect confidentiality or integrity. NOTE: The GCC project argues that this is a missed hardening bug and not a vulnerability by itself."
+  }
+ },
+ {
+  "name": "glib-2.88.3",
+  "pname": "glib",
+  "version": "2.88.3",
+  "derivation": "/nix/store/kpqlim08ym0arx9wc8awck0bghh7qk63-glib-2.88.3.drv",
+  "affected_by": [
+   "CVE-2026-58016"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-58016": 7.5
+  },
+  "description": {
+   "CVE-2026-58016": "A flaw was found in GLib. A state confusion issue exists in g_dbus_node_info_new_for_xml() in the gio/gdbusintrospection.c file when processing malformed D-Bus introspection XML, specifically with a `node` element nested within other elements like `method`, `signal`, `property` or `arg`. This issue can cause an unsigned integer overflow and lead to an out-of-bounds read, resulting in a denial of service."
+  }
+ },
+ {
+  "name": "glibc-2.44-57",
+  "pname": "glibc",
+  "version": "2.44-57",
+  "derivation": "/nix/store/9914bijg139hajpnv60z66b8sdv9ac3s-glibc-2.44-57.drv",
+  "affected_by": [
+   "CVE-2026-5435",
+   "CVE-2026-6238"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-6238": 6.5,
+   "CVE-2026-5435": 7.3
+  },
+  "description": {
+   "CVE-2026-6238": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.0.1 to version 2.43 fail to validate the RDATA content against the RDATA length in a DNS response when processing A6, CERT, LOC, TKEY or TSIG records, which may allow an attacker to craft a DNS response, causing a target application to crash or read uninitialized memory.\n\nThese functions are for application debugging only and hence not in the path of code executed by the DNS resolver.  Further, they have been deprecated since version 2.34 and should not be used by any new applications.  Applications should consider porting away from these interfaces since they may be removed in future versions.",
+   "CVE-2026-5435": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records."
+  }
+ },
+ {
+  "name": "libsndfile-1.2.2",
+  "pname": "libsndfile",
+  "version": "1.2.2",
+  "derivation": "/nix/store/fii93743424yd9hc8i4fyvkf2sg71i2p-libsndfile-1.2.2.drv",
+  "affected_by": [
+   "CVE-2024-50612",
+   "CVE-2024-50613",
+   "CVE-2025-52194",
+   "CVE-2025-56226",
+   "CVE-2026-37555"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-37555": 7.5,
+   "CVE-2024-50613": 6.5,
+   "CVE-2025-56226": 5.3,
+   "CVE-2024-50612": 5.5,
+   "CVE-2025-52194": 7.5
+  },
+  "description": {
+   "CVE-2026-37555": "An issue was discovered in libsndfile 1.2.2 IMA ADPCM codec. The AIFF code path (line 241) was fixed with (sf_count_t) cast, but the WAV code path (line 235) and close path (line 167) were not. When samplesperblock (int) * blocks (int) exceeds INT_MAX, the 32-bit multiplication overflows before being assigned to sf.frames (sf_count_t/int64). With samplesperblock=50000 and blocks=50000, the product 2500000000 overflows to -1794967296. This causes incorrect frame count leading to heap buffer overflow or denial of service. Both values come from the WAV file header and are attacker-controlled. This issue was discovered after an incomplete fix for CVE-2022-33065.",
+   "CVE-2024-50613": "libsndfile through 1.2.2 has a reachable assertion, that may lead to application exit, in mpeg_l3_encode.c mpeg_l3_encoder_close.",
+   "CVE-2025-56226": "Libsndfile <=1.2.2 contains a memory leak vulnerability in the mpeg_l3_encoder_init() function within the mpeg_l3_encode.c file.",
+   "CVE-2024-50612": "libsndfile through 1.2.2 has an ogg_vorbis.c vorbis_analysis_wrote out-of-bounds read.",
+   "CVE-2025-52194": "A buffer overflow vulnerability exists in libsndfile version 1.2.2 and potentially earlier versions when processing malformed IRCAM audio files. The vulnerability occurs in the ircam_read_header function at src/ircam.c:164 during sample rate processing, leading to memory corruption and potential code execution."
+  }
+ },
+ {
+  "name": "libssh2-1.11.1",
+  "pname": "libssh2",
+  "version": "1.11.1",
+  "derivation": "/nix/store/633dc4jrzr9cs2si5ydjfkpckvmwbr18-libssh2-1.11.1.drv",
+  "affected_by": [
+   "CVE-2025-15661",
+   "CVE-2026-55199",
+   "CVE-2026-55200",
+   "CVE-2026-58050",
+   "CVE-2026-58051",
+   "CVE-2026-66032",
+   "CVE-2026-66033",
+   "CVE-2026-66034",
+   "CVE-2026-66035",
+   "CVE-2026-7598"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-66033": 7.5,
+   "CVE-2026-66035": 7.5,
+   "CVE-2026-58051": 6.5,
+   "CVE-2025-15661": 6.5,
+   "CVE-2026-66034": 7.5,
+   "CVE-2026-55200": 8.1,
+   "CVE-2026-58050": 7.0,
+   "CVE-2026-55199": 5.9,
+   "CVE-2026-66032": 8.8,
+   "CVE-2026-7598": 7.3
+  },
+  "description": {
+   "CVE-2026-66033": "libssh2 through 1.11.1, fixed in commit a2ed82d, contains a pre-authentication integer underflow vulnerability in the ssh2_cipher_crypt() function in src/openssl.c that allows a malicious SSH server to crash any connecting client by negotiating AES-GCM ciphers during handshake. Attackers can exploit the underflow in the expression computing blocksize minus aadlen minus authentication tag length to trigger an out-of-bounds read and a memcpy call with a near-SIZE_MAX length argument, causing immediate process crash before any authentication occurs.",
+   "CVE-2026-66035": "libssh2 through 1.11.1, fixed in commit 42e33d8, contains a pre-authentication heap buffer overflow vulnerability that allows a malicious SSH server to corrupt heap metadata in any connecting client by sending a packet with a packet_length smaller than the cipher's block size during Encrypt-then-MAC cipher negotiation. In the fullpacket() function in src/transport.c, the ETM path allocates a buffer of packet_length bytes but copies blocksize minus one bytes via memcpy, causing an overflow that on 32-bit glibc writes attacker-controlled bytes into an adjacent chunk's SIZE field, enabling tcache bin confusion, overlapping live objects, and function pointer overwrite during the session handshake before authentication.",
+   "CVE-2026-58051": "libssh2 through 1.11.1 grows its publickey list with SSH2_REALLOC but does not zero-initialize new entries before parsing populates them, so a parse failure reaching the cleanup path leaves libssh2_publickey_list_free operating on an uninitialized entry. A malicious SSH server offering the publickey subsystem can use a malformed response to make cleanup free an uninitialized, attacker-influenceable attrs pointer in a connecting libssh2 client.",
+   "CVE-2025-15661": "libssh2 through 1.11.1, fixed in commit 2dae302, contains an out-of-bounds heap read vulnerability in the sftp_symlink() function in src/sftp.c that allows a malicious SSH server or man-in-the-middle attacker to disclose heap memory contents or cause a crash by sending a crafted SSH_FXP_NAME response. Attackers can supply a link_len value larger than the actual packet data in SSH_FXP_NAME responses for SFTP READLINK and REALPATH operations, triggering a heap buffer over-read of up to target_len minus one bytes due to the missing validation of available packet buffer size before the memcpy operation.",
+   "CVE-2026-66034": "libssh2 through 1.11.1, fixed in commit a13bb6c, contains a missing bounds check vulnerability that allows a malicious SSH server to trigger an arbitrary-length heap out-of-bounds read and a free of an uninitialized pointer via the publickey subsystem. In libssh2_publickey_list_fetch(), the version 1 response parser reads a server-controlled comment_len value and advances the parse pointer without verifying sufficient bytes remain in the buffer, causing the out-of-bounds read to leak heap pointers from adjacent allocations defeating ASLR, followed by heap allocator state corruption when the error cleanup path frees an uninitialized pointer from a non-zeroed realloc() region.",
+   "CVE-2026-55200": "libssh2 1.11.1, fixed in commit 97acf3d, contains an out-of-bounds write vulnerability in ssh2_transport_read() that fails to enforce upper bounds on packet_length field. Remote attackers can send crafted SSH packets with excessively large packet_length values to corrupt heap memory and achieve remote code execution.",
+   "CVE-2026-58050": "libssh2 through 1.11.1 reads an attacker-controlled 32-bit attribute count from a publickey-subsystem response and uses it in the allocation num_attrs * sizeof(libssh2_publickey_attribute) without bounds checking, so on 32-bit platforms the multiplication overflows to an undersized buffer. A malicious SSH server can then drive the attribute-parsing loop to write past the allocation, causing a heap buffer overflow in a connecting libssh2 client.",
+   "CVE-2026-55199": "libssh2 through 1.11.1, fixed in commit 1762685, contains a pre-authentication denial of service vulnerability in the SSH_MSG_EXT_INFO handler in src/packet.c that allows a malicious SSH server to cause a client CPU exhaustion loop by sending a crafted extension count value. A malicious server can set nr_extensions to 0xFFFFFFFF during key exchange, causing the client to spin in a tight CPU loop for over 60 seconds because return values from _libssh2_get_string() are unchecked and the session timeout does not apply to CPU-bound loops.",
+   "CVE-2026-66032": "libssh2 through 1.11.1, fixed in commit 5e47761, contains a double-free vulnerability in the sftp_open() function in src/sftp.c that allows a malicious SSH server to corrupt the heap of any authenticated client opening an SFTP session. When a server responds to SSH_FXP_OPEN with SSH_FXP_STATUS containing FX_OK, the response data buffer is freed, and if a subsequent sftp_packet_require() call returns a specific error such as LIBSSH2_ERROR_CHANNEL_PACKET_EXCEEDED, the same pointer is freed a second time, enabling tcache dup conditions on glibc systems that allow overlapping allocations and function pointer overwrites.",
+   "CVE-2026-7598": "A security vulnerability has been detected in libssh2 up to 1.11.1. The impacted element is the function userauth_password of the file src/userauth.c. Such manipulation of the argument username_len/password_len leads to integer overflow. The attack may be launched remotely. The name of the patch is 256d04b60d80bf1190e96b0ad1e91b2174d744b1. A patch should be applied to remediate this issue."
+  }
+ },
+ {
+  "name": "orc-0.4.44",
+  "pname": "orc",
+  "version": "0.4.44",
+  "derivation": "/nix/store/d8fzcqdk4sf7kivzbv15b7a9v8vjfqgi-orc-0.4.44.drv",
+  "affected_by": [
+   "CVE-2025-47436"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2025-47436": 9.8
+  },
+  "description": {
+   "CVE-2025-47436": "Heap-based Buffer Overflow vulnerability in Apache ORC.\n\nA vulnerability has been identified in the ORC C++ LZO decompression logic, where specially crafted malformed ORC files can cause the decompressor to\u00a0allocate a 250-byte buffer but then attempts to copy 295 bytes into it. It causes memory corruption.\n\nThis issue affects Apache ORC C++ library: through 1.8.8, from 1.9.0 through 1.9.5, from 2.0.0 through 2.0.4, from 2.1.0 through 2.1.1.\n\nUsers are recommended to upgrade to version 1.8.9, 1.9.6, 2.0.5, and 2.1.2, which fix the issue."
+  }
+ },
+ {
+  "name": "sqlite-3.53.3",
+  "pname": "sqlite",
+  "version": "3.53.3",
+  "derivation": "/nix/store/47advcfy66bkiyp0hhiq575vs2whm7js-sqlite-3.53.3.drv",
+  "affected_by": [
+   "CVE-2026-119371",
+   "CVE-2026-119372",
+   "CVE-2026-119373",
+   "CVE-2026-119374",
+   "CVE-2026-119375",
+   "CVE-2026-119376",
+   "CVE-2026-119377",
+   "CVE-2026-119378",
+   "CVE-2026-119379",
+   "CVE-2026-119586",
+   "CVE-2026-119591"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-119377": 2.5,
+   "CVE-2026-119371": 5.5,
+   "CVE-2026-119376": 5.5,
+   "CVE-2026-119373": 7.8,
+   "CVE-2026-119379": 7.8,
+   "CVE-2026-119372": 5.5,
+   "CVE-2026-119375": 5.5,
+   "CVE-2026-119591": 5.5,
+   "CVE-2026-119378": 5.5,
+   "CVE-2026-119586": 7.8,
+   "CVE-2026-119374": 7.8
+  },
+  "description": {
+   "CVE-2026-119377": "SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.",
+   "CVE-2026-119371": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit because common table expressions are not counted against it. Attackers can supply a WITH clause chaining tens of thousands of CTEs, via plain SQL or a view in an untrusted database file, causing unbounded selectExpander() recursion that crashes the process.",
+   "CVE-2026-119376": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH limit by chaining COLLATE postfix operators. Attackers can supply roughly 175,000 chained COLLATE operators in SQL or an untrusted database view to trigger unbounded recursion in sqlite3WalkExprNN() and crash the process.",
+   "CVE-2026-119373": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
+   "CVE-2026-119379": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
+   "CVE-2026-119372": "SQLite before 3.54.0 built with FTS3/FTS4 and SQLITE_ENABLE_FTS3_PARENTHESIS contains a use-after-free vulnerability in fts3BestSnippet() caused by dangling cached position-list pointers. Attackers can run a full-text MATCH query combining OR and NEAR operators with snippet() to read freed heap memory and crash the process.",
+   "CVE-2026-119375": "SQLite before 3.54.0 contains an information disclosure vulnerability that allows attackers to read uninitialized page-cache memory by supplying a WAL file with an undersized page size. Attackers can craft a database and WAL file whose oversized record payload makes queries like substr() return stale bytes, disclosing other table rows and internal pointers.",
+   "CVE-2026-119591": "SQLite before 3.54.0 contains a stack exhaustion vulnerability in countOfViewOptimization() that allows attackers to crash the host process via count(*) over a large multi-row VALUES clause. Attackers supplying SQL or a database file with a crafted view can trigger deeply nested TK_PLUS expressions whose recursive freeing in sqlite3ExprDeleteNN() exhausts the C stack, causing denial of service.",
+   "CVE-2026-119378": "SQLite before 3.54.0 contains a use-after-free vulnerability in the R-Tree extension that allows attackers to make applications use freed heap memory by manipulating the %_node shadow table. Attackers can supply a database declaring %_node WITHOUT ROWID or with a RAISE(IGNORE) trigger so nodeWrite() hashes nodes as 0, crashing the process after node splits.",
+   "CVE-2026-119586": "SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3.",
+   "CVE-2026-119374": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application."
+  }
+ },
+ {
+  "name": "zlib-1.3.2",
+  "pname": "zlib",
+  "version": "1.3.2",
+  "derivation": "/nix/store/vvpr99sq55csykmgpsihqczi68q4g2xc-zlib-1.3.2.drv",
+  "affected_by": [
+   "CVE-2023-6992",
+   "CVE-2026-27820"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-27820": 9.8,
+   "CVE-2023-6992": 4.0
+  },
+  "description": {
+   "CVE-2026-27820": "zlib is a Ruby interface for the zlib compression/decompression library. Versions 3.0.0 and below, 3.1.0, 3.1.1, 3.2.0 and 3.2.1 contain a buffer overflow vulnerability in the Zlib::GzipReader. The zstream_buffer_ungets function prepends caller-provided bytes ahead of previously produced output but fails to guarantee the backing Ruby string has enough capacity before the memmove shifts the existing data. This can lead to memory corruption when the buffer length exceeds capacity. This issue has been fixed in versions 3.0.1, 3.1.2 and 3.2.3.",
+   "CVE-2023-6992": "Cloudflare version of zlib library was found to be vulnerable to memory corruption issues affecting the deflation algorithm implementation (deflate.c). The issues resulted from improper input validation and heap-based buffer overflow.\nA local attacker could exploit the problem during compression using a crafted malicious file potentially leading to denial of service of the software.\nPatches: The issue has been patched in commit  8352d10 https://github.com/cloudflare/zlib/commit/8352d108c05db1bdc5ac3bdf834dad641694c13c . The upstream repository is not affected.\n"
+  }
+ }
+]

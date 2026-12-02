@@ -1,0 +1,21 @@
+Polkit 127 continuation scanner evidence — 2026-11-28 UTC
+
+Dedicated workspace: /home/otakutyrant/tmp/dotfiles-audit-polkit-20261117
+Host release line: nixos-26.05. Package set: stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67.
+Source: polkit-org/polkit tag 127 archive, unpacked in the dedicated workspace. `nix hash path polkit-127` returned sha256-YTugETy0rqu/bv53jV1UeGqSK79bRXR52EJNcTblvzo=, equal to pinned fetchFromGitHub hash. Source control files were inspected as data; no upstream code was executed.
+
+1. Cppcheck 2.18.3
+Executable: /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck
+Exact successful scan invocation inside the trusted `codex-sandbox --no-nix-daemon exec` worker, from the dedicated workspace:
+  timeout 120s /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning --max-configs=8 --inconclusive --template=gcc --error-exitcode=2 --output-file=polkit-continuation-scanner-6files.txt polkit-127/src/polkitbackend/polkitbackendinteractiveauthority.c polkit-127/src/polkitbackend/polkitbackendduktapeauthority.c polkit-127/src/polkit/polkitsubject.c polkit-127/src/programs/pkexec.c polkit-127/src/polkitagent/polkitagenthelper-pam.c polkit-127/src/polkitagent/polkitagentsession.c
+Exit status 2 due to --error-exitcode=2. Six nonempty C files checked. Four diagnostics were a header inclusion guard, unconfigured GLib macros, and the eight-configuration cap. [Raw output](polkit-2026-11-28-continued-cppcheck.txt). Cppcheck has no vulnerability database; scan date is the run date. This is bounded source-pattern analysis, not a full configured build scan.
+
+2. Vulnix 1.12.4
+Executable: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+Exact command run from the dedicated workspace using the installed trusted sandbox launcher (daemon trust check enabled):
+  sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .polkit-vulnix-cache /nix/store/j3p0ihpnzyd4cmyr2ils1sf0hb7s5h29-polkit-127 /nix/store/j60ficc8brjjf89bphgh2v69bzdn3l06-polkit-127-bin | complete); $result.stdout | save -f polkit-vulnix.json; $result.stderr | save -f polkit-vulnix.stderr.txt; print $result.exit_code'
+Run approximately 2026-11-28 15:54–15:55 UTC. Exit status 2, meaning advisory matches; stderr empty. NVD archive cache file Data.fs was retrieved/modified 2026-11-28 15:55:17 UTC. Its upstream publication timestamp was not exposed by the scanner. The real nonempty scan covered the runtime closure of both exact installed outputs and produced three affected package records with ten CVE matches: GCC 15.3.0 (one), GLib 2.88.3 (one), and glibc 2.42-100 (eight). [Sanitized JSON](polkit-2026-11-28-continued-vulnix.json) retains CVE IDs, descriptions and derivation identities; no secrets were scanned.
+
+Scanner severity and closure inclusion are leads, not exploitability. The scanner's 9.8-rated glibc `scanf` `%mc` width condition was not found in the Polkit 127 source; its GLib introspection-XML issue is reached from static literal XML at the two Polkit call sites. GCC's AArch64 stack-protector advisory does not match the x86_64 output. Other matches were lower or lacked demonstrated call paths. No high or critical dependency issue was confirmed for this declared Polkit scope. Transitive callers outside the package, alternate builds, and runtime behavior were not covered.
+
+The prior Trivy 0.72.0 scan of both exact output paths recognized zero packages; see [2026-11-18 scanner evidence](polkit-2026-11-18-scanner.txt). The Vulnix closure scan supplies package-aware advisory coverage but does not establish binary provenance, source-to-sink reachability for every advisory, or safety.

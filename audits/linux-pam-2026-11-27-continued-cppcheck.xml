@@ -1,0 +1,576 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.18.3"/>
+    <errors>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/examples/blank.c">
+            <location file="source-data/linux-pam-1.7.2/examples/blank.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." file0="source-data/linux-pam-1.7.2/examples/blank.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/include/security/pam_appl.h" line="27" column="12"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/examples/check_user.c">
+            <location file="source-data/linux-pam-1.7.2/examples/check_user.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/examples/xsh.c">
+            <location file="source-data/linux-pam-1.7.2/examples/xsh.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_audit.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_audit.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_audit.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_audit.c" line="238" column="43"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_dispatch.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_dispatch.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_end.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_end.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_env.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_env.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_get_authtok.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_get_authtok.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_handlers.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_handlers.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_item.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_item.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_misc.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_misc.c" line="0" column="0"/>
+        </error>
+        <error id="uselessAssignmentPtrArg" severity="warning" msg="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" verbose="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" cwe="398" file0="source-data/linux-pam-1.7.2/libpam/pam_misc.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_misc.c" line="123" column="4"/>
+        </error>
+        <error id="uselessAssignmentPtrArg" severity="warning" msg="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" verbose="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" cwe="398" file0="source-data/linux-pam-1.7.2/libpam/pam_misc.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_misc.c" line="145" column="10"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_check_user.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_check_user.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_check_user.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/include/security/pam_modules.h" line="26" column="12"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_cleanup.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_cleanup.c" line="16" column="36"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_getgrgid.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_getgrgid.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_getgrnam.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_getgrnam.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_getpwnam.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_getpwnam.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_getpwuid.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_getpwuid.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_getspnam.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_getspnam.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_ingroup.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_ingroup.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_ingroup.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_ingroup.c" line="48" column="48"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_priv.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_priv.c" line="0" column="0"/>
+        </error>
+        <error id="resourceLeak" severity="error" msg="Resource leak: null" verbose="Resource leak: null" cwe="775" file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_sanitize.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_sanitize.c" line="61" column="3"/>
+            <symbol>null</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_searchkey.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_searchkey.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_modutil_searchkey.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_modutil_searchkey.c" line="53" column="38"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_start.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_start.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/libpam/pam_strerror.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_strerror.c" line="37" column="40"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam/pam_vprompt.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/pam_vprompt.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpam_misc/misc_conv.c">
+            <location file="source-data/linux-pam-1.7.2/libpam_misc/misc_conv.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpamc/pamc_client.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/pamc_client.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpamc/pamc_load.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/pamc_load.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="0" column="0"/>
+        </error>
+        <error id="nullPointerOutOfMemory" severity="warning" msg="If memory allocation fails, then there is a possible null pointer dereference: temp" verbose="If memory allocation fails, then there is a possible null pointer dereference: temp" cwe="476" file0="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="236" column="12" info="Null pointer dereference"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="231" column="18" info="Assignment &apos;temp=malloc(1024)&apos;, assigned value is 0"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="231" column="18" info="Assuming allocation function fails"/>
+            <symbol>temp</symbol>
+        </error>
+        <error id="nullPointerOutOfMemory" severity="warning" msg="If memory allocation fails, then there is a possible null pointer dereference: temp" verbose="If memory allocation fails, then there is a possible null pointer dereference: temp" cwe="476" inconclusive="true" file0="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="236" column="12" info="Null pointer dereference"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="231" column="18" info="Assignment &apos;temp=malloc(1024)&apos;, assigned value is 0"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/modules/pam_secret.c" line="231" column="18" info="Assuming allocation function fails"/>
+            <symbol>temp</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c" line="0" column="0"/>
+        </error>
+        <error id="nullPointerOutOfMemory" severity="warning" msg="If memory allocation fails, then there is a possible null pointer dereference: temp_string" verbose="If memory allocation fails, then there is a possible null pointer dereference: temp_string" cwe="476" file0="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c">
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c" line="315" column="24" info="Null pointer dereference"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c" line="300" column="25" info="Assignment &apos;temp_string=strdup(temp_string)&apos;, assigned value is 0"/>
+            <location file="source-data/linux-pam-1.7.2/libpamc/test/regress/test.libpamc.c" line="300" column="25" info="Assuming allocation function fails"/>
+            <symbol>temp_string</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_access/pam_access.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_access/pam_access.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_canonicalize_user/tst-pam_canonicalize_user-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_canonicalize_user/tst-pam_canonicalize_user-retval.c" line="75" column="2"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_debug/tst-pam_debug-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_debug/tst-pam_debug-retval.c" line="39" column="2"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_deny/tst-pam_deny-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_deny/tst-pam_deny-retval.c" line="32" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_echo/pam_echo.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_echo/pam_echo.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_echo/pam_echo.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_echo/pam_echo.c" line="230" column="31"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_echo/tst-pam_echo-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_echo/tst-pam_echo-retval.c" line="33" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c" line="1038" column="36"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_env/pam_env.c" line="945" column="14"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_env/tst-pam_env-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_env/tst-pam_env-retval.c" line="169" column="2"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_env/tst-pam_env-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_env/tst-pam_env-retval.c" line="30" column="31"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_exec/pam_exec.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_exec/pam_exec.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_exec/pam_exec.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_exec/pam_exec.c" line="504" column="31"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_faildelay/pam_faildelay.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/include/pam_inline.h" line="164" column="46"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_faildelay/tst-pam_faildelay-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faildelay/tst-pam_faildelay-retval.c" line="33" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock_config.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock_config.c" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock_config.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/faillock_config.c" line="93" column="13"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_faillock/main.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/main.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_faillock/pam_faillock.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/pam_faillock.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_faillock/tst-pam_faillock-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_faillock/tst-pam_faillock-retval.c" line="39" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_filter/pam_filter.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_filter/pam_filter.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_filter/upperLOWER/upperLOWER.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_filter/upperLOWER/upperLOWER.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_ftp/pam_ftp.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_ftp/pam_ftp.c" line="209" column="31"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_group/pam_group.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_group/pam_group.c" line="258" column="29"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_issue/pam_issue.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_issue/pam_issue.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_issue/pam_issue.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_issue/pam_issue.c" line="329" column="30"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_keyinit/pam_keyinit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_keyinit/pam_keyinit.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_lastlog/pam_lastlog.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_lastlog/pam_lastlog.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_lastlog/pam_lastlog.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_lastlog/pam_lastlog.c" line="733" column="30"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_limits/pam_limits.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_limits/pam_limits.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_limits/pam_limits.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_limits/pam_limits.c" line="1445" column="37"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_listfile/pam_listfile.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_listfile/pam_listfile.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_listfile/pam_listfile.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_listfile/pam_listfile.c" line="362" column="30"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_listfile/tst-pam_listfile-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_listfile/tst-pam_listfile-retval.c" line="42" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_localuser/pam_localuser.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_localuser/pam_localuser.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_localuser/tst-pam_localuser-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_localuser/tst-pam_localuser-retval.c" line="41" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_loginuid/pam_loginuid.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_loginuid/pam_loginuid.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_mail/pam_mail.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mail/pam_mail.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_mail/pam_mail.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mail/pam_mail.c" line="334" column="36"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/mkhomedir_helper.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/mkhomedir_helper.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c" line="268" column="42"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/pam_mkhomedir.c" line="176" column="34"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/tst-pam_mkhomedir-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_mkhomedir/tst-pam_mkhomedir-retval.c" line="39" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c" line="0" column="0"/>
+        </error>
+        <error id="nullPointer" severity="error" msg="Null pointer dereference" verbose="Null pointer dereference" cwe="476" file0="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c" line="181" column="61" info="Null pointer dereference"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c" line="35" column="37"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_motd/pam_motd.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/include/security/pam_ext.h" line="58" column="40"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_namespace/argv_parse.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_namespace/argv_parse.c" line="0" column="0"/>
+        </error>
+        <error id="preprocessorErrorDirective" severity="error" msg="#error THIS CODE IS KNOWN TO WORK ONLY ON LINUX !!!" verbose="#error THIS CODE IS KNOWN TO WORK ONLY ON LINUX !!!" file0="source-data/linux-pam-1.7.2/modules/pam_namespace/pam_namespace.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_namespace/pam_namespace.h" line="34" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_nologin/pam_nologin.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_nologin/pam_nologin.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_nologin/pam_nologin.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_nologin/pam_nologin.c" line="161" column="31"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_nologin/tst-pam_nologin-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_nologin/tst-pam_nologin-retval.c" line="37" column="2"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If argv is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If argv is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_permit/pam_permit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_permit/pam_permit.c" line="19" column="37"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_permit/tst-pam_permit-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_permit/tst-pam_permit-retval.c" line="32" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c" line="0" column="0"/>
+        </error>
+        <error id="uninitvar" severity="warning" msg="Uninitialized variable: entry.old_passwords" verbose="Uninitialized variable: entry.old_passwords" cwe="457" file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c" line="198" column="22"/>
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c" line="173" column="10" info="Assuming condition is false"/>
+            <symbol>entry.old_passwords</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If PAM_NONNULL is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/opasswd.c">
+            <location file="source-data/linux-pam-1.7.2/libpam/include/security/pam_modutil.h" line="66" column="24"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pam_pwhistory.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pam_pwhistory.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_config.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_config.c" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_config.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_config.c" line="81" column="21"/>
+        </error>
+        <error id="uninitvar" severity="error" msg="Uninitialized variable: pass" verbose="Uninitialized variable: pass" cwe="457" file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_helper.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_helper.c" line="71" column="33"/>
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/pwhistory_helper.c" line="65" column="13" info="Assuming condition is false"/>
+            <symbol>pass</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_pwhistory/tst-pam_pwhistory-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_pwhistory/tst-pam_pwhistory-retval.c" line="32" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_rhosts/pam_rhosts.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_rhosts/pam_rhosts.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_rootok/tst-pam_rootok-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_rootok/tst-pam_rootok-retval.c" line="32" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_securetty/pam_securetty.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_securetty/pam_securetty.c" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_securetty/pam_securetty.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_securetty/pam_securetty.c" line="114" column="11"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_selinux/pam_selinux.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_selinux/pam_selinux.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c" line="455" column="31"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_sepermit/pam_sepermit.c" line="405" column="14"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_sepermit/tst-pam_sepermit-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_sepermit/tst-pam_sepermit-retval.c" line="34" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_setquota/pam_setquota.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_setquota/pam_setquota.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_setquota/pam_setquota.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_setquota/pam_setquota.c" line="387" column="36"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_shells/pam_shells.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_shells/pam_shells.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_stress/pam_stress.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_stress/pam_stress.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_stress/pam_stress.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_stress/pam_stress.c" line="200" column="24"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_succeed_if/pam_succeed_if.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_succeed_if/pam_succeed_if.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_succeed_if/tst-pam_succeed_if-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_succeed_if/tst-pam_succeed_if-retval.c" line="33" column="2"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_time/pam_time.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_time/pam_time.c" line="311" column="29"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="source-data/linux-pam-1.7.2/modules/pam_time/pam_time.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_time/pam_time.c" line="94" column="18"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_time/tst-pam_time-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_time/tst-pam_time-retval.c" line="34" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/hmac_openssl_wrapper.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/hmac_openssl_wrapper.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/hmacsha1.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/hmacsha1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp.c" line="611" column="30"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp_check.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/pam_timestamp_check.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_timestamp/sha1.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_timestamp/sha1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_tty_audit/pam_tty_audit.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_tty_audit/pam_tty_audit.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_umask/pam_umask.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_umask/pam_umask.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/bigcrypt.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/bigcrypt.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/md5_broken.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/md5_broken.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/md5_good.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/md5_good.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_acct.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_acct.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_auth.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_auth.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_auth.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_auth.c" line="86" column="29"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_passwd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_passwd.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_sess.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/pam_unix_sess.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="0" column="0"/>
+        </error>
+        <error id="uselessAssignmentPtrArg" severity="warning" msg="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" verbose="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" cwe="398" file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="441" column="2"/>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="499" column="9"/>
+        </error>
+        <error id="uninitvar" severity="error" msg="Uninitialized variable: src" verbose="Uninitialized variable: src" cwe="457" file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="420" column="29"/>
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="412" column="8" info="Assignment &apos;src=tmp&apos;, assigned value is &lt;Uninit&gt;"/>
+            <symbol>src</symbol>
+        </error>
+        <error id="uselessAssignmentPtrArg" severity="warning" msg="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" verbose="Assignment of function parameter has no effect outside the function. Did you forget dereferencing it?" cwe="398" file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="1105" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/support.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/support.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/unix_chkpwd.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/unix_chkpwd.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_unix/yppasswd_xdr.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/yppasswd_xdr.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_userdb/pam_userdb.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_userdb/pam_userdb.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_usertype/pam_usertype.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_usertype/pam_usertype.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LTDIR is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_warn/tst-pam_warn-retval.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_warn/tst-pam_warn-retval.c" line="33" column="2"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_wheel/pam_wheel.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_wheel/pam_wheel.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c" line="0" column="0"/>
+        </error>
+        <error id="doubleFree" severity="error" msg="Resource handle &apos;fd&apos; freed twice." verbose="Resource handle &apos;fd&apos; freed twice." cwe="415" file0="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c" line="290" column="4"/>
+            <location file="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c" line="286" column="10"/>
+            <symbol>fd</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_xauth/pam_xauth.c" line="230" column="24"/>
+        </error>
+        <error id="leakReturnValNotUsed" severity="error" msg="Return value of allocation function &apos;dlopen&apos; is not stored." verbose="Return value of allocation function &apos;dlopen&apos; is not stored." cwe="771" file0="source-data/linux-pam-1.7.2/tests/tst-dlopen.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-dlopen.c" line="34" column="36"/>
+            <symbol>dlopen</symbol>
+        </error>
+        <error id="leakNoVarFunctionCall" severity="error" msg="Allocation with dlopen, if doesn&apos;t release it." verbose="Allocation with dlopen, if doesn&apos;t release it." cwe="772" file0="source-data/linux-pam-1.7.2/tests/tst-dlopen.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-dlopen.c" line="29" column="9"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/tests/tst-pam_get_data.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_get_data.c" line="45" column="36"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_get_item.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_get_item.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_get_user.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_get_user.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_getenvlist.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_getenvlist.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_mkargv.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_mkargv.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_set_data.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_set_data.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If pamh is a macro then please configure it." file0="source-data/linux-pam-1.7.2/tests/tst-pam_set_data.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_set_data.c" line="56" column="28"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_set_item.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_set_item.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/tests/tst-pam_start.c">
+            <location file="source-data/linux-pam-1.7.2/tests/tst-pam_start.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_access1.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_access1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_access2.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_access2.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_access3.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_access3.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_access4.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_access4.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_authfail.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_authfail.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_authsucceed.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_authsucceed.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch3.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch3.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch4.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch4.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch5.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_dispatch5.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_group1.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_group1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_limits1.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_limits1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_pwhistory1.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_pwhistory1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_unix1.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_unix1.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_unix2.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_unix2.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_unix3.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_unix3.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="source-data/linux-pam-1.7.2/xtests/tst-pam_unix4.c">
+            <location file="source-data/linux-pam-1.7.2/xtests/tst-pam_unix4.c" line="0" column="0"/>
+        </error>
+        <error id="ctuuninitvar" severity="error" msg="Using argument spent that points at uninitialized variable daysleft" verbose="Using argument spent that points at uninitialized variable daysleft" cwe="457" file0="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c">
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/passverify.c" line="283" column="6" info="Using argument spent"/>
+            <location file="source-data/linux-pam-1.7.2/modules/pam_unix/unix_chkpwd.c" line="58" column="30" info="Calling function check_shadow_expiry, 2nd argument is uninitialized"/>
+        </error>
+        <error id="toomanyconfigs" severity="information" msg="Too many #ifdef configurations - cppcheck only checks 12 configurations. Use --force to check all configurations. For more details, use --enable=information." verbose="The checking of the file will be interrupted because there are too many #ifdef configurations. Checking of all #ifdef configurations can be forced by --force command line option or from GUI preferences. However that may increase the checking time. For more details, use --enable=information." cwe="398"/>
+    </errors>
+</results>

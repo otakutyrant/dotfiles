@@ -1,0 +1,61 @@
+Boot option audit evidence — 2026-11-26 UTC
+
+Target: nixos/options/boot.nix
+Target SHA-256: 87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6
+Checkout commit: 83c4a8ca04e157dce758c35f995feccfe4fba065
+Host release: nixos-26.05
+Stable nixpkgs lock revision: cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Flake hostname: nixos (flake.nix:34)
+
+Sandbox context: This worker runs inside the trusted codex-sandbox launcher. The outer launcher completed its trust check before starting this session; its executable is intentionally hidden inside. The earlier claim that the hidden launcher blocked scanning was incorrect.
+Tool realization command (run through Nu from checkout root):
+nix build --no-link --print-out-paths --impure --expr "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.pkgs.trivy"
+Tool realization exit status: 0
+Tool realization output: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0
+This realized a pinned scanner tool, not the audited repository.
+
+External scanner: Trivy 0.72.0
+Version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version (exit 0)
+UTC scan interval: 2026-11-26 13:08:01–13:08:04 UTC
+Exact scan command (run through Nu from checkout root):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners secret,misconfig --format json --disable-telemetry --no-progress nixos/options/boot.nix
+Scanner exit status: 0
+Checks retrieval: Trivy reported that it needed to update and downloaded its checks bundle during 2026-11-26 13:08:01–13:08:04 UTC. Embedded publication time was not reported.
+Sanitized output: JSON SchemaVersion 2, Trivy Version 0.72.0, ArtifactName nixos/options/boot.nix, ArtifactType filesystem, CreatedAt 2026-11-26T13:08:04.684970229Z; no Results field. Logs reported secret scanning enabled, Number of language-specific files num=0, and Detected config files num=0. No secret matches were reported.
+Coverage: The secret scanner ran on the exact 534-byte target with the SHA-256 above. The misconfiguration engine recognized zero Nix configuration files, so its empty result provides no Nix policy coverage. No package/dependency vulnerability scan was applicable to this Nix module alone. Effective policy was evaluated separately with Nix and reviewed manually.
+
+Inherited scanner evidence only: audits/nixos-boot-module-2026-11-17-scanner.txt records Trivy 0.72.0, exact target hash, UTC interval 2026-11-17 02:56:49–02:56:53, exit 0, zero secret matches, and zero recognized Nix policy files. Its checks bundle was retrieved during that interval; embedded publication time was not reported. Do not interpret its empty misconfiguration results as Nix policy coverage.
+
+Read-only evaluation tool: nix (Nix) 2.34.9
+Evaluation interval: 2026-11-26 approximately 13:01–13:03 UTC
+Working directory: /home/otakutyrant/tmp/dotfiles-audit-boot-option-20261126
+The following are the exact individual Nu commands run. Each printed exit status 0 after the value. They evaluate declarations only; they are not external scanner results.
+
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.loader.systemd-boot.enable; print $env.LAST_EXIT_CODE'
+  true; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.loader.efi.canTouchEfiVariables; print $env.LAST_EXIT_CODE'
+  false; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.loader.efi.efiSysMountPoint; print $env.LAST_EXIT_CODE'
+  "/boot"; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.loader.systemd-boot.editor; print $env.LAST_EXIT_CODE'
+  true; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.initrd.availableKernelModules; print $env.LAST_EXIT_CODE'
+  Exit 0; includes nvidia, nvidia_modeset, nvidia_uvm, nvidia_drm.
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.initrd.kernelModules; print $env.LAST_EXIT_CODE'
+  ["dm_mod"]; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.kernelModules; print $env.LAST_EXIT_CODE'
+  Exit 0; includes nvidia, nvidia_modeset, nvidia_uvm, nvidia_drm, uinput.
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.boot.kernelPackages.kernel.version; print $env.LAST_EXIT_CODE'
+  "6.18.57"; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.hardware.nvidia.open; print $env.LAST_EXIT_CODE'
+  true; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.hardware.nvidia.package.version; print $env.LAST_EXIT_CODE'
+  "615.78.08"; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.users.users.otakutyrant.extraGroups; print $env.LAST_EXIT_CODE'
+  ["docker","networkmanager","uinput","wheel"]; exit 0
+nu -c 'nix eval --json .#nixosConfigurations.nixos.config.users.groups.uinput.gid; print $env.LAST_EXIT_CODE'
+  null; exit 0 (dynamically assigned GID)
+
+The effective services.udev.extraRules query also exited 0 and contained the narrow rule:
+KERNEL=="uinput", GROUP="uinput", MODE="0660", OPTIONS+="static_node=uinput"
+Its complete output also includes rules owned by other NixOS modules; it is not reproduced here as target-owned policy.

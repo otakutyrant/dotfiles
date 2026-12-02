@@ -1,0 +1,30 @@
+GCR 3.41.2 continuation — scanner preparation evidence
+
+Entity: package/gcr
+Dotfiles checkout: 37360702005f8fad244f642d02464af81a354e4f
+Host release: nixos-26.05
+Stable nixpkgs locked revision: cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Dedicated workspace: ~/tmp/dotfiles-audit-gcr-20261127 (retained)
+
+Installed output and NAR: /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2; sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=. The NAR was remeasured in this continuation with `nix hash path`, exit 0, and matches the 2026-11-17 result.
+
+The first trusted codex-sandbox exec worker was interrupted before an external scan or report completed. A fresh worker later completed a read-only review; the external scan below was run separately by the coordinator through the trusted generic sandbox launcher. Both launcher invocations used --no-nix-daemon. Preparation commands:
+
+nix eval --raw --impure --expr "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.pkgs.gcr.src.outPath"
+  exit 0; /nix/store/2m60splx81qnv4a7lmffx4z90a24wpc4-gcr-3.41.2.tar.xz
+nix eval --raw --impure --expr "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.pkgs.cppcheck.outPath"
+  exit 0; /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3
+nix build --no-link --print-out-paths --impure --expr "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.pkgs.cppcheck"
+  exit 0; Cppcheck 2.18.3 and dependencies realized from Nix cache.
+nix build --no-link --print-out-paths --impure --expr "(builtins.getFlake (toString ./.)).nixosConfigurations.nixos.pkgs.gcr.src"
+  exit 0; fixed GCR source archive realized from Nix cache.
+nix hash file /nix/store/2m60splx81qnv4a7lmffx4z90a24wpc4-gcr-3.41.2.tar.xz
+  exit 0; sha256-utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=
+tar -tf /nix/store/2m60splx81qnv4a7lmffx4z90a24wpc4-gcr-3.41.2.tar.xz
+  exit 0; 712 archive entries enumerated as data. No source code was run.
+
+Additional archive inspection as data: 712 entries, no absolute or parent-traversal paths, no symbolic or hard links, and no AGENTS.md. The archive was extracted only inside the trusted sandbox to `gcr-source/gcr-3.41.2`.
+
+External source scanner: Cppcheck 2.18.3, version command `sandbox --no-nix-daemon /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --version`, exit 0. Run on 2026-11-27 05:44 UTC. Exact command inside trusted sandbox: `timeout 180 /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning,portability --xml --xml-version=2 --quiet gcr-source/gcr-3.41.2`. Exit 0; XML standard error saved as [gcr-2026-11-27-continued-cppcheck.xml](gcr-2026-11-27-continued-cppcheck.xml). Cppcheck uses no vulnerability database; the check date is the run date. The scan traversed the actual pinned 3.41.2 source tree. It emitted 120 diagnostics: 97 errors (51 syntaxError, 44 unknownMacro, one uninitvar, one va_end_missing), 5 warnings, one portability, 17 information. The 95 parse/macro errors and 17 branch-limit notices substantially restrict analysis. The uninitialized `tag` lead is guarded by `i > 0` after a previous loop assignment; the possible null dereference is in a test prompt helper after `g_error`, which aborts. `va_end_missing` is a resource-cleanup lead. These are scanner leads, not confirmed high/critical security findings. Other non-critical leads were skipped in aggregate.
+
+No supported dependency-vulnerability scan completed. The earlier Trivy scan recognized zero scannable files and must not be treated as clean; see gcr-2026-11-17-scanner.txt. Next step: obtain a scanner capable of covering this build's actual dependency closure and review the parser leads with build-aware context.

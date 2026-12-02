@@ -1,0 +1,505 @@
+[
+ {
+  "name": "ada-3.4.4",
+  "pname": "ada",
+  "version": "3.4.4",
+  "derivation": "/nix/store/95jrs1jhbdrbxaafcajdjdfv5cwc1bms-ada-3.4.4.drv",
+  "affected_by": [
+   "CVE-2024-9410"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2024-9410": 5.3
+  },
+  "description": {
+   "CVE-2024-9410": "Ada.cx's Sentry configuration allowed for blind server-side request forgeries (SSRF) through the use of a data scraping endpoint."
+  }
+ },
+ {
+  "name": "avahi-0.8",
+  "pname": "avahi",
+  "version": "0.8",
+  "derivation": "/nix/store/qfm09cdn4gdvrlxvv2bk097y3hp45gkd-avahi-0.8.drv",
+  "affected_by": [
+   "CVE-2021-26720",
+   "CVE-2025-59529"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2021-26720": 7.8,
+   "CVE-2025-59529": 5.5
+  },
+  "description": {
+   "CVE-2021-26720": "avahi-daemon-check-dns.sh in the Debian avahi package through 0.8-4 is executed as root via /etc/network/if-up.d/avahi-daemon, and allows a local attacker to cause a denial of service or create arbitrary empty files via a symlink attack on files under /run/avahi-daemon. NOTE: this only affects the packaging for Debian GNU/Linux (used indirectly by SUSE), not the upstream Avahi product.",
+   "CVE-2025-59529": "Avahi is a system which facilitates service discovery on a local network via the mDNS/DNS-SD protocol suite. In versions up to and including 0.9-rc5, the simple protocol server ignores the documented client limit and accepts unlimited connections, allowing for easy local DoS. Although `CLIENTS_MAX` is defined, `server_work()` unconditionally `accept()`s and `client_new()` always appends the new client and increments `n_clients`. There is no check against the limit. When client cannot be accepted as a result of maximal socket number of avahi-daemon, it logs unconditionally error per each connection. Unprivileged local users can exhaust daemon memory and file descriptors, causing a denial of service system-wide for mDNS/DNS-SD. Exhausting local file descriptors causes increased system load caused by logging errors of each of request. Overloading prevents glibc calls using nss-mdns plugins to resolve `*.local.` names and link-local addresses. As of time of publication, no known patched versions are available, but a candidate fix is available in pull request 808, and some workarounds are available. Simple clients are offered for nss-mdns package functionality. It is not possible to disable the unix socket `/run/avahi-daemon/socket`, but resolution requests received via DBus are not affected directly. Tools avahi-resolve, avahi-resolve-address and avahi-resolve-host-name are not affected, they use DBus interface. It is possible to change permissions of unix socket after avahi-daemon is started. But avahi-daemon does not provide any configuration for it. Additional access restrictions like SELinux can also prevent unwanted tools to access the socket and keep resolution working for trusted users."
+  }
+ },
+ {
+  "name": "brotli-1.2.0",
+  "pname": "brotli",
+  "version": "1.2.0",
+  "derivation": "/nix/store/1r89rryy56vgd91c83r7rw961h7xw8ih-brotli-1.2.0.drv",
+  "affected_by": [
+   "CVE-2026-111497"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-111497": 9.8
+  },
+  "description": {
+   "CVE-2026-111497": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1."
+  }
+ },
+ {
+  "name": "chatgpt-26.917.71314",
+  "pname": "chatgpt",
+  "version": "26.917.71314",
+  "derivation": "/nix/store/y2nhgcvlbbyq37cmp406y1scm8f27c7v-chatgpt-26.917.71314.drv",
+  "affected_by": [
+   "CVE-2025-43714"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2025-43714": 6.5
+  },
+  "description": {
+   "CVE-2025-43714": "The ChatGPT system through 2025-03-30 performs inline rendering of SVG documents (instead of, for example, rendering them as text inside a code block), which enables HTML injection within most modern graphical web browsers."
+  }
+ },
+ {
+  "name": "cjson-1.7.19",
+  "pname": "cjson",
+  "version": "1.7.19",
+  "derivation": "/nix/store/31f1klf45j04a6cvz773bqh5dgq87p44-cjson-1.7.19.drv",
+  "affected_by": [
+   "CVE-2026-16554",
+   "CVE-2026-67215",
+   "CVE-2026-67216",
+   "CVE-2026-67217"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-16554": 7.8,
+   "CVE-2026-67215": 7.5,
+   "CVE-2026-67217": 5.3,
+   "CVE-2026-67216": 5.9
+  },
+  "description": {
+   "CVE-2026-16554": "cJSON library is vulnerable to an integer overflow in the print_string_ptr() function in cJSON.c on 32-bit platforms. The escape_characters counter, a 32-bit size_t, can wrap around when processing strings containing approximately 858,993,460 or more control characters, causing the output buffer to be allocated based on an underestimated length. When cJSON_PrintBuffered() is used with a pre-allocated buffer, the subsequent write loop overflows the heap allocation. An attacker supplying a crafted JSON string to an application using cJSON on a 32-bit platform can cause a heap buffer overflow, potentially leading to remote code execution, information disclosure, or denial of service.\n\n\n\n\nBecause project creator contact attempts were unsuccessful, the vulnerability has only been confirmed in version 1.7.19 but may also affect other versions.",
+   "CVE-2026-67215": "cJSON through 1.7.19 is vulnerable to uncontrolled recursion leading to stack exhaustion when an untrusted RFC 6902 JSON Patch is applied via cJSONUtils_ApplyPatches() or cJSONUtils_ApplyPatchesCaseSensitive(). A patch containing add and copy operations grafts duplicated subtrees to amplify document depth beyond the parser's nesting limit: cJSON_Delete() recurses with no depth bound, and the cJSON_Duplicate() guard CJSON_CIRCULAR_LIMIT is set to 10000, ten times the parser's 1000-level nesting limit and high enough to overflow a default thread stack. An attacker who can supply the patch document can crash the process, resulting in denial of service.",
+   "CVE-2026-67217": "cJSON through 1.7.19 applies RFC 6902 JSON Patch operations non-atomically in apply_patch() in cJSON_Utils.c. For a replace operation that is missing its value member, or a move operation whose destination path cannot be resolved, the existing target member is detached and deleted before the operation is fully validated, so the target document is mutated while cJSONUtils_ApplyPatches() or cJSONUtils_ApplyPatchesCaseSensitive() returns a failure status. An attacker who can supply the patch document can destroy addressable members of the target document even though the API reports that the patch failed, defeating the all-or-nothing behavior callers rely on to reject bad patches.",
+   "CVE-2026-67216": "cJSON through 1.7.19 contains an inefficient algorithmic complexity flaw in cJSON_Compare(). When comparing objects, the function recurses into each shared subtree twice, once in each direction, with no depth guard, making the running time exponential in nesting depth. A small, deeply nested document of a few hundred bytes (depth around 40) compared for equality consumes hours of CPU, and the cost roughly doubles with each additional level of nesting. An application that calls cJSON_Compare() on attacker-influenced JSON that is structurally equal to a reference document is exposed to a denial-of-service condition."
+  }
+ },
+ {
+  "name": "cups-2.4.19",
+  "pname": "cups",
+  "version": "2.4.19",
+  "derivation": "/nix/store/2v6bs5nrk5w6ax7na1wzp9cql88b26iq-cups-2.4.19.drv",
+  "affected_by": [
+   "CVE-2022-26691",
+   "CVE-2026-107885",
+   "CVE-2026-107886",
+   "CVE-2026-107888",
+   "CVE-2026-107890",
+   "CVE-2026-55453",
+   "CVE-2026-55467",
+   "CVE-2026-55480",
+   "CVE-2026-61702"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-55467": 2.5,
+   "CVE-2026-107890": 3.3,
+   "CVE-2026-107885": 3.3,
+   "CVE-2026-55480": 5.7,
+   "CVE-2026-61702": 5.3,
+   "CVE-2026-107888": 5.1,
+   "CVE-2026-55453": 3.3,
+   "CVE-2026-107886": 2.3,
+   "CVE-2022-26691": 6.7
+  },
+  "description": {
+   "CVE-2026-55467": "OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.20, the cupsdCreateJob option-string builder in scheduler/job.c maps attacker-controlled destination-uri and pre-dial-string values from a configured fax queue to the phone and faxPrefix options. Unlike ordinary IPP job attributes, these mapped fax values bypass the control-character sanitizer and are copied directly into the filter options argument. A user permitted to submit a job can therefore inject control characters into the downstream option stream. The reporter states that a downstream fax filter passing these values to a shell or modem command could execute code as lp, while the maintainer states that CUPS has no confidentiality or integrity impact because the only known code-executing filter is optional Foomatic and addressed separately, leaving possible disruption of the affected queue. This issue is fixed in version 2.4.20.",
+   "CVE-2026-107890": "OpenPrinting CUPS before 2.4.20 contains a NULL pointer dereference caused by repeated IPP group tags in job-creation requests. IPP parsing creates unnamed separator attributes with IPP_TAG_ZERO, but add_job() converts these separators to IPP_TAG_JOB. During job startup, get_options()/ipp_length() subsequently calls strlen() on a NULL attribute name, terminating cupsd and disrupting all queues. A single crafted Print-Job request can trigger the crash when the client can reach the scheduler and submit jobs to an accepting, enabled queue supporting the submitted document format. Anonymous submission is possible when permitted by listener and access-control configuration.",
+   "CVE-2026-107885": "OpenPrinting CUPS through 2.4.20 contains a resource-exhaustion vulnerability in the submission-timeout handling of cupsdCheckJobs(). The scheduler suppresses timeout processing for all pending jobs whenever any client connection has an in-flight Send-Document operation, without matching that connection to the job being examined. A client allowed to reach the IPP service can hold an incomplete HTTP request containing parsed Send-Document headers before operation authorization, preventing unrelated incomplete jobs from expiring. Where Create-Job submission is allowed, incomplete jobs can accumulate until MaxJobs is exhausted and further legitimate print submissions are rejected. The suppression ends when the held connection closes.",
+   "CVE-2026-55480": "OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.20, copy_model() in scheduler/ipp.c creates a predictable TempDir/<connection-number>.ppd path in an lp-group-writable directory and opens it as root without O_EXCL or O_NOFOLLOW. Exploitation requires an lp-group process able to write that directory to predict the connection-derived name and plant a symlink before the root open, while a privileged add-printer or modify-printer operation using a model PPD triggers copy_model(). The reporter treats an existing lp foothold and the privileged operation as distinct prerequisites, while the maintainer assesses high privileges because installing the relevant filter or administering the printer requires root or print-administrator access. If the race succeeds, the root scheduler follows the symlink and truncates or overwrites a root-writable target with generated PPD data, compromising file integrity or availability. This issue is fixed in version 2.4.20.",
+   "CVE-2026-61702": "OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.20, copy_banner() in scheduler/ipp.c uses the attacker-controlled IPP attributes-natural-language value as a directory component beneath DataDir/banners when processing a job-sheets banner. The job-sheets value must first match a registered banner basename, and the traversed path must contain a matching reachable basename; selecting an arbitrary target as demonstrated additionally requires pre-positioned path state such as a symlink with that basename. Subject to the scheduler's filesystem and sandbox access, path separators in the language value can escape the intended banner directory, make the root scheduler open the reachable file, and copy its bytes into a job-sheet spool object that a configured backend can deliver to an attacker-observable endpoint. This issue is fixed in version 2.4.20.",
+   "CVE-2026-107888": "OpenPrinting CUPS before 2.4.20 contains a NULL pointer dereference in cupsdCheckJobs() when a job marked job-held-on-create refers to a temporary printer that has been automatically deleted. Temporary-printer cleanup can remove the destination without canceling its held jobs, and the scheduler dereferences the NULL result of cupsdFindDest() while checking holding_new_jobs. This terminates cupsd and interrupts all queues managed by that process. In some plausible scenarios, an unprivileged submission can trigger this.",
+   "CVE-2026-55453": "OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.20, the backend/ipp.c quote_string() function preserves carriage-return and line-feed characters in a remote printer-controlled marker-message before report_attr() writes the value to the scheduler status stream. The scheduler can parse an injected newline as a separate PPD: control line and persist an attacker-selected PPD keyword. The reporter demonstrated that a later print job on a Foomatic-backed queue could consume an injected FoomaticRIPCommandLine value and execute in the filter context as lp. This issue is fixed in version 2.4.20.",
+   "CVE-2026-107886": "OpenPrinting CUPS before 2.4.20 contains a double-free in printer-class management. When CUPS-Add-Modify-Class replaces an existing class member list, add_class() frees pclass->printers without clearing the pointer. If subsequent validation fails, the class retains the dangling pointer; CUPS-Delete-Class subsequently frees the same allocation in cupsdDeletePrinter(). A client authorized to modify and delete classes can cause scheduler-wide denial of service. The default policy requires @SYSTEM privileges.",
+   "CVE-2022-26691": "A logic issue was addressed with improved state management. This issue is fixed in Security Update 2022-003 Catalina, macOS Monterey 12.3, macOS Big Sur 11.6.5. An application may be able to gain elevated privileges."
+  }
+ },
+ {
+  "name": "gcc-15.3.0",
+  "pname": "gcc",
+  "version": "15.3.0",
+  "derivation": "/nix/store/ss9rn8rmcy4h5i7s4v7bswf1br6yfxdz-gcc-15.3.0.drv",
+  "affected_by": [
+   "CVE-2023-4039"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-4039": 4.8
+  },
+  "description": {
+   "CVE-2023-4039": "**DISPUTED**A failure in the -fstack-protector feature in GCC-based toolchains \nthat target AArch64 allows an attacker to exploit an existing buffer \noverflow in dynamically-sized local variables in your application \nwithout this being detected. This stack-protector failure only applies \nto C99-style dynamically-sized local variables or those created using \nalloca(). The stack-protector operates as intended for statically-sized \nlocal variables.\n\nThe default behavior when the stack-protector \ndetects an overflow is to terminate your application, resulting in \ncontrolled loss of availability. An attacker who can exploit a buffer \noverflow without triggering the stack-protector might be able to change \nprogram flow control to cause an uncontrolled loss of availability or to\n go further and affect confidentiality or integrity. NOTE: The GCC project argues that this is a missed hardening bug and not a vulnerability by itself."
+  }
+ },
+ {
+  "name": "giflib-5.2.2",
+  "pname": "giflib",
+  "version": "5.2.2",
+  "derivation": "/nix/store/hh2a5r6sh4vkv3xkx34dqjlrvsfa0ccm-giflib-5.2.2.drv",
+  "affected_by": [
+   "CVE-2024-45993"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2024-45993": 6.5
+  },
+  "description": {
+   "CVE-2024-45993": "Giflib Project v5.2.2 is vulnerable to a heap buffer overflow via gif2rgb."
+  }
+ },
+ {
+  "name": "glib-2.88.3",
+  "pname": "glib",
+  "version": "2.88.3",
+  "derivation": "/nix/store/p1g5jzfyxwpv5rn08hvaqz8rgp62xx1y-glib-2.88.3.drv",
+  "affected_by": [
+   "CVE-2026-58016"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-58016": 7.5
+  },
+  "description": {
+   "CVE-2026-58016": "A flaw was found in GLib. A state confusion issue exists in g_dbus_node_info_new_for_xml() in the gio/gdbusintrospection.c file when processing malformed D-Bus introspection XML, specifically with a `node` element nested within other elements like `method`, `signal`, `property` or `arg`. This issue can cause an unsigned integer overflow and lead to an out-of-bounds read, resulting in a denial of service."
+  }
+ },
+ {
+  "name": "glibc-2.42-100",
+  "pname": "glibc",
+  "version": "2.42-100",
+  "derivation": "/nix/store/p1csz0bl2pjkix69c89w1pcj58lxq3zi-glibc-2.42-100.drv",
+  "affected_by": [
+   "CVE-2025-15281",
+   "CVE-2026-4046",
+   "CVE-2026-4437",
+   "CVE-2026-4438",
+   "CVE-2026-5435",
+   "CVE-2026-5450",
+   "CVE-2026-5928",
+   "CVE-2026-6238"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-6238": 6.5,
+   "CVE-2026-4437": 7.5,
+   "CVE-2026-5450": 9.8,
+   "CVE-2025-15281": 7.5,
+   "CVE-2026-4046": 7.5,
+   "CVE-2026-4438": 5.4,
+   "CVE-2026-5435": 7.3,
+   "CVE-2026-5928": 7.5
+  },
+  "description": {
+   "CVE-2026-6238": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.0.1 to version 2.43 fail to validate the RDATA content against the RDATA length in a DNS response when processing A6, CERT, LOC, TKEY or TSIG records, which may allow an attacker to craft a DNS response, causing a target application to crash or read uninitialized memory.\n\nThese functions are for application debugging only and hence not in the path of code executed by the DNS resolver.  Further, they have been deprecated since version 2.34 and should not be used by any new applications.  Applications should consider porting away from these interfaces since they may be removed in future versions.",
+   "CVE-2026-4437": "Calling gethostbyaddr or gethostbyaddr_r with a configured nsswitch.conf that specifies the library's DNS backend in the GNU C Library version 2.34 to version 2.43 could, with a crafted response from the configured DNS server, result in a violation of the DNS specification that causes the application to treat a non-answer section of the DNS response as a valid answer.",
+   "CVE-2026-5450": "Calling the scanf family of functions with a %mc (malloc'd character match) in the GNU C Library version 2.7 to version 2.43 with a format width specifier with an explicit width greater than 1024 could result in a one byte heap buffer overflow.",
+   "CVE-2025-15281": "Calling wordexp with WRDE_REUSE in conjunction with WRDE_APPEND in the GNU C Library version 2.0 to version 2.42 may cause the interface to return uninitialized memory in the we_wordv member, which on subsequent calls to wordfree may abort the process.",
+   "CVE-2026-4046": "The iconv() function in the GNU C Library versions 2.43 and earlier may crash due to an assertion failure when converting inputs from the IBM1390 or IBM1399 character sets, which may be used to remotely crash an application.\n\n\n\nThis vulnerability can be trivially mitigated by removing the IBM1390 and IBM1399 character sets from systems that do not need them.",
+   "CVE-2026-4438": "Calling gethostbyaddr or gethostbyaddr_r with a configured nsswitch.conf that specifies the library's DNS backend in the GNU C library version 2.34 to version 2.43 could result in an invalid DNS hostname being returned to the caller in violation of the DNS specification.",
+   "CVE-2026-5435": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+   "CVE-2026-5928": "Calling the ungetwc function on a FILE stream with wide characters encoded in a character set that has overlaps between its single byte and multi-byte character encodings, in the GNU C Library version 2.43 or earlier, may result in an attempt to read bytes before an allocated buffer, potentially resulting in unintentional disclosure of neighboring data in the heap, or a program crash.\n\nA bug in the wide character pushback implementation (_IO_wdefault_pbackfail in libio/wgenops.c) causes ungetwc() to operate on the regular character buffer (fp->_IO_read_ptr) instead of the actual wide-stream read pointer (fp->_wide_data->_IO_read_ptr). The program crash may happen in cases where fp->_IO_read_ptr is not initialized and hence points to NULL. The buffer under-read requires a special situation where the input character encoding is such that there are overlaps between single byte representations and multibyte representations in that encoding, resulting in spurious matches. The spurious match case is not possible in the standard Unicode character sets."
+  }
+ },
+ {
+  "name": "gstreamer-1.26.11",
+  "pname": "gstreamer",
+  "version": "1.26.11",
+  "derivation": "/nix/store/hr5vvn336b352nm8bx3356vdykp1zxfp-gstreamer-1.26.11.drv",
+  "affected_by": [
+   "CVE-2026-18295",
+   "CVE-2026-18296",
+   "CVE-2026-18297",
+   "CVE-2026-18298",
+   "CVE-2026-18299",
+   "CVE-2026-1940",
+   "CVE-2026-2920",
+   "CVE-2026-2921",
+   "CVE-2026-2922",
+   "CVE-2026-2923",
+   "CVE-2026-3081",
+   "CVE-2026-3082",
+   "CVE-2026-3083",
+   "CVE-2026-3084",
+   "CVE-2026-3085",
+   "CVE-2026-3086",
+   "CVE-2026-73433",
+   "CVE-2026-73434"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-18296": 7.8,
+   "CVE-2026-3085": 8.8,
+   "CVE-2026-2921": 7.8,
+   "CVE-2026-1940": 5.1,
+   "CVE-2026-2923": 7.8,
+   "CVE-2026-3083": 8.8,
+   "CVE-2026-73433": 6.6,
+   "CVE-2026-3082": 7.8,
+   "CVE-2026-73434": 6.1,
+   "CVE-2026-3086": 7.8,
+   "CVE-2026-3084": 7.8,
+   "CVE-2026-18295": 7.8,
+   "CVE-2026-3081": 7.8,
+   "CVE-2026-18298": 7.8,
+   "CVE-2026-2922": 7.8,
+   "CVE-2026-18299": 7.8,
+   "CVE-2026-18297": 7.8,
+   "CVE-2026-2920": 7.8
+  },
+  "description": {
+   "CVE-2026-18296": "GStreamer MRF File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of MRF files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29608.",
+   "CVE-2026-3085": "GStreamer rtpqdm2depay Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of X-QDM RTP payloads. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28851.",
+   "CVE-2026-2921": "GStreamer RIFF Palette Integer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the handling of palette data in AVI files. The issue results from the lack of proper validation of user-supplied data, which can result in an integer overflow before writing to memory. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28854.",
+   "CVE-2026-1940": "An incomplete fix for CVE-2024-47778 allows an out-of-bounds read in gst_wavparse_adtl_chunk() function. The patch added a size validation check lsize + 8 > size, but it does not account for the GST_ROUND_UP_2(lsize) used in the actual offset calculation. When lsize is an odd number, the parser advances more bytes than validated, causing OOB read.",
+   "CVE-2026-2923": "GStreamer DVB Subtitles Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the handling of coordinates. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28838.",
+   "CVE-2026-3083": "GStreamer rtpqdm2depay Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of X-QDM RTP payload elements. When parsing the packetid element, the process does not properly validate user-supplied data, which can result in a write past the end of an allocated array. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28850.",
+   "CVE-2026-73433": "A flaw was found in GStreamer gst-plugins-good (avidemux). When parsing FUJIFILM metadata in an AVI strd chunk, gst_avi_demux_parse_strd() decrements a remaining-length counter by fixed offsets (98 and 10 bytes) without verifying sufficient data remains. For crafted strd payloads of exactly 106 or 107 bytes, the counter underflows to a very large unsigned value, causing subsequent null-terminated string scanning to read far beyond the allocated heap buffer. Date-format normalization may also write beyond the buffer end. Confirmed impacts include heap out-of-bounds read, out-of-bounds write, heap information disclosure (adjacent data appearing in parsed metadata), and application crash/denial of service. The avidemux element is auto-plugged by playbin, decodebin, and gst-discoverer, so opening or previewing a crafted AVI is sufficient to trigger the issue. Fixed upstream in gst-plugins-good 1.28.6 (GStreamer-SA-2026-0072).",
+   "CVE-2026-3082": "GStreamer JPEG Parser Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of Huffman tables. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a fixed-length heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28840.",
+   "CVE-2026-73434": "A flaw was found in GStreamer gst-plugins-good (avidemux). In gst_avi_demux_riff_parse_vprp(), the number of available gst_riff_vprp_video_field_desc entries is calculated by dividing the remaining buffer size by the attacker-controlled vprp->fields value, rather than by sizeof(gst_riff_vprp_video_field_desc). This can cause the parser to treat more field descriptors as available than fit in the input buffer, resulting in out-of-bounds reads. Processing a crafted AVI via playbin/decodebin can crash the application (denial of service). Fixed upstream in gst-plugins-good 1.28.6 (GStreamer-SA-2026-0072).",
+   "CVE-2026-3086": "GStreamer H.266 Codec Parser Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of APS units. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28911.",
+   "CVE-2026-3084": "GStreamer H.266 Codec Parser Integer Underflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the parsing of picture partitions. The issue results from the lack of proper validation of user-supplied data, which can result in an integer underflow before writing to memory. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28910.",
+   "CVE-2026-18295": "GStreamer MRF File Parsing Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of MRF files. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29510.",
+   "CVE-2026-3081": "GStreamer H.266 Codec Parser Stack-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the parsing of decoding units. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a fixed-length stack-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28839.",
+   "CVE-2026-18298": "GStreamer PNG File Parsing Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of PNG files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29581.",
+   "CVE-2026-2922": "GStreamer RealMedia Demuxer Out-Of-Bounds Write Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of video packets. The issue results from the lack of proper validation of user-supplied data, which can result in a write past the end of an allocated buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28845.",
+   "CVE-2026-18299": "GStreamer rtpsbcdepay Use-After-Free Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of RTP payload elements. The issue results from the lack of validating the existence of an object prior to performing operations on the object. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29787.",
+   "CVE-2026-18297": "GStreamer OGG File Parsing Stack-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of OGG files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a stack-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29584.",
+   "CVE-2026-2920": "GStreamer ASF Demuxer Heap-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. Interaction with this library is required to exploit this vulnerability but attack vectors may vary depending on the implementation.\n\nThe specific flaw exists within the processing of stream headers within ASF files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a fixed-length heap-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-28843."
+  }
+ },
+ {
+  "name": "jq-1.8.2",
+  "pname": "jq",
+  "version": "1.8.2",
+  "derivation": "/nix/store/lkssky9gjcdppf3lg70ljk4dc874v56p-jq-1.8.2.drv",
+  "affected_by": [
+   "CVE-2026-44777"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-44777": 5.5
+  },
+  "description": {
+   "CVE-2026-44777": "jq is a command-line JSON processor. In 1.8.2rc1 and earlier, the ordinary module loader recurses without cycle detection when two\notherwise valid modules include each other."
+  }
+ },
+ {
+  "name": "libsndfile-1.2.2",
+  "pname": "libsndfile",
+  "version": "1.2.2",
+  "derivation": "/nix/store/l4xrzqqbylhs9jv59gzz0g171rk7jm1f-libsndfile-1.2.2.drv",
+  "affected_by": [
+   "CVE-2024-50612",
+   "CVE-2024-50613",
+   "CVE-2025-52194",
+   "CVE-2025-56226",
+   "CVE-2026-37555"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2024-50613": 6.5,
+   "CVE-2025-56226": 5.3,
+   "CVE-2024-50612": 5.5,
+   "CVE-2026-37555": 7.5,
+   "CVE-2025-52194": 7.5
+  },
+  "description": {
+   "CVE-2024-50613": "libsndfile through 1.2.2 has a reachable assertion, that may lead to application exit, in mpeg_l3_encode.c mpeg_l3_encoder_close.",
+   "CVE-2025-56226": "Libsndfile <=1.2.2 contains a memory leak vulnerability in the mpeg_l3_encoder_init() function within the mpeg_l3_encode.c file.",
+   "CVE-2024-50612": "libsndfile through 1.2.2 has an ogg_vorbis.c vorbis_analysis_wrote out-of-bounds read.",
+   "CVE-2026-37555": "An issue was discovered in libsndfile 1.2.2 IMA ADPCM codec. The AIFF code path (line 241) was fixed with (sf_count_t) cast, but the WAV code path (line 235) and close path (line 167) were not. When samplesperblock (int) * blocks (int) exceeds INT_MAX, the 32-bit multiplication overflows before being assigned to sf.frames (sf_count_t/int64). With samplesperblock=50000 and blocks=50000, the product 2500000000 overflows to -1794967296. This causes incorrect frame count leading to heap buffer overflow or denial of service. Both values come from the WAV file header and are attacker-controlled. This issue was discovered after an incomplete fix for CVE-2022-33065.",
+   "CVE-2025-52194": "A buffer overflow vulnerability exists in libsndfile version 1.2.2 and potentially earlier versions when processing malformed IRCAM audio files. The vulnerability occurs in the ircam_read_header function at src/ircam.c:164 during sample rate processing, leading to memory corruption and potential code execution."
+  }
+ },
+ {
+  "name": "libsoup-3.6.6",
+  "pname": "libsoup",
+  "version": "3.6.6",
+  "derivation": "/nix/store/99r9swm6ig4lhh2qmjs0ldv3rzgx63fz-libsoup-3.6.6.drv",
+  "affected_by": [
+   "CVE-2026-102555",
+   "CVE-2026-102556",
+   "CVE-2026-102557",
+   "CVE-2026-102558",
+   "CVE-2026-102559",
+   "CVE-2026-102560"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-102556": 8.6,
+   "CVE-2026-102559": 8.6,
+   "CVE-2026-102560": 8.6,
+   "CVE-2026-102557": 8.6,
+   "CVE-2026-102555": 8.2,
+   "CVE-2026-102558": 8.6
+  },
+  "description": {
+   "CVE-2026-102556": "A flaw was found in libsoup. When handling an incoming WebSocket Pong frame, SoupWebsocketConnection emitted the ::pong signal with a GByteArray pointer even though the signal is declared to pass a GBytes. Applications connecting a handler that follows the documented GBytes API can trigger heap corruption or a crash upon receiving a crafted Pong.",
+   "CVE-2026-102559": "A flaw was found in libsoup. When constructing a masked WebSocket client frame for a very large outgoing payload, size values passed to GByteArray allocation APIs could be truncated while the masking routine still used the full length, causing a heap buffer overflow.",
+   "CVE-2026-102560": "A flaw was found in libsoup. When the permessage-deflate WebSocket extension compresses a very large outgoing message, truncated size calculations used for GByteArray growth could wrap, causing zlib to write past the allocated buffer and resulting in a heap buffer overflow.",
+   "CVE-2026-102557": "A flaw was found in libsoup. When reassembling fragmented WebSocket messages into a GByteArray, libsoup did not adequately cap total message size against the limits of the underlying buffer type. A remote peer could send fragments that caused size truncation while the implementation still used the full length, leading to heap corruption or a crash.",
+   "CVE-2026-102555": "A flaw was found in libsoup. The soup_uri_decode_data_uri() function incorrectly treated base64 data-URI payloads as NUL-terminated strings when calling g_base64_decode_inplace(). If the percent-decoded payload contained embedded NUL bytes, the decoded length could remain uninitialized and be used as the size of the returned GBytes. This can lead to an out-of-bounds read or application crash when processing a crafted data URI.",
+   "CVE-2026-102558": "A flaw was found in libsoup. When max-incoming-payload-size is unlimited (0), SoupWebsocketConnection could grow its incoming GByteArray based on an attacker-controlled frame length until the length wrapped, causing a heap buffer overflow while reading frame data."
+  }
+ },
+ {
+  "name": "libusb-1.0.29",
+  "pname": "libusb",
+  "version": "1.0.29",
+  "derivation": "/nix/store/i36vysf1p3nw896px50dvawgcqvcjp54-libusb-1.0.29.drv",
+  "affected_by": [
+   "CVE-2026-23679",
+   "CVE-2026-47104"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-47104": 4.0,
+   "CVE-2026-23679": 6.2
+  },
+  "description": {
+   "CVE-2026-47104": "libusb before version 1.0.30 contains a one-byte out-of-bounds read vulnerability in parse_iad_array() in descriptor.c that allows attackers to trigger a denial of service by supplying a malformed USB descriptor whose bLength equals size minus one, causing the bounds check to use the original buffer size instead of the remaining size. Attackers in virtualized environments with USB passthrough can supply crafted descriptors through libusb_get_active_interface_association_descriptors or libusb_get_interface_association_descriptors to read one byte past the end of the malloc allocation, resulting in a denial of service.",
+   "CVE-2026-23679": "libusb before version 1.0.30 contains a NULL pointer dereference vulnerability that allows attackers to crash applications by supplying a malformed USB configuration descriptor where an interface claims bNumEndpoints greater than zero but is followed by a class-specific descriptor whose bLength exceeds the remaining buffer size, causing parse_interface() to return early without allocating the endpoint array. Attackers can exploit this flaw through libusb_get_active_config_descriptor or libusb_get_config_descriptor by providing crafted descriptors via virtualized USB passthrough, file-based descriptor parsing, or network sources, causing any application iterating over endpoints to dereference a NULL endpoint pointer and crash."
+  }
+ },
+ {
+  "name": "nghttp2-1.69.0",
+  "pname": "nghttp2",
+  "version": "1.69.0",
+  "derivation": "/nix/store/f1m10914mg6shrwalfwzdwfbxv3hkmja-nghttp2-1.69.0.drv",
+  "affected_by": [
+   "CVE-2026-58055"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-58055": 5.4
+  },
+  "description": {
+   "CVE-2026-58055": "nghttp2's nghttpx proxy through 1.69.0 forwards an HTTP/1.1 Upgrade request that also carries a Content-Length header and body onto reusable keep-alive backend connections, re-adding the Upgrade and Connection headers while passing Content-Length verbatim. A backend that resolves the resulting ambiguous message in the attacker's favor enables HTTP request/response smuggling and cross-client response-queue poisoning."
+  }
+ },
+ {
+  "name": "orc-0.4.41",
+  "pname": "orc",
+  "version": "0.4.41",
+  "derivation": "/nix/store/rily5fxfixlflx378bihc48k1220xm5q-orc-0.4.41.drv",
+  "affected_by": [
+   "CVE-2025-47436"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2025-47436": 9.8
+  },
+  "description": {
+   "CVE-2025-47436": "Heap-based Buffer Overflow vulnerability in Apache ORC.\n\nA vulnerability has been identified in the ORC C++ LZO decompression logic, where specially crafted malformed ORC files can cause the decompressor to\u00a0allocate a 250-byte buffer but then attempts to copy 295 bytes into it. It causes memory corruption.\n\nThis issue affects Apache ORC C++ library: through 1.8.8, from 1.9.0 through 1.9.5, from 2.0.0 through 2.0.4, from 2.1.0 through 2.1.1.\n\nUsers are recommended to upgrade to version 1.8.9, 1.9.6, 2.0.5, and 2.1.2, which fix the issue."
+  }
+ },
+ {
+  "name": "perl-5.42.3",
+  "pname": "perl",
+  "version": "5.42.3",
+  "derivation": "/nix/store/j62q08zzqxsbm1bnb9jf6bz320wkld38-perl-5.42.3.drv",
+  "affected_by": [
+   "CVE-2026-13221",
+   "CVE-2026-57432",
+   "CVE-2026-8376"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-57432": 8.4,
+   "CVE-2026-8376": 9.8,
+   "CVE-2026-13221": 9.1
+  },
+  "description": {
+   "CVE-2026-57432": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.11 have an integer overflow in S_measure_struct leading to an out-of-bounds heap read in pack and unpack.\n\nS_measure_struct adds each item's size times its repeat count to a running total with no overflow check, so a large repeat count in a pack or unpack template wraps the signed SSize_t total negative. The @, X, and x position codes then guard their moves with a signed length comparison that passes when the length is negative, advancing the buffer pointer out of bounds.\n\nA template derived from untrusted input can read heap memory past the buffer and return it to the caller.",
+   "CVE-2026-8376": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.11 have a heap buffer overflow when compiling regular expressions with a repeated fixed string on 32-bit builds.\n\nPerl_study_chunk in regcomp_study.c checked the size of the joined substring buffer in characters rather than bytes. For a quantified fixed substring with a large minimum count, the byte length mincount * l could overflow SSize_t, producing an undersized SvGROW allocation; the subsequent copy writes past the end of the buffer.\n\nA caller that compiles an attacker-controlled regular expression on a 32-bit perl build triggers a heap buffer overflow at compile time.",
+   "CVE-2026-13221": "Perl versions before 5.40.5-RC1, from 5.41.0 before 5.42.3-RC1, from 5.43.0 before 5.43.10 produce silently incorrect regular expression matches when an alternation of more than 65535 fixed string branches is compiled into a trie in Perl_study_chunk.\n\nWhen such branches are combined into a trie, the delta between the first branch and the shared tail is stored in a 16-bit field. A branch count above 65535 overflows the field, and the trie's match decision table is truncated with no warning or error.\n\nA pattern of this shape produces false positive matches (matching strings it should not) and false negative matches (failing to match strings it should). When such a pattern gates an access or filtering decision, the result is wrong."
+  }
+ },
+ {
+  "name": "sqlite-3.51.2",
+  "pname": "sqlite",
+  "version": "3.51.2",
+  "derivation": "/nix/store/l3v2f0dy9w2b15b8rwmvvyx7gy7jw2ba-sqlite-3.51.2.drv",
+  "affected_by": [
+   "CVE-2026-11822",
+   "CVE-2026-11824",
+   "CVE-2026-119371",
+   "CVE-2026-119372",
+   "CVE-2026-119373",
+   "CVE-2026-119374",
+   "CVE-2026-119375",
+   "CVE-2026-119376",
+   "CVE-2026-119377",
+   "CVE-2026-119378",
+   "CVE-2026-119379",
+   "CVE-2026-119586",
+   "CVE-2026-119591"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-119372": 5.5,
+   "CVE-2026-119375": 5.5,
+   "CVE-2026-119371": 5.5,
+   "CVE-2026-119378": 5.5,
+   "CVE-2026-119377": 2.5,
+   "CVE-2026-11824": 7.8,
+   "CVE-2026-119379": 7.8,
+   "CVE-2026-119373": 7.8,
+   "CVE-2026-11822": 5.5,
+   "CVE-2026-119586": 7.8,
+   "CVE-2026-119374": 7.8,
+   "CVE-2026-119591": 5.5,
+   "CVE-2026-119376": 5.5
+  },
+  "description": {
+   "CVE-2026-119372": "SQLite before 3.54.0 built with FTS3/FTS4 and SQLITE_ENABLE_FTS3_PARENTHESIS contains a use-after-free vulnerability in fts3BestSnippet() caused by dangling cached position-list pointers. Attackers can run a full-text MATCH query combining OR and NEAR operators with snippet() to read freed heap memory and crash the process.",
+   "CVE-2026-119375": "SQLite before 3.54.0 contains an information disclosure vulnerability that allows attackers to read uninitialized page-cache memory by supplying a WAL file with an undersized page size. Attackers can craft a database and WAL file whose oversized record payload makes queries like substr() return stale bytes, disclosing other table rows and internal pointers.",
+   "CVE-2026-119371": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH nesting limit because common table expressions are not counted against it. Attackers can supply a WITH clause chaining tens of thousands of CTEs, via plain SQL or a view in an untrusted database file, causing unbounded selectExpander() recursion that crashes the process.",
+   "CVE-2026-119378": "SQLite before 3.54.0 contains a use-after-free vulnerability in the R-Tree extension that allows attackers to make applications use freed heap memory by manipulating the %_node shadow table. Attackers can supply a database declaring %_node WITHOUT ROWID or with a RAISE(IGNORE) trigger so nodeWrite() hashes nodes as 0, crashing the process after node splits.",
+   "CVE-2026-119377": "SQLite before 3.54.0 contains an authorization bypass vulnerability in lookupName() that invokes the authorizer only for the first joined table's USING column. Attackers able to submit SQL can query a shared USING column in a RIGHT or FULL JOIN to read columns denied via sqlite3_set_authorizer() SQLITE_READ restrictions.",
+   "CVE-2026-11824": "SQLite before 3.53.2 contains a heap-based buffer overflow vulnerability in the FTS5 full-text search extension that allows attackers to cause a crash or execute arbitrary code by supplying a crafted database with malicious continuation page metadata specifying a szLeaf value smaller than 4. Attackers can trigger an integer underflow in fts5ChunkIterate() causing an inflated remaining byte count during FTS5 MATCH query processing, leading to a heap buffer overflow of attacker-controlled data in applications compiled with SQLITE_ENABLE_FTS5.",
+   "CVE-2026-119379": "SQLite before 3.54.0 built with the session extension contains a heap buffer overflow vulnerability in sqlite3changeset_apply() that allows attackers to corrupt heap memory by supplying crafted changesets. Attackers can repeat a table name in a second changeset block with a larger column count, causing sessionUpdateFind() to memset past the undersized aUpdateMask allocation.",
+   "CVE-2026-119373": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5MergeRowidLists() that undersizes the output buffer when merging detail=none prefix doclists. Attackers who can populate a detail=none FTS5 table with negative rowids and run a prefix MATCH query can write past the allocation, corrupting heap memory and crashing the process.",
+   "CVE-2026-11822": "SQLite before 3.53.2 contains an out-of-bounds read vulnerability in the FTS5 full-text search extension that allows attackers to crash the process by supplying a crafted database with a malformed FTS5 leaf page. Attackers can set an oversized term length in the leaf page so that fts5LeafSeek() reads past the end of the page buffer while comparing terms during an FTS5 MATCH query, in applications compiled with SQLITE_ENABLE_FTS5.",
+   "CVE-2026-119586": "SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3.",
+   "CVE-2026-119374": "SQLite before 3.54.0 built with FTS5 contains a heap buffer overflow in fts5DoSecureDelete() that allows attackers to write past the leaf page buffer via crafted footer key offsets. Attackers can supply a database file with a corrupted FTS5 index that, when deleted from with secure-delete enabled, corrupts heap memory and crashes the application.",
+   "CVE-2026-119591": "SQLite before 3.54.0 contains a stack exhaustion vulnerability in countOfViewOptimization() that allows attackers to crash the host process via count(*) over a large multi-row VALUES clause. Attackers supplying SQL or a database file with a crafted view can trigger deeply nested TK_PLUS expressions whose recursive freeing in sqlite3ExprDeleteNN() exhausts the C stack, causing denial of service.",
+   "CVE-2026-119376": "SQLite before 3.54.0 contains a stack exhaustion vulnerability that allows attackers to bypass the SQLITE_LIMIT_EXPR_DEPTH limit by chaining COLLATE postfix operators. Attackers can supply roughly 175,000 chained COLLATE operators in SQL or an untrusted database view to trigger unbounded recursion in sqlite3WalkExprNN() and crash the process."
+  }
+ },
+ {
+  "name": "zlib-1.3.2",
+  "pname": "zlib",
+  "version": "1.3.2",
+  "derivation": "/nix/store/4h14gh40cmy92iwbsv9z0rxcchi0c980-zlib-1.3.2.drv",
+  "affected_by": [
+   "CVE-2023-6992",
+   "CVE-2026-27820"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-6992": 4.0,
+   "CVE-2026-27820": 9.8
+  },
+  "description": {
+   "CVE-2023-6992": "Cloudflare version of zlib library was found to be vulnerable to memory corruption issues affecting the deflation algorithm implementation (deflate.c). The issues resulted from improper input validation and heap-based buffer overflow.\nA local attacker could exploit the problem during compression using a crafted malicious file potentially leading to denial of service of the software.\nPatches: The issue has been patched in commit  8352d10 https://github.com/cloudflare/zlib/commit/8352d108c05db1bdc5ac3bdf834dad641694c13c . The upstream repository is not affected.\n",
+   "CVE-2026-27820": "zlib is a Ruby interface for the zlib compression/decompression library. Versions 3.0.0 and below, 3.1.0, 3.1.1, 3.2.0 and 3.2.1 contain a buffer overflow vulnerability in the Zlib::GzipReader. The zstream_buffer_ungets function prepends caller-provided bytes ahead of previously produced output but fails to guarantee the backing Ruby string has enough capacity before the memmove shifts the existing data. This can lead to memory corruption when the buffer length exceeds capacity. This issue has been fixed in versions 3.0.1, 3.1.2 and 3.2.3."
+  }
+ }
+]

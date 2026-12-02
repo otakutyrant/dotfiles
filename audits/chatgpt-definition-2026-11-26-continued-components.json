@@ -1,0 +1,336 @@
+{
+  "asar_sha256": "4b3e6216a481c499f3175d18b867bba816b407a7efd4b37ebc23aa829f3f54de",
+  "metadata_files": [
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/package.json",
+      "name": "@parcel/watcher",
+      "version": "2.5.6",
+      "sha256": "287b0a3346201d109888d06361d94c1284e8aba7251459a3edcbb3c503adb7ba"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher-linux-x64-glibc/package.json",
+      "name": "@parcel/watcher-linux-x64-glibc",
+      "version": "2.5.6",
+      "sha256": "3eb843560e8cf458fe1305a91706db05de45adc4a43b59351e418918362711ae"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/binding-mock/package.json",
+      "name": "@serialport/binding-mock",
+      "version": "10.2.2",
+      "sha256": "181e146bf908c4d5c5209b9c72530b4f25c8fee370507df9ddc60ca913f07e2d"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/package.json",
+      "name": "@serialport/bindings-cpp",
+      "version": "12.0.1",
+      "sha256": "9bbae26a6fd2127ac6da1bdff9597dbf00b14d60d4a2a6f8e63bee4b820d8b37"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/@serialport/bindings-interface/package.json",
+      "name": "@serialport/bindings-interface",
+      "version": "1.2.2",
+      "sha256": "d5b62c3289b8984fa74f1ebd412302d497c18933dd006671ae9f9ae51b6ea904"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/binding-mock/node_modules/@serialport/bindings-interface/package.json",
+      "name": "@serialport/bindings-interface",
+      "version": "1.2.2",
+      "sha256": "d5b62c3289b8984fa74f1ebd412302d497c18933dd006671ae9f9ae51b6ea904"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/stream/node_modules/@serialport/bindings-interface/package.json",
+      "name": "@serialport/bindings-interface",
+      "version": "1.2.2",
+      "sha256": "d5b62c3289b8984fa74f1ebd412302d497c18933dd006671ae9f9ae51b6ea904"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-byte-length/package.json",
+      "name": "@serialport/parser-byte-length",
+      "version": "12.0.0",
+      "sha256": "53f84dcdf3a3adf3579e4b52857e4dcf1b68d77e6a0623ce114b1af351793a91"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-cctalk/package.json",
+      "name": "@serialport/parser-cctalk",
+      "version": "12.0.0",
+      "sha256": "4eef9fffc4852af2896f77e8853250c7b200446ca466d2ca8beba9024559e161"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/@serialport/parser-readline/node_modules/@serialport/parser-delimiter/package.json",
+      "name": "@serialport/parser-delimiter",
+      "version": "11.0.0",
+      "sha256": "d30882f373113b098906a24fa2e668f5325ea9dd196d970166e7779cfd8953a2"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-delimiter/package.json",
+      "name": "@serialport/parser-delimiter",
+      "version": "12.0.0",
+      "sha256": "5d7d6dffecf21b8e6eb4b55bf685fe1e7c98da12598c9e61fa00f6abff6efce7"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-readline/node_modules/@serialport/parser-delimiter/package.json",
+      "name": "@serialport/parser-delimiter",
+      "version": "12.0.0",
+      "sha256": "5d7d6dffecf21b8e6eb4b55bf685fe1e7c98da12598c9e61fa00f6abff6efce7"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-inter-byte-timeout/package.json",
+      "name": "@serialport/parser-inter-byte-timeout",
+      "version": "12.0.0",
+      "sha256": "1d543be167f7c7c3c7e79e90a037577807bdc80b3c75583f4ac993028295ab5e"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-packet-length/package.json",
+      "name": "@serialport/parser-packet-length",
+      "version": "12.0.0",
+      "sha256": "bf30b8e967dd6efa50d347b0f8d708e66593407c7fbb168e5ba448bcdfbd74bc"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/@serialport/parser-readline/package.json",
+      "name": "@serialport/parser-readline",
+      "version": "11.0.0",
+      "sha256": "5cb11f1b69ad1922be4394d6372eb1713d7a98948e5a51007533b40445136040"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-readline/package.json",
+      "name": "@serialport/parser-readline",
+      "version": "12.0.0",
+      "sha256": "3dc6c4be5a39d31bce02511a856b06f15986b9abc3d87cd78dda928567dc157a"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-ready/package.json",
+      "name": "@serialport/parser-ready",
+      "version": "12.0.0",
+      "sha256": "304e4f1551b182bc1032dfef9a1eb02d2828dbdee36a3e1203ef027b9caea4bd"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-regex/package.json",
+      "name": "@serialport/parser-regex",
+      "version": "12.0.0",
+      "sha256": "e30ef496fcdf4a3fa020882d7720fc35bd5f7d491eb00df52c7971b878c32493"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-slip-encoder/package.json",
+      "name": "@serialport/parser-slip-encoder",
+      "version": "12.0.0",
+      "sha256": "950f9917a822b8a40a3a819d89833d1f8111a63ac66106fee6edf84d13187a7f"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/parser-spacepacket/package.json",
+      "name": "@serialport/parser-spacepacket",
+      "version": "12.0.0",
+      "sha256": "875fc8b85c7475e2cd5a29ef6864a4243e0b9db43c75cea9b6ee07c0bf4dee7a"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/stream/package.json",
+      "name": "@serialport/stream",
+      "version": "12.0.0",
+      "sha256": "0c424554715dbd32eb29f8dbd1ccc0e54ec2084fbe2a8d99791da97349c21cf9"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/package.json",
+      "name": "@worklouder/device-kit-oai",
+      "version": "0.2.1",
+      "sha256": "8a6030114c8810ccd020bb4e3881e8d740125889e90e60c7c9ccabdf5427a29e"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/package.json",
+      "name": "@worklouder/wl-device-kit",
+      "version": "0.2.2",
+      "sha256": "d71c433218cf4dbe2e110c3b8a187b07e274a470f53d3036ebd7f15491da0907"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/esptool-js/node_modules/atob-lite/package.json",
+      "name": "atob-lite",
+      "version": "2.0.0",
+      "sha256": "898e0289bc57541ed9f2d0b6623bf4a5aaf818fce0393df66bf7f2f41d57a5f5"
+    },
+    {
+      "path": "app.asar/node_modules/better-sqlite3/package.json",
+      "name": "better-sqlite3",
+      "version": "12.9.0",
+      "sha256": "9d2524247288858cfba9fcd1636cf5540b95e87c4be0993eb61ecf9b2d0a8d14"
+    },
+    {
+      "path": "app.asar/node_modules/bindings/package.json",
+      "name": "bindings",
+      "version": "1.5.0",
+      "sha256": "a87721fe406e1f1798fef44d697b46ea1efe346fda118010334713346ee4207c"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/debug/package.json",
+      "name": "debug",
+      "version": "4.3.4",
+      "sha256": "754ba4f352a9b983fbbf93cfffe015d29bc789a08eb05815270abf50902697fb"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/stream/node_modules/debug/package.json",
+      "name": "debug",
+      "version": "4.3.4",
+      "sha256": "754ba4f352a9b983fbbf93cfffe015d29bc789a08eb05815270abf50902697fb"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/debug/package.json",
+      "name": "debug",
+      "version": "4.3.4",
+      "sha256": "754ba4f352a9b983fbbf93cfffe015d29bc789a08eb05815270abf50902697fb"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/binding-mock/node_modules/debug/package.json",
+      "name": "debug",
+      "version": "4.4.3",
+      "sha256": "ea8e33d63fe5f3a4c36609b6c3df8e2ef1f8b8ba2fc3a2e1e53cb27291f384af"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/node_modules/detect-libc/package.json",
+      "name": "detect-libc",
+      "version": "2.1.2",
+      "sha256": "ee88e5b954fdf3a8480b1d01ef767d68d8ca2c6da269f58c5cf1c5550e9aa2a7"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/esptool-js/package.json",
+      "name": "esptool-js",
+      "version": "0.6.0",
+      "sha256": "e38e3797f70250046eeca0be3808200f82929fd1723f097ec4369a864f172daa"
+    },
+    {
+      "path": "app.asar/node_modules/file-uri-to-path/package.json",
+      "name": "file-uri-to-path",
+      "version": "1.0.0",
+      "sha256": "71eb1e24bb9694f89c613fa0aa307f977dd43f41d11794c7b48fabf6c55f66b0"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/node_modules/is-glob/node_modules/is-extglob/package.json",
+      "name": "is-extglob",
+      "version": "2.1.1",
+      "sha256": "8031afcd87f448d75ba8a5dd2cde9c68f982a94f406ebae8e5fb7cf6dfdeede2"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/node_modules/is-glob/package.json",
+      "name": "is-glob",
+      "version": "4.0.3",
+      "sha256": "1cce62b80db12fc033d85250b5881b1a288476229abda8e1abd983724befd56f"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/debug/node_modules/ms/package.json",
+      "name": "ms",
+      "version": "2.1.2",
+      "sha256": "3708fd273bf5b1e91c72d88143f48ad962adcc10b99250a4a203d13804f37757"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/stream/node_modules/debug/node_modules/ms/package.json",
+      "name": "ms",
+      "version": "2.1.2",
+      "sha256": "3708fd273bf5b1e91c72d88143f48ad962adcc10b99250a4a203d13804f37757"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/debug/node_modules/ms/package.json",
+      "name": "ms",
+      "version": "2.1.2",
+      "sha256": "3708fd273bf5b1e91c72d88143f48ad962adcc10b99250a4a203d13804f37757"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/binding-mock/node_modules/debug/node_modules/ms/package.json",
+      "name": "ms",
+      "version": "2.1.3",
+      "sha256": "1a6b4d9739790c0b94ab96c8cc0507e281c164c311ff4fbf5e57fb8d26290b40"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/node-addon-api/package.json",
+      "name": "node-addon-api",
+      "version": "7.0.0",
+      "sha256": "d0d7136442dec26de3005c6a265075f04e0ecebf97c00a592bef269aa75c4bc1"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/node_modules/node-addon-api/package.json",
+      "name": "node-addon-api",
+      "version": "7.1.1",
+      "sha256": "e4947cf10e432c42459e60a00947ccd1ad2501e16cf1a530b3d39f0c2de5c83f"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/node_modules/node-addon-api/package.json",
+      "name": "node-addon-api",
+      "version": "8.9.0",
+      "sha256": "a0add1135f0e56bcd09f9c113e0eaa0a47e11596a468712552620ac5c5a5f5c8"
+    },
+    {
+      "path": "app.asar/node_modules/node-addon-api/package.json",
+      "name": "node-addon-api",
+      "version": "8.9.0",
+      "sha256": "a0add1135f0e56bcd09f9c113e0eaa0a47e11596a468712552620ac5c5a5f5c8"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/node_modules/@serialport/bindings-cpp/node_modules/node-gyp-build/package.json",
+      "name": "node-gyp-build",
+      "version": "4.8.4",
+      "sha256": "9e8def3fbf123e28aa1ca4b6aa557fba4e66eecf6e86d170b61ec1c7ed51305d"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/package.json",
+      "name": "node-hid",
+      "version": "3.4.0",
+      "sha256": "60f02f0038c05155156a3c2c10d4d6f332f376ebbbf3016e7f28b566d93d99d0"
+    },
+    {
+      "path": "app.asar/node_modules/node-pty/package.json",
+      "name": "node-pty",
+      "version": "1.1.0",
+      "sha256": "f8b6a14f7022c14f1cd5d109486f5dacd32bffb63a9a63e38eced37dacb47439"
+    },
+    {
+      "path": "app.asar/package.json",
+      "name": "openai-codex-electron",
+      "version": "26.917.71314",
+      "sha256": "d68d339f5d3c046e4676d2274a2a92c10250788420269066ef80460b55f1ca95"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/esptool-js/node_modules/pako/package.json",
+      "name": "pako",
+      "version": "2.1.0",
+      "sha256": "268f53a4c305b7b49a63f7aadcdc026b00574fafc5fd6a452351bac21d5417ae"
+    },
+    {
+      "path": "app.asar/node_modules/@parcel/watcher/node_modules/picomatch/package.json",
+      "name": "picomatch",
+      "version": "4.0.4",
+      "sha256": "b8deb10b4e1f7cc2fe8236a70995f4c6b5ec3ecf93f02f2b6427a8600d2c1d20"
+    },
+    {
+      "path": "app.asar.unpacked/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/node-hid/node_modules/pkg-prebuilds/package.json",
+      "name": "pkg-prebuilds",
+      "version": "1.1.0",
+      "sha256": "fbf4f2c5fd1eb3c9a93f781de9cb21241f0b9492c16b6cccbdc0c0f8295fa7d7"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/semver/package.json",
+      "name": "semver",
+      "version": "7.8.1",
+      "sha256": "44d326edb0ffe376c2815949fd801d96591983f8925818d1615afa6796547993"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/serialport/package.json",
+      "name": "serialport",
+      "version": "12.0.0",
+      "sha256": "2b4653e23957dbecbbdbe378f78de0c86ca2df1bd1f97fa6f7433b5c4be4a143"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/node_modules/esptool-js/node_modules/tslib/package.json",
+      "name": "tslib",
+      "version": "2.8.1",
+      "sha256": "f02b4851df316f29bdfcd404aa1eb41e4e216b5859015f81fcd3e91caf8be931"
+    },
+    {
+      "path": "app.asar/node_modules/tslib/package.json",
+      "name": "tslib",
+      "version": "2.8.1",
+      "sha256": "f02b4851df316f29bdfcd404aa1eb41e4e216b5859015f81fcd3e91caf8be931"
+    },
+    {
+      "path": "app.asar/node_modules/@worklouder/device-kit-oai/node_modules/@worklouder/wl-device-kit/wasm-node/package.json",
+      "name": "wl-lvgl-wasm",
+      "version": "0.1.0",
+      "sha256": "853a67d1be01006d71db77a76ab334d4b90c3af836ee6c78d5463c198691d20a"
+    }
+  ],
+  "unique_components": 46
+}

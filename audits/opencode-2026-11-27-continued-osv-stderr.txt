@@ -1,0 +1,4 @@
+Starting filesystem walk for root: /
+Scanned /nix/store/8ikp8slnxq9xw7qd1x1qjf8lzq8mr718-source/bun.lock file and found 3288 packages
+End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 10.082571ms elapsed, 10.082691ms wall time
+Loaded npm local db from /home/otakutyrant/.cache/osv-scanner/npm/all.zip

@@ -1,0 +1,110 @@
+[
+  {
+    "attribute": "security.sudo.wheelNeedsPassword",
+    "exitCode": 0,
+    "value": true,
+    "error": null
+  },
+  {
+    "attribute": "security.sudo.enable",
+    "exitCode": 0,
+    "value": true,
+    "error": null
+  },
+  {
+    "attribute": "security.sudo.execWheelOnly",
+    "exitCode": 0,
+    "value": false,
+    "error": null
+  },
+  {
+    "attribute": "security.polkit.enable",
+    "exitCode": 0,
+    "value": true,
+    "error": null
+  },
+  {
+    "attribute": "security.polkit.extraConfig",
+    "exitCode": 0,
+    "value": "polkit.addRule(function(action, subject) {\n  if (\n    subject.isInGroup(\"networkmanager\")\n    && action.id.indexOf(\"org.freedesktop.NetworkManager.\") == 0\n    )\n      { return polkit.Result.YES; }\n});\n\npolkit.addRule(function(action, subject) {\n  if (\n    subject.isInGroup(\"networkmanager\")\n    && action.id.indexOf(\"org.freedesktop.ModemManager\") == 0\n    )\n      { return polkit.Result.YES; }\n});\n",
+    "error": null
+  },
+  {
+    "attribute": "security.pam.services.swaylock.text",
+    "exitCode": 0,
+    "value": "# Account management.\naccount required /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_unix.so # unix (order 11000)\n\n# Authentication management.\nauth sufficient /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_unix.so likeauth try_first_pass # unix (order 11700)\nauth required /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_deny.so # deny (order 12500)\n\n# Password management.\npassword sufficient /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_unix.so nullok yescrypt # unix (order 10200)\n\n# Session management.\nsession required /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_env.so conffile=/etc/pam/environment readenv=0 # env (order 10100)\nsession required /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_unix.so # unix (order 10200)\nsession required /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2/lib/security/pam_limits.so conf=/nix/store/l37gr05zg5n3mivr0gv9qgvbgyw54rd7-limits.conf # limits (order 12200)\n",
+    "error": null
+  },
+  {
+    "attribute": "services.udev.extraRules",
+    "exitCode": 0,
+    "value": "KERNEL==\"uinput\", GROUP=\"uinput\", MODE=\"0660\", OPTIONS+=\"static_node=uinput\"\n\nKERNEL==\"tun\", TAG+=\"systemd\"\nACTION==\"add|remove\", SUBSYSTEM==\"net\", ENV{DEVTYPE}==\"wlan\", \\\nRUN+=\"/run/current-system/systemd/bin/systemctl try-restart wpa_supplicant.service\"\n\n\n# Needed for gpm.\nSUBSYSTEM==\"input\", KERNEL==\"mice\", TAG+=\"systemd\"\n\n# Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.\nKERNEL==\"nvidia\", RUN+=\"/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash -c 'mknod -m 666 /dev/nvidiactl c 195 255'\"\nKERNEL==\"nvidia\", RUN+=\"/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash -c 'for i in $$(cat /proc/driver/nvidia/gpus/*/information | grep Minor | cut -d \\  -f 4); do mknod -m 666 /dev/nvidia$${i} c 195 $${i}; done'\"\nKERNEL==\"nvidia_modeset\", RUN+=\"/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash -c 'mknod -m 666 /dev/nvidia-modeset c 195 254'\"\nKERNEL==\"nvidia_uvm\", RUN+=\"/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash -c 'mknod -m 666 /dev/nvidia-uvm c $$(grep nvidia-uvm /proc/devices | cut -d \\  -f 1) 0'\"\nKERNEL==\"nvidia_uvm\", RUN+=\"/nix/store/jnyfsf2mp08d1xyz2m72ic2vz2kcx0sd-bash-5.3p9/bin/bash -c 'mknod -m 666 /dev/nvidia-uvm-tools c $$(grep nvidia-uvm /proc/devices | cut -d \\  -f 1) 1'\"\n\n\nSUBSYSTEM==\"misc\", KERNEL==\"sgx_enclave\",   SYMLINK+=\"sgx/enclave\"\nSUBSYSTEM==\"misc\", KERNEL==\"sgx_provision\", SYMLINK+=\"sgx/provision\"\n",
+    "error": null
+  },
+  {
+    "attribute": "users.groups.uinput",
+    "exitCode": 0,
+    "value": {
+      "gid": null,
+      "members": [
+        "otakutyrant"
+      ],
+      "name": "uinput"
+    },
+    "error": null
+  },
+  {
+    "attribute": "users.users.otakutyrant.extraGroups",
+    "exitCode": 0,
+    "value": [
+      "docker",
+      "networkmanager",
+      "uinput",
+      "wheel"
+    ],
+    "error": null
+  },
+  {
+    "attribute": "boot.kernelModules",
+    "exitCode": 0,
+    "value": [
+      "atkbd",
+      "br_netfilter",
+      "bridge",
+      "ctr",
+      "hid_xpadneo",
+      "kvm-amd",
+      "loop",
+      "nvidia",
+      "nvidia_drm",
+      "nvidia_modeset",
+      "nvidia_uvm",
+      "uinput",
+      "veth",
+      "xt_nat"
+    ],
+    "error": null
+  },
+  {
+    "attribute": "services.udev.packages",
+    "exitCode": 0,
+    "value": [
+      "/nix/store/4yad9v8y4p3jyd66qszmbx6rfxl701rp-game-devices-udev-rules-1.0",
+      "/nix/store/xs1hgcqfb81bl8vd1jnkkxbfslsj5bs8-ipv6-privacy-extensions.rules",
+      "/nix/store/q3i1ah7ws2bqdl9svpnyrd2xz66h43c2-ipv6-privacy-extensions.rules",
+      "/nix/store/mvkx9892k6jj608im4kijqfcwq99s923-lvm2-2.03.39",
+      "/nix/store/rmzizfxnlvqvdhj9w1r0v1kx7hkflvx3-bcache-tools-1.1",
+      "/nix/store/1ssfidrlqws66f9j58wgd4yrvn5az9hd-networkmanager-1.56.0",
+      "/nix/store/6wyar1dbran3kfckp9ifyabbv0h6xpq3-modemmanager-1.24.2",
+      "/nix/store/yvpkfdymklgskm1qc55i5jf6rlvv6lr7-udisks-2.11.2",
+      "/nix/store/ar6my9x3rwwl4gf0rjam9b66p3njyk1r-extra-udev-rules",
+      "/nix/store/40gqr8an8lg1jjnm01hvblywz5mfm69q-extra-hwdb-file",
+      "/nix/store/kimivfvcmpwdy30hzn34aq83km0vjyj1-libinput-1.31.3",
+      "/nix/store/26lciq5zcpmrmacyxxv6zlmm7wsprd1r-bluez-5.86",
+      "/nix/store/x91n5aq2cybs35pa79zx5kwd9k1hk4kk-pipewire-1.6.6",
+      "/nix/store/878n1psghbpa8c42iciv3wpcsq4syz0z-libmtp-1.1.23",
+      "/nix/store/pz8ml0k1zszj2d5dzk77mcj3l70f5z22-steam-devices-udev-rules-1.0.0.61-unstable-2026-06-25"
+    ],
+    "error": null
+  }
+]

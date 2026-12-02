@@ -1,0 +1,11 @@
+Entity: module/home/options/services/gnome-keyring.nix
+Date: 2026-11-29 00:19 CST
+Host release: nixos-26.05
+Selected outputs: /nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0 and /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2
+Scanner: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix, version 1.12.4
+Exact command, run from the dedicated checkout through the installed trusted generic sandbox with its Nix-daemon trust check enabled:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .gnome-vulnix-cache /nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0 /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2 | complete); $result.stdout | save gnome-option-vulnix.json; $result.stderr | save gnome-option-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit: 0. Vulnix exit: 2, meaning advisory matches. Stderr: empty.
+Cache: NVD Data.fs retrieved in the systemd audit workspace on 2026-11-29 00:05 CST and copied to this dedicated workspace before this run; source publication time was not exposed. Scanner output created 2026-11-29 00:19:56 CST.
+Coverage: both exact selected output runtime closures, 12 affected dependency package records and 47 CVE matches. The scan is nonempty and valid. Its full sanitized JSON is gnome-keyring-option-2026-11-29-continued-vulnix.json.
+Limits: closure membership and version matches do not prove that the GNOME Keyring Secret Service or GCR prompter calls a vulnerable API, accepts its triggering input, or enables an affected subsystem. No daemon, prompter, exploit, or live secret was run or read.

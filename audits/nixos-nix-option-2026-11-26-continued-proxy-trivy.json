@@ -1,0 +1,10 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.72.0"
+  },
+  "ReportID": "01a217fa-68de-7952-b11d-3d1d7c44593b",
+  "CreatedAt": "2026-11-26T13:10:16.542612334Z",
+  "ArtifactName": "audits/.nixos-nix-effective-proxy.json",
+  "ArtifactType": "filesystem"
+}

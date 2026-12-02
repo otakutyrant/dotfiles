@@ -1,0 +1,35 @@
+Entity: module/nixos/options/security.nix
+Date: 2026-11-26 UTC to 2026-11-27 CST
+Status: partial scanner coverage; no new completed Nix policy security scan.
+
+Prior external security scanner (unchanged exact module identity):
+  audits/nixos-security-module-2026-11-17-scanner.txt
+  Trivy 0.72.0 secret/misconfiguration scan exited 0. It recognized the target
+  as text for secret detection but zero supported Nix policy files. No
+  vulnerability database was used. Its empty misconfiguration result is not a
+  Nix policy assessment. See that retained file for exact command and time.
+
+This continuation attempted to realize Semgrep 1.161.0 from nixpkgs for a
+policy-aware scan. Exact command:
+  nix build --no-link --print-out-paths nixpkgs#semgrep
+The package download did not complete within the bounded wait and was
+interrupted (exit 1). Semgrep was never run, so there are no Semgrep findings,
+rule pack, database date, or coverage to claim.
+
+Additional static policy validator, run from the dedicated checkout through
+the trusted generic Bubblewrap launcher with Nix daemon disabled:
+  /home/otakutyrant/.local/bin/sandbox --no-nix-daemon /run/current-system/sw/bin/udevadm verify /nix/store/4yad9v8y4p3jyd66qszmbx6rfxl701rp-game-devices-udev-rules-1.0/lib/udev/rules.d
+Tool version: udevadm 260. Exit status: 0. Exact output retained in
+  audits/nixos-security-option-2026-11-26-continued-udev-verify.json
+Summary: 27 udev rule files checked, 27 successful, zero failures. This is
+syntax validation, not a vulnerability scanner or live permission check. The
+selected package output was realized from the pinned stable Nix package set;
+the audit did not execute its installed rules on the host.
+
+Effective NixOS option evaluation was read-only; exact values and exit codes:
+  audits/nixos-security-option-2026-11-26-continued-eval-success.json
+Command form used for each attribute:
+  nix eval --no-update-lock-file --json .#nixosConfigurations.nixos.config.<attribute>
+Evaluation is not an external security scan. No runtime `/dev/uinput` node was
+available in the current host session; `getent group uinput` listed the user,
+while `id -nG` for the current process did not include that group.

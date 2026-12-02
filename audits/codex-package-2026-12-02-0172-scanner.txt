@@ -1,0 +1,9 @@
+Scanner: OSV-Scanner 2.3.3 (osv-scalibr 0.4.2)
+Target: /nix/store/06gr2x0sp5fzjjybbwkf6ngd72ssbszg-source/codex-rs/Cargo.lock
+Lockfile SHA-256: 42a8f334ee469aeeb6fccda4bd468f5addbe6d4e564e2780a90473090112c5ab
+Exact command: /nix/store/wbiwki082a5bzyaabz1ygfz043pnrdp4-osv-scanner-2.3.3/bin/osv-scanner scan source --lockfile /nix/store/06gr2x0sp5fzjjybbwkf6ngd72ssbszg-source/codex-rs/Cargo.lock --format json --output /home/otakutyrant/tmp/audit-codex-0172-20261202/scanner.raw.json
+Exit status: 1 (advisories found); scanner reported 1,498 packages and a successful lockfile extraction.
+Results: 93 package/advisory matches; 37 affected package versions; 75 distinct advisory IDs; 0 labeled critical. Unrated matches were not assigned a severity.
+Database date: online OSV query on 2026-12-02 UTC; OSV-Scanner did not provide a database snapshot date. Latest advisory `modified` timestamp in returned data: 2026-12-01T19:15:03.091917613Z. This is not a database publication date.
+Coverage: entire pinned Cargo.lock, including workspace packages not necessarily built into the installed artifacts; no Rust call analysis or build scripts; no binary/native-library scan. Advisory matches were not individually triaged.
+Network: scanner used its default online data source. No repository code or installed Codex binary was executed.

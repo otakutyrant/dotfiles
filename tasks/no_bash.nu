@@ -180,6 +180,9 @@ def source-inventory [root: path]: nothing -> record {
 
 # Never follow symlinks or execute a discovered script.
 def file-violations [worktree: path, name: path]: nothing -> list<record> {
+    # Saved audit inputs and scanner evidence are data, including copied Nix
+    # examples and JSON strings that describe upstream shell commands.
+    if $name =~ '^audits/' { return [] }
     let file = $worktree | path join $name
     if not ($file | path exists --no-symlink) { return [] }
     if ($file | path type) == dir { return [] }

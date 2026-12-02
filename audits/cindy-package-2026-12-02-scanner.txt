@@ -1,0 +1,15 @@
+Sanitized scanner record — 2026-12-01 UTC
+
+Tool: Trivy 0.76.2, fetched with Nix from nixpkgs revision 78cc855faf4382e44b781c23bf9f456b924ef0e2. Vulnerability DB v2 updated 2026-12-01 19:01:25 UTC; downloaded 2026-12-01 22:18:38 UTC from mirror.gcr.io/aquasec/trivy-db:2. No Cindy code was executed. Scanner input remained local; the scanner fetched only its vulnerability DB.
+
+Exact direct-output command (started 2026-12-01 22:18:17 UTC, completed 22:18:38 UTC; exit 0):
+nix shell github:NixOS/nixpkgs/78cc855faf4382e44b781c23bf9f456b924ef0e2#trivy --command trivy fs --scanners vuln --format json --output /home/otakutyrant/tmp/audit-cindy-20261202/trivy-raw.json /nix/store/px2cfq9agq5cvmhdm4fc9wk1p26zd4cw-cindy-0.1.153
+
+Direct scan coverage: 0 language-specific files; 0 result sets. The ASAR archive was opaque to this filesystem scan. This is not a clean vulnerability result.
+
+To cover embedded dependencies, a local Python 3 data parser read app.asar's header and copied name/version from each embedded node_modules/**/package.json into scanner-input.cdx.json (CycloneDX 1.5). It yielded 148 unique npm components; no scripts were run. Exact scan command (2026-12-01 22:19:24 UTC; exit 0):
+nix shell github:NixOS/nixpkgs/78cc855faf4382e44b781c23bf9f456b924ef0e2#trivy --command trivy sbom --scanners vuln --format json --output trivy-sbom-raw.json scanner-input.cdx.json
+
+SBOM scan coverage: 148 npm components, 47 advisory matches (21 HIGH, 22 MEDIUM, 4 LOW; 0 CRITICAL), 31 unique advisory IDs, affecting four component names. Multiple versions and advisories account for repeated matches. These are version matches, not proven reachable exploits. Trivy warned that third-party SBOMs can be inaccurate. This scan did not assess Electron/Chromium, bundled native libraries, Nix closure libraries, unpublished workspace packages, runtime reachability, or patched vendor code.
+
+Raw JSON and generated SBOM were deleted after aggregation because they contain extensive untriaged dependency detail; this sanitized record is retained.

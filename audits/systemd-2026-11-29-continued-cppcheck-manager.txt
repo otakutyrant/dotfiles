@@ -1,0 +1,26 @@
+Checking systemd-260.5/src/core/execute.c ...
+systemd-260.5/src/core/execute.c:605:9: warning: There is an unknown macro here somewhere. Configuration is required. If PID_FMT is a macro then please configure it. [unknownMacro]
+        log_unit_debug(unit, "Forked %s as " PID_FMT " (%s CLONE_INTO_CGROUP)",
+        ^
+1/5 files checked 19% done
+Checking systemd-260.5/src/core/dbus-manager.c ...
+systemd-260.5/src/core/dbus-manager.c:595:89: warning: There is an unknown macro here somewhere. Configuration is required. If PID_FMT is a macro then please configure it. [unknownMacro]
+                return sd_bus_error_setf(reterr_error, BUS_ERROR_NO_UNIT_FOR_PID, "PID "PID_FMT" does not belong to any loaded unit.", pidref.pid);
+                                                                                        ^
+2/5 files checked 44% done
+Checking systemd-260.5/src/login/logind-dbus.c ...
+systemd-260.5/src/login/logind-dbus.c:206:52: warning: There is an unknown macro here somewhere. Configuration is required. If UID_FMT is a macro then please configure it. [unknownMacro]
+                                         "User ID "UID_FMT" is not logged in or lingering", uid);
+                                                   ^
+3/5 files checked 76% done
+Checking systemd-260.5/src/run/run.c ...
+systemd-260.5/src/run/run.c:1776:43: warning: There is an unknown macro here somewhere. Configuration is required. If SD_ID128_FORMAT_STR is a macro then please configure it. [unknownMacro]
+                r = asprintf(ret, "run-r" SD_ID128_FORMAT_STR ".%s", SD_ID128_FORMAT_VAL(rnd), unit_type_to_string(t));
+                                          ^
+4/5 files checked 98% done
+Checking systemd-260.5/src/timesync/timesyncd.c ...
+systemd-260.5/src/timesync/timesyncd.c:68:65: warning: There is an unknown macro here somewhere. Configuration is required. If USEC_FMT is a macro then please configure it. [unknownMacro]
+                log_debug("Tried to advance timestamp mtime by "USEC_FMT", but this didn't work, file system timestamp granularity too coarse?", a);
+                                                                ^
+5/5 files checked 100% done
+nofile:0:0: warning: Too many #ifdef configurations - cppcheck only checks 1 configurations. Use --force to check all configurations. For more details, use --enable=information. [toomanyconfigs]

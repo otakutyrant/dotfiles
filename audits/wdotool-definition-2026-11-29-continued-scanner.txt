@@ -1,0 +1,18 @@
+Entity: definition/home/pkgs/wdotool.nix
+Date: 2026-11-28 UTC
+Definition SHA256: 5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6
+Upstream commit: 662d7079b669de164797f46fd437c0cf7854bf82
+Archive URL: https://github.com/cushycush/wdotool/archive/662d7079b669de164797f46fd437c0cf7854bf82.tar.gz
+Downloaded archive SHA256: 747592c2ae7220443f8082423809374c4f7eeb416796224c28808a063ff31d16
+Extracted tree Nix hash: sha256-V0DOznaptdFrNxtTpJZtJIVikZTXa9zacNFWceGAu+o=
+Cargo.lock SHA256: d20f46db857034f800ac26846a1a933ce697d96210fc33209135995320b9307b
+Scanner: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy, version 0.72.0
+Exact scan command (inside nu -c):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output /home/otakutyrant/tmp/wdotool-trivy-continued.json /home/otakutyrant/tmp/wdotool-662d7079b669de164797f46fd437c0cf7854bf82/Cargo.lock
+Exit status: 0
+Report CreatedAt: 2026-11-28T16:14:26.346642852Z
+Database source logged by Trivy: mirror.gcr.io/aquasec/trivy-db:2
+Database UpdatedAt: 2026-11-28T13:03:49.996234356Z
+Database DownloadedAt: 2026-11-28T16:14:26.342214557Z
+Result: Cargo.lock; class lang-pkgs; type cargo; 169 packages; 0 reported vulnerabilities.
+Limits: Lockfile scan includes packages beyond the selected release build and does not assess native Nix closure, unpublished issues, runtime behavior, or the independently unverified cargoHash. Raw scanner JSON stayed outside this checkout; only sanitized counts and metadata are retained here.

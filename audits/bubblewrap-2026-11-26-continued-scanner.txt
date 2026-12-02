@@ -1,0 +1,49 @@
+Entity: package/bubblewrap 0.12.0; host release nixos-26.05
+Exact output: /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0
+Output NAR hash: sha256-vgxXkxZsOF362MyeCF3Qgi8pNZ0JxEk/0Tw4QAj6gyc=
+Stable nixpkgs revision: cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Review date: 2026-11-26 UTC
+
+Runtime closure enumeration
+Exact command: nix path-info --recursive /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0
+Exit status: 0
+Paths (8):
+/nix/store/l1n6wi2lyzglvgzbwzw9n9w2pzkcj41i-xgcc-15.3.0-libgcc
+/nix/store/g6mvl9ns7k52zfv9pcfw3dbh65z3j7id-libunistring-1.4.2
+/nix/store/l5y42bimjvvn8h3v5y40w13vv7y2p3k5-libidn2-2.3.8
+/nix/store/fsd4vbp9zjd9iaicq2fb9lpc1h5j973y-glibc-2.42-100
+/nix/store/04g5vymcgsnka23cxpl10q679g9yw6hv-pcre2-10.49
+/nix/store/26m941fkl59snrfvw92p1lgsndnfipa8-libcap-2.77-lib
+/nix/store/5mj6vbssmzp5y3xyvjxzd0bjha3a6hwz-libselinux-3.10
+/nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0
+
+Vulnix
+Tool/version: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix; vulnix 1.12.4
+Exact command: timeout 120 /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir /tmp/bubblewrap-vulnix-cache /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0
+Invocation window: 2026-11-26 approximately 16:13 UTC (cache metadata created 16:13:18 UTC)
+Exit status: 1; stdout bytes: 0
+Sanitized error: requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='nvd.nist.gov', port=443): Read timed out. (read timeout=10). Earlier traceback also records a TLS handshake timeout.
+Database time: No successful NVD retrieval or usable vulnerability database; cache contains only small Data.fs metadata/index/lock files.
+Coverage: No completed component/advisory matching. --closure is an appropriate Nix runtime-closure selector in principle, but the feed failure blocked analysis.
+
+Trivy
+Tool/version: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy; 0.72.0
+Exact command: timeout 45 /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --offline-scan --skip-db-update --format json --output /tmp/bubblewrap-trivy-vuln.json /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0
+Invocation time: 2026-11-26T16:14:59Z
+Exit status: 1; no JSON report created
+Sanitized error: [vulndb] The first run cannot skip downloading DB; --skip-db-update cannot be specified on the first run.
+Database time: None available. Coverage: No completed component/advisory matching.
+
+Bounded nested namespace checks (all commands executed within the existing trusted outer sandbox)
+Common prefix: timeout 10 /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0/bin/bwrap --unshare-all --die-with-parent --ro-bind /nix/store /nix/store --proc /proc --dev /dev --tmpfs /tmp --dir /run --
+Command: [common prefix] /nix/store/kpw5lyh32ysqswlxhdhh9hgfqdkcm7rh-coreutils-full-9.11/bin/true
+Exit status: 0; stdout/stderr empty.
+Command: [common prefix] /nix/store/kpw5lyh32ysqswlxhdhh9hgfqdkcm7rh-coreutils-full-9.11/bin/test -e /home/otakutyrant/tmp/dotfiles-audit-bubblewrap-20261126
+Exit status: 1; stdout/stderr empty (checkout path absent in nested mount namespace).
+Command: readlink /proc/self/ns/net
+Exit status: 0; stdout: net:[4026531833] (outer sandbox).
+Command: [common prefix] /nix/store/kpw5lyh32ysqswlxhdhh9hgfqdkcm7rh-coreutils-full-9.11/bin/readlink /proc/self/ns/net
+Exit status: 0; stdout: net:[4026533422] (nested sandbox).
+Command: [common prefix] /nix/store/kpw5lyh32ysqswlxhdhh9hgfqdkcm7rh-coreutils-full-9.11/bin/cat /proc/self/uid_map
+Exit status: 0; stdout: 1000 0 1 (whitespace normalized).
+Initial setup attempt using /run/current-system/sw/bin/true exited 1 because that path was intentionally not mounted inside the nested sandbox; the corrected store-path invocation above succeeded.

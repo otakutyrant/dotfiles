@@ -1,0 +1,34 @@
+Entity: module/home/options/services/gnome-keyring.nix
+Date: 2026-11-26 UTC
+Scope: exact installed GNOME Keyring 50.0 output selected by this option.
+Tool: Grype 0.112.0, Nix output /nix/store/cb71h5zripq70k38bkwr6pij7rqlgp8s-grype-0.112.0.
+Version check (host, read-only):
+  /nix/store/cb71h5zripq70k38bkwr6pij7rqlgp8s-grype-0.112.0/bin/grype --version
+  Output: grype 0.112.0
+
+Trusted launcher: /home/otakutyrant/.local/bin/sandbox --no-nix-daemon
+  /run/current-system/sw/bin/nu -c <scanner command below>
+Scanner command executed inside the trusted launcher:
+  let tool = '/nix/store/cb71h5zripq70k38bkwr6pij7rqlgp8s-grype-0.112.0/bin/grype'; with-env {GRYPE_DB_CACHE_DIR: '/home/otakutyrant/tmp/dotfiles-audit-gnome-keyring-option-20261126/.grype-cache'} { ^$tool dir:/nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0 --output json --file grype-gnome-keyring-artifact.json }
+
+Observed stderr: warning from Syft that no explicit name/version was supplied
+for the directory source, so it derived the artifact ID from its path.
+The vulnerability database download did not finish within about three minutes.
+The command was stopped with SIGINT; the outer Nushell reported exit 254.
+The output file remained 0 bytes. The cache contained an incomplete Grype DB
+download directory. No vulnerability DB version or retrieval date is available.
+No components or vulnerabilities were returned; coverage is zero, not clean.
+No lifecycle scripts or project code were executed. The scanner was run in the
+trusted Bubblewrap launcher with the Nix daemon disabled; its temporary home,
+runtime, and network policy are defined by that launcher.
+
+Earlier scanner evidence remains at
+  audits/gnome-keyring-module-2026-11-14-scanner.txt
+  audits/gnome-keyring-2026-11-17-scanner.txt
+  audits/gcr-2026-11-17-scanner.txt
+Those artifact vulnerability scans recognized zero supported dependency files.
+
+Required next step: use a scanner with a reachable vulnerability database and
+supported Nix artifact/closure or accurately mapped SBOM/CPE input, verify
+nonempty recognition, and triage matches against the exact outputs and enabled
+Secret Service configuration. Do not infer completion from this failed run.

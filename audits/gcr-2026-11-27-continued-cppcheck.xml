@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.18.3"/>
+    <errors>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-armor.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-armor.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-asn1x.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="0" column="0"/>
+        </error>
+        <error id="intToPointerCast" severity="portability" msg="Casting non-zero decimal integer literal to pointer." verbose="Casting non-zero decimal integer literal to pointer." cwe="398" file0="gcr-source/gcr-3.41.2/egg/egg-asn1x.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="2615" column="16"/>
+        </error>
+        <error id="uninitvar" severity="error" msg="Uninitialized variable: tag" verbose="Uninitialized variable: tag" cwe="457" file0="gcr-source/gcr-3.41.2/egg/egg-asn1x.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="1004" column="17"/>
+            <symbol>tag</symbol>
+        </error>
+        <error id="uninitvar" severity="warning" msg="Uninitialized variable: *n_value" verbose="Uninitialized variable: *n_value" cwe="457" file0="gcr-source/gcr-3.41.2/egg/egg-asn1x.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="2342" column="14"/>
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="3337" column="51" info="Calling function &apos;anode_read_string_struct&apos;, 4th argument &apos;&amp;length&apos; value is &lt;Uninit&gt;"/>
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="3318" column="11" info="Assuming condition is false"/>
+            <symbol>*n_value</symbol>
+        </error>
+        <error id="va_end_missing" severity="error" msg="va_list &apos;va&apos; was opened but not closed by va_end()." verbose="va_list &apos;va&apos; was opened but not closed by va_end()." cwe="664" file0="gcr-source/gcr-3.41.2/egg/egg-asn1x.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-asn1x.c" line="2593" column="16"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-buffer.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-buffer.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-decimal.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-decimal.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-hex.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-hex.c" line="0" column="0"/>
+        </error>
+        <error id="identicalInnerCondition" severity="warning" msg="Identical inner &apos;if&apos; condition is always true." verbose="Identical inner &apos;if&apos; condition is always true (outer condition is &apos;n_data&gt;0&apos; and inner condition is &apos;n_data&gt;0&apos;)." cwe="398" file0="gcr-source/gcr-3.41.2/egg/egg-hex.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-hex.c" line="77" column="16" info="identical inner condition: n_data&gt;0"/>
+            <location file="gcr-source/gcr-3.41.2/egg/egg-hex.c" line="72" column="33" info="outer condition: n_data&gt;0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-padding.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-padding.c" line="0" column="0"/>
+        </error>
+        <error id="funcArgOrderDifferent" severity="warning" msg="Function &apos;egg_padding_pkcs7_unpad&apos; argument order different: declaration &apos;, n_block, raw, n_raw, padded, n_padded&apos; definition &apos;alloc, block, padded, n_padded, raw, n_raw&apos;" verbose="Function &apos;egg_padding_pkcs7_unpad&apos; argument order different: declaration &apos;, n_block, raw, n_raw, padded, n_padded&apos; definition &apos;alloc, block, padded, n_padded, raw, n_raw&apos;" cwe="683" file0="gcr-source/gcr-3.41.2/egg/egg-padding.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-padding.c" line="260" column="39"/>
+            <location file="gcr-source/gcr-3.41.2/egg/egg-padding.h" line="79" column="73"/>
+            <symbol>egg_padding_pkcs7_unpad</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-secure-memory.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-secure-memory.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/egg/egg-symkey.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-symkey.c" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/egg-testing.c">
+            <location file="gcr-source/gcr-3.41.2/egg/egg-testing.c" line="395" column="28"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-armor.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-armor.c" line="49" column="43"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-asn1.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-asn1.c" line="71" column="36"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-decimal.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-decimal.c" line="87" column="53"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-dh.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-dh.c" line="65" column="24"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-dn.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-dn.c" line="76" column="21"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-hex.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-hex.c" line="42" column="22"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-hkdf.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-hkdf.c" line="67" column="34"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-oid.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-oid.c" line="34" column="41"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-openssl.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-openssl.c" line="165" column="34"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-padding.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-padding.c" line="47" column="30"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-secmem.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-secmem.c" line="73" column="28"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/egg/test-symkey.c">
+            <location file="gcr-source/gcr-3.41.2/egg/test-symkey.c" line="385" column="23"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/gck-attributes.c">
+            <location file="gcr-source/gcr-3.41.2/gck/gck-attributes.c" line="231" column="2"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEPRECATED_FOR is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEPRECATED_FOR is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gck/gck-call.c">
+            <location file="gcr-source/gcr-3.41.2/gck/gck-deprecated.h" line="34" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gck/gck-session.c">
+            <location file="gcr-source/gcr-3.41.2/gck/gck-session.c" line="95" column="1"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-attributes.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-attributes.c" line="44" column="33"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-crypto.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-crypto.c" line="125" column="29"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-enumerator.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-enumerator.c" line="183" column="42"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-module.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-module.c" line="119" column="24"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-modules.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-modules.c" line="78" column="42"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-object.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-object.c" line="92" column="26"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-session.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-session.c" line="97" column="26"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-slot.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-slot.c" line="75" column="20"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gck/test-gck-uri.c">
+            <location file="gcr-source/gcr-3.41.2/gck/test-gck-uri.c" line="80" column="24"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/frob-openpgp.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/frob-openpgp.c" line="69" column="24"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/frob-parser.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/frob-parser.c" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/gcr-callback-output-stream.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-collection.h" line="78" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-certificate-chain.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-certificate.h" line="149" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-certificate-extensions.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-certificate-extensions.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-certificate-request.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-certificate-request.h" line="38" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-filter-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-filter-collection.c" line="73" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-collection.c" line="51" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-importer.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-importer.c" line="50" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-key.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-key.h" line="77" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-process.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-process.c" line="110" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-records.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-memory-icon.h" line="62" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-util.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-gnupg-util.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-import-interaction.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-parser.h" line="147" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-memory-icon.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-memory-icon.c" line="38" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-mock-prompter.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-mock-prompter.c" line="106" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-openpgp.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-openpgp.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-openssh.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-openssh.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-pkcs11-certificate.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-pkcs11-certificate.c" line="57" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-pkcs11-importer.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-pkcs11-importer.c" line="77" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-record.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-record.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-secret-exchange.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-secret-exchange.h" line="109" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-simple-certificate.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-simple-certificate.c" line="48" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-simple-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-simple-collection.c" line="44" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-preload.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-preload.h" line="39" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DECLARE_FINAL_TYPE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-process.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-process.h" line="32" column="1"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-test.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-ssh-agent-test.c" line="145" column="25"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/gcr/gcr-subject-public-key.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-subject-public-key.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-system-prompt.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-system-prompt.c" line="118" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/gcr-union-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/gcr-union-collection.c" line="45" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/gcr/test-certificate-chain.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-certificate-chain.c" line="64" column="1"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-certificate.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-certificate.c" line="79" column="21"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-filter-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-filter-collection.c" line="92" column="58"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-fingerprint.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-fingerprint.c" line="155" column="49"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-gnupg-collection.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-gnupg-collection.c" line="151" column="28"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-gnupg-key.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-gnupg-key.c" line="95" column="24"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-gnupg-process.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-gnupg-process.c" line="87" column="24"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-memory-icon.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-memory-icon.c" line="104" column="44"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-openpgp.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-openpgp.c" line="228" column="26"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-openssh.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-openssh.c" line="105" column="25"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-parser.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-parser.c" line="187" column="25"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-pkcs11-certificate.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-pkcs11-certificate.c" line="71" column="22"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-record.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-record.c" line="49" column="56"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-secret-exchange.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-secret-exchange.c" line="80" column="70"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-secure-memory.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-secure-memory.c" line="95" column="26"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-simple-certificate.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-simple-certificate.c" line="67" column="31"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-common.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-common.c" line="145" column="25"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-preload.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-preload.c" line="62" column="20"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-process.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-process.c" line="160" column="21"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-service.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-service.c" line="518" column="21"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-util.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-agent-util.c" line="73" column="28"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-ssh-askpass.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-ssh-askpass.c" line="78" column="27"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-subject-public-key.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-subject-public-key.c" line="101" column="28"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-system-prompt.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-system-prompt.c" line="71" column="27"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-trust.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-trust.c" line="63" column="22"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="gcr-source/gcr-3.41.2/gcr/test-util.c">
+            <location file="gcr-source/gcr-3.41.2/gcr/test-util.c" line="41" column="33"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/eggimagemenuitem.c">
+            <location file="gcr-source/gcr-3.41.2/ui/eggimagemenuitem.h" line="76" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/frob-import-button.c">
+            <location file="gcr-source/gcr-3.41.2/ui/frob-import-button.c" line="102" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/ui/frob-prompt.c">
+            <location file="gcr-source/gcr-3.41.2/ui/frob-prompt.c" line="0" column="0"/>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;spec==NULL&apos; is redundant or there is possible null pointer dereference: spec." verbose="Either the condition &apos;spec==NULL&apos; is redundant or there is possible null pointer dereference: spec." cwe="476" file0="gcr-source/gcr-3.41.2/ui/frob-prompt.c">
+            <location file="gcr-source/gcr-3.41.2/ui/frob-prompt.c" line="151" column="26" info="Null pointer dereference"/>
+            <location file="gcr-source/gcr-3.41.2/ui/frob-prompt.c" line="148" column="13" info="Assuming that condition &apos;spec==NULL&apos; is not redundant"/>
+            <symbol>spec</symbol>
+        </error>
+        <error id="nullPointerRedundantCheck" severity="warning" msg="Either the condition &apos;spec==NULL&apos; is redundant or there is possible null pointer dereference: spec." verbose="Either the condition &apos;spec==NULL&apos; is redundant or there is possible null pointer dereference: spec." cwe="476" file0="gcr-source/gcr-3.41.2/ui/frob-prompt.c">
+            <location file="gcr-source/gcr-3.41.2/ui/frob-prompt.c" line="152" column="12" info="Null pointer dereference"/>
+            <location file="gcr-source/gcr-3.41.2/ui/frob-prompt.c" line="148" column="13" info="Assuming that condition &apos;spec==NULL&apos; is not redundant"/>
+            <symbol>spec</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-certificate-basics-widget.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-certificate-widget.h" line="69" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-certificate-exporter.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-certificate-exporter.c" line="65" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-certificate-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-certificate-renderer.c" line="75" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-certificate-request-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-certificate-request-renderer.c" line="66" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-certificate-widget.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-certificate-renderer.h" line="69" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_EXTENDED is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_EXTENDED is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-collection-model.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-collection-model.c" line="131" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-combo-selector.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-collection-model.h" line="100" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-display-scrolled.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-display-scrolled.c" line="32" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-display-view.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-display-view.c" line="77" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-failure-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-failure-renderer.c" line="49" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-gnupg-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-gnupg-renderer.c" line="56" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-key-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-key-renderer.c" line="68" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-key-widget.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-key-widget.h" line="57" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="gcr-source/gcr-3.41.2/ui/gcr-live-search.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-live-search.c" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-pkcs11-import-dialog.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-secure-entry-buffer.h" line="61" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-prompt-dialog.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-prompt-dialog.c" line="116" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-unlock-options-widget.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-unlock-options-widget.h" line="78" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_TYPE_WITH_CODE is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-unlock-renderer.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-unlock-renderer.c" line="59" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-viewer-tool.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-viewer-window.h" line="63" column="1"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="gcr-source/gcr-3.41.2/ui/gcr-viewer-widget.c">
+            <location file="gcr-source/gcr-3.41.2/ui/gcr-display-scrolled.h" line="53" column="1"/>
+        </error>
+    </errors>
+</results>

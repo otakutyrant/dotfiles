@@ -1,0 +1,10 @@
+polkit-127/src/polkitbackend/polkitbackendinteractiveauthority.h:23:2: warning: #error "Only <polkitbackend/polkitbackend.h> can be included directly, this file may disappear or change contents." [preprocessorErrorDirective]
+#error "Only <polkitbackend/polkitbackend.h> can be included directly, this file may disappear or change contents."
+ ^
+polkit-127/src/polkit/polkitunixprocess.h:50:1: warning: There is an unknown macro here somewhere. Configuration is required. If G_GNUC_DEPRECATED_FOR is a macro then please configure it. [unknownMacro]
+G_GNUC_DEPRECATED_FOR(polkit_unix_process_new_for_owner)
+^
+polkit-127/src/programs/pkexec.c:90:1: warning: There is an unknown macro here somewhere. Configuration is required. If G_GNUC_PRINTF is a macro then please configure it. [unknownMacro]
+G_GNUC_PRINTF(3, 4)
+^
+nofile:0:0: warning: Too many #ifdef configurations - cppcheck only checks 8 configurations. Use --force to check all configurations. For more details, use --enable=information. [toomanyconfigs]

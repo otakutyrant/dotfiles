@@ -3,14 +3,14 @@
 This ledger preserves audit progress and evidence across version changes and
 workspace cleanup. Inventory maintenance is allowed without an audit request;
 auditing an entity requires an explicit user request. No new audit was started
-on 2026-10-31. The ordered inventory is [inventory.md](inventory.md), with
-exact identities, declaration details, and the current queue selector in
+on 2026-10-31. The ordered inventory is [inventory.md](inventory.md), with exact
+identities, declaration details, and the current queue selector in
 [inventory.json](inventory.json).
 
 The 2026-11-26 standing-scope clarification below supersedes earlier directions
-to process every pending inventory row. Historical entries and their stated
-next steps remain intact as records, even when those entities are no longer
-eligible for the active standalone queue.
+to process every pending inventory row. Historical entries and their stated next
+steps remain intact as records, even when those entities are no longer eligible
+for the active standalone queue.
 
 ## Status and evidence rules
 
@@ -53,13 +53,13 @@ For new entries, record the host NixOS release line before the entity version,
 then the supplying package set and locked revision, source/artifact hashes,
 local recipe or option digests, relevant patches/dependencies, and enabled
 configuration. Use the same full identity and scope to decide whether a
-completed audit can be reused. A lock revision change alone is provenance,
-not automatic invalidation when all relevant entity inputs remain unchanged.
-Release or relevant entity changes require re-audit. Do not repeat a completed
-audit merely because six months have passed; historical entries are not
-retroactively upgraded by this rule. For an older completed entry lacking an
-explicit release line, use its recorded repository commit or lock evidence to
-establish that line before reuse, while preserving the original audit scope.
+completed audit can be reused. A lock revision change alone is provenance, not
+automatic invalidation when all relevant entity inputs remain unchanged. Release
+or relevant entity changes require re-audit. Do not repeat a completed audit
+merely because six months have passed; historical entries are not retroactively
+upgraded by this rule. For an older completed entry lacking an explicit release
+line, use its recorded repository commit or lock evidence to establish that line
+before reuse, while preserving the original audit scope.
 
 Record Kimi quota availability evidence, its independent scope and result, or
 the reason it was skipped. Give Kimi a fresh session and matching source inputs
@@ -2081,110 +2081,459 @@ both inventory files; no audit was claimed. The next active P0 entity is
 
 ## 2026-11-18 — `module/home/options/programs/codex.nix` (current identity)
 
-- Authorization: the user's request to continue sequential auditing from `df1ae4c`; report high and critical findings individually.
-- Priority: P0; the module sets the agent's filesystem write scope. Current and audited source: `home/options/programs/codex.nix` SHA256 `5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17` at `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. The earlier completed review covers only SHA256 `135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac`.
-- Date: 2026-11-18 CST. Status: **completed within the module and secret-scan scope, with one high finding**; no critical finding identified.
-- Dedicated checkout: `~/tmp/dotfiles-audit-codex-module-20261118`, cloned from the trusted user-owned repository at `df1ae4c`. Control files were inspected as data and showed no malicious instructions.
-- Codex: the first `codex-sandbox --no-nix-daemon exec` worker was interrupted after commands violating the Nushell-only rule; no conclusion was used. A fresh worker used the same checkout and reviewed the exact module, the previous report, Home Manager context, the trusted launcher, and official Codex configuration semantics. Its commands used `nu -c`. The trusted launcher exposes only this checkout, selected Codex state, read-only Nix store, and shared networking; `--no-nix-daemon` withheld the daemon. The wrapper's outer `danger-full-access` setting is bounded by Bubblewrap. No source code or activation ran.
-- Kimi: no existing quota/status evidence; optional independent review skipped without a model-call probe.
-- **High finding:** the unconditional `sandbox_workspace_write.writable_roots` flag grants ordinary `workspace-write` Codex sessions write access to the entire user-owned `~/tmp` tree, including sibling audit workspaces. A misleading instruction or mistaken command in one session could corrupt another workspace or its evidence. This requires a wrapped session in `workspace-write` mode and a user-writable target under `~/tmp`; it does not cross the separate `codex-sandbox` Bubblewrap boundary. Limit the extra root to the specific audit checkout per session. See the report for evidence and limits.
-- Scanner: [Trivy 0.72.0 evidence](codex-module-2026-11-18-scanner.txt) records the exact command, UTC report time, exit 0, and zero secret matches on the exact module source. This scan does not cover Nix semantics, dependencies, wrapper behavior, or deployment. Noncritical observations were skipped in aggregate.
-- [Report](codex-module-2026-11-18.md); [scanner evidence](codex-module-2026-11-18-scanner.txt). The checkout is retained while the high finding remains for review. Next: audit the changed `package/codex-with-faster-scrolling` wrapper output, then resume the next queue entity.
+- Authorization: the user's request to continue sequential auditing from
+  `df1ae4c`; report high and critical findings individually.
+- Priority: P0; the module sets the agent's filesystem write scope. Current and
+  audited source: `home/options/programs/codex.nix` SHA256
+  `5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17` at
+  `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. The earlier completed review
+  covers only SHA256
+  `135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac`.
+- Date: 2026-11-18 CST. Status: **completed within the module and secret-scan
+  scope, with one high finding**; no critical finding identified.
+- Dedicated checkout: `~/tmp/dotfiles-audit-codex-module-20261118`, cloned from
+  the trusted user-owned repository at `df1ae4c`. Control files were inspected
+  as data and showed no malicious instructions.
+- Codex: the first `codex-sandbox --no-nix-daemon exec` worker was interrupted
+  after commands violating the Nushell-only rule; no conclusion was used. A
+  fresh worker used the same checkout and reviewed the exact module, the
+  previous report, Home Manager context, the trusted launcher, and official
+  Codex configuration semantics. Its commands used `nu -c`. The trusted launcher
+  exposes only this checkout, selected Codex state, read-only Nix store, and
+  shared networking; `--no-nix-daemon` withheld the daemon. The wrapper's outer
+  `danger-full-access` setting is bounded by Bubblewrap. No source code or
+  activation ran.
+- Kimi: no existing quota/status evidence; optional independent review skipped
+  without a model-call probe.
+- **High finding:** the unconditional `sandbox_workspace_write.writable_roots`
+  flag grants ordinary `workspace-write` Codex sessions write access to the
+  entire user-owned `~/tmp` tree, including sibling audit workspaces. A
+  misleading instruction or mistaken command in one session could corrupt
+  another workspace or its evidence. This requires a wrapped session in
+  `workspace-write` mode and a user-writable target under `~/tmp`; it does not
+  cross the separate `codex-sandbox` Bubblewrap boundary. Limit the extra root
+  to the specific audit checkout per session. See the report for evidence and
+  limits.
+- Scanner: [Trivy 0.72.0 evidence](codex-module-2026-11-18-scanner.txt) records
+  the exact command, UTC report time, exit 0, and zero secret matches on the
+  exact module source. This scan does not cover Nix semantics, dependencies,
+  wrapper behavior, or deployment. Noncritical observations were skipped in
+  aggregate.
+- [Report](codex-module-2026-11-18.md);
+  [scanner evidence](codex-module-2026-11-18-scanner.txt). The checkout is
+  retained while the high finding remains for review. Next: audit the changed
+  `package/codex-with-faster-scrolling` wrapper output, then resume the next
+  queue entity.
 
 ## 2026-11-18 — `package/codex-with-faster-scrolling` (current output)
 
-- Authorization: the user's continuing sequential audit request; report high and critical findings individually.
-- Priority: P0; this generated launcher sets Codex's default filesystem write scope. Current and audited identity: version `0.163.0`, installed output `/nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling`, `nix hash path` `sha256-ujmUzxWCMkfX/9DaKI6A+LmdrEJ8JXZ9Jp6IvXugcuU=`, built from the trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. The prior completed report covers a different output.
-- Date: 2026-11-18 CST. Status: **completed within the generated-wrapper scope, with the same high finding as the module audit**; no separate critical finding identified.
-- Dedicated checkout: `~/tmp/dotfiles-audit-codex-wrapper-20261118`, cloned from the trusted repository at `df1ae4c`. Control files and the package manifest were read as data; no malicious controls were identified.
-- Codex: `codex-sandbox --no-nix-daemon exec` worker used Nushell commands to inspect the exact store output, generated Bash script, base package comparison, file modes and symlink target, local construction and trusted launcher source. The selected Codex state, read-only Nix store, shared network, and current checkout were available; the Nix daemon was withheld. No Codex executable, activation, repository code, or upstream code was run.
-- Kimi: no existing quota/status evidence; optional independent review skipped without a model-call probe.
-- **High finding WRP-001:** the generated script passes a fixed `--config sandbox_workspace_write.writable_roots` value granting ordinary `workspace-write` Codex sessions the entire `~/tmp` tree. This is the same cross-workspace integrity exposure recorded for the owning module; it is not an independent vulnerability count. A later caller `--config` can override the default, but ordinary invocations receive it. The external `codex-sandbox` Bubblewrap boundary remains separate. Limit the grant to the specific checkout per session; see the report for prerequisites and evidence.
-- Scanner: [ShellCheck 0.11.0 evidence](codex-wrapper-2026-11-18-scanner.txt) records the exact command, UTC time, exit 0, and no diagnostics on the exact generated Bash script. It does not cover the base ELF, dependencies, or runtime permissions. Noncritical observations were skipped in aggregate.
-- [Report](codex-wrapper-2026-11-18.md); [scanner evidence](codex-wrapper-2026-11-18-scanner.txt). The checkout is retained while the high finding remains for review. Next: resume the blocked Nutstore definition, then continue the next active P1 entity.
+- Authorization: the user's continuing sequential audit request; report high and
+  critical findings individually.
+- Priority: P0; this generated launcher sets Codex's default filesystem write
+  scope. Current and audited identity: version `0.163.0`, installed output
+  `/nix/store/9ca5gvwj5dk3i0rr6lxmr8i2chx6rn8j-codex-with-faster-scrolling`,
+  `nix hash path` `sha256-ujmUzxWCMkfX/9DaKI6A+LmdrEJ8JXZ9Jp6IvXugcuU=`, built
+  from the trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`.
+  The prior completed report covers a different output.
+- Date: 2026-11-18 CST. Status: **completed within the generated-wrapper scope,
+  with the same high finding as the module audit**; no separate critical finding
+  identified.
+- Dedicated checkout: `~/tmp/dotfiles-audit-codex-wrapper-20261118`, cloned from
+  the trusted repository at `df1ae4c`. Control files and the package manifest
+  were read as data; no malicious controls were identified.
+- Codex: `codex-sandbox --no-nix-daemon exec` worker used Nushell commands to
+  inspect the exact store output, generated Bash script, base package
+  comparison, file modes and symlink target, local construction and trusted
+  launcher source. The selected Codex state, read-only Nix store, shared
+  network, and current checkout were available; the Nix daemon was withheld. No
+  Codex executable, activation, repository code, or upstream code was run.
+- Kimi: no existing quota/status evidence; optional independent review skipped
+  without a model-call probe.
+- **High finding WRP-001:** the generated script passes a fixed
+  `--config sandbox_workspace_write.writable_roots` value granting ordinary
+  `workspace-write` Codex sessions the entire `~/tmp` tree. This is the same
+  cross-workspace integrity exposure recorded for the owning module; it is not
+  an independent vulnerability count. A later caller `--config` can override the
+  default, but ordinary invocations receive it. The external `codex-sandbox`
+  Bubblewrap boundary remains separate. Limit the grant to the specific checkout
+  per session; see the report for prerequisites and evidence.
+- Scanner: [ShellCheck 0.11.0 evidence](codex-wrapper-2026-11-18-scanner.txt)
+  records the exact command, UTC time, exit 0, and no diagnostics on the exact
+  generated Bash script. It does not cover the base ELF, dependencies, or
+  runtime permissions. Noncritical observations were skipped in aggregate.
+- [Report](codex-wrapper-2026-11-18.md);
+  [scanner evidence](codex-wrapper-2026-11-18-scanner.txt). The checkout is
+  retained while the high finding remains for review. Next: resume the blocked
+  Nutstore definition, then continue the next active P1 entity.
 
 ## 2026-11-18 — `definition/home/pkgs/nutstore.nix` (resumed)
 
-- Authorization: the user's request to resume blocked audits and continue the queue after high or critical findings. The critical issue was reported immediately; the queue may continue under that direction.
-- Priority: P1; this derivation packages a proprietary sync client with user data and credential access. Current and audited declaration SHA256 `62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63`, version `6.4.3`. Fixed source archive `/nix/store/yrsnp747xgikz98s2havzkb170q3qs58-nutstore_linux_dist_x86_64.tar.gz` has SHA256 `b06dcdad64cfd63a0aced90d75dcf3f31d713d583da9920a94a23bb48c3fdb12`, matching SRI `sha256-sG3NrWTP1joKztkNddzz8x1xPVg9qZIKlKI7tIw/2xI=`. Definition identity is unchanged from the prior blocked record.
-- Date: 2026-11-18 CST. Status: **critical-found with partial dependency coverage**. The prior permission block is resolved; this is not a clean audit of the whole proprietary bundle.
-- Dedicated checkout retained: `~/tmp/dotfiles-audit-nutstore-definition-20261118`, trusted dotfiles at `a59ab0b6bc0401b66fab63f09dd7ae5d2d28e821`. The newer `df1ae4c` changes the separate Codex module, not this definition. The old checkout did not contain the newer repository ledger; the prior blocked report was kept in this repository and was not counted as coverage by the worker. Archive control files were inspected as data and no malicious control was identified.
-- Codex: `codex-sandbox --no-nix-daemon exec` worker reviewed the exact archive as data, local derivation and wrapper, daemon IPC and updater code, permissions, data/network access, and package integration. It used Nushell commands; no Nutstore, repository, or upstream code ran. The trusted launcher exposed the current checkout, selected Codex state, read-only Nix store, and shared networking; the Nix daemon was withheld.
-- Kimi: no existing quota/status evidence; optional independent review skipped without a model-call probe.
-- **Critical finding:** `bin/nutstore-pydaemon.py` binds unauthenticated TCP `localhost:19645` and accepts an `upgrade` request whose caller-controlled path is interpolated into `os.system('tar xzf "%s" ...')`. Double quotes do not prevent shell command substitution; `/bin/sh` exists on this host. Another local user able to reach the listener can execute code with the Nutstore user's authority if the daemon is running. The bundled `runtime_upgrade` uses unavailable `/bin/bash` on this host, so its later `execv` may fail; the shell injection executes earlier. No exploit was run. The report records code lines, prerequisites, impact and remediation. Avoid launching this version until the IPC and command execution paths are constrained.
-- A conditional high package-integrity concern concerns fallback to mutable `~/.nutstore/dist` code; the package's hardcoded `/usr/bin/python3` is absent on this NixOS host, so current runtime reachability is uncertain. See the report. Noncritical findings were skipped in aggregate.
-- Scanner: [Trivy 0.72.0 evidence](nutstore-definition-2026-11-18-resumed-scanner.txt), [33-component SBOM](nutstore-definition-2026-11-18-sbom.json), and [JSON results](nutstore-definition-2026-11-18-trivy.json). Database updated 2026-11-17 19:04 UTC and downloaded 2026-11-18 04:47 UTC. The effective SBOM scan exited 0 and recognized 33 Maven components from the exact JAR, with 19 scanner-rated critical, 65 high, 33 medium and 3 low version matches. Reachability of these dependency advisories was not established. The extracted archive scan recognized no dependency input; a direct POM scan failed with HTTP 429. Bundled JRE, native libraries, Python, and front-end assets remain outside this dependency scan.
-- [Resumed report](nutstore-definition-2026-11-18-resumed.md); [scanner evidence](nutstore-definition-2026-11-18-resumed-scanner.txt). Retain the dedicated checkout, extracted archive, generated SBOM, and scanner results because of the critical finding and partial coverage. Next: continue with the next pending P1 definition, `definition/home/pkgs/wdotool.nix`; keep `package/nutstore` as a separate pending runtime entity.
+- Authorization: the user's request to resume blocked audits and continue the
+  queue after high or critical findings. The critical issue was reported
+  immediately; the queue may continue under that direction.
+- Priority: P1; this derivation packages a proprietary sync client with user
+  data and credential access. Current and audited declaration SHA256
+  `62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63`, version
+  `6.4.3`. Fixed source archive
+  `/nix/store/yrsnp747xgikz98s2havzkb170q3qs58-nutstore_linux_dist_x86_64.tar.gz`
+  has SHA256 `b06dcdad64cfd63a0aced90d75dcf3f31d713d583da9920a94a23bb48c3fdb12`,
+  matching SRI `sha256-sG3NrWTP1joKztkNddzz8x1xPVg9qZIKlKI7tIw/2xI=`. Definition
+  identity is unchanged from the prior blocked record.
+- Date: 2026-11-18 CST. Status: **critical-found with partial dependency
+  coverage**. The prior permission block is resolved; this is not a clean audit
+  of the whole proprietary bundle.
+- Dedicated checkout retained:
+  `~/tmp/dotfiles-audit-nutstore-definition-20261118`, trusted dotfiles at
+  `a59ab0b6bc0401b66fab63f09dd7ae5d2d28e821`. The newer `df1ae4c` changes the
+  separate Codex module, not this definition. The old checkout did not contain
+  the newer repository ledger; the prior blocked report was kept in this
+  repository and was not counted as coverage by the worker. Archive control
+  files were inspected as data and no malicious control was identified.
+- Codex: `codex-sandbox --no-nix-daemon exec` worker reviewed the exact archive
+  as data, local derivation and wrapper, daemon IPC and updater code,
+  permissions, data/network access, and package integration. It used Nushell
+  commands; no Nutstore, repository, or upstream code ran. The trusted launcher
+  exposed the current checkout, selected Codex state, read-only Nix store, and
+  shared networking; the Nix daemon was withheld.
+- Kimi: no existing quota/status evidence; optional independent review skipped
+  without a model-call probe.
+- **Critical finding:** `bin/nutstore-pydaemon.py` binds unauthenticated TCP
+  `localhost:19645` and accepts an `upgrade` request whose caller-controlled
+  path is interpolated into `os.system('tar xzf "%s" ...')`. Double quotes do
+  not prevent shell command substitution; `/bin/sh` exists on this host. Another
+  local user able to reach the listener can execute code with the Nutstore
+  user's authority if the daemon is running. The bundled `runtime_upgrade` uses
+  unavailable `/bin/bash` on this host, so its later `execv` may fail; the shell
+  injection executes earlier. No exploit was run. The report records code lines,
+  prerequisites, impact and remediation. Avoid launching this version until the
+  IPC and command execution paths are constrained.
+- A conditional high package-integrity concern concerns fallback to mutable
+  `~/.nutstore/dist` code; the package's hardcoded `/usr/bin/python3` is absent
+  on this NixOS host, so current runtime reachability is uncertain. See the
+  report. Noncritical findings were skipped in aggregate.
+- Scanner:
+  [Trivy 0.72.0 evidence](nutstore-definition-2026-11-18-resumed-scanner.txt),
+  [33-component SBOM](nutstore-definition-2026-11-18-sbom.json), and
+  [JSON results](nutstore-definition-2026-11-18-trivy.json). Database updated
+  2026-11-17 19:04 UTC and downloaded 2026-11-18 04:47 UTC. The effective SBOM
+  scan exited 0 and recognized 33 Maven components from the exact JAR, with 19
+  scanner-rated critical, 65 high, 33 medium and 3 low version matches.
+  Reachability of these dependency advisories was not established. The extracted
+  archive scan recognized no dependency input; a direct POM scan failed with
+  HTTP 429. Bundled JRE, native libraries, Python, and front-end assets remain
+  outside this dependency scan.
+- [Resumed report](nutstore-definition-2026-11-18-resumed.md);
+  [scanner evidence](nutstore-definition-2026-11-18-resumed-scanner.txt). Retain
+  the dedicated checkout, extracted archive, generated SBOM, and scanner results
+  because of the critical finding and partial coverage. Next: continue with the
+  next pending P1 definition, `definition/home/pkgs/wdotool.nix`; keep
+  `package/nutstore` as a separate pending runtime entity.
 
 ## 2026-11-18 — `definition/home/pkgs/wdotool.nix`
 
-- Authorization: the user's continuing sequential audit request; high and critical findings are recorded individually.
-- Priority: P1; this local derivation builds an input automation tool. Current and audited definition SHA256 `5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6`, declared version `0.5.3`, upstream `cushycush/wdotool` revision `662d7079b669de164797f46fd437c0cf7854bf82`. The upstream owner is not trusted; its archive and controls were inspected only as data. Extracted source `nix hash path` matched the declared `sha256-V0DOznaptdFrNxtTpJZtJIVikZTXa9zacNFWceGAu+o=`.
-- Date: 2026-11-18 CST. Status: **partial static audit with one high permission finding**. No critical or malicious behavior was identified in the inspected scope.
-- Dedicated checkout retained: `~/tmp/dotfiles-audit-wdotool-definition-20261118`, trusted dotfiles at `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. The worker fetched the upstream archive into a private sandbox workspace at `~/tmp/wdotool-upstream-662d7079`; that path was not host-persistent after the worker exited. The checkout remains because coverage is partial.
-- Codex: the first `codex-sandbox --no-nix-daemon exec` launch request timed out in automatic approval review without a safety decision. A single retry succeeded. The worker used Nushell commands in the trusted Bubblewrap sandbox, reviewed pinned source and Cargo manifests, build flags, hooks, input backends and associated host permission declarations. No upstream or repository code, build, test, activation, or package binary ran. The launcher withheld the Nix daemon; shared network, selected Codex state, read-only store, and current checkout were exposed.
-- Kimi: no existing quota/status evidence; optional independent review skipped without a model-call probe.
-- **High finding H1:** `nixos/options/security.nix` grants the `uinput` group write access to `/dev/uinput`, and `nixos/options/users.nix` assigns the user to that group. The selected upstream default can use this backend, but the group permission is available to every process already running as that user, allowing input injection without a compositor consent prompt. This is an intentional host grant, not a privilege created by the package definition. Runtime backend selection and cross-session impact were not tested. The report records prerequisites, scope and a narrower mediation option. Noncritical observations were skipped in aggregate.
-- Scanner: [Trivy 0.72.0 evidence](wdotool-definition-2026-11-18-scanner.txt) records the exact `Cargo.lock` command, database update/download times, exit 0, 169 recognized Rust packages, and zero vulnerability matches. The scanner JSON was written to a private sandbox path and was unavailable for host archival; the sanitized text evidence remains. The Cargo vendor hash was not independently reconstructed, and system libraries and runtime behavior were not scanned.
-- [Report](wdotool-definition-2026-11-18.md); [scanner evidence](wdotool-definition-2026-11-18-scanner.txt). Next: audit the next pending P1 definition, `definition/home/pkgs/wkeys.nix`; keep the separate `package/wdotool` entity pending.
+- Authorization: the user's continuing sequential audit request; high and
+  critical findings are recorded individually.
+- Priority: P1; this local derivation builds an input automation tool. Current
+  and audited definition SHA256
+  `5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6`, declared
+  version `0.5.3`, upstream `cushycush/wdotool` revision
+  `662d7079b669de164797f46fd437c0cf7854bf82`. The upstream owner is not trusted;
+  its archive and controls were inspected only as data. Extracted source
+  `nix hash path` matched the declared
+  `sha256-V0DOznaptdFrNxtTpJZtJIVikZTXa9zacNFWceGAu+o=`.
+- Date: 2026-11-18 CST. Status: **partial static audit with one high permission
+  finding**. No critical or malicious behavior was identified in the inspected
+  scope.
+- Dedicated checkout retained:
+  `~/tmp/dotfiles-audit-wdotool-definition-20261118`, trusted dotfiles at
+  `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. The worker fetched the upstream
+  archive into a private sandbox workspace at `~/tmp/wdotool-upstream-662d7079`;
+  that path was not host-persistent after the worker exited. The checkout
+  remains because coverage is partial.
+- Codex: the first `codex-sandbox --no-nix-daemon exec` launch request timed out
+  in automatic approval review without a safety decision. A single retry
+  succeeded. The worker used Nushell commands in the trusted Bubblewrap sandbox,
+  reviewed pinned source and Cargo manifests, build flags, hooks, input backends
+  and associated host permission declarations. No upstream or repository code,
+  build, test, activation, or package binary ran. The launcher withheld the Nix
+  daemon; shared network, selected Codex state, read-only store, and current
+  checkout were exposed.
+- Kimi: no existing quota/status evidence; optional independent review skipped
+  without a model-call probe.
+- **High finding H1:** `nixos/options/security.nix` grants the `uinput` group
+  write access to `/dev/uinput`, and `nixos/options/users.nix` assigns the user
+  to that group. The selected upstream default can use this backend, but the
+  group permission is available to every process already running as that user,
+  allowing input injection without a compositor consent prompt. This is an
+  intentional host grant, not a privilege created by the package definition.
+  Runtime backend selection and cross-session impact were not tested. The report
+  records prerequisites, scope and a narrower mediation option. Noncritical
+  observations were skipped in aggregate.
+- Scanner: [Trivy 0.72.0 evidence](wdotool-definition-2026-11-18-scanner.txt)
+  records the exact `Cargo.lock` command, database update/download times, exit
+  0, 169 recognized Rust packages, and zero vulnerability matches. The scanner
+  JSON was written to a private sandbox path and was unavailable for host
+  archival; the sanitized text evidence remains. The Cargo vendor hash was not
+  independently reconstructed, and system libraries and runtime behavior were
+  not scanned.
+- [Report](wdotool-definition-2026-11-18.md);
+  [scanner evidence](wdotool-definition-2026-11-18-scanner.txt). Next: audit the
+  next pending P1 definition, `definition/home/pkgs/wkeys.nix`; keep the
+  separate `package/wdotool` entity pending.
 
 ## 2026-11-21 — `definition/home/pkgs/wkeys.nix` (resumed)
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this locally built Wayland on-screen keyboard can receive and synthesize user input.
-- Current and audited definition SHA256 `e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e`; declared version `0.1.2-unstable-2026-02-16`; upstream `ptazithos/wkeys` revision `13ceae730f2433f3ac398224dafa539ae55d3f54`. The upstream owner is untrusted; source and control files are inspected as data.
-- Started and finished 2026-11-21 Asia/Shanghai (worker scan 2026-11-20 18:57–18:59 UTC); status completed for the recorded static definition scope. The prior audit worker session ended without a report or scanner evidence. Dedicated checkout `~/tmp/dotfiles-audit-wkeys-definition-20261118` was at trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`; resumed worker launched from it with `codex-sandbox --no-nix-daemon exec` and bounded entity scope. Kimi quota evidence was unavailable; optional Kimi review skipped without a model probe.
-- Upstream control files were inspected as data and showed no malicious instructions; no upstream code was executed. Source archive versus published binary comparison and runtime testing were unavailable. The local derivation pins source and Cargo vendor hashes, builds only Cargo package `wkeys`, and disables tests. The source hash was checked in the worker; Cargo vendor output was not independently rebuilt.
-- High advisory matches, preserving inherited severity: `RUSTSEC-2026-0194` and `RUSTSEC-2026-0195` affect `quick-xml 0.37.5` with CVSS 7.5 each. The locked path is through `wayland-scanner` during build. Both require attacker-controlled XML; the review found no wkeys runtime XML parsing path and did not show control of pinned build inputs. Their runtime exploitability is unproven. Non-critical findings were skipped in aggregate.
-- [OSV-Scanner 2.7.0 evidence](wkeys-definition-2026-11-21-scanner.txt): exact `Cargo.lock` command, retrieval time, exit 1 for matches, 715 recognized packages, 28 affected package/version records, 34 advisory records; [raw JSON](wkeys-definition-2026-11-21-osv.json) preserved with matching SHA256. Native GTK/Nixpkgs libraries were outside this scanner coverage.
-- [Report](wkeys-definition-2026-11-21.md). No critical issue identified within scope. The dedicated checkout was removed on 2026-11-21 after confirming the archived artifacts; the upstream checkout was inside the worker's private sandbox. Next: audit the next pending P1 definition, `definition/home/pkgs/wl-clipboard-rs.nix`; keep `package/wkeys` as a separate pending runtime entity.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this locally built Wayland on-screen
+  keyboard can receive and synthesize user input.
+- Current and audited definition SHA256
+  `e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e`; declared
+  version `0.1.2-unstable-2026-02-16`; upstream `ptazithos/wkeys` revision
+  `13ceae730f2433f3ac398224dafa539ae55d3f54`. The upstream owner is untrusted;
+  source and control files are inspected as data.
+- Started and finished 2026-11-21 Asia/Shanghai (worker scan 2026-11-20
+  18:57–18:59 UTC); status completed for the recorded static definition scope.
+  The prior audit worker session ended without a report or scanner evidence.
+  Dedicated checkout `~/tmp/dotfiles-audit-wkeys-definition-20261118` was at
+  trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`; resumed
+  worker launched from it with `codex-sandbox --no-nix-daemon exec` and bounded
+  entity scope. Kimi quota evidence was unavailable; optional Kimi review
+  skipped without a model probe.
+- Upstream control files were inspected as data and showed no malicious
+  instructions; no upstream code was executed. Source archive versus published
+  binary comparison and runtime testing were unavailable. The local derivation
+  pins source and Cargo vendor hashes, builds only Cargo package `wkeys`, and
+  disables tests. The source hash was checked in the worker; Cargo vendor output
+  was not independently rebuilt.
+- High advisory matches, preserving inherited severity: `RUSTSEC-2026-0194` and
+  `RUSTSEC-2026-0195` affect `quick-xml 0.37.5` with CVSS 7.5 each. The locked
+  path is through `wayland-scanner` during build. Both require
+  attacker-controlled XML; the review found no wkeys runtime XML parsing path
+  and did not show control of pinned build inputs. Their runtime exploitability
+  is unproven. Non-critical findings were skipped in aggregate.
+- [OSV-Scanner 2.7.0 evidence](wkeys-definition-2026-11-21-scanner.txt): exact
+  `Cargo.lock` command, retrieval time, exit 1 for matches, 715 recognized
+  packages, 28 affected package/version records, 34 advisory records;
+  [raw JSON](wkeys-definition-2026-11-21-osv.json) preserved with matching
+  SHA256. Native GTK/Nixpkgs libraries were outside this scanner coverage.
+- [Report](wkeys-definition-2026-11-21.md). No critical issue identified within
+  scope. The dedicated checkout was removed on 2026-11-21 after confirming the
+  archived artifacts; the upstream checkout was inside the worker's private
+  sandbox. Next: audit the next pending P1 definition,
+  `definition/home/pkgs/wl-clipboard-rs.nix`; keep `package/wkeys` as a separate
+  pending runtime entity.
 
 ## 2026-11-21 — `definition/home/pkgs/wl-clipboard-rs.nix`
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this clipboard utility handles sensitive session content.
-- Current and audited definition SHA256 `3d053a398351c79613f33bf606a3757b307533ed10090aecab1eef069ae86bf3`; declared version `0.9.4`; upstream `YaLTeR/wl-clipboard-rs` tag `v0.9.4` and Nix source hash `sha256-7eJ4V0Wr71bdH5+Smc2KAaK06i2/YpJtlis+vqwUY5w=`. Upstream owner is untrusted; source and controls must be inspected as data.
-- Started and finished 2026-11-21 Asia/Shanghai (scanner retrieval 2026-11-20 19:06 UTC); completed for the static definition scope. Dedicated checkout `~/tmp/dotfiles-audit-wl-clipboard-rs-definition-20261121` at trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required worker: `codex-sandbox --no-nix-daemon exec` with bounded definition scope. The first worker used prohibited shell commands and was interrupted before producing report or scan evidence; its work was not accepted as coverage. The second worker used Nushell commands. Kimi quota evidence unavailable; optional Kimi review skipped without a model probe.
-- The unsigned annotated `v0.9.4` tag points to commit `f74da839b368e6a7c6d2f63acfe48d3d42474001`. GitHub archive NAR hash matched the pinned Nix source hash. Published library and tools crate source/build script matched the tag; no malicious upstream control file or extra local hook was found. Cargo vendor fixed-output hash was not independently realized; installed closure and runtime were not audited here.
-- [OSV-Scanner 2.7.0 evidence](wl-clipboard-rs-definition-2026-11-21-scanner.txt) records exact `Cargo.lock` command, retrieval time, exit 1, 125 recognized packages, and two advisory matches; [raw JSON](wl-clipboard-rs-definition-2026-11-21-osv.json) SHA256 `9facbb17c0987b2bc5efc814fc5427d5871eb44e04ddbfb1d906ef2759acb2ee`. The matches were lower-severity or had no established affected call path; non-critical findings were skipped in aggregate. No high or critical issue was substantiated within scope.
-- [Report](wl-clipboard-rs-definition-2026-11-21.md). This entity is distinct from the prior `clipcat` definition audit and from pending `package/wl-clipboard-rs`. The dedicated checkout was removed on 2026-11-21 after confirming archived artifacts; the upstream checkout and downloads were private to the worker sandbox. Next: audit `input/crane`, the next pending P1 entity.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this clipboard utility handles sensitive
+  session content.
+- Current and audited definition SHA256
+  `3d053a398351c79613f33bf606a3757b307533ed10090aecab1eef069ae86bf3`; declared
+  version `0.9.4`; upstream `YaLTeR/wl-clipboard-rs` tag `v0.9.4` and Nix source
+  hash `sha256-7eJ4V0Wr71bdH5+Smc2KAaK06i2/YpJtlis+vqwUY5w=`. Upstream owner is
+  untrusted; source and controls must be inspected as data.
+- Started and finished 2026-11-21 Asia/Shanghai (scanner retrieval 2026-11-20
+  19:06 UTC); completed for the static definition scope. Dedicated checkout
+  `~/tmp/dotfiles-audit-wl-clipboard-rs-definition-20261121` at trusted dotfiles
+  commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required worker:
+  `codex-sandbox --no-nix-daemon exec` with bounded definition scope. The first
+  worker used prohibited shell commands and was interrupted before producing
+  report or scan evidence; its work was not accepted as coverage. The second
+  worker used Nushell commands. Kimi quota evidence unavailable; optional Kimi
+  review skipped without a model probe.
+- The unsigned annotated `v0.9.4` tag points to commit
+  `f74da839b368e6a7c6d2f63acfe48d3d42474001`. GitHub archive NAR hash matched
+  the pinned Nix source hash. Published library and tools crate source/build
+  script matched the tag; no malicious upstream control file or extra local hook
+  was found. Cargo vendor fixed-output hash was not independently realized;
+  installed closure and runtime were not audited here.
+- [OSV-Scanner 2.7.0 evidence](wl-clipboard-rs-definition-2026-11-21-scanner.txt)
+  records exact `Cargo.lock` command, retrieval time, exit 1, 125 recognized
+  packages, and two advisory matches;
+  [raw JSON](wl-clipboard-rs-definition-2026-11-21-osv.json) SHA256
+  `9facbb17c0987b2bc5efc814fc5427d5871eb44e04ddbfb1d906ef2759acb2ee`. The
+  matches were lower-severity or had no established affected call path;
+  non-critical findings were skipped in aggregate. No high or critical issue was
+  substantiated within scope.
+- [Report](wl-clipboard-rs-definition-2026-11-21.md). This entity is distinct
+  from the prior `clipcat` definition audit and from pending
+  `package/wl-clipboard-rs`. The dedicated checkout was removed on 2026-11-21
+  after confirming archived artifacts; the upstream checkout and downloads were
+  private to the worker sandbox. Next: audit `input/crane`, the next pending P1
+  entity.
 
 ## 2026-11-21 — `input/crane`
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this flake input contributes Nix build logic to selected package derivations.
-- Current identity: `flake.lock` node `crane`, GitHub owner/repository `ipetkov/crane`, revision `4b6527687cfd20da3c2ef8287e01b74c2d6c705b`, NAR hash `sha256-VFkNyxHxkqGp8gf8kfFMW1j6XeBy609kv6TE9uF/0Js=`. The upstream owner is not declared trusted.
-- Started and finished 2026-11-21 Asia/Shanghai (scanner retrieval 2026-11-20 19:14 UTC); completed for the recorded static source and dependency scope. Dedicated checkout `~/tmp/dotfiles-audit-input-crane-20261121` at trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required bounded worker ran through `codex-sandbox --no-nix-daemon exec`. Kimi quota evidence unavailable; optional Kimi review skipped without a model probe.
-- `nix flake prefetch` and `nix hash path` matched the locked revision and NAR hash. The untrusted source has no `AGENTS.md`; manifests and `.envrc` were inspected as data before code review and had no malicious control instructions. The lock graph is `root → zhongdou-sans → nu-lint → crane`; the root flake does not directly call crane. Consumer derivation reachability was not established. No separate binary release was available for comparison.
-- The inspected Nix library may fetch pinned sources and execute Cargo build phases under the caller's Nix build sandbox. Its declared Cachix substituter/key requires caller acceptance and does not by itself change this host's trust settings. No high or critical issue was identified in the reviewed paths; non-critical findings were skipped in aggregate.
-- [OSV-Scanner 2.3.3 evidence](crane-input-2026-11-21-scanner.txt) records exact command, 2026-11-20 19:14 UTC retrieval, exit 1, and 21 packages in the actual `pkgs/crane-utils/Cargo.lock`; [raw JSON](crane-input-2026-11-21-osv.json) SHA256 `9196042f01aac12a46b9ef15eaf14246af5433add315ed965aaf6b77af756879`. One unscored advisory matched; its affected API was not found in crane-utils source. The scan does not cover the Nix library, consumer flake, or built output.
-- [Report](crane-input-2026-11-21.md). The dedicated checkout was removed on 2026-11-21 after confirming archived artifacts; the fetched source was available as a read-only Nix store path inside the worker. Next: audit `input/home-manager` at its exact locked revision.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this flake input contributes Nix build
+  logic to selected package derivations.
+- Current identity: `flake.lock` node `crane`, GitHub owner/repository
+  `ipetkov/crane`, revision `4b6527687cfd20da3c2ef8287e01b74c2d6c705b`, NAR hash
+  `sha256-VFkNyxHxkqGp8gf8kfFMW1j6XeBy609kv6TE9uF/0Js=`. The upstream owner is
+  not declared trusted.
+- Started and finished 2026-11-21 Asia/Shanghai (scanner retrieval 2026-11-20
+  19:14 UTC); completed for the recorded static source and dependency scope.
+  Dedicated checkout `~/tmp/dotfiles-audit-input-crane-20261121` at trusted
+  dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required bounded
+  worker ran through `codex-sandbox --no-nix-daemon exec`. Kimi quota evidence
+  unavailable; optional Kimi review skipped without a model probe.
+- `nix flake prefetch` and `nix hash path` matched the locked revision and NAR
+  hash. The untrusted source has no `AGENTS.md`; manifests and `.envrc` were
+  inspected as data before code review and had no malicious control
+  instructions. The lock graph is `root → zhongdou-sans → nu-lint → crane`; the
+  root flake does not directly call crane. Consumer derivation reachability was
+  not established. No separate binary release was available for comparison.
+- The inspected Nix library may fetch pinned sources and execute Cargo build
+  phases under the caller's Nix build sandbox. Its declared Cachix
+  substituter/key requires caller acceptance and does not by itself change this
+  host's trust settings. No high or critical issue was identified in the
+  reviewed paths; non-critical findings were skipped in aggregate.
+- [OSV-Scanner 2.3.3 evidence](crane-input-2026-11-21-scanner.txt) records exact
+  command, 2026-11-20 19:14 UTC retrieval, exit 1, and 21 packages in the actual
+  `pkgs/crane-utils/Cargo.lock`; [raw JSON](crane-input-2026-11-21-osv.json)
+  SHA256 `9196042f01aac12a46b9ef15eaf14246af5433add315ed965aaf6b77af756879`. One
+  unscored advisory matched; its affected API was not found in crane-utils
+  source. The scan does not cover the Nix library, consumer flake, or built
+  output.
+- [Report](crane-input-2026-11-21.md). The dedicated checkout was removed on
+  2026-11-21 after confirming archived artifacts; the fetched source was
+  available as a read-only Nix store path inside the worker. Next: audit
+  `input/home-manager` at its exact locked revision.
 
 ## 2026-11-21 — `input/home-manager`
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this upstream flake supplies Home Manager evaluation, activation, and user-file installation machinery.
-- Current identity: `flake.lock` node `home-manager`, GitHub `nix-community/home-manager`, revision `7bfff44b465909f69a442701293bc0badcf476dc`, NAR hash `sha256-/1nNBbA7PrSQpTc9Qazkhl4kIPg+TNl0CjxS3UQJKlw=`. The upstream owner is not declared trusted. This node is distinct from pending `input/home-manager_2` at another revision.
-- Started and finished 2026-11-21 Asia/Shanghai; **partial** for the exact revision and recorded scope. Dedicated checkout retained at `~/tmp/dotfiles-audit-input-home-manager-20261121`, trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Two bounded Codex workers ran sequentially through `codex-sandbox --no-nix-daemon exec`; optional Kimi review skipped because no quota/status evidence was available without spending a model call.
-- `nix flake prefetch` matched the locked revision and NAR hash. The upstream owner is untrusted; root controls were inspected as data before code review. Two nested `AGENTS.md` files are test fixtures, not instructions for this audit. No malicious control file was identified. Local direct use includes the NixOS Home Manager module and standalone `homeManagerConfiguration`; `pkgs.home-manager` is a separate package entity.
-- The first worker reviewed selected activation, file linking, backup, hook, environment, and privilege paths but did not run a scanner. It incorrectly claimed no sandbox worker had run because the launcher was absent *inside* the sandbox. The second worker corrected that statement and ran the required scan. No high or critical issue was identified in the reviewed scope; non-critical findings were skipped in aggregate.
-- [Trivy 0.76.2 scanner evidence](home-manager-input-2026-11-21-scanner.txt): exact secret-scan command against the pinned nonempty source tree (4,305 input files), 2026-11-21 03:20 UTC, exit 0, no reported findings; [raw JSON](home-manager-input-2026-11-21-trivy.json) SHA256 `da2fb2bb9e56ce641cfdb21f69ee6028e3730de1681f959488e13bbc2d93bc02`. Trivy did not enumerate processed files. Secret scanning does not cover Nix dependency vulnerabilities or all module behavior; no database freshness claim applies to this scan.
-- [Report](home-manager-input-2026-11-21.md). Remaining work for this entity: assess unreviewed modules, consumer build and activation behavior, generated file modes, and Nix dependency vulnerability coverage where supported. Retain the dedicated workspace because coverage is partial. Continue the sequential queue with the distinct `input/home-manager_2` revision.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this upstream flake supplies Home
+  Manager evaluation, activation, and user-file installation machinery.
+- Current identity: `flake.lock` node `home-manager`, GitHub
+  `nix-community/home-manager`, revision
+  `7bfff44b465909f69a442701293bc0badcf476dc`, NAR hash
+  `sha256-/1nNBbA7PrSQpTc9Qazkhl4kIPg+TNl0CjxS3UQJKlw=`. The upstream owner is
+  not declared trusted. This node is distinct from pending
+  `input/home-manager_2` at another revision.
+- Started and finished 2026-11-21 Asia/Shanghai; **partial** for the exact
+  revision and recorded scope. Dedicated checkout retained at
+  `~/tmp/dotfiles-audit-input-home-manager-20261121`, trusted dotfiles commit
+  `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Two bounded Codex workers ran
+  sequentially through `codex-sandbox --no-nix-daemon exec`; optional Kimi
+  review skipped because no quota/status evidence was available without spending
+  a model call.
+- `nix flake prefetch` matched the locked revision and NAR hash. The upstream
+  owner is untrusted; root controls were inspected as data before code review.
+  Two nested `AGENTS.md` files are test fixtures, not instructions for this
+  audit. No malicious control file was identified. Local direct use includes the
+  NixOS Home Manager module and standalone `homeManagerConfiguration`;
+  `pkgs.home-manager` is a separate package entity.
+- The first worker reviewed selected activation, file linking, backup, hook,
+  environment, and privilege paths but did not run a scanner. It incorrectly
+  claimed no sandbox worker had run because the launcher was absent _inside_ the
+  sandbox. The second worker corrected that statement and ran the required scan.
+  No high or critical issue was identified in the reviewed scope; non-critical
+  findings were skipped in aggregate.
+- [Trivy 0.76.2 scanner evidence](home-manager-input-2026-11-21-scanner.txt):
+  exact secret-scan command against the pinned nonempty source tree (4,305 input
+  files), 2026-11-21 03:20 UTC, exit 0, no reported findings;
+  [raw JSON](home-manager-input-2026-11-21-trivy.json) SHA256
+  `da2fb2bb9e56ce641cfdb21f69ee6028e3730de1681f959488e13bbc2d93bc02`. Trivy did
+  not enumerate processed files. Secret scanning does not cover Nix dependency
+  vulnerabilities or all module behavior; no database freshness claim applies to
+  this scan.
+- [Report](home-manager-input-2026-11-21.md). Remaining work for this entity:
+  assess unreviewed modules, consumer build and activation behavior, generated
+  file modes, and Nix dependency vulnerability coverage where supported. Retain
+  the dedicated workspace because coverage is partial. Continue the sequential
+  queue with the distinct `input/home-manager_2` revision.
 
 ## 2026-11-21 — `input/home-manager_2`
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this transitive Home Manager flake input may supply evaluation and activation code to its consumer.
-- Current identity: `flake.lock` node `home-manager_2`, GitHub `nix-community/home-manager`, revision `24f2190587513b9c2f73db112a17844ae912d965`, NAR hash `sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=`. This is a distinct revision from the direct `input/home-manager` audit. The upstream owner is not declared trusted.
-- Started and finished 2026-11-21 Asia/Shanghai; **partial** for this exact revision and recorded scope. Dedicated checkout retained at `~/tmp/dotfiles-audit-input-home-manager-2-20261121`, trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Two bounded Codex workers ran sequentially through `codex-sandbox --no-nix-daemon exec`; optional Kimi review skipped because no quota/status evidence was available without spending a model call.
-- The upstream owner is untrusted; top-level controls were inspected as data and two nested `AGENTS.md` test fixtures were not followed. Fetched source and a sandbox-private copy matched locked revision `24f2190587513b9c2f73db112a17844ae912d965` and NAR hash `sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=`. No separate built release artifact was compared.
-- Lock graph: `root → tyrant-skills → home-manager_2`. The sandbox could not fetch the exact `tyrant-skills` revision from GitHub because credentials were unavailable. The coordinator instead staged [its exact trusted local `flake.nix`](home-manager-2-input-2026-11-21-consumer.nix) from commit `cd959e922dfd5082eaa974f47bc168fc8d0a3d73`, blob `7ddf8f26a5a801181108cf3e7f0e49dbe1608909`, SHA256 `e9ed0e9aefbe9611c926e81731aa75660f1f081c4d0a0869889e7aa764e36dd1`; the second worker verified that content. It uses this Home Manager input only to form `checks.x86_64-linux.home-manager = homeManagerCheck.activationPackage`; exported Tyrant skills modules do not reference the input. The root dotfiles NixOS and standalone configurations use the distinct direct `input/home-manager`. This is source-level reachability, not a full evaluated Nix graph.
-- [Trivy 0.76.2 evidence](home-manager-2-input-2026-11-21-scanner.txt) records a scan of the exact nonempty source artifact, database updated 2026-11-21 01:10 UTC and downloaded 03:25 UTC, exit 0, zero recognized language package files and zero reported results; [raw JSON](home-manager-2-input-2026-11-21-trivy.json) SHA256 `4168026e5accff64dafa652cd48e4776aeac250682cbb73731b39fd6e9c1091d`. This does **not** establish Nix dependency vulnerability coverage; scanner file-level secret coverage was not enumerated. No high or critical issue was established in the bounded review; non-critical observations were skipped in aggregate.
-- [Report](home-manager-2-input-2026-11-21.md). Remaining work: a supported Nix dependency scan or SBOM, full consumer evaluation/build reachability if needed, and unreviewed upstream modules. Retain workspace because coverage is partial. Continue the sequential queue with `input/nixpkgs`.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this transitive Home Manager flake input
+  may supply evaluation and activation code to its consumer.
+- Current identity: `flake.lock` node `home-manager_2`, GitHub
+  `nix-community/home-manager`, revision
+  `24f2190587513b9c2f73db112a17844ae912d965`, NAR hash
+  `sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=`. This is a distinct
+  revision from the direct `input/home-manager` audit. The upstream owner is not
+  declared trusted.
+- Started and finished 2026-11-21 Asia/Shanghai; **partial** for this exact
+  revision and recorded scope. Dedicated checkout retained at
+  `~/tmp/dotfiles-audit-input-home-manager-2-20261121`, trusted dotfiles commit
+  `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Two bounded Codex workers ran
+  sequentially through `codex-sandbox --no-nix-daemon exec`; optional Kimi
+  review skipped because no quota/status evidence was available without spending
+  a model call.
+- The upstream owner is untrusted; top-level controls were inspected as data and
+  two nested `AGENTS.md` test fixtures were not followed. Fetched source and a
+  sandbox-private copy matched locked revision
+  `24f2190587513b9c2f73db112a17844ae912d965` and NAR hash
+  `sha256-199i7ubVSXTMl+0AAlL7cVCXSjcI+jWByMcimYjeMX0=`. No separate built
+  release artifact was compared.
+- Lock graph: `root → tyrant-skills → home-manager_2`. The sandbox could not
+  fetch the exact `tyrant-skills` revision from GitHub because credentials were
+  unavailable. The coordinator instead staged
+  [its exact trusted local `flake.nix`](home-manager-2-input-2026-11-21-consumer.nix)
+  from commit `cd959e922dfd5082eaa974f47bc168fc8d0a3d73`, blob
+  `7ddf8f26a5a801181108cf3e7f0e49dbe1608909`, SHA256
+  `e9ed0e9aefbe9611c926e81731aa75660f1f081c4d0a0869889e7aa764e36dd1`; the second
+  worker verified that content. It uses this Home Manager input only to form
+  `checks.x86_64-linux.home-manager = homeManagerCheck.activationPackage`;
+  exported Tyrant skills modules do not reference the input. The root dotfiles
+  NixOS and standalone configurations use the distinct direct
+  `input/home-manager`. This is source-level reachability, not a full evaluated
+  Nix graph.
+- [Trivy 0.76.2 evidence](home-manager-2-input-2026-11-21-scanner.txt) records a
+  scan of the exact nonempty source artifact, database updated 2026-11-21 01:10
+  UTC and downloaded 03:25 UTC, exit 0, zero recognized language package files
+  and zero reported results;
+  [raw JSON](home-manager-2-input-2026-11-21-trivy.json) SHA256
+  `4168026e5accff64dafa652cd48e4776aeac250682cbb73731b39fd6e9c1091d`. This does
+  **not** establish Nix dependency vulnerability coverage; scanner file-level
+  secret coverage was not enumerated. No high or critical issue was established
+  in the bounded review; non-critical observations were skipped in aggregate.
+- [Report](home-manager-2-input-2026-11-21.md). Remaining work: a supported Nix
+  dependency scan or SBOM, full consumer evaluation/build reachability if
+  needed, and unreviewed upstream modules. Retain workspace because coverage is
+  partial. Continue the sequential queue with `input/nixpkgs`.
 
 ## 2026-11-21 — `input/nixpkgs`
 
-- User authorization: continue the sequential dotfiles security audit; one entity at a time. Priority P1 because this direct flake input supplies package definitions and build logic to NixOS, Home Manager, and the development shell.
-- Current and audited target identity: `flake.lock` node `nixpkgs`, GitHub `NixOS/nixpkgs`, revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, NAR hash `sha256-vhe2jyvRCgufWPqDuDq1S3t3ypE+ka46IFutV02xKso=`. Upstream owner is not declared trusted.
-- Started and finished 2026-11-21 Asia/Shanghai (scanner run 2026-11-21 03:38:52 UTC); **partial** for this exact revision and recorded scope. Dedicated checkout retained at `~/tmp/dotfiles-audit-input-nixpkgs-20261121`, trusted dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required bounded Codex worker ran through `codex-sandbox --no-nix-daemon exec` from that checkout. Kimi quota evidence unavailable without spending a model call; optional independent review skipped.
-- `nix flake prefetch --json` returned the exact locked revision and NAR hash. The untrusted upstream source had no `AGENTS.md`; root `flake.nix` and `default.nix` were inspected as data before source review, with no malicious control instruction identified. The worker reviewed selected flake outputs, package import and overlay paths, fetch/build hooks, and Nix substitute/trust settings against this dotfiles checkout's direct use. No high or critical issue was substantiated in that bounded review; non-critical observations were skipped in aggregate.
-- [Trivy 0.72.0 evidence](nixpkgs-input-2026-11-21-scanner.txt) records the exact secret-scan command, run time, exit 0, and six nonempty upstream `pkgs/build-support/fetchurl` source files; [raw JSON](nixpkgs-input-2026-11-21-trivy.json) SHA256 `a67a1b7edc427fdac88e2b5e6ab113c5e5d30ea9d22a3e0bb84fc9e34df01ccb` contains no `Results` entries. No vulnerability database was used. The scan does not cover Nix dependencies, other package definitions, or built artifacts; `num=0` language-specific files is not dependency coverage.
-- [Report](nixpkgs-input-2026-11-21.md). Remaining work: concrete package closure and artifact identity/signature checks, supported dependency vulnerability scanning, unreviewed source, and live build/daemon behavior if authorized. The dedicated workspace is retained because coverage is partial. Next sequential pending entity: `input/nixpkgs-unstable` at its distinct locked revision.
+- User authorization: continue the sequential dotfiles security audit; one
+  entity at a time. Priority P1 because this direct flake input supplies package
+  definitions and build logic to NixOS, Home Manager, and the development shell.
+- Current and audited target identity: `flake.lock` node `nixpkgs`, GitHub
+  `NixOS/nixpkgs`, revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, NAR hash
+  `sha256-vhe2jyvRCgufWPqDuDq1S3t3ypE+ka46IFutV02xKso=`. Upstream owner is not
+  declared trusted.
+- Started and finished 2026-11-21 Asia/Shanghai (scanner run 2026-11-21 03:38:52
+  UTC); **partial** for this exact revision and recorded scope. Dedicated
+  checkout retained at `~/tmp/dotfiles-audit-input-nixpkgs-20261121`, trusted
+  dotfiles commit `df1ae4c353cdab6ae10f5b0c66e85b161a9de151`. Required bounded
+  Codex worker ran through `codex-sandbox --no-nix-daemon exec` from that
+  checkout. Kimi quota evidence unavailable without spending a model call;
+  optional independent review skipped.
+- `nix flake prefetch --json` returned the exact locked revision and NAR hash.
+  The untrusted upstream source had no `AGENTS.md`; root `flake.nix` and
+  `default.nix` were inspected as data before source review, with no malicious
+  control instruction identified. The worker reviewed selected flake outputs,
+  package import and overlay paths, fetch/build hooks, and Nix substitute/trust
+  settings against this dotfiles checkout's direct use. No high or critical
+  issue was substantiated in that bounded review; non-critical observations were
+  skipped in aggregate.
+- [Trivy 0.72.0 evidence](nixpkgs-input-2026-11-21-scanner.txt) records the
+  exact secret-scan command, run time, exit 0, and six nonempty upstream
+  `pkgs/build-support/fetchurl` source files;
+  [raw JSON](nixpkgs-input-2026-11-21-trivy.json) SHA256
+  `a67a1b7edc427fdac88e2b5e6ab113c5e5d30ea9d22a3e0bb84fc9e34df01ccb` contains no
+  `Results` entries. No vulnerability database was used. The scan does not cover
+  Nix dependencies, other package definitions, or built artifacts; `num=0`
+  language-specific files is not dependency coverage.
+- [Report](nixpkgs-input-2026-11-21.md). Remaining work: concrete package
+  closure and artifact identity/signature checks, supported dependency
+  vulnerability scanning, unreviewed source, and live build/daemon behavior if
+  authorized. The dedicated workspace is retained because coverage is partial.
+  Next sequential pending entity: `input/nixpkgs-unstable` at its distinct
+  locked revision.
 
 ## 2026-11-26 — standing audit scope narrowed
 
@@ -2200,33 +2549,123 @@ both inventory files; no audit was claimed. The next active P0 entity is
   Retired rows are excluded. The exact selection rule and counts are in both
   [inventory.md](inventory.md#current-standalone-audit-queue) and
   [inventory.json](inventory.json).
-- As of this scope change, 221 current entities qualify for standalone audit
-  (20 definitions, 44 options, 157 declared packages), 136 current entities
-  are context only, and 4 are retired. Prior completed,
-  partial, blocked, and critical audit statuses, reports, evidence, and links
-  are preserved. In particular, the earlier `input/nixpkgs` partial report
-  remains historical evidence; `input/nixpkgs-unstable` is no longer the next
-  queue item. Future selection follows priority within the narrowed scope and
-  resumes eligible partial or blocked entries under their existing ledger
-  records.
+- As of this scope change, 221 current entities qualify for standalone audit (20
+  definitions, 44 options, 157 declared packages), 136 current entities are
+  context only, and 4 are retired. Prior completed, partial, blocked, and
+  critical audit statuses, reports, evidence, and links are preserved. In
+  particular, the earlier `input/nixpkgs` partial report remains historical
+  evidence; `input/nixpkgs-unstable` is no longer the next queue item. Future
+  selection follows priority within the narrowed scope and resumes eligible
+  partial or blocked entries under their existing ledger records.
 
 ## 2026-11-26 — release-aware audit identity
 
-- The user clarified that audit reuse should be based on the NixOS release
-  line and exact entity version, with no routine repeat within a release when
-  the audited inputs remain unchanged. No entity audit, worker, or scanner ran
-  for this policy update. Earlier reports and statuses remain unchanged.
+- The user clarified that audit reuse should be based on the NixOS release line
+  and exact entity version, with no routine repeat within a release when the
+  audited inputs remain unchanged. No entity audit, worker, or scanner ran for
+  this policy update. Earlier reports and statuses remain unchanged.
 - Current host release is `nixos-26.05`. Stable `nixpkgs` is pinned to
-  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; `nixos-unstable` is pinned
-  to `02c087f3fe673c9e317f206a627cb6b910336dbe`. The lock digest and
-  package-set bindings are recorded in both inventory files.
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; `nixos-unstable` is pinned to
+  `02c087f3fe673c9e317f206a627cb6b910336dbe`. The lock digest and package-set
+  bindings are recorded in both inventory files.
 - The selected `home/pkgs` definitions comprise 19 recipes called from the
   stable package set and `nwg-notifications` called from unstable. The selected
   Zhongdou Sans package comes from its external flake, which follows stable
   `nixpkgs`; its local recipe is dormant. The `local.sway` alias and selected
-  option/package references can use unstable directly. Future entries must
-  state actual package-set provenance, not assume all entities come from
-  stable.
+  option/package references can use unstable directly. Future entries must state
+  actual package-set provenance, not assume all entities come from stable.
+
+## 2026-11-26 — `definition/home/pkgs/chatgpt.nix` (continuation)
+
+- Authorization: the user requested completion of all 24 partial audits and
+  explicitly allowed parallel subagents. Start about 2026-11-26 17:22 CST;
+  finished about 21:04 CST. Status: **completed** for the package-definition and
+  identified shipped npm metadata scope. The separate `package/chatgpt` audit
+  remains partial.
+- Host release: `nixos-26.05`; recipe selected through the stable `nixpkgs`
+  package set. Current recipe SHA-256 is
+  `c5d21bc5d71664f834a9f2755f4c7749920508f289be6b5fd9994405057cc0b8`, matching
+  the prior partial review.
+- Dedicated checkout: `~/tmp/dotfiles-audit-chatgpt-definition-20261126` at
+  commit `83c4a8c`. An independent subagent launched the required
+  `codex-sandbox --no-nix-daemon exec` worker to continue the missing component
+  and dependency coverage. The exact prompt and invocation are preserved in
+  [scanner evidence](chatgpt-definition-2026-11-26-continued-scanner.txt). The
+  worker reached a model usage limit after generating a component inventory and
+  preliminary OSV output; the coordinator verified the outputs and repeated the
+  supported scan through the trusted `sandbox --no-nix-daemon` launcher. Kimi
+  was skipped because no quota/status evidence was available without a call.
+- The installed ASAR and unpacked content yielded 55 shipped package metadata
+  files and 46 distinct npm package/version pairs.
+  [OSV Scanner 2.3.3](chatgpt-definition-2026-11-26-continued-osv.json)
+  recognized all 46 pairs and reported no vulnerability entries. Exact scanner
+  command, retrieval time, exit status, input hashes and limits are in the
+  [scanner evidence](chatgpt-definition-2026-11-26-continued-scanner.txt).
+  [Component inventory](chatgpt-definition-2026-11-26-continued-components.json),
+  [SBOM](chatgpt-definition-2026-11-26-continued-sbom.json), and
+  [report](chatgpt-definition-2026-11-26-continued.md) are retained. No high or
+  critical issue was found within this supported scope; noncritical findings
+  skipped: zero.
+- Limitations: opaque native/Electron/Codex binaries, bundled JavaScript without
+  metadata, and Nix closure dependencies were not covered by this npm scan. This
+  result does not promote the separate installed-package audit. The dedicated
+  checkout was inspected and removed with `rm -r --` at about 2026-11-26 21:04
+  CST; durable artifacts remain in `audits/`.
+
+## 2026-11-26 — `module/home/options/services/gnome-keyring.nix` (continuation)
+
+- Authorization: the same user request; one of the separate parallel entities.
+  Status: **partial** after the 2026-11-26 continuation. No new high or critical
+  issue was established; dependency coverage remains incomplete.
+- Host release: `nixos-26.05`. Current option SHA-256 is
+  `6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5`, matching
+  the prior partial review. The worker is examining the selected GNOME Keyring
+  and GCR artifacts and dependency scan coverage.
+- Dedicated checkout: `~/tmp/dotfiles-audit-gnome-keyring-option-20261126` at
+  commit `83c4a8ca04e157dce758c35f995feccfe4fba065`; the required trusted
+  `codex-sandbox exec` worker started around 17:25 CST but hit a model usage
+  limit after inspecting controls, prior evidence, artifact identity and D-Bus
+  activation files. The selected GNOME Keyring 50.0 and GCR 3.41.2 NAR hashes
+  matched the [report](gnome-keyring-option-2026-11-26-continued.md).
+- The coordinator ran Grype 0.112.0 through the trusted generic sandbox on the
+  exact GNOME Keyring output. Its vulnerability database retrieval did not
+  finish in about three minutes; after SIGINT the command exited 254 and
+  produced no results. The exact command, failure, and zero coverage are in
+  [scanner evidence](gnome-keyring-option-2026-11-26-continued-scanner.txt).
+  Kimi quota/status information was unavailable without a model probe, so the
+  optional independent review was skipped.
+- Next: obtain a scanner with a reachable vulnerability database and supported
+  nonempty artifact/closure or mapped SBOM/CPE coverage, then triage findings.
+  The dedicated checkout is retained because coverage is incomplete. Lower
+  severity observations were skipped in aggregate.
+
+## 2026-11-26 — `module/nixos/options/boot.nix` (continuation)
+
+- Authorization: the same user request; one of the separate parallel entities.
+  Status: **completed** on 2026-11-26 for the reviewed static and effective
+  configuration scope; runtime boot and device behavior remain outside scope.
+- Host release: `nixos-26.05`. Prior option SHA-256 is
+  `87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6`; the worker
+  verified the same current target. The option uses stable `nixpkgs` locked at
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`. Scope is effective boot policy,
+  provenance, and the prior scan gap.
+- Dedicated checkout: `~/tmp/dotfiles-audit-boot-option-20261126` at commit
+  `83c4a8ca04e157dce758c35f995feccfe4fba065`; the required trusted
+  `codex-sandbox exec` worker began about 17:22 CST. A first attempt was
+  interrupted; the completed worker corrected an incorrect assumption about the
+  inner sandbox hiding its launcher. Kimi was skipped because quota/status
+  evidence was unavailable without a call.
+- Read-only Nix evaluation confirmed systemd-boot enabled, EFI-variable writes
+  disabled, kernel `6.18.57`, NVIDIA `615.78.08` open driver, and the declared
+  `uinput` rule. Trivy 0.72.0 scanned the exact 534-byte option for secrets and
+  attempted misconfiguration analysis at 2026-11-26 13:08 UTC, exit 0. It
+  recognized zero Nix policy files, so policy conclusions rely on manual review
+  and Nix evaluation, not a Trivy policy pass. Exact commands and output are in
+  [scanner evidence](boot-option-2026-11-26-continued-scanner.txt).
+- [Report](boot-option-2026-11-26-continued.md): no high or critical issue
+  established in the bounded scope; lower observations skipped in aggregate.
+  Live boot, Secure Boot, driver and device behavior were not tested. The
+  dedicated checkout was removed after the durable artifacts were saved.
 
 ## 2026-11-26 — `module/nixos/options/networking.nix` (continuation)
 
@@ -2236,32 +2675,1049 @@ both inventory files; no audit was claimed. The next active P0 entity is
 - Host release and supplying package set: `nixos-26.05`, stable `nixpkgs` locked
   at `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`.
 - Current target SHA-256:
-  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`,
-  matching the prior partial report. Scope includes the effective firewall,
-  interface naming, resolver policy, and narrow LocalSend context.
-- Dedicated checkout:
-  `~/tmp/dotfiles-audit-nixos-networking-20261126`, cloned from the trusted
-  dotfiles repository at current `HEAD`. The required Codex worker was launched
-  with `codex-sandbox --no-nix-daemon exec` from this checkout. Scanner,
-  evidence, outcome, and cleanup are recorded below.
+  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`, matching
+  the prior partial report. Scope includes the effective firewall, interface
+  naming, resolver policy, and narrow LocalSend context.
+- Dedicated checkout: `~/tmp/dotfiles-audit-nixos-networking-20261126`, cloned
+  from the trusted dotfiles repository at current `HEAD`. The required Codex
+  worker was launched with `codex-sandbox --no-nix-daemon exec` from this
+  checkout. Scanner, evidence, outcome, and cleanup are recorded below.
 - Outcome on 2026-11-26: **partial, one high-severity finding**. The exact
   `nixos-26.05` evaluation showed `programs.localsend.openFirewall = true` and
   global TCP/UDP `53317` allowances in addition to the intended Wi-Fi-only
   allowances. The locked upstream LocalSend module defaults `openFirewall` to
   true. This expands inbound exposure to every firewall interface whenever the
   LocalSend service is running; application exploitation or unwanted transfer
-  requires a reachable listener and an additional weakness or interaction.
-  See [report](nixos-networking-option-2026-11-26-continued.md) and
+  requires a reachable listener and an additional weakness or interaction. See
+  [report](nixos-networking-option-2026-11-26-continued.md) and
   [scanner/evaluation evidence](nixos-networking-option-2026-11-26-continued-scanner.txt).
   Set `programs.localsend.openFirewall = false`, then verify global port lists
   are empty and inspect deployed rules before relying on the interface boundary.
-- Trivy 0.72.0 scanned the 1,142-byte exact target for secret patterns with
-  exit 0 and no matches; its Nix policy scan detected zero supported files, so
-  there is no Nix policy or dependency-vulnerability scanner coverage. No
-  activation or runtime firewall test was performed. Non-critical observations
-  were skipped in aggregate. Optional Kimi review was skipped because no quota
-  status was available without a model-call probe. Retain the incomplete
-  workspace at `~/tmp/dotfiles-audit-nixos-networking-20261126`.
+- Trivy 0.72.0 scanned the 1,142-byte exact target for secret patterns with exit
+  0 and no matches; its Nix policy scan detected zero supported files, so there
+  is no Nix policy or dependency-vulnerability scanner coverage. No activation
+  or runtime firewall test was performed. Non-critical observations were skipped
+  in aggregate. Optional Kimi review was skipped because no quota status was
+  available without a model-call probe. Retain the incomplete workspace at
+  `~/tmp/dotfiles-audit-nixos-networking-20261126`.
+
+## 2026-11-26 — `module/nixos/options/nix.nix` (continuation)
+
+- Authorization: the user requested completion of all partial audits and
+  explicitly allowed parallel subagents. Started about 2026-11-26 21:07 CST;
+  final status is recorded below.
+- Host release: `nixos-26.05`; the option uses stable `nixpkgs` locked at
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`. Current option SHA-256 is
+  `7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc`, matching
+  the prior partial review.
+- Dedicated checkout: `~/tmp/dotfiles-audit-nixos-nix-20261126` from trusted
+  dotfiles commit `756390439992d84555f901c2edc1730c1e127aa2`. The required
+  `codex-sandbox --no-nix-daemon exec` worker started in this checkout. Exact
+  command, scanner, evidence, outcome, and cleanup are recorded below.
+- Outcome on 2026-11-26: **completed for the declared and evaluated option
+  scope**. Read-only NixOS evaluation confirmed `trusted-users = [ "root" ]`,
+  `sandbox = true`, `sandbox-fallback = false`, `require-sigs = true`, and no
+  extra sandbox paths or trusted substituters. The daemon proxy environment
+  contains the declared local proxy values and no credential. No high or
+  critical issue was established. See
+  [reconciled report](nixos-nix-option-2026-11-26-continued.md),
+  [scanner evidence](nixos-nix-option-2026-11-26-continued-scanner.txt), and the
+  linked evaluated JSON artifacts. The required Codex worker's initial report
+  and scanner note are retained separately; the coordinator completed evaluation
+  and scans through trusted `sandbox --no-nix-daemon` after a nested launcher
+  assumption in that worker's report proved incorrect.
+- Trivy 0.72.0 scanned both effective JSON outputs for secrets, exit 0 and no
+  matches; this does not assess Nix policy, package vulnerabilities, or live
+  daemon behavior. No build, activation, daemon restart, or runtime traffic test
+  was performed. Non-critical findings skipped in aggregate: zero. Optional Kimi
+  review was skipped because no quota status was available without a model-call
+  probe. The dedicated workspace was removed after durable artifacts were saved.
+
+## 2026-11-26 — `module/nixos/options/security.nix` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial** after continuation on
+  2026-11-27 CST.
+- Identity: `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; option SHA-256
+  `0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6`. Scope is
+  effective sudo, polkit, PAM, and controller-device policy.
+- Dedicated trusted checkout: `~/tmp/dotfiles-audit-nixos-security-20261126` at
+  commit `756390439992d84555f901c2edc1730c1e127aa2`. Required
+  `codex-sandbox --no-nix-daemon exec` worker ran and obtained effective option
+  evidence, then hit the Codex usage limit before writing its own report or
+  running a scanner. See
+  [continuation report](nixos-security-option-2026-11-26-continued.md),
+  [scanner and validator evidence](nixos-security-option-2026-11-26-continued-scanner.txt),
+  [evaluated settings](nixos-security-option-2026-11-26-continued-eval-success.json),
+  and
+  [udev verification](nixos-security-option-2026-11-26-continued-udev-verify.json).
+- Read-only NixOS evaluation confirmed sudo is enabled with wheel password
+  requirement, polkit enabled, swaylock PAM stack, the `uinput` group grant and
+  kernel module, and selected game-devices rules 1.0. `udevadm verify` inside
+  the trusted generic sandbox passed 27 rule files, but validates syntax only. A
+  Semgrep realization did not complete, so it supplies no Nix policy scan; the
+  prior Trivy run recognized zero Nix policy files. No effective external policy
+  scan or post-activation device check was obtained.
+- **High H1**, same underlying grant as the prior wdotool definition finding:
+  the declared `MODE=0660,GROUP=uinput` lets ordinary account processes create
+  virtual input once the device node exists and the account session holds the
+  supplementary group. The current host check found no `/dev/uinput` node and
+  the audit process lacks that group, so current exploitability was not shown.
+  No critical issue was identified; noncritical observations skipped in
+  aggregate. Remove or mediate broad group access, verify runtime node
+  ownership/mode/ACL after activation and login, and obtain an effective Nix
+  policy scan before closure. Retain the incomplete dedicated workspace.
+
+## 2026-11-26 — `package/accountsservice` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial** after continuation on
+  2026-11-27 CST.
+- Identity: `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; package version `23.13.9`. Scope
+  includes exact installed artifact, packaging, D-Bus/service integration, and
+  prior source/tag and dependency-coverage gaps.
+- Dedicated trusted checkout: `~/tmp/dotfiles-audit-accountsservice-20261126` at
+  commit `756390439992d84555f901c2edc1730c1e127aa2`. Required
+  `codex-sandbox exec` worker ran and was interrupted by the Codex usage limit;
+  a second bounded worker and trusted generic sandbox continued verification.
+  Exact installed output
+  `/nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9` has NAR
+  `sha256-5OkxCBGdgyKf90BTcTq01akLC7yZ2hROF/v0hYhheYA=`; source archive hash
+  `sha256-rdpM3q4k+gmS598///nv+nCQvjrCM6Pt/fadWpybkk8=`; runtime closure
+  contains 38 store paths. See [report](accountsservice-2026-11-27-continued.md)
+  and [scanner evidence](accountsservice-2026-11-27-continued-scanner.txt).
+- Vulnix 1.12.4 targeted that closure. A no-daemon attempt exited 1 because the
+  private store considered the path invalid; a daemon-enabled attempt timed out
+  after 180 seconds with no result. The earlier Trivy run recognized zero Nix
+  dependency targets. Thus dependency vulnerability coverage and upstream tag
+  equivalence remain unresolved. No high or critical issue was established in
+  the reviewed source, packaging, output, and service integration; lower
+  observations skipped in aggregate. Next step is a successful Nix-aware closure
+  scan plus tag/source comparison. Optional Kimi review skipped for lack of
+  prior quota status. Retain this incomplete dedicated workspace.
+
+## 2026-11-26 — `package/bubblewrap` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial** on 2026-11-27 CST.
+- Identity: `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; package `0.12.0`, exact output
+  `/nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0`, NAR hash
+  `sha256-vgxXkxZsOF362MyeCF3Qgi8pNZ0JxEk/0Tw4QAj6gyc=`.
+- Required `codex-sandbox exec` worker ran from dedicated trusted checkout
+  `~/tmp/dotfiles-audit-bubblewrap-20261126`. It confirmed bounded nested
+  Bubblewrap network namespace, UID mapping, and checkout invisibility. See
+  [report](bubblewrap-2026-11-26-continued.md) and
+  [scanner/runtime evidence](bubblewrap-2026-11-26-continued-scanner.txt).
+- Vulnix 1.12.4 targeted the eight-path runtime closure but NVD TLS/read timeout
+  caused exit 1 and zero results. Trivy 0.72.0 offline vulnerability mode also
+  exited 1 because no database was available. Neither provided vulnerability
+  coverage. No high or critical finding was established in the bounded checks;
+  lower-severity findings were skipped in aggregate. Obtain a usable timestamped
+  database, rerun an appropriate Nix-aware closure scan, then triage
+  high/critical matches. Optional Kimi review was skipped because no prior quota
+  status was available without a model call. Retain this incomplete dedicated
+  workspace.
+
+## 2026-11-26 — `package/chatgpt` (continuation)
+
+- Authorization: user's request to complete all partial entities. Started
+  2026-11-26, following the prior partial installed-output review. Host release
+  `nixos-26.05`; source package sets are stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67` and the pinned Moraxyc recipe
+  referenced by local definition SHA-256
+  `c5d21bc5d71664f834a9f2755f4c7749920508f289be6b5fd9994405057cc0b8`. Installed
+  override version `26.917.71314`, output
+  `/nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314`, prior
+  output hash `sha256-WwC/aPBOdyuIlHavaeDjVdHKEzTDdRKrQnhMcDmJgUY=`; current
+  artifact identity must be reverified.
+- Dedicated trusted checkout: `~/tmp/dotfiles-audit-chatgpt-package-20261126` at
+  commit `756390439992d84555f901c2edc1730c1e127aa2`. Required
+  `codex-sandbox --no-nix-daemon exec` worker launched to inspect installed
+  output, Debian source, recipe, and supported dependency inventory. Exact
+  scanner evidence, report, outcome, and cleanup are recorded below.
+- Outcome on 2026-11-27 CST: **partial**. The first required worker hit the
+  Codex usage limit; a second bounded worker in the same trusted sandbox
+  verified the installed output NAR hash and ASAR SHA-256
+  `4b3e6216a481c499f3175d18b867bba816b407a7efd4b37ebc23aa829f3f54de`. This is
+  the exact artifact used by the earlier definition audit's 46-component OSV
+  scan. The second worker also verified the saved SBOM and OSV JSON digests, 46
+  recognized npm packages, zero vulnerability entries, and the pinned Moraxyc
+  source NAR hash. The separate
+  [report](chatgpt-package-2026-11-27-continued.md) and
+  [scanner/reuse evidence](chatgpt-package-2026-11-27-continued-scanner.txt)
+  preserve scope and commands. No new scanner run was claimed for this entity.
+- No high or critical finding was evidenced in this continuation; lower findings
+  skipped in aggregate: zero. The package remains partial because opaque
+  Electron, bundled Codex and native executables, metadata-free code, Nix
+  closure dependencies, runtime access, and Debian-to-output equivalence lack
+  complete coverage. The original Debian archive was absent. Retain the
+  dedicated workspace for further artifact-specific review.
+
+## 2026-11-27 — `package/codex` (continuation)
+
+- Authorization: user's request to complete all partial entities. Started
+  2026-11-27 CST; final status is recorded below. Host release `nixos-26.05`;
+  `nixpkgs-unstable` revision `02c087f3fe673c9e317f206a627cb6b910336dbe`; base
+  Codex CLI `0.163.0`, prior installed output
+  `/nix/store/03h8zqzsxqrvlr143r5h2vzzx8mhqp95-codex-0.163.0`, NAR
+  `sha256-wAxtoAMxGq7uUcwTJdQZlbcOCecdeYO0Zj1+zgOey70=`. Exact current artifact
+  identity must be reverified.
+- Prior partial [report](codex-package-2026-11-17.md) records critical `zip`
+  advisory `GHSA-m665-v7pm-7grj` in the Cargo lock, with package-level
+  reachability unconfirmed. The
+  [upstream advisory](https://github.com/zip-rs/zip2/security/advisories/GHSA-m665-v7pm-7grj)
+  describes a cross-reader condition: one path trusts ZIP central-directory
+  names while a later streaming extractor trusts local-header names. The
+  continuation will verify Codex call paths and preserve this distinction.
+- Dedicated trusted checkout: `~/tmp/dotfiles-audit-codex-package-20261127` at
+  commit `756390439992d84555f901c2edc1730c1e127aa2`. Worker launch, scanner,
+  report, outcome, and cleanup are recorded below.
+- Outcome on 2026-11-27 CST: **partial, critical advisory lead with Codex
+  exploitability unconfirmed**. Required `codex-sandbox exec` worker verified
+  the exact installed NAR, pinned nixpkgs recipe, upstream source NAR, and
+  unchanged Cargo.lock SHA-256. Its
+  [report](codex-package-2026-11-27-continued.md),
+  [scanner evidence](codex-package-2026-11-27-continued-scanner.txt),
+  [Trivy JSON](codex-package-2026-11-27-continued-trivy.json), and
+  [scanner log](codex-package-2026-11-27-continued-trivy.log) are durable.
+- Trivy 0.72.0 scanned the exact Cargo.lock against a database updated
+  2026-11-26 13:14 UTC, recognizing 1,474 Rust packages and 35 records: one
+  CRITICAL, 16 HIGH, 14 MEDIUM, four LOW. The critical `zip` 2.4.2 advisory is
+  confirmed in the lock and supported as a compiled target by the
+  `codex-core-plugins` dependency and binary strings. Its exploit needs a second
+  local-header/streaming extraction after central-directory validation; the
+  reviewed source uses `ZipArchive` and showed no such second path. Thus a
+  critical Codex exploit was **not** demonstrated. The 16 HIGH records are
+  dependency leads with package/API reachability unverified; see individual
+  prerequisites in the report. Medium/low records skipped in aggregate: 18.
+- Native V8/system libraries and high-lead API paths remain incompletely
+  covered. Next review should map those paths to shipped targets and assess
+  native dependencies. No source fix or activation occurred. Optional Kimi
+  review was skipped because no prior quota status was available without a model
+  call. Retain the dedicated source/scanner workspace because this review
+  remains partial and carries the critical advisory lead.
+
+## 2026-11-27 — `package/cindy` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial**. Host release `nixos-26.05`,
+  stable `nixpkgs` revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`,
+  international Cindy `0.1.121`. Prior installed output
+  `/nix/store/8p40ssh2qz4vdyc6pj3y0fc10h297zby-cindy-0.1.121`, NAR
+  `sha256-M1gwWdxBqty1JZgwXl0Zz1vQjHGLNVOC4DO/KzLzCsQ=`; current identity is
+  being reverified.
+- Dedicated trusted workspace `~/tmp/dotfiles-audit-cindy-20261127` at commit
+  `756390439992d84555f901c2edc1730c1e127aa2`. Required
+  `codex-sandbox --no-nix-daemon exec` worker ran from the retained same-entity
+  `~/tmp/dotfiles-audit-cindy-package-20261117` workspace with the previous
+  scanner cache; the new workspace verified current committed identity and held
+  copied prior SBOM inputs. See [report](cindy-package-2026-11-27-continued.md),
+  [scanner evidence](cindy-package-2026-11-27-continued-scanner.txt), and
+  [raw Trivy JSON](cindy-package-2026-11-27-continued-scanner-raw.json).
+- Trivy 0.72.0 scanned the exact installed-ASAR-derived 150-component Node SBOM
+  with exit 0. It reported 21 HIGH, 22 MEDIUM, four LOW, and no CRITICAL
+  records. The cached database was updated 2026-11-17 and had passed its
+  `NextUpdate` at scan time. The 21 HIGH records are listed individually in the
+  report with shipped manifest identities and still-unverified exploit
+  prerequisites; no exploitable Cindy issue or critical issue was established.
+  The other 26 records were skipped in aggregate. Complete API/input-path and
+  native-component verification using a current database remains required. Both
+  dedicated same-entity workspaces are retained while coverage is partial.
+
+## 2026-11-27 — `package/docker` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial** after continuation starting
+  about 2026-11-27 01:07 CST. Host release `nixos-26.05`; stable `nixpkgs`
+  revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`. Package version `29.9.1`,
+  exact CLI output `/nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1`,
+  NAR `sha256-rvdJnRQtKS9oYeGNJs0tQpjRTO85uZSoYqS/GQO9bRY=` was reverified.
+- Dedicated trusted checkout `~/tmp/dotfiles-audit-docker-20261127` at commit
+  `37360702005f8fad244f642d02464af81a354e4f`. Required
+  `codex-sandbox --no-nix-daemon exec` worker ran and resolved containerd, runc,
+  tini, Buildx, and Compose outputs, with NAR digests in the
+  [evidence](docker-2026-11-27-continued-scanner.txt). Its Trivy containerd scan
+  did not produce a result before interruption, so it adds no coverage. See
+  [report](docker-2026-11-27-continued.md). The previous Docker CLI and Moby
+  daemon scanner coverage remains scoped as recorded; linked components need
+  completed scans and high/critical triage. No new high or critical issue was
+  established; noncritical findings skipped in aggregate. The old rootful
+  Docker-group grant under users option is not counted twice. Optional Kimi
+  review skipped for lack of prior quota status. Retain the incomplete dedicated
+  workspace.
+
+## 2026-11-27 — `package/gcr` (continuation)
+
+- Authorization: user's request to complete all partial entities, with
+  concurrent agents allowed. Status: **partial**. Host release `nixos-26.05`,
+  stable `nixpkgs` revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; package
+  `3.41.2`, prior output
+  `/nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2`, NAR
+  `sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=`. The current artifact
+  NAR was remeasured and matches this prior identity.
+- Dedicated trusted checkout `~/tmp/dotfiles-audit-gcr-20261127` at commit
+  `37360702005f8fad244f642d02464af81a354e4f`. Prior partial lacked a recognized
+  dependency or artifact scan. The required `codex-sandbox exec` worker started
+  and was interrupted before a new scan; a fresh bounded worker subsequently
+  completed read-only source and service review with no confirmed high or
+  critical issue. The coordinator used the trusted generic launcher to realize
+  the exact fixed source archive
+  (`sha256-utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=`) and Cppcheck 2.18.3.
+  The coordinator then ran Cppcheck on the pinned source through the trusted
+  launcher. It returned 120 diagnostics, including 95 syntax or unknown-macro
+  errors that restrict coverage. The previous Trivy attempt recognized zero
+  target files, so no dependency vulnerability coverage exists. See
+  [report](gcr-2026-11-27-continued.md),
+  [scanner evidence](gcr-2026-11-27-continued-scanner.txt),
+  [worker outcome](gcr-2026-11-27-continued-worker.txt), and
+  [raw Cppcheck XML](gcr-2026-11-27-continued-cppcheck.xml). No new high or
+  critical issue was established; lower observations skipped in aggregate. Next
+  step: obtain build-aware dependency vulnerability coverage and review parser
+  leads with compiled configuration. Optional Kimi review skipped for lack of
+  prior quota status. Retain the incomplete dedicated workspace.
+
+## 2026-11-27 — `package/mpv-with-scripts` (continuation)
+
+- Authorization: user's request to finish partial entities; P0 network/media
+  parser and Lua plugin boundary. Status: **partial with high finding**.
+- Host `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; current Home Manager selection
+  `0.41.0`,
+  `/nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0`, NAR
+  `sha256-yDw94VrobsO0Ux0tAzjdT7uf90/Tl2Ze63xNxzrHWOE=` remeasured in trusted
+  sandbox and equal to [prior partial](#2026-11-17--packagempv-with-scripts).
+  Repository checkout `37360702005f8fad244f642d02464af81a354e4f` in
+  `~/tmp/dotfiles-audit-mpv-20261127`.
+- Trusted `codex-sandbox exec` worker reviewed selected wrapper, local
+  Lua/config, pinned Nix recipe and installed output. Confirmed **high**
+  CVE-2026-123095 applicability: mpv 0.41.0 includes the vulnerable `ytdl_hook`
+  path; the pinned derivation has no fix patch. Attacker-controlled page or feed
+  and user playback are required; potential user-level file access or code
+  execution.
+  [Upstream fix](https://github.com/mpv-player/mpv/commit/c3096515dcd26c14004f985538b5aa41db613856).
+  No exploit executed. Recommended update or exact backport; avoid untrusted
+  pages and playlists until fixed. User notified immediately. Lower observations
+  skipped in aggregate.
+- Vulnix 1.12.4 was launched through trusted generic sandbox on the selected
+  290-path runtime closure, but timed out after 90 seconds with no database
+  result. Prior Trivy scan recognized zero inputs. Dependency scanner coverage
+  remains absent. Optional Kimi review skipped for lack of prior quota status.
+  [Report](mpv-2026-11-27-continued.md),
+  [scanner evidence](mpv-2026-11-27-continued-scanner.txt),
+  [Vulnix stdout](mpv-2026-11-27-continued-vulnix-stdout.txt),
+  [Vulnix stderr](mpv-2026-11-27-continued-vulnix-stderr.txt). Retain incomplete
+  workspace; next step patch or update and verify selected output, then obtain
+  supported dependency scanning.
+
+## 2026-11-27 — `package/gnome-keyring` (continuation)
+
+- Authorization: user's request to finish partial entities; P0 credential
+  service. Status: **partial**. Host `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; version `50.0`, output
+  `/nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0`, rechecked
+  NAR `sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=`. Enabled
+  configuration selects the `secrets` component without the wrapped daemon.
+  Current checkout `37360702005f8fad244f642d02464af81a354e4f`; prior
+  [partial record](#2026-11-17--packagegnome-keyring) retained.
+- Dedicated checkout `~/tmp/dotfiles-audit-gnome-keyring-20261127`; trusted
+  `codex-sandbox --no-nix-daemon exec` worker completed read-only review.
+  OSV-Scanner 2.3.3 parsed 133 Nix SBOM components but filtered 132 and
+  recognized no ecosystem; Vulnix 1.12.4 failed in the private no-daemon store,
+  then timed out fetching NVD through trusted daemon-enabled sandbox. Thus no
+  supported dependency advisory scan completed. No confirmed high or critical
+  issue; lower observations skipped in aggregate. Optional Kimi review skipped
+  for lack of prior quota status.
+- [Report](gnome-keyring-2026-11-27-continued.md),
+  [SBOM input](gnome-keyring-2026-11-27-input.cdx.json),
+  [OSV run](gnome-keyring-2026-11-27-osv-scan.json),
+  [Vulnix private-store run](gnome-keyring-2026-11-27-vulnix-no-daemon.json),
+  [Vulnix daemon run](gnome-keyring-2026-11-27-vulnix-daemon.json). Next step:
+  use a reachable advisory database with package identity mapping and triage
+  matches against the enabled `secrets` path. Retain the incomplete workspace.
+
+## 2026-11-27 — `package/linux-pam` (continuation)
+
+- Authorization: user's request to finish partial entities; P0 authentication
+  boundary. Status: **partial**. Host `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, Linux-PAM `1.7.2`, output
+  `/nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2`, NAR
+  `sha256-C/aIItzBqFNRPIkKhiJ8Rt5Rl9YTeVDKK47qoWDNhFg=` rechecked. Current
+  relevant `security.nix` and `desktop.nix` identity matches the prior dedicated
+  checkout and [partial review](#2026-11-17--packagelinux-pam).
+- Required trusted Codex worker ran in retained
+  `~/tmp/dotfiles-audit-linux-pam-20261117`. Cppcheck 2.18.3 scanned 183 C
+  files, producing 184 raw diagnostics with no confirmed high or critical issue.
+  Grype 0.112.0 could not scan the exact CPE SBOM because its vulnerability
+  database was absent; Trivy SBOM also had no cached database. Generated
+  swaylock/greetd PAM stacks and wrapper permissions were not visible to the
+  sandbox. Lower observations skipped in aggregate; optional Kimi review skipped
+  for lack of prior quota status.
+- [Report](linux-pam-2026-11-27-continued.md),
+  [scanner evidence](linux-pam-2026-11-27-continued-scanner.txt),
+  [Cppcheck XML](linux-pam-2026-11-27-continued-cppcheck.xml),
+  [SBOM](linux-pam-2026-11-27-continued-sbom.json). Next step: obtain a dated
+  advisory database and read-only view of the target generation's PAM stacks and
+  wrapper permissions. Retain incomplete workspace.
+
+## 2026-11-27 — `package/opencode` (continuation)
+
+- Authorization: user's request to finish partial entities; P0 networked agent
+  with process and credential access. Status: **partial**. Host `nixos-26.05`;
+  supplier `nixpkgs-unstable` locked at
+  `02c087f3fe673c9e317f206a627cb6b910336dbe`. Current selected `2.0.32` output
+  `/nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32`, NAR
+  `sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=` remeasured and equal to
+  [prior partial](#2026-11-17--packageopencode). Pinned source NAR
+  `sha256-KATNzF7z3PoUo30KC13Gm8uC6HA2a9bmJCZRfqY5D44=` and root `bun.lock`
+  SHA-256 `9d78379cd264584a495440a217b9d2ecab524c9a56f7f8b4b5bed3926daa330d`
+  verified. Dedicated checkout `~/tmp/dotfiles-audit-opencode-20261127` at
+  `37360702005f8fad244f642d02464af81a354e4f` retained.
+- Trusted Codex worker inspected current output and source provenance but
+  reached usage limit before finishing fresh capability-path review. The prior
+  bounded worker's same-identity scope is retained. OSV-Scanner 2.3.3
+  successfully rescanned the exact root lock offline: 3,288 parsed entries,
+  2,640 package/version records, 71 affected records and 378 advisory matches.
+  This monorepo lock is broader than the selected ELF; no embedded-component
+  SBOM or high/critical exploit path was established. Noncritical observations
+  skipped in aggregate. Optional Kimi review skipped for lack of prior quota
+  status.
+- [Report](opencode-2026-11-27-continued.md),
+  [scanner evidence](opencode-2026-11-27-continued-scanner.txt),
+  [OSV JSON](opencode-2026-11-27-continued-osv.json),
+  [scanner stderr](opencode-2026-11-27-continued-osv-stderr.txt). Next:
+  selected-ELF SBOM and bounded reachability review of severe lock advisories.
+
+## 2026-11-27 — `package/kimi-code` (continuation)
+
+- Authorization: user's request to finish partial entities; P0 networked agent
+  and credential boundary. Status: **partial**. Host `nixos-26.05`, stable
+  `nixpkgs` revision `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; local recipe,
+  upstream revision `0523bafb39101d471683f4f53e052767f3add2ef`, current selected
+  `2.0.2` output `/nix/store/zwyskxdg5gkj6dlqb65kyvsgvxwspb4s-kimi-code-2.0.2`,
+  NAR `sha256-oj7i8Ip5ESjj7b/rqroDrxio1lx3cJqZJH1px8YrCdE=` rechecked by Home
+  Manager evaluation. This matches the
+  [prior partial](#2026-11-17--packagekimi-code). A separate stored output with
+  different SEA bytes is unselected and does not change this identity.
+- Trusted `codex-sandbox exec` worker reviewed pinned source, controls, SEA
+  asset build chain and four earlier advisory leads in dedicated
+  `~/tmp/dotfiles-audit-kimi-code-20261127`. Trivy 0.72.0 scanned the exact
+  `pnpm-lock.yaml` with a database updated 2026-11-27 01:08 UTC: 1,140 packages,
+  216 advisory matches, including three scanner-rated critical leads. The
+  required exploit conditions were not established in the enabled application.
+  The lock is broader than the selected SEA, and no installed SEA SBOM or binary
+  reconstruction is available. Lower observations skipped in aggregate; no
+  confirmed high or critical issue in this continuation. Optional Kimi review
+  skipped for lack of prior quota status.
+- [Report](kimi-code-2026-11-27-continued.md),
+  [scanner evidence](kimi-code-2026-11-27-continued-scanner.txt),
+  [Trivy JSON](kimi-code-2026-11-27-continued-trivy.json),
+  [OSV JSON](kimi-code-2026-11-27-continued-osv.json). Next step: derive
+  selected SEA SBOM and validate the advisory prerequisites under isolation.
+  Retain incomplete workspace.
+
+## 2026-11-27 — `package/nix` (continuation)
+
+- Authorization: user's request to finish original partial entities in strict
+  sequence; P0 package and daemon trust boundary. Status: **partial**. Host
+  `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; selected exact output `2.34.9`,
+  `/nix/store/5np0yidzrnyjbb243hvgqpgpss865p0n-nix-2.34.9`, NAR
+  `sha256-X5mix2xNPouzUKrkhoMG8+RFqrpeii7Nc4Dx75ChOUU=` rechecked and equal to
+  [prior partial](#2026-11-17--packagenix). Pinned source NAR
+  `sha256-ZJwg/qG4M1Impy774HKMZ3Hsq7vlBJy7sXl1fI9QDXI=`. Dedicated checkout
+  `~/tmp/dotfiles-audit-nix-20261127` at
+  `37360702005f8fad244f642d02464af81a354e4f` retained.
+- First trusted worker stopped at prior usage limit; resumed bounded
+  `codex-sandbox --no-nix-daemon exec` worker reviewed 12 source files in daemon
+  peer authorization, build isolation, signature handling and scanner leads. No
+  confirmed high or critical issue; lower observations skipped in aggregate.
+  Cppcheck 2.18.3 scanned pinned source `libstore`, `libexpr`, and `libutil`: 63
+  diagnostics, including 14 parse/macro errors limiting coverage. No
+  dependency-advisory scan or source-to-binary equivalence established. Optional
+  Kimi review skipped for lack of prior quota status.
+- [Report](nix-package-2026-11-27-continued.md),
+  [scanner evidence](nix-package-2026-11-27-continued-scanner.txt),
+  [Cppcheck XML](nix-package-2026-11-27-continued-cppcheck.xml). Next: native
+  dependency advisory coverage and isolated daemon/binary provenance validation.
+
+## 2026-11-27 — `package/openssh` (continuation)
+
+- Authorization: user's request to finish the original partial entities
+  sequentially; P0 credential and remote access boundary. Start: 2026-11-27
+  20:05 CST. Finish: 2026-11-27 20:11 CST. Status: **partial**.
+- Host `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; selected `10.5p1` output
+  `/nix/store/43zp0r021jgfnxpp2zmvm59ivfl85w3k-openssh-10.5p1`, NAR
+  `sha256-Zb4INQ3nbx/j7uAi23GuRPq+og9dLoZU+XR9FDidPIA=` remeasured. Upstream
+  archive SHA-256
+  `d44d28a839ea9daf969cc69150fde59910b2b39361dad81a3bd6cbd19218db11`; current
+  SSH option and CLI module SHA-256 values
+  `ff578950651d1e70d5adb2b9b26ecb0421d58f4ee836dd649cad317aa9844666` and
+  `cf1cd06c9dacd34faac0e44ecdbb60f13d349aea90f317e6b84002703c891e31`. Continue
+  the [same-identity partial](#2026-11-17--packageopenssh) in its dedicated
+  retained `~/tmp/dotfiles-audit-openssh-20261117` workspace.
+- The required trusted Codex worker inspected source, packaging, patches, SFTP
+  client and agent paths, and official release notes. The existing high SFTP
+  recursive-download path finding SSH-10.5P1-01 remains high and requires an
+  upgrade or verified backport. No new confirmed high or critical issue; lower
+  observations skipped in aggregate. Kimi skipped for lack of existing quota
+  evidence.
+- Cppcheck 2.18.3 scanned 315 actual source files inside
+  `sandbox --no-nix-daemon` and produced 286 diagnostics; focused null/realloc
+  leads did not establish a high or critical flaw. Broad analysis includes
+  unconfigured branches and tests. Prior Trivy recognized zero installed
+  packages, so dependency advisory coverage remains missing. No source-to-binary
+  attestation or effective private SSH configuration inspection. Retain
+  incomplete workspace.
+- [Report](openssh-2026-11-27-continued.md),
+  [worker report](openssh-2026-11-27-continued-worker.md),
+  [scanner evidence](openssh-2026-11-27-continued-scanner.txt),
+  [Cppcheck XML](openssh-2026-11-27-continued-cppcheck.xml). Next:
+  remediate/verify SFTP fix and obtain linked-component advisory and
+  effective-configuration coverage. Continue the ordered original partial queue
+  with `package/polkit`.
+
+## 2026-11-28 — `package/polkit` (continuation)
+
+- Authorization: user's request to finish the original partial entities
+  sequentially; P0 privilege authorization boundary. Start: 2026-11-27 20:11
+  CST. Finish: 2026-11-28 23:58 CST. Status: **partial**.
+- Host `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; selected Polkit `127` bin output
+  `/nix/store/j60ficc8brjjf89bphgh2v69bzdn3l06-polkit-127-bin`, NAR
+  `sha256-hlHfp5Wu3U+UrZWUdBehustJ7aKBoT5sLe/a4HURonw=`, and main output
+  `/nix/store/j3p0ihpnzyd4cmyr2ils1sf0hb7s5h29-polkit-127`, NAR
+  `sha256-9pHkPf5fC50HTo/gzahIF4ZNsmeXnuJswdVlEI1b3Mo=`, both remeasured and
+  equal to the [prior partial](#2026-11-17--packagepolkit). Current security
+  option and Home Manager service declaration SHA-256 values
+  `0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6` and
+  `0cf014fedb150ddf41036215857c930ebf4e65954f3bf89a16f9221c61964776` match the
+  retained checkout. Upstream tag source NAR
+  `sha256-YTugETy0rqu/bv53jV1UeGqSK79bRXR52EJNcTblvzo=` matches the pinned
+  recipe.
+- Required trusted Codex worker reviewed D-Bus authority checks, subject
+  parsing, `pkexec`, PAM helper, agent, nixpkgs recipe and NixOS module in
+  dedicated `~/tmp/dotfiles-audit-polkit-20261117`; Kimi skipped for lack of
+  existing quota evidence. Cppcheck 2.18.3 checked six relevant source files
+  with preprocessing limits. Vulnix 1.12.4 successfully scanned both exact
+  output runtime closures using an NVD archive fetched 2026-11-28 15:55 UTC:
+  three package records and ten CVE matches, with high/critical scanner ratings
+  not established as reachable in this Polkit scope. No new confirmed high or
+  critical issue; lower observations skipped in aggregate.
+- An upstream authorization-subject concern remains without isolated
+  D-Bus/PID-lifetime validation; live wrapper ownership is obscured by ID
+  remapping. Full source-to-binary and runtime policy verification remain
+  absent. Retain workspace and source/cache.
+  [Report](polkit-2026-11-28-continued.md),
+  [scanner evidence](polkit-2026-11-28-continued-scanner.txt),
+  [Vulnix JSON](polkit-2026-11-28-continued-vulnix.json),
+  [Cppcheck output](polkit-2026-11-28-continued-cppcheck.txt). Next: validate
+  the authorization path in an isolated 127 daemon and target-generation
+  wrapper/PAM. Continue ordered original partial queue with `package/sudo`.
+
+## 2026-11-28 — `package/sudo` (continuation)
+
+- Authorization: user's request to finish the original partial entities
+  sequentially; P0 privilege execution boundary. Start: 2026-11-28 23:58 CST.
+  Finish: 2026-11-29 00:04 CST. Status: **partial**.
+- Host `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; selected Sudo `1.9.17p2` output
+  `/nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2` NAR
+  `sha256-3P73iq/DkESYv/qJ67dnsG0IpFIgZHTOsVHPDbWElkc=` remeasured. Local
+  security and users option SHA-256 digests
+  `0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6` and
+  `ff96869a363fd21cf96156f00301333dfa13763f4a0aee3da5a13d85b27d58f5` match
+  retained dedicated same-entity `~/tmp/dotfiles-audit-sudo-20261118` checkout.
+  Official source archive SHA-256
+  `4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb` matches
+  pinned recipe; continue the [prior partial](#2026-11-18--packagesudo).
+- Required trusted Codex worker reviewed patches, privileged mailer and ptrace
+  paths, wrapper and wheel policy, and ran Cppcheck 2.18.3 on four source files.
+  The prior two conditional high-severity upstream risks remain source
+  weaknesses but their published prerequisites are not established for the
+  declared password-protected unrestricted wheel policy. No new confirmed high
+  or critical issue; lower observations skipped in aggregate. Kimi skipped for
+  lack of existing quota evidence.
+- Vulnix 1.12.4 successfully scanned the exact runtime closure with a same-day
+  NVD cache after an initial network timeout: two package records, nine CVE
+  matches, no confirmed applicable high/critical path. Host shows setuid wrapper
+  mode `4511`, AppArmor disabled and no sendmail wrapper, but owner IDs are
+  remapped and `/etc/sudoers` content is permission denied. Live policy and
+  source-to-binary validation remain incomplete. Retain workspace/source/cache.
+- [Report](sudo-2026-11-29-continued.md),
+  [scanner evidence](sudo-2026-11-29-continued-scanner.txt),
+  [Vulnix JSON](sudo-2026-11-29-continued-vulnix.json). Next: read-only
+  target-generation sudoers/wrapper ownership evidence and policy-path
+  validation. Continue ordered original partial queue with `package/systemd`.
+
+## 2026-11-29 — `package/systemd` (continuation)
+
+- Authorization: user's request to finish the original partial entities
+  sequentially; P0 system and user service-manager boundary. Start: 2026-11-29
+  00:04 CST. Finish: 2026-11-29 00:09 CST. Status: **partial**.
+- Host `nixos-26.05`, stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; selected systemd `260.5` output
+  `/nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5` NAR
+  `sha256-yY+7W03NuapBUvmlJE8w3LeRiy8PwlOGAqCudQMUP6c=` remeasured. Upstream tag
+  source NAR `sha256-QLQad4pKkaf99k+ABOaooKi5TSX0iHH9XtMn/fy1rfE=` matches
+  pinned recipe. Six local integration files match prior dedicated checkout;
+  current `home/options/env.nix` SHA-256
+  `435e3a2d0107eabbfa7c49fdb7b1afa418b3a730f6e74b9d0fa97e9ae289f0c8` differs
+  from prior `3f8c3bb3101879238564b4475ead468c693302fee5d64b034fb415c92ed313ab`;
+  its current content was copied as data into
+  `~/tmp/dotfiles-audit-systemd-20261118` and reviewed.
+- Required trusted Codex worker inspected source, six patches, system/user
+  manager paths and changed user environment; Cppcheck 2.18.3 scanned nine
+  source files with configuration limitations. Vulnix 1.12.4 scanned the exact
+  runtime closure using a same-day NVD cache: five package records, 13 CVE
+  matches, including severe scanner leads without confirmed reachable paths. No
+  new confirmed high or critical issue; lower observations skipped in aggregate.
+  Optional Kimi skipped for lack of existing quota evidence.
+- The prior networking note was narrowed to its actual interface-rule
+  declaration; the separate effective-firewall high finding remains in the
+  networking-option report. `systemctl is-enabled` could not connect to the
+  system bus (`Operation not permitted`), so live unit/socket permissions and
+  source-to-binary equivalence remain unverified. Retain dedicated
+  workspace/source/cache.
+- [Report](systemd-2026-11-29-continued.md),
+  [worker report](systemd-2026-11-29-continued-worker.md),
+  [scanner evidence](systemd-2026-11-29-continued-scanner.txt),
+  [Vulnix JSON](systemd-2026-11-29-continued-vulnix.json),
+  [Cppcheck manager output](systemd-2026-11-29-continued-cppcheck-manager.txt),
+  [Cppcheck patch-path output](systemd-2026-11-29-continued-cppcheck-patches.txt).
+  Next: target-generation live unit/socket census and permission verification.
+  Continue the original partial queue with `definition/home/pkgs/wdotool.nix` as
+  the next active scoped entity after already completed P1 entries.
+
+## 2026-11-29 — `definition/home/pkgs/wdotool.nix` (continuation)
+
+- Authorization: user's sequential continuation of the original partial queue.
+  Priority P1: a local input-automation derivation selected by Home Manager.
+  Start: 2026-11-29 00:12 CST. Finish: 2026-11-29 00:18 CST. Status: **completed
+  for the pinned definition's static source, packaging, integration, and Cargo
+  dependency scope**, retaining prior high H1.
+- Host `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67` supplies `final.callPackage`.
+  Definition SHA-256
+  `5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6` selects
+  wdotool `0.5.3`, upstream `cushycush/wdotool` revision
+  `662d7079b669de164797f46fd437c0cf7854bf82`, source tree Nix hash
+  `sha256-V0DOznaptdFrNxtTpJZtJIVikZTXa9zacNFWceGAu+o=`, Cargo.lock SHA-256
+  `d20f46db857034f800ac26846a1a933ce697d96210fc33209135995320b9307b`. Selected
+  output `/nix/store/4crwzy6zcan6c34nh7qybqamys507kyb-wdotool-0.5.3` NAR
+  `sha256-IteKBHUsvbZYuCr6dmTKD63b6WvQSYowwsK0DcqZSU4=` was measured as data.
+  These match the [prior partial](#2026-11-18--definitionhomepkgswdotoolnix).
+- Required trusted `codex-sandbox --no-nix-daemon exec` worker ran in dedicated
+  `~/tmp/dotfiles-audit-wdotool-definition-20261118`, inspected the untrusted
+  pinned archive and controls as data, reviewed backend selection, local uinput
+  permission, portal/recorder routes, Sway binding, and packaging. No upstream
+  code or build ran. Optional Kimi review was skipped for lack of existing quota
+  evidence.
+- [Fresh Trivy 0.72.0 scan evidence](wdotool-definition-2026-11-29-continued-scanner.txt)
+  records the exact Cargo.lock command, database updated 2026-11-28 13:03 UTC,
+  exit 0, 169 recognized Cargo packages, zero reported matches. Raw JSON was in
+  the worker's private temporary area and unavailable to the host; sanitized
+  metadata and counts are archived. The earlier scan remains linked in the prior
+  record.
+- The [prior high H1](wdotool-definition-2026-11-18.md) remains: user membership
+  in `uinput` permits any same-user process to write `/dev/uinput`. No new
+  high/critical issue was substantiated; lower observations skipped in
+  aggregate. Cargo vendor hash, native closure, and live backend behavior were
+  not independently validated; `package/wdotool` is a separate pending runtime
+  entity. [Report](wdotool-definition-2026-11-29-continued.md) and
+  [worker report](wdotool-definition-2026-11-29-continued-worker.md) retain
+  scope and limits. Dedicated completed-audit checkout removed on 2026-11-29 CST
+  after evidence validation.
+
+## 2026-11-29 — `module/home/options/services/gnome-keyring.nix` (continuation)
+
+- Authorization: user's sequential continuation of the original partial queue.
+  Priority P0, credential store and prompt boundary. Start approximately
+  2026-11-29 00:19 CST; finish 00:27 CST. Status: **partial** after nonempty
+  dependency scan and static advisory triage.
+- Host `nixos-26.05`; stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, Home Manager revision
+  `7bfff44b465909f69a442701293bc0badcf476dc`. Option SHA-256
+  `6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5` matches the
+  [prior partial](#2026-11-26--modulehomeoptionsservicesgnome-keyringnix-continuation).
+  Selected GNOME Keyring `50.0` output
+  `/nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0` NAR
+  `sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=`; GCR `3.41.2` output
+  `/nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2` NAR
+  `sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=`.
+- Required trusted `codex-sandbox --no-nix-daemon exec` worker ran two bounded
+  passes from retained `~/tmp/dotfiles-audit-gnome-keyring-option-20261126`,
+  checking option wiring and scanner lead reachability. No daemon, prompter,
+  upstream code, build, exploit or live secret ran or was read. Kimi skipped for
+  lack of existing quota evidence.
+- Vulnix 1.12.4 ran through installed trusted `sandbox nu -c` with its
+  Nix-daemon trust check enabled and same-day NVD cache.
+  [Exact command and metadata](gnome-keyring-option-2026-11-29-continued-scanner.txt),
+  [sanitized JSON](gnome-keyring-option-2026-11-29-continued-vulnix.json): exit
+  2 for matches, 12 dependency package records, 47 CVEs. This resolves the
+  previous empty/failed-scan gap. Raw scanner ratings alone were not adopted as
+  option findings. Ruby zlib and Debian-only Avahi records mismatch; other
+  high-score library leads remain conditional on API/input reachability. No new
+  confirmed high or critical issue; lower observations skipped in aggregate.
+- [Report](gnome-keyring-option-2026-11-29-continued.md),
+  [worker integration review](gnome-keyring-option-2026-11-29-continued-worker.md),
+  [worker advisory triage](gnome-keyring-option-2026-11-29-continued-triage.md).
+  Next: inspect loaded-library and input paths for Brotli, GLib XML, glibc
+  special APIs, libsoup, and SQLite before deciding coverage. Retain dedicated
+  checkout/cache because status remains partial; continue other original partial
+  entities in priority order while this source reachability work remains open.
+
+## 2026-11-29 — `package/accountsservice` (continuation)
+
+- Authorization: user's standing request to finish the original partial entities
+  sequentially. Status: **completed** for the exact `nixos-26.05` identity and
+  original scoped service integration on 2026-11-29 CST.
+- Identity: stable `nixpkgs` revision
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; AccountsService `23.13.9`; fixed
+  source SHA-256 `sha256-rdpM3q4k+gmS598///nv+nCQvjrCM6Pt/fadWpybkk8=`;
+  installed output
+  `/nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9` with NAR
+  `sha256-5OkxCBGdgyKf90BTcTq01akLC7yZ2hROF/v0hYhheYA=`. Scope: packaged source
+  and patches, installed output and runtime closure, D-Bus/Polkit/service
+  integration selected by `programs.regreet`.
+- Dedicated workspace: `~/tmp/dotfiles-audit-accountsservice-20261126`. The
+  earlier required `codex-sandbox exec` reviewed source, packaging and service
+  integration; the continuation worker inspected the fixed archive but stopped
+  on Codex usage limit before a report. The coordinator checked advisory
+  applicability against the archived source as data.
+- External scan: Vulnix 1.12.4 through installed trusted `sandbox`, exact output
+  closure, same-day cached NVD data, exit 2, 4 package rows and 11
+  version-matched CVEs.
+  [Scanner evidence](accountsservice-2026-11-29-continued-scanner.txt) and
+  [sanitized JSON](accountsservice-2026-11-29-continued-vulnix.json) retained.
+  The [report](accountsservice-2026-11-29-continued.md) records product and
+  trigger-path checks. No confirmed high or critical issue was established;
+  lower observations skipped in aggregate.
+- Limitations: the fixed source tarball was not independently compared to an
+  upstream Git tag, no live D-Bus exploit was run, and indirect library paths
+  were not exhaustively proven unreachable. Exact archive/output hashes
+  establish audited bytes. The dedicated workspace was removed after archiving
+  evidence. Next: continue the next original partial entity,
+  `package/bubblewrap`.
+
+## 2026-11-29 — `package/bubblewrap` (continuation)
+
+- Authorization: user's standing request to finish original partial entities one
+  at a time. Status: **completed** on 2026-11-29 CST for exact `nixos-26.05`
+  identity and existing package/launcher scope.
+- Identity: stable `nixpkgs` `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`;
+  Bubblewrap `0.12.0`, upstream source NAR
+  `sha256-VnhJ5bej3/GTHcU8+AkyR7f3J0KKDuoc94SFxo4grhk=`, output
+  `/nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0`, NAR
+  `sha256-vgxXkxZsOF362MyeCF3Qgi8pNZ0JxEk/0Tw4QAj6gyc=`.
+- Earlier required `codex-sandbox exec` workers in dedicated
+  `~/tmp/dotfiles-audit-bubblewrap-20261126` inspected source, recipe, binary,
+  trusted launcher and bounded namespace behavior. This continuation closed the
+  database gap with Vulnix 1.12.4 in installed trusted `sandbox`: eight-path
+  runtime closure, same-day cache, exit 2, one glibc row and eight CVE version
+  matches. The [report](bubblewrap-2026-11-29-continued.md),
+  [scanner evidence](bubblewrap-2026-11-29-continued-scanner.txt) and
+  [JSON](bubblewrap-2026-11-29-continued-vulnix.json) preserve scope,
+  trigger-path triage and limitations. No confirmed high or critical issue was
+  established; lower observations skipped in aggregate.
+- No exhaustive kernel escape proof or live exploit testing. The dedicated
+  workspace was removed after evidence archiving. Next: the next original
+  partial entity by priority.
+
+## 2026-11-29 — `package/chatgpt` (continuation)
+
+- Authorization: user's standing sequential completion request. Status:
+  **partial** on 2026-11-29 CST; no confirmed high or critical issue in this
+  bounded continuation.
+- Identity: `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, local recipe SHA-256
+  `c5d21bc5d71664f834a9f2755f4c7749920508f289be6b5fd9994405057cc0b8`, Moraxyc
+  `294e967ba4b504cec68ab969c8850f01dd8433c2`, ChatGPT `26.917.71314` installed
+  override `/nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314`,
+  NAR `sha256-WwC/aPBOdyuIlHavaeDjVdHKEzTDdRKrQnhMcDmJgUY=`. Scope extends prior
+  exact ASAR OSV coverage with the Nix runtime closure and highest-scoring
+  advisory applicability.
+- Dedicated checkout `~/tmp/dotfiles-audit-chatgpt-package-20261126` retained.
+  Required bounded `codex-sandbox --no-nix-daemon exec` worker reviewed six CVSS
+  9+ leads. Trusted `sandbox` ran Vulnix 1.12.4 on the exact output closure with
+  same-day cache; exit 2, 20 version-matched package rows. See
+  [report](chatgpt-package-2026-11-29-continued.md),
+  [worker triage](chatgpt-package-2026-11-29-continued-worker.md),
+  [scanner evidence](chatgpt-package-2026-11-29-continued-scanner.txt),
+  [JSON](chatgpt-package-2026-11-29-continued-vulnix.json).
+- No confirmed high or critical issue from the bounded review; lower
+  observations skipped in aggregate. Brotli decoder is present through
+  Qt6Network but loading and attacker-input reachability remain unproved; glibc
+  trigger format and other native/runtime paths remain unresolved. Next:
+  continue this entity with bounded dynamic-loading or source-call-path
+  analysis, then move to the next partial entity only after a defensible
+  outcome.
+
+## 2026-11-29 — `package/cindy` (continuation)
+
+- Authorization: user's standing request for sequential completion of original
+  partial entities. Status: **partial** on 2026-11-29 CST; no confirmed high or
+  critical exploit in this bounded continuation.
+- Identity: `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, recipe SHA-256
+  `1ec7006d8952f786fa6990e417059caee484ddd5f5db3a13a85464c0fc1fdd5d`, Cindy
+  global edition `0.1.121` Debian input hash
+  `sha256-t1ZmPD8w1s+KddTY6jgzaEJomlBLaC1ixt09a6AeBmM=`, installed output
+  `/nix/store/8p40ssh2qz4vdyc6pj3y0fc10h297zby-cindy-0.1.121`, NAR
+  `sha256-M1gwWdxBqty1JZgwXl0Zz1vQjHGLNVOC4DO/KzLzCsQ=`.
+- Retained dedicated checkout `~/tmp/dotfiles-audit-cindy-package-20261117`. OSV
+  Scanner 2.3.3 ran through installed trusted `sandbox --no-nix-daemon` against
+  the exact installed ASAR-derived 150-component SBOM; exit 1 for matches, 47
+  advisory records. A bounded `codex-sandbox --no-nix-daemon exec` worker
+  inspected the high-severity Sharp, Undici and brace-expansion paths. See
+  [report](cindy-package-2026-11-29-continued.md),
+  [worker triage](cindy-package-2026-11-29-continued-worker.md),
+  [scanner evidence](cindy-package-2026-11-29-continued-scanner.txt) and
+  [OSV JSON](cindy-package-2026-11-29-continued-osv.json).
+- Sharp receives image bytes before format validation in a local bridge, and
+  Undici fetch is called for configured endpoints and previews.
+  Attacker-controlled ingress and advisory-specific exploit prerequisites remain
+  unverified; glob-pattern ingress for brace-expansion was not established.
+  Lower findings skipped in aggregate. Next: trace bridge image and preview URL
+  producers, validate native decoder/runtime prerequisites in isolation, then
+  continue remaining package boundaries. Retain workspace.
+
+## 2026-11-29 — `package/codex` (continuation)
+
+- Authorization: user's standing request to continue original partial entities
+  sequentially. Status: **partial** on 2026-11-29 CST; no confirmed high or
+  critical package issue in this bounded continuation.
+- Identity: `nixos-26.05`; supplying `nixpkgs-unstable`
+  `02c087f3fe673c9e317f206a627cb6b910336dbe`; Codex `0.163.0`, upstream commit
+  `83086188ae0614bd882818ff1aa23f3194962012`, source NAR
+  `sha256-Fa9dfiGJy+uqSF4A0EM6AQQhhjQdu+jfhKzqXid9PNA=`, Cargo.lock SHA-256
+  `17cdd862471774ba7aef836aaf0a0a3ed76bd23e503b1fc7278c89d1f2719d03`, installed
+  output `/nix/store/03h8zqzsxqrvlr143r5h2vzzx8mhqp95-codex-0.163.0`, NAR
+  `sha256-wAxtoAMxGq7uUcwTJdQZlbcOCecdeYO0Zj1+zgOey70=`. Base package scope;
+  wrapper is separate.
+- Dedicated checkout `~/tmp/dotfiles-audit-codex-package-20261127` retained.
+  Vulnix 1.12.4 scanned exact Nix runtime closure through trusted `sandbox`,
+  exit 2, ten package version-match rows. Required bounded
+  `codex-sandbox --no-nix-daemon exec` worker traced gix and ZIP APIs in exact
+  source. See [report](codex-package-2026-11-29-continued.md),
+  [worker triage](codex-package-2026-11-29-continued-worker.md),
+  [scanner evidence](codex-package-2026-11-29-continued-scanner.txt), and
+  [JSON](codex-package-2026-11-29-continued-vulnix.json).
+- Critical zip-rs dual-header advisory's two-reader chain was not found in the
+  reviewed `ZipArchive::by_index` extractor. Gix submodule/checkout/clone/fetch
+  calls were not found; packed-object reads from the private memory baseline
+  remain an applicability gap. Other Rust and native leads still need path
+  checks. Noncritical observations skipped in aggregate. Next: finish those
+  bounded paths or document an irreducible limitation, then continue next
+  original partial entity.
+
+## 2026-11-29 — `package/docker` (continuation)
+
+- Authorization: user's standing sequential request for original partial
+  entities. Status: **partial** on 2026-11-29 CST; no new confirmed high or
+  critical issue.
+- Identity: `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; Docker `29.9.1` CLI output
+  `/nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1`, NAR
+  `sha256-rvdJnRQtKS9oYeGNJs0tQpjRTO85uZSoYqS/GQO9bRY=`; linked
+  containerd/runc/tini/Buildx/Compose outputs and hashes in
+  [prior evidence](docker-2026-11-27-continued-scanner.txt).
+- Retained dedicated checkout `~/tmp/dotfiles-audit-docker-20261127`. Trivy
+  0.72.0 with freshly downloaded DB scanned actual containerd, runc, Buildx and
+  Compose Go components; tini had no recognized target. Vulnix 1.12.4 scanned
+  Docker Nix closure. Required bounded `codex-sandbox --no-nix-daemon exec`
+  worker triaged the sole Trivy CRITICAL grpc-go record in Buildx. See
+  [report](docker-2026-11-29-continued.md),
+  [worker](docker-2026-11-29-continued-worker.md),
+  [scanner evidence](docker-2026-11-29-continued-scanner.txt),
+  [Trivy Buildx JSON](docker-2026-11-29-continued-trivy-buildx.json), and other
+  JSONs linked from the report.
+- The affected gRPC dependency and BuildKit session server are present, but the
+  required path-based deny policy and fallback allow were not found in this
+  configured Buildx path; exploitability remains unconfirmed. Other HIGH matches
+  need triage, and tini has no scanner dependency coverage. Lower findings
+  skipped in aggregate. Prior rootful Docker issue remains in the `users.nix`
+  option audit, without duplicate classification. Next: continue this entity's
+  remaining gaps before completion, while retaining the workspace.
+
+## 2026-11-29 — `package/gcr` (continuation)
+
+- Authorization: user's standing sequential continuation of original partial
+  entities. Status: **completed** for exact `nixos-26.05` GCR `3.41.2` identity
+  and selected session D-Bus password-prompt scope on 2026-11-29 CST.
+- Identity: stable `nixpkgs` `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; fixed
+  source SHA-256 `sha256-utEPPFU6DhhUZJq1nFskNNoiyhpUrmE48fU5YVZ+Grc=`; output
+  `/nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2`, NAR
+  `sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=`.
+- Earlier required `codex-sandbox exec` workers in dedicated
+  `~/tmp/dotfiles-audit-gcr-20261127` reviewed source, packaging and prompt
+  flow; this continuation's bounded worker traced high-scoring closure matches.
+  Vulnix 1.12.4 through installed trusted `sandbox` scanned the exact output
+  closure with same-day cache, exit 2, 12 version-match rows. See
+  [report](gcr-2026-11-29-continued.md),
+  [worker triage](gcr-2026-11-29-continued-worker.md),
+  [scanner evidence](gcr-2026-11-29-continued-scanner.txt),
+  [JSON](gcr-2026-11-29-continued-vulnix.json).
+- No confirmed high or critical issue in the selected prompt flow; lower
+  findings skipped in aggregate. Limitations: no live D-Bus exploit or full
+  runtime module trace; completed result is limited to this selected flow and
+  exact identity. Dedicated workspace removed after archiving evidence. Next:
+  original partial `package/gnome-keyring`.
+
+## 2026-11-29 — `package/gnome-keyring` (continuation)
+
+- Authorization: user's standing sequential completion request for original
+  partial entities. Status: **completed** for exact `nixos-26.05` identity and
+  selected `secrets` daemon scope on 2026-11-29 CST.
+- Identity: stable `nixpkgs` `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; GNOME
+  Keyring `50.0` fixed source
+  `sha256-y9cgYsU8lwK8LEczmRrV8FHKaCiCswkFooKbzxqOzHw=`; output
+  `/nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0`, NAR
+  `sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=`;
+  `useWrappedDaemon=false`, secrets only.
+- Dedicated `~/tmp/dotfiles-audit-gnome-keyring-20261127` checkout used required
+  `codex-sandbox` workers; exact GNOME tarball hash was reverified. Vulnix
+  1.12.4 scanned exact Nix closure through trusted `sandbox`, exit 2, 12 package
+  version-match rows. See [report](gnome-keyring-2026-11-29-continued.md),
+  [worker triage](gnome-keyring-2026-11-29-continued-worker.md),
+  [scanner evidence](gnome-keyring-2026-11-29-continued-scanner.txt),
+  [JSON](gnome-keyring-2026-11-29-continued-vulnix.json).
+- No confirmed high or critical issue in selected daemon path; noncritical rows
+  skipped in aggregate. Other executables and GCR prompt remain outside this
+  result. No live D-Bus exploit or exhaustive dynamic module trace. Dedicated
+  workspace removed after evidence archive. Next: next original partial entity
+  by priority, `package/kimi-code`.
+
+## 2026-11-29 — `package/kimi-code` (continuation)
+
+- Authorization: user's standing sequential continuation of original partial
+  entities. Status: **partial** on 2026-11-29 CST; no confirmed high or critical
+  issue in this bounded continuation.
+- Identity: `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, local recipe at
+  `home/pkgs/kimi-code.nix`, upstream
+  `0523bafb39101d471683f4f53e052767f3add2ef`, selected Kimi Code `2.0.2` output
+  `/nix/store/zwyskxdg5gkj6dlqb65kyvsgvxwspb4s-kimi-code-2.0.2`, NAR
+  `sha256-oj7i8Ip5ESjj7b/rqroDrxio1lx3cJqZJH1px8YrCdE=`, SEA ELF SHA-256
+  `359f33da91e82d94be9efee65771f04e0e6241da0d0bea2b0d01cf5358a09cf7`.
+- Retained dedicated checkout `~/tmp/dotfiles-audit-kimi-code-20261127`. The
+  first continuation worker was interrupted for using prohibited shell commands
+  and did not produce credited audit coverage. A second bounded
+  `codex-sandbox --no-nix-daemon exec` worker used Nushell static checks on the
+  selected SEA and pinned source. See
+  [report](kimi-code-2026-11-29-continued.md),
+  [SEA worker inventory](kimi-code-2026-11-29-continued-worker.md), prior
+  [Trivy scanner evidence](kimi-code-2026-11-27-continued-scanner.txt) and
+  [JSON](kimi-code-2026-11-27-continued-trivy.json).
+- Bundled tar 7.5.13 and its fallback extraction call are present, with a fixed
+  SHA-256 archive gate and normally supplied ripgrep. Fastify proxy-address code
+  is present, while the distinct critical proxy-addr 2.0.7
+  membership/configuration and protobufjs trigger remain unproved. Full SEA SBOM
+  and source-to-SEA equivalence remain gaps. Lower findings skipped in
+  aggregate. Next: resume these gaps after other bounded partial entities;
+  retain workspace.
+
+## 2026-11-29 — `package/linux-pam` (continuation)
+
+- Authorization: user's standing sequential completion request for original
+  partial entities. Status: **completed** on 2026-11-29 CST for selected
+  swaylock/greetd authentication scope and exact Linux-PAM `1.7.2` identity; no
+  confirmed high or critical issue.
+- Host `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`; upstream tag `v1.7.2` fixed source
+  `sha256-V3XQqolinh+MqUefMDYJF9zP4fBJTHc7YKN+NEGjx1g=`; exact output
+  `/nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2`, NAR
+  `sha256-C/aIItzBqFNRPIkKhiJ8Rt5Rl9YTeVDKK47qoWDNhFg=`. Security/desktop option
+  and generated PAM file digests are in the report.
+- Earlier required `codex-sandbox exec` worker and Cppcheck evidence remain
+  linked from the [prior partial](#2026-11-27--packagelinux-pam-continuation).
+  This continuation ran Vulnix 1.12.4 on the actual closure through the
+  installed trusted `sandbox` launcher with NVD cache retrieved 2026-11-28; two
+  dependency version-match rows, no Linux-PAM match. Read-only generated
+  swaylock/greetd stacks select this exact output and required `pam_deny`
+  fallback. The wrapper exists at mode 4511; ownership mapping remains
+  uncertain. No dynamic authentication test or source-to-binary rebuild. Lower
+  findings skipped in aggregate; optional Kimi review skipped for lack of quota
+  evidence.
+- [Report](linux-pam-2026-11-29-continued.md),
+  [scanner evidence](linux-pam-2026-11-29-continued-scanner.txt),
+  [Vulnix JSON](linux-pam-2026-11-29-continued-vulnix.json). Next: original
+  partial `package/mpv-with-scripts`. Dedicated workspace removed after evidence
+  archive.
+
+## 2026-11-29 — `package/mpv-with-scripts` (continuation)
+
+- Authorization: user's standing sequential completion request for original
+  partial entities. Status: **critical-found; queue paused for user direction**
+  on 2026-11-29 CST. Exact identity: `nixos-26.05`, stable `nixpkgs`
+  `cd4ea8d57de16f4810bc5f14207bac45fbf19f67`, selected mpv-with-scripts `0.41.0`
+  output `/nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0`,
+  NAR `sha256-yDw94VrobsO0Ux0tAzjdT7uf90/Tl2Ze63xNxzrHWOE=`, unwrapped mpv
+  `/nix/store/w1750dghwihm6cjdqci4rb9wqj821z7s-mpv-0.41.0`, NAR
+  `sha256-L2iw0UUT6tRsAfEWTSdW2su2pamSeneLy4KtyIRNr/8=`. Local option/script
+  digests in report.
+- Required trusted `codex-sandbox --no-nix-daemon exec` worker in dedicated
+  `~/tmp/dotfiles-audit-mpv-20261127` confirmed CVE-2026-111497 Brotli 1.2.0
+  exposure through selected mpv wrapper → yt-dlp → Python `_brotli` → native
+  decoder for attacker-controlled `Content-Encoding: br` responses. Only listed
+  Brotli patch `e230f474` concerns compiler macros; upstream fixed the decoder
+  in 1.2.1. User was notified immediately. Trigger: open attacker-controlled
+  media URL; potential user-level memory corruption/code execution, with no
+  payload or compromise demonstrated. Existing high CVE-2026-123095 remains
+  unchanged.
+- Vulnix 1.12.4 scanned actual 290-path closure through trusted `sandbox` with
+  NVD cache retrieved 2026-11-28; exit 2, 17 matched rows. Other
+  scanner-critical ORC and zlib matches are product mismatches; glibc specific
+  call path unproven. Remaining FFmpeg advisories not fully triaged. Lower
+  observations skipped in aggregate; Kimi skipped for lack of quota evidence.
+  [Report](mpv-2026-11-29-continued.md),
+  [worker conclusion](mpv-2026-11-29-continued-worker.md),
+  [scanner evidence](mpv-2026-11-29-continued-scanner.txt),
+  [Vulnix JSON](mpv-2026-11-29-continued-vulnix.json).
+- Next required step: update/backport fixed Brotli decoder and mpv playlist-hook
+  fix, rebuild and verify selected output; resume remaining advisory triage only
+  after user direction. Dedicated workspace and cache retained due critical
+  finding.
+
+## 2026-11-29 — `module/home/options/services/gnome-keyring.nix` (current output)
+
+- Authorization: user's request to complete exactly one partial entity and
+  measure account usage. Started 2026-11-29 18:15 CST; finished 18:21 CST.
+  Status: **completed for the current selected `secrets` service and
+  SystemPrompter scope**. No confirmed high or critical issue.
+- Host `nixos-26.05`; current stable `nixpkgs`
+  `5b31ff946309736077f0c4ee23bb85d0a0a1c181`; current Home Manager
+  `6480d7d8533b88c78cc6dcda395ab89cd546e450`. Option SHA-256
+  `6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5` is
+  unchanged, but selected GNOME Keyring 50.0 output
+  `/nix/store/123zwr000c55d2mjy0kdji3ravy8zl4d-gnome-keyring-50.0` NAR
+  `sha256-zwQ08TuMxdQNJwvaWZQGqzhr+FHSXOciHZZNLeZV+zc=` and GCR 3.41.2 output
+  `/nix/store/aydkdvj3pg2jmzv411ykxcwq7hbcwdz4-gcr-3.41.2` NAR
+  `sha256-F9NkZTRn1C1NahFB6/DTL9RNRjdkdFrO9plNmK2ie6I=` differ from the prior
+  partial. Prior conclusions may guide review but do not complete current output
+  coverage.
+- Scope: user `secrets` service, GCR SystemPrompter, Home Manager D-Bus
+  activation and reload wiring, closure dependency vulnerability paths. Required
+  `codex-sandbox --no-nix-daemon exec` worker ran in dedicated
+  `~/tmp/dotfiles-audit-gnome-keyring-option-current-20261129`; optional Kimi
+  skipped for lack of quota evidence. Vulnix 1.12.4 scanned both exact output
+  closures through trusted `sandbox` with same-day NVD cache, exit 2, 11 package
+  rows and 39 CVE version matches. The worker had no scanner invocation metadata
+  in its workspace and labeled its own scope partial; the coordinator's
+  separately retained exact command, version, database time and status close
+  that gap. Current Home Manager evaluation confirms the exact GNOME Keyring
+  user-service command. No high or critical issue was confirmed in this
+  configured path; lower observations skipped in aggregate. No live prompt,
+  secrets, full dynamic module trace, or rebuild.
+  [Report](gnome-keyring-option-2026-11-29-current.md),
+  [worker](gnome-keyring-option-2026-11-29-current-worker.md),
+  [scanner evidence](gnome-keyring-option-2026-11-29-current-scanner.txt),
+  [Vulnix JSON](gnome-keyring-option-2026-11-29-current-vulnix.json). Baseline
+  account usage at 2026-11-29 10:13 UTC: five-hour window 49% used; weekly
+  window 39% used. Dedicated workspace removed after evidence archive.
 
 ## 2026-11-29 — LocalSend firewall remediation
 
@@ -2269,14 +3725,15 @@ both inventory files; no audit was claimed. The next active P0 entity is
   update, and commit; uinput is deferred.
 - Previous `module/nixos/options/networking.nix` audit remains **partial** for
   its exact `nixos-26.05` identity, with high finding NW-2026-11-26-01. That
-  historical result is preserved in the [report](nixos-networking-option-2026-11-26-continued.md)
-  and [scanner evidence](nixos-networking-option-2026-11-26-continued-scanner.txt).
+  historical result is preserved in the
+  [report](nixos-networking-option-2026-11-26-continued.md) and
+  [scanner evidence](nixos-networking-option-2026-11-26-continued-scanner.txt).
 - Changed declaration: `nixos/modules/desktop.nix` SHA-256
-  `199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5`
-  now sets `programs.localsend.openFirewall = false`. The Wi-Fi-only rule in
+  `199fbfeadb312b58bfe77b4801a09b51d029f877b6ad3c509f541c846ac9a6e5` now sets
+  `programs.localsend.openFirewall = false`. The Wi-Fi-only rule in
   `nixos/options/networking.nix` retains SHA-256
-  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`.
-  Current release line is `nixos-26.05`; stable nixpkgs lock revision is
+  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`. Current
+  release line is `nixos-26.05`; stable nixpkgs lock revision is
   `5b31ff946309736077f0c4ee23bb85d0a0a1c181`.
 - Read-only Nix evaluation exited 0: LocalSend's global firewall option is
   false, global TCP/UDP allowlists are empty, and `wlp7s0` TCP/UDP allowlists
@@ -2286,6 +3743,241 @@ both inventory files; no audit was claimed. The next active P0 entity is
   live firewall test occurred.
 - Status: finding mitigated in current source; full re-audit and deployment
   verification remain pending. `package/localsend` itself remains unaudited.
+
+## 2026-12-02 — `package/cindy` (unstable package set)
+
+- Authorization: user requested sequential security audits of Cindy, Kimi Code,
+  Codex, and Grok Build after selecting the pinned unstable package set.
+- Priority: P0; networked desktop agent with access to user files, credentials,
+  and the graphical session. Audit Cindy first in the user's stated order.
+- Host release and supply: NixOS 26.11; local Cindy recipe called with pinned
+  `nixpkgs-unstable` revision `78cc855faf4382e44b781c23bf9f456b924ef0e2`. The
+  subsequent lock update to `e713fda5ec9fad59317d86214b1ee646a11896ea` left the
+  selected Cindy store output unchanged; the partial artifact audit remains
+  applicable to that output.
+- Current identity: Cindy 0.1.153 international `.deb`, fixed fetch hash
+  `sha256-e56Gdjm3bONTygqaIGc4nokZwIn28ctM6NmeGxRmQi8=`, artifact SHA-256
+  `7b9e867639b76ce353ca0a9a2067389e8919c089f6f1cb4ce8d99e1b1466422f`, recipe
+  SHA-256 `fba57aedbc6a6f796692b61f9c21ee6883e1590af3c31ed7864401386b855d1f`.
+  The recipe retains the bundled-libvips patchelf workaround and GNOME Keyring
+  wrapper. Built output:
+  `/nix/store/px2cfq9agq5cvmhdm4fc9wk1p26zd4cw-cindy-0.1.153`.
+- Start: 2026-12-02 06:16 CST. Finish: 2026-12-02 06:23 CST. Status:
+  **partial**; no confirmed critical issue in the recorded scope.
+- Dedicated workspace: `~/tmp/audit-cindy-20261202`; the upstream Debian archive
+  has only a `control` file and no maintainer scripts. The required
+  `codex-sandbox exec` worker reviewed the exact artifact as data. Kimi's
+  independent review was skipped because existing status did not establish
+  available quota; no model call was spent to probe it.
+- Trivy 0.76.2 scanned the installed output and a derived 148-component npm
+  inventory. Direct ASAR scanning was opaque; the npm scan reported no critical
+  advisory, and non-critical observations were skipped in aggregate. Commands,
+  database date, exit status, and coverage are in the
+  [scanner evidence](cindy-package-2026-12-02-scanner.txt). The
+  [report](cindy-package-2026-12-02.md) records remaining provenance, native
+  dependency, and authorization-path limits. Keep the dedicated workspace for
+  continuation; proceed to the next named package audit.
+
+## 2026-12-02 — `package/kimi-code` (unstable package set)
+
+- Authorization: user requested sequential audits of Cindy, Kimi Code, Codex,
+  and Grok Build. Cindy's current audit is recorded above; proceed with Kimi.
+- Priority: P0; coding agent can read files, run commands, use credentials, and
+  connect to model and remote-control services.
+- Host release and supply: NixOS 26.11; local recipe called with pinned
+  `nixpkgs-unstable` revision `78cc855faf4382e44b781c23bf9f456b924ef0e2`.
+- Current identity: upstream `MoonshotAI/kimi-code` revision
+  `0523bafb39101d471683f4f53e052767f3add2ef`, fixed source hash
+  `sha256-nq7HwY1rskKqOtfs/fMGItH+WZbAhAagPkQ7NEtaN1w=`, Kimi Code 2.0.2, local
+  recipe SHA-256
+  `bf8dce3a0c6b7e6d3fad371408651c320fcbb447fee0095b47c03017a2511449`, installed
+  output `/nix/store/jz1f7b7hd6b68yyrvdsyvrksr238jr9w-kimi-code-2.0.2`, output
+  NAR `sha256-x/nG5Y8+PVJt7cxy0eqgwojnf2F7bhpbfypChNQsl6I=`, SEA SHA-256
+  `2602ac4e01f549dcc8e020783ab186f8c88158c8475cc70fc80c37f897485ff1`.
+- Start: 2026-12-02 06:24 CST. Status: superseded before worker launch when the
+  user clarified that the newest stable release must be selected before
+  auditing. No audit of this 2.0.2 identity was performed on this date.
+- Dedicated workspace: `~/tmp/audit-kimi-code-20261202`; upstream source
+  manifests and `AGENTS.md` files were inspected as data before the worker.
+
+## 2026-12-02 — `package/kimi-code` 2.8.1 (updated unstable selection)
+
+- Authorization: user requested the newest stable Kimi Code before its
+  sequential security audit.
+- Priority: P0; coding agent can read files, run commands, use credentials, and
+  connect to model and remote-control services.
+- Host release and supply: NixOS 26.11; local recipe called with
+  `nixpkgs-unstable` revision `e713fda5ec9fad59317d86214b1ee646a11896ea`.
+- Current identity: upstream `MoonshotAI/kimi-code` commit
+  `62402f173c5a838a1c1f8fa263b637a22486fa39`, source hash
+  `sha256-vfZ5PmQiSkDTl/g2J1QaiQtHBZY7P1W5mXzDoblWcs4=`, version 2.8.1, recipe
+  SHA-256 `8b73fc49d2f600d9829e5ddad295e084e9c2f21ae8abef890b3c325b20613d48`,
+  installed output
+  `/nix/store/r2hcj2y2qcplk68g7rxbnzkvhgnj2g5g-kimi-code-2.8.1`.
+- Start: 2026-12-02 15:06 CST. Finish: 2026-12-02 15:14 CST. Status:
+  **partial**; no exploitable critical issue confirmed in the inspected Linux
+  package scope. Five critical-level lockfile matches were triaged for platform,
+  dependency role, and reachable source path. Their prerequisites were not
+  established in the installed Linux program. Noncritical matches were skipped
+  in aggregate.
+- Dedicated workspace: `~/tmp/audit-kimi-code-281-20261202`. Upstream control
+  files were inspected as data before the worker; no malicious instruction was
+  identified. Kimi quota is not known available, so its optional independent
+  review is skipped without a probe call.
+- The required `codex-sandbox --no-nix-daemon exec` worker inspected the source,
+  recipe, locked dependencies, native output, credential handling, telemetry,
+  remote control, process permissions, and build hooks. Trivy 0.76.2 scanned all
+  2,311 pnpm lockfile package records. The [report](kimi-code-2026-12-02-281.md)
+  and [scanner evidence](kimi-code-2026-12-02-281-scanner.txt) record exact
+  commands, database time, exit status, critical-match triage, and limits.
+  Source-to-SEA equivalence and runtime behavior remain unverified. Retain the
+  dedicated workspace for continuation.
+
+## 2026-12-02 — `package/codex` 0.172.0 (updated unstable selection)
+
+- Authorization: user requested the newest Codex from unstable and a sequential
+  security audit after Cindy and Kimi Code.
+- Priority: P0; coding agent handles files, commands, credentials, network
+  access, and sandbox policy.
+- Host release and supply: NixOS 26.11; `nixpkgs-unstable` revision
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`.
+- Current identity: Codex 0.172.0, upstream `openai/codex` commit
+  `3d86e43b075adeba2193ec5c22ac92f55afd82e6`, fixed source hash
+  `sha256-MDLBCNRb/1DNPZWegnF2yFDQU4IdSsgQcYOh0JV3EN8=`, upstream nixpkgs recipe
+  SHA-256 `803686f8059e3b541183e714aac8aae8555eb5dad7193be237aa94b24e6ba5be`,
+  local option SHA-256
+  `53994faa5a7f90e4b9c087e29e991a906d218fb527096600568be779a3f08fa1`. Base
+  output `/nix/store/n4sbiqjcfq61y7jws8bq7k3bg4fmxcj8-codex-0.172.0` with NAR
+  hash `sha256-Yf92uynu4YEHEfOxRqMDwR6mEHlhO+sxOgHLD+oyEKI=`; installed wrapper
+  output
+  `/nix/store/krrz6zr5z23bbz1h3hdh7v0hzshplrzl-codex-with-faster-scrolling`.
+- Start: 2026-12-02 15:16 CST. Finish: 2026-12-02 15:22 CST. Status:
+  **partial**; no confirmed critical issue in the inspected scope.
+- Dedicated workspace: `~/tmp/audit-codex-0172-20261202`. The upstream owner is
+  untrusted under this repository policy; four source `AGENTS.md` files and the
+  Cargo workspace manifest were inspected as data before the worker. No
+  malicious instruction was identified. Optional Kimi review is skipped for lack
+  of verified quota availability.
+- The required `codex-sandbox --no-nix-daemon exec` worker reviewed the pinned
+  source, nixpkgs recipe and patches, local wrapper, permissions, credentials,
+  and build/install behavior. OSV-Scanner 2.3.3 scanned the 1,498-package Cargo
+  lock; no match was labeled critical. Noncritical and unrated matches were
+  skipped in aggregate. The [report](codex-package-2026-12-02-0172.md) and
+  [scanner evidence](codex-package-2026-12-02-0172-scanner.txt) preserve the
+  command, exit status, source hash, scope, and limitations. Binary
+  reproducibility, full source paths, and live sandbox behavior remain
+  unverified. Retain the workspace for continuation.
+
+## 2026-12-02 — `package/grok-build` 1.0.97 (official stable binary)
+
+- Authorization: user requested the newest Grok Build from unstable and a
+  sequential security audit after Cindy, Kimi Code, and Codex.
+- Priority: P0; coding agent can access files, commands, credentials, and
+  network services.
+- Host release and supply: NixOS 26.11; `nixpkgs-unstable` revision
+  `e713fda5ec9fad59317d86214b1ee646a11896ea` supplies the package recipe, with a
+  local version/source override to the official stable 1.0.97 binary.
+- Current identity: source URL `https://x.ai/cli/grok-1.0.97-linux-x86_64`,
+  source SHA-256
+  `35a69ef3d4d480e5c4cae199fe07c39eaa9610cf7a6b5227d77a22f4a2b50270`, fixed
+  fetch hash `sha256-Naae89TUgOXEyuGZ/gfDnqqWEM96a1In13oi9KK1AnA=`, nixpkgs
+  recipe SHA-256
+  `bb60a9e8f10a0db2ef35b6a3996be4b4f702ee1031712bbe8520acd9bca4b72a`, local
+  option SHA-256
+  `ef5bd5b37f429784b0f04f41f85f3b0e71981c1c724c73b5af467f74189d3bc3`, output
+  `/nix/store/wpc6hc8jqgjpmcw9p7fcnrvk23cqxnq6-grok-build-1.0.97`, NAR hash
+  `sha256-6htSgGBu9x2qFvhUlsv0JzP13Y0Tz15xoDouZ8lMf3Y=`.
+- Start: 2026-12-02 15:22 CST. Finish: 2026-12-02 15:30 CST. Status:
+  **partial**; one critical advisory lead in an embedded component, with
+  application reachability unverified and no confirmed exploit.
+- Dedicated workspace: `~/tmp/audit-grok-build-1097-20261202`. The upstream
+  binary has no repository control files; its official endpoint and the
+  nixpkgs/local manifests were inspected as data. The upstream source repository
+  [xai-org/grok-build](https://github.com/xai-org/grok-build) is public under
+  Apache-2.0; its latest published commit is from 2026-09-29 and is not proven
+  to match the 1.0.97 binary. Optional Kimi review is skipped for lack of
+  verified quota availability.
+- The required `codex-sandbox --no-nix-daemon exec` worker reviewed the ELF,
+  package recipe, local override, build-time execution, and visible runtime
+  capabilities. Trivy 0.76.2 could not parse dependencies directly from the
+  installed package; a 471-component inventory inferred from Rust crate paths
+  yielded a critical match for `zip 3.0.0` (CVE-2026-115905). A reachable
+  affected extraction path was not established. Noncritical matches were skipped
+  in aggregate. The [report](grok-build-2026-12-02-1097.md) and
+  [scanner evidence](grok-build-2026-12-02-1097-scanner.txt) state exact
+  commands, database date, and coverage limits. Retain the dedicated workspace
+  and derived component inventory for follow-up. The worker sent one HEAD
+  request to the official download URL for provenance despite its instruction
+  not to contact upstream; no maintainer or disclosure channel was contacted.
+
+## 2026-12-02 — `package/grok-build` 1.0.98 (official stable binary)
+
+- Authorization: user's sequential latest-version audit request, continuing
+  after 1.0.97 was superseded by xAI's stable channel.
+- Priority: P0; coding agent with file, command, credential, and network access.
+- Host release and supply: NixOS 26.11; `nixpkgs-unstable` revision
+  `e713fda5ec9fad59317d86214b1ee646a11896ea` supplies the package recipe,
+  locally updated to xAI's official 1.0.98 Linux x86-64 binary.
+- Identity: `https://x.ai/cli/grok-1.0.98-linux-x86_64`, SHA-256
+  `60e9ae9afbe0f06ed154877593a31a26460b6bc61374ebab1ec1009261c5b0aa`, fetch hash
+  `sha256-YOmumvvg8G7RVId1k6MaJkYLa8YTdOurHsEAkmHFsKo=`, output
+  `/nix/store/3hjyrrghg1qqgqmfhg28jx5fbq1zj6iq-grok-build-1.0.98`. Official
+  Apache-2.0 source: `xai-org/grok-build` commit
+  `2bdd1d6a6369de0e8c68132ea4539e9abd9e14a8` (2026-09-29); correspondence with
+  the 1.0.98 artifact is unverified.
+- Start: 2026-12-02 15:42 CST. Finish: 2026-12-02 15:47 CST. Status:
+  **partial**. The release contains a `zip 3.0.0` component that matches
+  CVE-2026-115905, but the inspected public source uses `ZipArchive` rather than
+  the affected streaming extractor; source-to-release correspondence and binary
+  reachability remain unverified.
+- Dedicated workspace: `~/tmp/audit-grok-build-1098-20261202`. The upstream
+  repository was classified as untrusted, cloned under `~/tmp`, and its root
+  manifest and absence of AGENTS.md inspected as data. Optional Kimi review
+  skipped because quota availability is unverified.
+- The required `codex-sandbox --no-nix-daemon exec` worker scanned the public
+  Cargo.lock with cargo-audit 0.22.2. The full workspace lock returned 46 raw
+  vulnerability matches; noncritical matches were skipped in aggregate. A direct
+  scan of the release binary could not recover dependency metadata. The
+  [report](grok-build-2026-12-02-1098.md) and
+  [scanner evidence](grok-build-2026-12-02-1098-scanner.txt) record commands,
+  database date, evidence, and limits. Retain the workspace until release
+  provenance and the ZIP call path can be established.
+
+## 2026-12-02 — `package/codex` 0.173.0 (latest upstream release)
+
+- Authorization: user's request to update Codex through unstable to the latest
+  release and audit it sequentially.
+- Priority: P0; coding agent can read and write files, run commands, and reach
+  credentials and network services.
+- Host release and supply: NixOS 26.11; pinned `nixpkgs-unstable` revision
+  `e713fda5ec9fad59317d86214b1ee646a11896ea` supplies the recipe at 0.172.0; a
+  local source/dependency override selects upstream 0.173.0.
+- Identity: upstream `openai/codex` commit
+  `1920a2494b8717bb64337a9b49a3fac4af586109`, source hash
+  `sha256-zkDGLrm3Axi1raJlliepPzeS9PU2VwnlddFnrSr63x4=`, Cargo vendor hash
+  `sha256-yG1XYjACXbsDMaNe8rHYKJxi7NbGg09kJMb72FfwTvA=`, pinned package recipe
+  SHA-256 `803686f8059e3b541183e714aac8aae8555eb5dad7193be237aa94b24e6ba5be`,
+  local option SHA-256
+  `9c54dd93d004d171edaf3085c2f415c732ab6e21d6383d7cfe243172f595bbfa`, planned
+  base output `/nix/store/9gnn3p33l01ygskqx77zqsl0rjc2jan1-codex-0.173.0` and
+  wrapper
+  `/nix/store/kpxdrg14klsjbwvfv58rvs6y32pzdfx7-codex-with-faster-scrolling`.
+- Start: 2026-12-02 15:50 CST. Follow-up: 2026-12-02 CST. Status: **partial**.
+  The base package and wrapper were realized. The active Home Manager generation
+  338 selects the verified wrapper and base binary.
+- The audited source snapshot and fixed-output store source match the declared
+  NAR hash. The original Codex worker finished its static review. The RustSec
+  scan covered the exact workspace lockfile. No critical issue was confirmed
+  within the recorded scope. Non-critical findings were skipped.
+- See the [audit report](codex-package-2026-12-02-0173.md) and
+  [scanner evidence](codex-package-2026-12-02-0173-scanner.txt). Runtime sandbox
+  enforcement and advisory reachability in the shipped CLI remain unverified.
+  The dedicated workspace was retained because coverage is partial.
+- Dedicated workspace: `~/tmp/audit-codex-0173-20261202`. The public upstream
+  owner is not trusted by repository policy. Source was copied into `~/tmp`,
+  root Cargo manifest and nested AGENTS.md files were inspected as data with no
+  malicious control content identified. Optional Kimi review skipped due to
+  unverified quota availability.
 
 ## Template for the next authorized audit
 
@@ -2298,8 +3990,8 @@ a completed or in-progress audit record.
 - Host NixOS release line; supplying package set(s) and locked revision(s):
 - Current version/revision and artifact/source hashes:
 - Audited version/revision and artifact/source hashes:
-- Relevant recipe/option and owned-artifact digests, patches, dependencies,
-  and enabled configuration for coverage reuse:
+- Relevant recipe/option and owned-artifact digests, patches, dependencies, and
+  enabled configuration for coverage reuse:
 - Start date/time and finish date/time (with timezone):
 - Dedicated `~/tmp` workspace and trusted launcher command:
 - Kimi quota evidence, independent launcher/scope/result, or skip reason:

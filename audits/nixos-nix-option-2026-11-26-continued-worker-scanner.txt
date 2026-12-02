@@ -1,0 +1,18 @@
+Entity: module/nixos/options/nix.nix
+Target SHA-256: 7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc
+Review time: 2026-11-26 13:09:14 UTC (clock reading during this review)
+New scanner invocation: none
+New scanner exit status: not applicable
+Reason: the required installed trusted codex-sandbox launcher was absent (which found no executable; /home/otakutyrant/.local/bin/codex-sandbox did not exist). Running a repository audit scanner on the host would cross the prescribed execution boundary. The flake's local Zhongdou Sans input path was also absent, blocking a straightforward exact-output evaluation.
+
+Reused prior external scan, original scope unchanged:
+Source: audits/nixos-nix-module-2026-11-17-scanner.txt
+Tool/version: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Exact original invocation (Nushell):
+nu -c '^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners misconfig,secret --format json --no-progress nixos/options/nix.nix | complete'
+Original report creation time: 2026-11-17T03:05:33.936131023Z
+Original exit: 0 (Trivy result; Nu invocation also exited 0)
+Original checks bundle: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058, downloaded 2026-11-17T03:05:33.573736107Z
+Original vulnerability database: not loaded; retrieval time not applicable
+Original sanitized result: no secret matches; zero supported configuration files detected for misconfiguration scanning; no Nix policy or dependency vulnerability coverage.
+Coverage conclusion: the nonempty target file received a heuristic secret scan only. This continued review has no new external scanner result and no effective Nix policy scan. Status remains partial.

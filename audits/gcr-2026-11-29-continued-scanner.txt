@@ -1,0 +1,10 @@
+Entity: package/gcr 3.41.2; session D-Bus password prompt scope
+Coverage key: nixos-26.05, stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Time: 2026-11-28 21:27 UTC / 2026-11-29 05:27 CST
+Output: /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2, NAR sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=
+Scanner: Vulnix 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+NVD Data.fs cache copied from systemd dedicated workspace, retrieved 2026-11-29 00:05 CST; source publication time unavailable.
+Exact command from retained dedicated checkout ~/tmp/dotfiles-audit-gcr-20261127 through installed trusted launcher with Nix-daemon trust check:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .gcr-vulnix-cache /nix/store/qxav6hssh1fgf8qclphnf0i7iglayk12-gcr-3.41.2 | complete); $result.stdout | save gcr-vulnix.json; $result.stderr | save gcr-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit 0; Vulnix exit 2, 12 affected package rows; stderr empty. JSON SHA-256 75c2f5ace310d1f653b89e7d3f711c24a35c26163dfa84175eb0340347bb0136, archived as gcr-2026-11-29-continued-vulnix.json. These are closure version matches, not proof of loaded code or vulnerable input.
+The prior Cppcheck 2.18.3 source scan is separate evidence and had material parser limitations; the prior Trivy artifact scan recognized zero dependency targets. The new Vulnix run closes the missing Nix closure advisory input, while worker source/ELF triage addresses applicability within the selected prompt flow.

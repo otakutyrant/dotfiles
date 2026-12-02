@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.18.3"/>
+    <errors>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-building-goal.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-building-goal.cc" line="112" column="28"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-check.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-check.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc" line="0" column="0"/>
+        </error>
+        <error id="accessMoved" severity="warning" msg="Access of moved variable &apos;waitees&apos;." verbose="Access of moved variable &apos;waitees&apos;." cwe="672" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc" line="130" column="34" info="Access of moved variable &apos;waitees&apos;."/>
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc" line="110" column="30" info="Assuming condition is false"/>
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-goal.cc" line="108" column="32" info="Calling std::move(waitees)"/>
+            <symbol>waitees</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-resolution-goal.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/derivation-resolution-goal.cc" line="88" column="28"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/drv-output-substitution-goal.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/drv-output-substitution-goal.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/worker.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/build/worker.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/builtins/buildenv.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/builtins/buildenv.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/content-address.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/content-address.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/daemon.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/daemon.cc" line="0" column="0"/>
+        </error>
+        <error id="comparisonOfBoolWithInvalidComparator" severity="warning" msg="Comparison of a boolean value using relational operator (&lt;, &gt;, &lt;= or &gt;=)." verbose="The result of the expression &apos;recursive&apos; is of type &apos;bool&apos;. Comparing &apos;bool&apos; value using relational (&lt;, &gt;, &lt;= or &gt;=) operator could cause unexpected results." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/daemon.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/daemon.cc" line="471" column="33"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derivation-options.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derivation-options.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derivations.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derivations.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derived-path.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/derived-path.cc" line="12" column="18"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If LIBCURL_VERSION is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If LIBCURL_VERSION is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/filetransfer.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/filetransfer.cc" line="502" column="26"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/gc.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/gc.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/local-store.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/local-store.cc" line="560" column="36"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/misc.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/misc.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/names.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/names.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/nar-info.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/nar-info.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/parsed-derivations.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/parsed-derivations.cc" line="0" column="0"/>
+        </error>
+        <error id="constStatement" severity="warning" msg="Unused variable value &apos;totalNarSize&apos;" verbose="Unused variable value &apos;totalNarSize&apos;" cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/parsed-derivations.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/parsed-derivations.cc" line="95" column="13"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/path-info.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/path-info.cc" line="29" column="5"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/posix-fs-canonicalise.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/posix-fs-canonicalise.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/darwin-derivation-builder.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/darwin-derivation-builder.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/derivation-builder.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/derivation-builder.cc" line="0" column="0"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/derivation-builder.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/derivation-builder.cc" line="1185" column="61"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/linux-derivation-builder.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/build/linux-derivation-builder.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/user-lock.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/unix/user-lock.cc" line="0" column="0"/>
+        </error>
+        <error id="compareBoolExpressionWithInt" severity="warning" msg="Comparison of a boolean expression with an integer." verbose="Comparison of a boolean expression with an integer." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/worker-protocol.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/worker-protocol.cc" line="41" column="16"/>
+        </error>
+        <error id="compareBoolExpressionWithInt" severity="warning" msg="Comparison of a boolean expression with an integer." verbose="Comparison of a boolean expression with an integer." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/worker-protocol.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore/worker-protocol.cc" line="43" column="16"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/attr-path.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/attr-path.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/eval.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/eval.cc" line="293" column="47"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/get-drvs.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/get-drvs.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/nixexpr.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/nixexpr.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops.cc" line="247" column="17"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops/fetchClosure.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops/fetchClosure.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops/fetchTree.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/primops/fetchTree.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/print.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr/print.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/archive.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/archive.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/args.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/args.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/base-nix-32.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/base-nix-32.cc" line="11" column="24"/>
+        </error>
+        <error id="uninitDerivedMemberVar" severity="warning" msg="Member variable &apos;ChunkedCompressionSink::outbuf&apos; is not initialized in the constructor. Maybe it should be initialized directly in the class ChunkedCompressionSink?" verbose="Member variable &apos;ChunkedCompressionSink::outbuf&apos; is not initialized in the constructor. Maybe it should be initialized directly in the class ChunkedCompressionSink? Member variables of native types, pointers, or references are left uninitialized when the class is instantiated. That may cause bugs or undefined behavior." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc" line="199" column="5"/>
+            <symbol>ChunkedCompressionSink::outbuf</symbol>
+        </error>
+        <error id="uninitMemberVar" severity="warning" msg="Member variable &apos;BrotliCompressionSink::outbuf&apos; is not initialized in the constructor." verbose="Member variable &apos;BrotliCompressionSink::outbuf&apos; is not initialized in the constructor. Member variables of native types, pointers, or references are left uninitialized when the class is instantiated. That may cause bugs or undefined behavior." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc" line="271" column="5"/>
+            <symbol>BrotliCompressionSink::outbuf</symbol>
+        </error>
+        <error id="uninitDerivedMemberVar" severity="warning" msg="Member variable &apos;ChunkedCompressionSink::outbuf&apos; is not initialized in the constructor. Maybe it should be initialized directly in the class ChunkedCompressionSink?" verbose="Member variable &apos;ChunkedCompressionSink::outbuf&apos; is not initialized in the constructor. Maybe it should be initialized directly in the class ChunkedCompressionSink? Member variables of native types, pointers, or references are left uninitialized when the class is instantiated. That may cause bugs or undefined behavior." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc" line="271" column="5"/>
+            <symbol>ChunkedCompressionSink::outbuf</symbol>
+        </error>
+        <error id="duplInheritedMember" severity="warning" msg="The struct &apos;BrotliCompressionSink&apos; defines member variable with name &apos;outbuf&apos; also defined in its parent struct &apos;ChunkedCompressionSink&apos;." verbose="The struct &apos;BrotliCompressionSink&apos; defines member variable with name &apos;outbuf&apos; also defined in its parent struct &apos;ChunkedCompressionSink&apos;." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc" line="267" column="13" info="Derived variable &apos;BrotliCompressionSink::outbuf&apos;"/>
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/compression.cc" line="22" column="13" info="Parent variable &apos;ChunkedCompressionSink::outbuf&apos;"/>
+            <symbol>BrotliCompressionSink</symbol>
+            <symbol>outbuf</symbol>
+            <symbol>ChunkedCompressionSink</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/configuration.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/configuration.cc" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If ANSI_RED is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/error.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/error.cc" line="99" column="53"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/linux/cgroup.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/linux/cgroup.cc" line="0" column="0"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If ANSI_NORMAL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If ANSI_NORMAL is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/logging.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/logging.cc" line="39" column="42"/>
+        </error>
+        <error id="assertWithSideEffect" severity="warning" msg="Assert statement calls a function which may have desired side effects: &apos;std::map::contains&apos;." verbose="Non-pure function: &apos;std::map::contains&apos; is called inside assert statement. Assert statements are removed from release builds so the code inside assert statement is not executed. If the code is needed also in release builds, this is a bug." cwe="398" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/mounted-source-accessor.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/mounted-source-accessor.cc" line="16" column="24"/>
+            <symbol>std::map::contains</symbol>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/posix-source-accessor.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/posix-source-accessor.cc" line="119" column="17"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/source-accessor.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/source-accessor.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/strings.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/strings.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/tarfile.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/tarfile.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/thread-pool.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/thread-pool.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/file-system.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/file-system.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/muxable-pipe.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/muxable-pipe.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/processes.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/processes.cc" line="0" column="0"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/processes.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/unix/processes.cc" line="207" column="19"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If ANSI_NORMAL is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If ANSI_NORMAL is a macro then please configure it." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/util.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/util.cc" line="232" column="55"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/windows/processes.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/windows/processes.cc" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/xml-writer.cc">
+            <location file="/nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil/xml-writer.cc" line="0" column="0"/>
+        </error>
+    </errors>
+</results>

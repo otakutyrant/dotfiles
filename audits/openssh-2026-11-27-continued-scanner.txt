@@ -1,0 +1,11 @@
+OpenSSH 10.5p1 continuation scanner evidence — 2026-11-27 UTC
+
+Dedicated workspace: /home/otakutyrant/tmp/dotfiles-audit-openssh-20261117
+Input: extracted upstream portable openssh-10.5p1 source from openssh-10.5p1.tar.gz
+Archive SHA-256: d44d28a839ea9daf969cc69150fde59910b2b39361dad81a3bd6cbd19218db11
+Trust: upstream source untrusted; scanning ran only through installed trusted sandbox launcher.
+Scanner: /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck, version 2.18.3.
+Exact command from the dedicated workspace:
+  sandbox --no-nix-daemon nu -c '^/nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning,style,performance,portability --inconclusive --library=posix --platform=unix64 --xml --xml-version=2 --output-file=continuation-cppcheck-20261127.xml openssh-10.5p1; print $env.LAST_EXIT_CODE'
+Run time: approximately 2026-11-27 12:06 UTC. Exit status: 0. The scanner traversed 315 source files and emitted 286 raw diagnostics: 13 error, 19 warning, 14 portability, 197 style, 43 information. Cppcheck severity labels are diagnostic levels, not audit finding severity. Raw XML: openssh-2026-11-27-continued-cppcheck.xml.
+Coverage: actual upstream C source including client, agent, server, compatibility code, and tests. This is static source analysis; no vulnerability database applies to Cppcheck. Numerous configuration-dependent branches, unconfigured headers/macros, and 12-configuration limits restrict coverage. This is not an installed-output dependency advisory scan or source-to-binary attestation. The earlier Trivy 0.72.0 output scan in openssh-2026-11-17-scanner.txt recognized zero packages and cannot establish dependency coverage.

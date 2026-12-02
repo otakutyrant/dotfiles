@@ -1,0 +1,30 @@
+Linux-PAM 1.7.2 audit continuation scanner evidence
+UTC date: 2026-11-27
+Target installed-output path: /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2
+Verified content NAR hash: sha256-C/aIItzBqFNRPIkKhiJ8Rt5Rl9YTeVDKK47qoWDNhFg=
+Pinned source: linux-pam tag v1.7.2; pinned nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67.
+Source input for Cppcheck: source-data/linux-pam-1.7.2 (upstream tag tree, without the separately inspected Nix patch).
+
+Cppcheck version: 2.18.3 (Cppcheck 2.18.3).
+Started: 2026-11-27 05:47:44 UTC. Completion observed by 05:48:33 UTC.
+Exact command issued:
+nu -c 'print (date now); ^/nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning --inconclusive --library=posix --platform=unix64 --output-format=xml --output-file=continuation-cppcheck.xml --error-exitcode=2 -I source-data/linux-pam-1.7.2/libpam/include -I source-data/linux-pam-1.7.2/libpam -I source-data/linux-pam-1.7.2 source-data/linux-pam-1.7.2; print $env.LAST_EXIT_CODE; print (date now)'
+Process exit: 2, the configured findings exit code. All 183 C files reached 100% analysis progress. The final print expressions did not run after the nonzero external command.
+Raw evidence: continuation-cppcheck.xml (184 XML error elements: 68 severity="error", 9 severity="warning", 107 severity="information"). These are Cppcheck diagnostic levels, not audit severity. No confirmed high or critical vulnerability emerged from triage. Non-critical leads were skipped in aggregate.
+Coverage limits: static source scan only. No Meson compile database, generated config.h, or build-derived defines. Cppcheck reported unknown macros, syntax/configuration errors, maximum-branch limits, and a 12-configuration cap. Disabled, test, and example code was included; the Nix patch was inspected as text but not applied to the scanned tree. No build, test, or authentication was run.
+
+Grype version: 0.112.0, build 2026-05-01, Syft 1.44.0, supported DB schema 6.
+Input: continuation-linux-pam.cdx.json, a one-component CycloneDX 1.5 SBOM with linux-pam version 1.7.2 and CPE cpe:2.3:a:linux-pam:linux-pam:1.7.2:*:*:*:*:*:*:*. It is a deliberately narrow declared-identity SBOM, not a generated dependency inventory.
+Pre-scan database status: "database does not exist". No database date or retrieval time is available.
+Database update began at 2026-11-27 05:48:10 UTC. Exact command issued:
+nu -c 'print (date now); ^/nix/store/cb71h5zripq70k38bkwr6pij7rqlgp8s-grype-0.112.0/bin/grype db update; print $env.LAST_EXIT_CODE; print (date now)'
+The update produced no progress or database after more than 100 seconds. It was interrupted with Ctrl-C; the Nushell wrapper exited 1. This is not a completed database update.
+Offline scan began at 2026-11-27 05:50:06 UTC. Exact command issued:
+nu -c 'print (date now); with-env { GRYPE_DB_AUTO_UPDATE: "false" } { ^/nix/store/cb71h5zripq70k38bkwr6pij7rqlgp8s-grype-0.112.0/bin/grype sbom:continuation-linux-pam.cdx.json --output json --file continuation-grype.json --fail-on high }; print $env.LAST_EXIT_CODE; print (date now)'
+Process exit: 1. Error: "failed to load vulnerability db: database does not exist". The output file was empty and removed after inspection. Grype vulnerability matching coverage: none; no result should be interpreted as clean. Database freshness: unavailable.
+
+Earlier Trivy 0.72.0 evidence remains in linux-pam-2026-11-17-scanner.txt: it found zero supported package files and had no vulnerability matching coverage. This continuation completed an external static security scan with Cppcheck, but CPE vulnerability coverage remains blocked by the missing Grype database.
+
+Additional Trivy SBOM attempt at 2026-11-27 05:52:50 UTC from the same dedicated workspace through the trusted generic sandbox:
+Exact command: sandbox --no-nix-daemon nu -c 'let t = "/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy"; ^$t sbom --scanners vuln --skip-db-update --format json --output continuation-trivy-sbom.json continuation-linux-pam.cdx.json; print $env.LAST_EXIT_CODE'
+Exit status: 1. Error: "The first run cannot skip downloading DB" and "--skip-db-update cannot be specified on the first run". This sandbox had no cached Trivy database; no SBOM vulnerability matching occurred. No output report was created.

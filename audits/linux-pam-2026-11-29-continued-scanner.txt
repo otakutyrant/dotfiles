@@ -1,0 +1,9 @@
+Entity: package/linux-pam 1.7.2, nixos-26.05, stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Time: 2026-11-29 07:53 UTC / 15:53 CST
+Target: /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2, NAR sha256-C/aIItzBqFNRPIkKhiJ8Rt5Rl9YTeVDKK47qoWDNhFg=
+Tool: Vulnix 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+Database: NVD Data.fs cache originally retrieved 2026-11-28 15:55 UTC, refreshed/read 2026-11-28 16:05 UTC; upstream publication date unavailable. Copied into dedicated Linux-PAM workspace.
+Command, launched from ~/tmp/dotfiles-audit-linux-pam-20261117 through installed trusted sandbox with its daemon trust check:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .pam-vulnix-cache /nix/store/9qqk0zxph7qihzs9hjy1hfgacb6ndmj1-linux-pam-1.7.2 | complete); $result.stdout | save pam-vulnix.json; $result.stderr | save pam-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit 0; Vulnix exit 2 for advisory matches; stderr empty. Two closure package rows, nine CVEs total: GCC 15.3.0 (one AArch64-only) and glibc 2.42-100 (eight). Linux-PAM itself had no version match. JSON archived as linux-pam-2026-11-29-continued-vulnix.json, SHA-256 d404543ec4391632abff7e6eb6fb13b645162bba2efa1e4685c9f3e5417371c7. Version matches alone do not prove application call-path reachability.
+Earlier Cppcheck 2.18.3 scan of 183 C files remains documented in linux-pam-2026-11-27-continued-scanner.txt and its XML evidence. Its parser/configuration limitations remain.

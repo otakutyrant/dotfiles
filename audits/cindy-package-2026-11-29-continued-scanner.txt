@@ -1,0 +1,10 @@
+Entity: package/cindy 0.1.121 international edition
+Host release: nixos-26.05; stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Scan date: 2026-11-28 UTC / 2026-11-29 CST, during this continuation. Exact second not recorded.
+Scanner: OSV Scanner 2.3.3, /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner
+Input: scanner-sbom.cdx.json, byte-identical copy of retained scanner-sbom.json derived from installed Cindy ASAR; SHA-256 73444ac100bee8d0af33a1d780d275b081afaa234e0fb0e8d7dd7c9cf16c06d0.
+First command with original .json filename failed before scan: OSV Scanner rejected the SBOM filename, exit 127. No result was claimed from it.
+Successful input command, in dedicated ~/tmp/dotfiles-audit-cindy-package-20261117 through installed trusted sandbox:
+sandbox --no-nix-daemon nu -c '^/nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan source --sbom scanner-sbom.cdx.json --format json --all-packages --output cindy-osv-2026-11-29.json; print $env.LAST_EXIT_CODE'
+Trusted launcher exit 1 because the Nu final print reports scanner exit 1; scanner itself exited 1 for matches. Stderr summary: scanned SBOM and found 150 packages. JSON SHA-256 43eb1ac2f296928cec7ce782e6b5a56ce6a96a0686d513eb72f0f341d43dda26; archived without edits as cindy-package-2026-11-29-continued-osv.json. The JSON has 47 vulnerability records across brace-expansion 1.1.16/2.1.2, sharp 0.35.3, undici 6.27.0/8.7.0 and uuid 8.3.2. The scanner did not expose a database publication or retrieval timestamp. This is a live OSV query, not the stale prior Trivy cache.
+Coverage is ASAR package metadata only. Matching component names and versions do not prove bundled native-library exploitability or attacker-controlled call paths. Worker triage is archived separately.

@@ -1,0 +1,9 @@
+Entity: package/cindy 0.1.121
+Installed output: /nix/store/8p40ssh2qz4vdyc6pj3y0fc10h297zby-cindy-0.1.121
+Scan UTC: 2026-11-26T17:08:05Z (host clock; requested report filename uses 2026-11-27)
+Tool: Trivy 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Exact command (run from checkout root):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy sbom --skip-db-update --cache-dir .audit-trivy-cache --scanners vuln --format json --output audits/cindy-package-2026-11-27-continued-scanner-raw.json scanner-sbom.json
+Process exit status: 0
+Database: .audit-trivy-cache/db/metadata.json, schema Version 2; UpdatedAt 2026-11-17T01:05:25.260481643Z; DownloadedAt 2026-11-17T04:08:19.475690057Z; NextUpdate 2026-11-18T01:05:25.260481302Z. The cached DB was past NextUpdate at scan time; --skip-db-update fixed the database input.
+Sanitized summary: CycloneDX SBOM detected; one Node.js/node-pkg result; 150 packages; 47 vulnerabilities: 21 HIGH, 22 MEDIUM, 4 LOW, 0 CRITICAL. Trivy warned that a third-party SBOM may lead to inaccurate vulnerability detection. Raw machine results are in cindy-package-2026-11-27-continued-scanner-raw.json. Scanner severity is not an exploitability conclusion.

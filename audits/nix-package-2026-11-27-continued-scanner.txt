@@ -1,0 +1,14 @@
+Nix 2.34.9 continuation scanner evidence — 2026-11-27 UTC
+
+Entity: package/nix; host release nixos-26.05; stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67.
+Current NixOS evaluation via trusted generic sandbox with daemon access:
+  nix eval --raw --impure --expr '(builtins.getFlake (toString ./. )).nixosConfigurations.nixos.pkgs.nix.outPath'
+  exit 0; /nix/store/5np0yidzrnyjbb243hvgqpgpss865p0n-nix-2.34.9
+  nix hash path on selected output: exit 0; sha256-X5mix2xNPouzUKrkhoMG8+RFqrpeii7Nc4Dx75ChOUU=
+Pinned source realized with `nix build --no-link --print-out-paths --impure --expr '(builtins.getFlake (toString ./. )).nixosConfigurations.nixos.pkgs.nix.src'`: exit 0; /nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source; NAR sha256-ZJwg/qG4M1Impy774HKMZ3Hsq7vlBJy7sXl1fI9QDXI=.
+
+External source scanner: /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck, version 2.18.3. Exact command inside `sandbox --no-nix-daemon`:
+  timeout 180 /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning,portability --xml --xml-version=2 --quiet /nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libstore /nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libexpr /nix/store/jmm4j1jgrcdsgvigsjgsnxg2iz5p1vvm-source/src/libutil
+  Run 2026-11-27 about 11:54 UTC; exit 0; 32,588 bytes XML stderr, no stdout. 63 diagnostics: 14 errors (8 syntaxError, 6 unknownMacro), 11 warnings, 38 information. Cppcheck has no vulnerability database; check date is the run date. The exact raw output is nix-package-2026-11-27-continued-cppcheck.xml. Parse and branch limits reduce coverage; the run cannot assert a clean source review.
+
+No successful dependency-advisory scanner result. Prior Trivy 0.72.0 output run recognized zero inputs (nix-package-2026-11-17-scanner.txt). A scanner capable of mapping the selected native closure to dated advisories remains necessary.

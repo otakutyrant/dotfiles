@@ -180,30 +180,29 @@ currently declared packages and repository-owned `home/options` and
 local declaration or selecting location, currently selected `home/pkgs`
 definitions, and those option files. Review scripts, patches, application
 configuration, and packages automatically selected by an option within its
-owning entity's scope. Keep inferred closure outputs, dormant definitions,
-flake inputs, configuration entrypoints, and other helpers in the inventory as
+owning entity's scope. Keep inferred closure outputs, dormant definitions, flake
+inputs, configuration entrypoints, and other helpers in the inventory as
 context, but do not queue them for standalone audits. Preserve every earlier
 audit result and evidence link for entities now outside the active queue.
 
-Key new audit coverage by the host NixOS release line first (`nixos-26.05` for
+Key new audit coverage by the host NixOS release line first (`nixos-26.11` for
 the current flake), then the entity's exact version and security-relevant
-source/configuration identity. Record the package set that actually supplies
-the entity: stable `nixpkgs`, `nixpkgs-unstable`, an external flake, or a
-combination. Local `home/pkgs` recipes normally use stable `final.callPackage`;
-`nwg-notifications` uses `unstablePackages.callPackage`, and Zhongdou Sans is
-selected from its external flake. Record the locked input revisions for
-provenance, but a lock revision change alone does not invalidate coverage when
-the audited entity's version, source/artifact hashes, recipe, patches, relevant
-dependencies, and enabled configuration are unchanged. A changed release line
-or any of those relevant inputs does invalidate coverage. For options without
-a package version, use the option and owned-artifact digests plus versions of
-packages they select. Reuse a completed audit only for the same full identity
-and scope; resume partial or blocked entries. Do not schedule a repeat audit
-based only on elapsed time. Keep historical audit identities and results as
-originally recorded. An older completed audit without an explicit release line
-may be reused when its recorded repository commit or lock evidence establishes
-the same release and all other identity inputs and scope match; do not infer
-new coverage or broaden its original scope.
+source/configuration identity. Record the package set that actually supplies the
+entity: stable `nixpkgs`, `nixpkgs-unstable`, an external flake, or a
+combination. Local `home/pkgs` recipes use stable `final.callPackage`, and
+Zhongdou Sans is selected from its external flake. Record the locked input
+revisions for provenance, but a lock revision change alone does not invalidate
+coverage when the audited entity's version, source/artifact hashes, recipe,
+patches, relevant dependencies, and enabled configuration are unchanged. A
+changed release line or any of those relevant inputs does invalidate coverage.
+For options without a package version, use the option and owned-artifact digests
+plus versions of packages they select. Reuse a completed audit only for the same
+full identity and scope; resume partial or blocked entries. Do not schedule a
+repeat audit based only on elapsed time. Keep historical audit identities and
+results as originally recorded. An older completed audit without an explicit
+release line may be reused when its recorded repository commit or lock evidence
+establishes the same release and all other identity inputs and scope match; do
+not infer new coverage or broaden its original scope.
 
 ### Keep the inventory complete and ordered
 
@@ -239,8 +238,8 @@ new coverage or broaden its original scope.
 
 1. Select the highest-priority pending entity within the requested scope and
    record its host NixOS release line, supplying package set and locked
-   revision, entity identity, exact source revision/artifact hash, version, date,
-   scope, and in-progress status in the ledger. Check for reusable prior
+   revision, entity identity, exact source revision/artifact hash, version,
+   date, scope, and in-progress status in the ledger. Check for reusable prior
    reports. Preserve their original scope and severity; partial reviews,
    different versions, and missing tool evidence do not establish completed
    coverage of the current entity.

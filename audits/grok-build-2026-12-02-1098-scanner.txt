@@ -1,0 +1,9 @@
+Scanner: cargo-audit 0.22.2 (obtained with Nix shell); run 2026-12-02 UTC.
+Scan command actually run:
+nix shell nixpkgs#cargo-audit --command cargo-audit audit --file source/Cargo.lock --db /home/otakutyrant/tmp/cargo-audit-db-1098 --format json > /home/otakutyrant/tmp/cargo-audit-1098.json 2> /home/otakutyrant/tmp/cargo-audit-1098.stderr
+Exit: 1 (advisories found). Advisory DB commit 8b46c1ad6c00f8bf237b4b12a64652364eb3b2e8; last updated 2026-12-01T18:08:24+01:00; 1,594 advisories. JSON output: 219,701 bytes; stderr empty. Coverage: source/Cargo.lock, all workspace entries; no reachability, feature, target, or released-binary mapping. Results: 46 vulnerability matches, 17 unmaintained warnings, 32 unsound warnings. These are raw matches, not 46 confirmed exploitable issues.
+Requested match: zip 3.0.0, RUSTSEC-2026-0548 / CVE-2026-115905 / GHSA-m665-v7pm-7grj; advisory title: ZipStreamReader extracts entries under local-header names that can differ from the central directory; patched >=9.0.5. Also matches zip 8.6.0 in the lockfile. Other zip matches omitted individually by audit scope.
+Binary scan command actually run:
+nix shell nixpkgs#cargo-audit --command cargo-audit audit --db /home/otakutyrant/tmp/cargo-audit-db-1098 --no-fetch --format json bin --max-binary-size 250000000 /nix/store/4j2mw2dqbsz50hcc1fyazg6spw2vxaf7-grok-1.0.98-linux-x86_64 > /home/otakutyrant/tmp/cargo-audit-bin-1098.json 2> /home/otakutyrant/tmp/cargo-audit-bin-1098.stderr
+Exit: 2; stderr: "parse error: No dependency information found! Is this a Rust executable built with cargo?" Binary dependency scan has no coverage. An earlier attempt with --max-binary-size 0 exited 2 because 0 was treated as a zero-byte limit, despite help text saying otherwise.
+Initial scanner invocation `nix shell nixpkgs#cargo-audit --command cargo audit --version` exited 1 because a rustup cargo shim had no default toolchain; no scan occurred. Direct `cargo-audit` invocation succeeded.

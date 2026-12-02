@@ -1,0 +1,9 @@
+Entity: package/codex 0.163.0, upstream CLI package from nixpkgs-unstable
+Host line: nixos-26.05; unstable nixpkgs revision 02c087f3fe673c9e317f206a627cb6b910336dbe
+Time: 2026-11-29 CST during this continuation; exact second not retained.
+Input: /nix/store/03h8zqzsxqrvlr143r5h2vzzx8mhqp95-codex-0.163.0 and its Nix runtime closure.
+Scanner: Vulnix 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+Database: cached NVD Data.fs retrieved 2026-11-29 00:05 CST in systemd dedicated workspace, copied into Codex dedicated checkout; source publication timestamp unavailable.
+Exact command from ~/tmp/dotfiles-audit-codex-package-20261127 through installed trusted sandbox with Nix-daemon trust check:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .codex-vulnix-cache /nix/store/03h8zqzsxqrvlr143r5h2vzzx8mhqp95-codex-0.163.0 | complete); $result.stdout | save codex-vulnix.json; $result.stderr | save codex-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit 0; Vulnix exit 2 for matches; stderr empty. Ten matched package rows. JSON archived without edits as codex-package-2026-11-29-continued-vulnix.json. Version matches are not product, loaded-library, or callable-path proof. The prior Trivy 0.72.0 Cargo.lock scan remains separate evidence; this Vulnix scan covers Nix closure package identities rather than Rust crate call paths.

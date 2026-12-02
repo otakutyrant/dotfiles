@@ -1,0 +1,11 @@
+Entity: package/accountsservice
+Date: 2026-11-29 approximately 00:28 CST
+Host release: nixos-26.05
+Output: /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Scanner: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix, version 1.12.4
+Exact command from the retained dedicated checkout through the installed trusted generic sandbox with its Nix-daemon trust check enabled:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .accounts-vulnix-cache /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9 | complete); $result.stdout | save accounts-vulnix.json; $result.stderr | save accounts-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit: 0. Vulnix exit: 2, indicating advisory matches. Stderr: empty.
+NVD cache Data.fs was retrieved in the systemd audit workspace 2026-11-29 00:05 CST and copied here for this run. Source publication time was not exposed. The copied cache was not a claim of a new database update.
+Coverage: exact installed AccountsService output runtime closure; 4 affected package rows, 11 CVE version matches. The nonempty sanitized JSON is accountsservice-2026-11-29-continued-vulnix.json. Version/closure matches require product and call-path triage before counting as findings.
+No upstream code, installed daemon, exploit, or user data was run or accessed by this scan.

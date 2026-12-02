@@ -1,0 +1,14 @@
+Scanner: cargo-audit 0.22.2 (Nix package /nix/store/3csv2jdq98m419j1v3y527ihdw1hxasn-cargo-audit-0.22.2)
+Exact scanner invocation: nix shell nixpkgs#cargo-audit -c cargo-audit audit --file source/codex-rs/Cargo.lock --json
+Working directory: /home/otakutyrant/tmp/audit-codex-0173-20261202
+Network: shared sandbox networking; scanner retrieved RustSec advisory DB. No gateway-only claim.
+Database retrieval observed: 2026-12-02T07:55:29Z (local .git/FETCH_HEAD mtime); scan started approximately 2026-12-02T07:55:13Z (stderr file creation).
+Database last commit: 8b46c1ad6c00f8bf237b4b12a64652364eb3b2e8
+Database last updated: 2026-12-01T18:08:24+01:00
+Database advisory count: 1594
+Scan finished: 2026-12-02T07:55:29Z
+Exit status: 1 (advisory matches)
+Lockfile SHA-256: c21a4090190f1c6f104374338d2d680066c66ef60e8aa5fdad395b441f71274d
+Scope: full codex-rs/Cargo.lock, including all workspace packages; does not determine which packages enter the Nix CLI output or whether affected functions are reachable.
+Vulnerabilities: 25; warnings: unmaintained=12, unsound=41
+No matched advisory carried a CVSS critical score (9.0+); several lack CVSS. Severity/reachability remain unverified.

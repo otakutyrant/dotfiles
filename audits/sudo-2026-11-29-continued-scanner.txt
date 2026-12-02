@@ -1,0 +1,25 @@
+Sudo 1.9.17p2 continuation scanner evidence — 2026-11-28 UTC / 2026-11-29 CST
+
+Dedicated workspace: /home/otakutyrant/tmp/dotfiles-audit-sudo-20261118
+Exact installed output: /nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2
+Output NAR: sha256-3P73iq/DkESYv/qJ67dnsG0IpFIgZHTOsVHPDbWElkc=
+Upstream source: sudo-1.9.17p2.tar.gz, SHA-256 4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb, matching pinned nixpkgs recipe. The archive was read as data, not executed.
+
+1. Cppcheck 2.18.3
+Executable: /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck
+Exact command inside `codex-sandbox --no-nix-daemon exec` worker:
+  let scan = (timeout 120s /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --enable=warning --max-configs=1 --std=c11 --template=gcc sudo-1.9.17p2/lib/eventlog/eventlog.c sudo-1.9.17p2/src/exec_ptrace.c sudo-1.9.17p2/src/sudo.c sudo-1.9.17p2/plugins/sudoers/policy.c | complete); print ($scan | to json); print (/nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --version)
+Exit 0. Four nonempty relevant source files checked. Raw diagnostics retained in the worker report under the dedicated workspace: three branch-limit notices and one single-configuration notice, with no file-line weakness diagnostic. No vulnerability database applies to Cppcheck; scan date is this run date. Analysis omitted configured build macros and other source paths.
+
+2. Vulnix 1.12.4
+Executable: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+First exact command inside the trusted generic sandbox:
+  sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .sudo-vulnix-cache /nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2 | complete); $result.stdout | save -f sudo-vulnix.json; $result.stderr | save -f sudo-vulnix.stderr.txt; print $result.exit_code'
+Exit 1; NVD HTTPS request timed out after 10 seconds; zero result records. This attempt is not counted as a completed scan.
+
+An NVD database cache downloaded successfully for the immediately preceding Polkit audit at 2026-11-28 15:55 UTC was copied without overwriting existing files into this dedicated Sudo workspace. Copied files: Data.fs and Data.fs.index; no source, credentials or scanner results were copied. The retry still ran independently on the exact Sudo closure.
+Retry exact command inside the trusted generic sandbox:
+  sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .sudo-vulnix-cache-reused /nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2 | complete); $result.stdout | save -f sudo-vulnix-reused.json; $result.stderr | save -f sudo-vulnix-reused.stderr.txt; print $result.exit_code'
+Exit 2 for advisory matches; stderr empty. Two affected closure-package records and nine CVE matches: GCC 15.3.0 (one) and glibc 2.42-100 (eight). [Sanitized JSON](sudo-2026-11-29-continued-vulnix.json). The 9.8 scanner-rated glibc `scanf` `%mc` explicit-width condition was not found in the Sudo 1.9.17p2 source; the GCC AArch64 advisory does not match this x86_64 output. No critical or high dependency exploit path was confirmed. Vulnix does not substitute for call-path analysis, and it did not report the two conditional Sudo source advisories from the prior audit.
+
+The prior Trivy 0.72.0 scan recognized zero packages; see [2026-11-18 scanner evidence](sudo-2026-11-18-scanner.txt). The successful Vulnix retry supplies package-aware closure advisory coverage but not binary-source attestation or a live policy test.

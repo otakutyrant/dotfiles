@@ -1,0 +1,24 @@
+systemd 260.5 continuation scanner evidence — 2026-11-29 CST / 2026-11-28 UTC
+
+Dedicated workspace: /home/otakutyrant/tmp/dotfiles-audit-systemd-20261118
+Host release line: nixos-26.05; supplying stable nixpkgs revision cd4ea8d57de16f4810bc5f14207bac45fbf19f67.
+Exact installed output: /nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5; NAR sha256-yY+7W03NuapBUvmlJE8w3LeRiy8PwlOGAqCudQMUP6c=.
+Upstream source tag v260.5 unpacked under the dedicated workspace, NAR sha256-QLQad4pKkaf99k+ABOaooKi5TSX0iHH9XtMn/fy1rfE=, equal to pinned nixpkgs recipe. Source controls inspected as data; code not executed.
+
+1. Cppcheck 2.18.3
+Executable: /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck
+Exact commands inside `codex-sandbox --no-nix-daemon exec` worker:
+  timeout 90s /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --language=c --enable=warning,portability --max-configs=1 --suppress=missingInclude --suppress=missingIncludeSystem --template=gcc --error-exitcode=2 systemd-260.5/src/core/execute.c systemd-260.5/src/core/dbus-manager.c systemd-260.5/src/login/logind-dbus.c systemd-260.5/src/run/run.c systemd-260.5/src/timesync/timesyncd.c
+  timeout 90s /nix/store/f4ai5nyqwcc514zrmr27pf4x1y4n6k6c-cppcheck-2.18.3/bin/cppcheck --language=c --enable=warning,portability --max-configs=1 --suppress=missingInclude --suppress=missingIncludeSystem --template=gcc --error-exitcode=2 systemd-260.5/src/shared/fstab-util.c systemd-260.5/src/shutdown/umount.c systemd-260.5/src/basic/time-util.c systemd-260.5/src/core/taint.c
+Both returned exit 2 for diagnostics; no timeout. Nine nonempty source files processed. [Manager raw output](systemd-2026-11-29-continued-cppcheck-manager.txt) and [patch-path raw output](systemd-2026-11-29-continued-cppcheck-patches.txt) show unknown build macros and branch/configuration limits; neither establishes a high or critical defect. Cppcheck has no vulnerability database; run date is the scan date. This is not a complete configured-build scan.
+
+2. Vulnix 1.12.4
+Executable: /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+NVD database cache copied without overwriting from the preceding successful Polkit audit, originally retrieved 2026-11-28 15:55 UTC, then refreshed/read in this dedicated workspace 2026-11-28 16:05:19 UTC. The scanner did not expose the upstream database publication date.
+Exact command inside the installed trusted generic sandbox, with Nix-daemon trust check enabled:
+  sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .systemd-vulnix-cache /nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5 | complete); $result.stdout | save -f systemd-vulnix.json; $result.stderr | save -f systemd-vulnix.stderr.txt; print $result.exit_code'
+Exit 2 for advisory matches; stderr empty. The real installed-output runtime closure produced five affected package records and 13 CVE matches: Brotli 1.2.0 (one), GCC 15.3.0 (one), glibc 2.42-100 (eight), nghttp2 1.69.0 (one), and zlib 1.3.2 (two). [Sanitized JSON](systemd-2026-11-29-continued-vulnix.json). Scanner rating alone is not an application finding.
+
+Triage: `nix why-depends` traces Brotli through libcurl; installed `systemd-pull` and `systemd-journal-upload` contain the curl reference. The reviewed systemd source did not set `CURLOPT_ACCEPT_ENCODING`/`CURLOPT_ENCODING` or `CURLOPT_TRANSFER_ENCODING`; the official libcurl documentation says automatic response decompression requires a non-null `CURLOPT_ACCEPT_ENCODING` setting ([curl documentation](https://curl.se/libcurl/c/CURLOPT_ACCEPT_ENCODING.html)). Neither network helper is enabled in the reviewed local declarations. This does not establish a remote path to the Brotli decoder in the selected configuration. Both zlib CVEs identify other products (Cloudflare's fork and the Ruby zlib gem), not the upstream C zlib output in this closure. No glibc `%mc` explicit-width call was found in the reviewed systemd source; the GCC advisory concerns AArch64, not this x86_64 output. No high or critical dependency issue was confirmed for this recorded scope; other findings were skipped in aggregate.
+
+The prior Grype CPE scan was nonempty but output-path scanning found zero components; see [2026-11-18 scanner evidence](systemd-2026-11-18-scanner.txt). Vulnix supplies package-aware closure coverage but cannot prove reachability for every alternate service/use or binary-source equivalence.

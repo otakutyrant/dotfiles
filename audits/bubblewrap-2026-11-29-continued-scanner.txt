@@ -1,0 +1,15 @@
+Entity: package/bubblewrap 0.12.0
+Host line: nixos-26.05; stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Scan time: 2026-11-29 approximately 04:55 CST
+Scanner: Vulnix 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+Input: /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0; runtime closure eight paths per prior report.
+Cache: NVD Data.fs obtained in the systemd audit workspace 2026-11-29 00:05 CST, copied into this dedicated checkout; source publication timestamp unavailable.
+Exact command, from ~/tmp/dotfiles-audit-bubblewrap-20261126 with trusted launcher and its Nix-daemon trust check:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .bubblewrap-vulnix-cache /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0 | complete); $result.stdout | save bubblewrap-vulnix.json; $result.stderr | save bubblewrap-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit 0; Vulnix exit 2 (advisory matches); stderr empty. JSON copied without edits to bubblewrap-2026-11-29-continued-vulnix.json. One affected package row, glibc 2.42-100, eight CVE version matches. No Bubblewrap package match. Version matches require trigger-path triage.
+Static triage commands on exact installed bwrap binary:
+readelf -Ws /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0/bin/bwrap | rg 'scanf|wordexp|ungetwc|iconv|gethostbyaddr|ns_printrr|fp_nquery'
+Result: __isoc23_sscanf imported; no other listed trigger interfaces imported. Command exit 0.
+strings /nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0/bin/bwrap | rg '%[0-9]+mc'
+Result: no match, exit 1. This does not prove absence of dynamically constructed format strings, but no such path was established in the earlier source review.
+No upstream code or binary was executed on the host for these static checks; the earlier bounded namespace execution was inside the trusted sandbox.

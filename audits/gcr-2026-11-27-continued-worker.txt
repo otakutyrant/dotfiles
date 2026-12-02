@@ -1,0 +1,19 @@
+GCR 3.41.2 trusted Codex worker result, 2026-11-27 05:47 UTC
+
+Launcher: codex-sandbox --no-nix-daemon exec <bounded read-only prompt>
+Workspace: ~/tmp/dotfiles-audit-gcr-20261127
+Status: exit 0. Source, build scripts and tests were not executed.
+
+The worker reviewed the pinned source tree, Cppcheck leads, local pkgs.gcr
+selection, and Home Manager D-Bus service publication. It found no confirmed
+high or critical finding in that scope. It traced prompter operations to the
+session-bus caller at gcr/gcr-system-prompter.c:765 and :880. Meson's
+post-install hook exits when DESTDIR is set. Cppcheck's uninitialized tag lead
+at egg/egg-asn1x.c:1004 is guarded by i > 0 after a prior assignment; the
+string-length lead at :2342 occurs in a sizing call; the missing va_end at
+:2593 is a code defect without established high-severity impact.
+
+Limitations: no runtime D-Bus behavior, compiled build configuration, or
+dependency vulnerability scan was verified by this worker. Its attempted
+nested codex-sandbox invocation was unavailable inside the trusted worker
+filesystem; that did not affect the outer trusted launcher.

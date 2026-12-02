@@ -1,0 +1,1059 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.18.3"/>
+    <errors>
+        <error id="preprocessorErrorDirective" severity="error" msg="#error &quot;16 bit int type not found.&quot;" verbose="#error &quot;16 bit int type not found.&quot;" file0="openssh-10.5p1/addr.c">
+            <location file="openssh-10.5p1/defines.h" line="231" column="5"/>
+        </error>
+        <error id="usleepCalled" severity="style" msg="Obsolescent function &apos;usleep&apos; called. It is recommended to use &apos;nanosleep&apos; or &apos;setitimer&apos; instead." verbose="The obsolescent function &apos;usleep&apos; is called. POSIX.1-2001 declares usleep() function obsolescent and POSIX.1-2008 removes it. It is recommended that new applications use the &apos;nanosleep&apos; or &apos;setitimer&apos; function." cwe="477" file0="openssh-10.5p1/contrib/gnome-ssh-askpass2.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass2.c" line="239" column="4"/>
+        </error>
+        <error id="usleepCalled" severity="style" msg="Obsolescent function &apos;usleep&apos; called. It is recommended to use &apos;nanosleep&apos; or &apos;setitimer&apos; instead." verbose="The obsolescent function &apos;usleep&apos; is called. POSIX.1-2001 declares usleep() function obsolescent and POSIX.1-2008 removes it. It is recommended that new applications use the &apos;nanosleep&apos; or &apos;setitimer&apos; function." cwe="477" file0="openssh-10.5p1/contrib/gnome-ssh-askpass2.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass2.c" line="252" column="3"/>
+        </error>
+        <error id="constParameterCallback" severity="style" msg="Parameter &apos;event&apos; can be declared as pointer to const. However it seems that &apos;check_none&apos; is a callback function, if &apos;event&apos; is declared with const you might also need to cast function pointer(s)." verbose="Parameter &apos;event&apos; can be declared as pointer to const. However it seems that &apos;check_none&apos; is a callback function, if &apos;event&apos; is declared with const you might also need to cast function pointer(s)." cwe="398" file0="openssh-10.5p1/contrib/gnome-ssh-askpass2.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass2.c" line="89" column="44" info="Parameter &apos;event&apos; can be declared as pointer to const"/>
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass2.c" line="226" column="19" info="You might need to cast the function pointer here"/>
+            <symbol>event</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;prompt_mode&apos; can be declared as pointer to const" verbose="Variable &apos;prompt_mode&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/contrib/gnome-ssh-askpass2.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass2.c" line="318" column="18" info="Variable &apos;prompt_mode&apos; can be declared as pointer to const"/>
+            <symbol>prompt_mode</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/contrib/gnome-ssh-askpass3.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="0" column="0"/>
+        </error>
+        <error id="usleepCalled" severity="style" msg="Obsolescent function &apos;usleep&apos; called. It is recommended to use &apos;nanosleep&apos; or &apos;setitimer&apos; instead." verbose="The obsolescent function &apos;usleep&apos; is called. POSIX.1-2001 declares usleep() function obsolescent and POSIX.1-2008 removes it. It is recommended that new applications use the &apos;nanosleep&apos; or &apos;setitimer&apos; function." cwe="477" file0="openssh-10.5p1/contrib/gnome-ssh-askpass3.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="230" column="3"/>
+        </error>
+        <error id="constParameterCallback" severity="style" msg="Parameter &apos;event&apos; can be declared as pointer to const. However it seems that &apos;check_none&apos; is a callback function, if &apos;event&apos; is declared with const you might also need to cast function pointer(s)." verbose="Parameter &apos;event&apos; can be declared as pointer to const. However it seems that &apos;check_none&apos; is a callback function, if &apos;event&apos; is declared with const you might also need to cast function pointer(s)." cwe="398" file0="openssh-10.5p1/contrib/gnome-ssh-askpass3.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="73" column="44" info="Parameter &apos;event&apos; can be declared as pointer to const"/>
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="213" column="19" info="You might need to cast the function pointer here"/>
+            <symbol>event</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;prompt_mode&apos; can be declared as pointer to const" verbose="Variable &apos;prompt_mode&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/contrib/gnome-ssh-askpass3.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="282" column="18" info="Variable &apos;prompt_mode&apos; can be declared as pointer to const"/>
+            <symbol>prompt_mode</symbol>
+        </error>
+        <error id="unusedVariable" severity="style" msg="Unused variable: failed" verbose="Unused variable: failed" cwe="563" file0="openssh-10.5p1/contrib/gnome-ssh-askpass3.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass3.c" line="136" column="14"/>
+            <symbol>failed</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If G_DEFINE_AUTOPTR_CLEANUP_FUNC is a macro then please configure it." file0="openssh-10.5p1/contrib/gnome-ssh-askpass4.c">
+            <location file="openssh-10.5p1/contrib/gnome-ssh-askpass4.c" line="89" column="1"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/arc4random.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random.c" line="0" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;buf&apos; can be declared as pointer to const" verbose="Parameter &apos;buf&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/arc4random.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random.c" line="94" column="18" info="Parameter &apos;buf&apos; can be declared as pointer to const"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;dat&apos; can be declared as pointer to const" verbose="Parameter &apos;dat&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/arc4random.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random.c" line="146" column="19" info="Parameter &apos;dat&apos; can be declared as pointer to const"/>
+            <symbol>dat</symbol>
+        </error>
+        <error id="invalidFunctionArg" severity="error" msg="Invalid mmap() argument nr 5. The value is -1 but the valid values are &apos;0:&apos;." verbose="Invalid mmap() argument nr 5. The value is -1 but the valid values are &apos;0:&apos;." cwe="628" file0="openssh-10.5p1/openbsd-compat/arc4random.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random.h" line="70" column="29" info="Invalid argument"/>
+            <symbol>mmap</symbol>
+        </error>
+        <error id="invalidFunctionArg" severity="error" msg="Invalid mmap() argument nr 5. The value is -1 but the valid values are &apos;0:&apos;." verbose="Invalid mmap() argument nr 5. The value is -1 but the valid values are &apos;0:&apos;." cwe="628" file0="openssh-10.5p1/openbsd-compat/arc4random.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random.h" line="74" column="29" info="Invalid argument"/>
+            <symbol>mmap</symbol>
+        </error>
+        <error id="oppositeExpression" severity="style" msg="Opposite expression on both sides of &apos;%&apos;." verbose="Finding the opposite expression on both sides of an operator is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" file0="openssh-10.5p1/openbsd-compat/arc4random_uniform.c">
+            <location file="openssh-10.5p1/openbsd-compat/arc4random_uniform.c" line="46" column="21"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/base64.c">
+            <location file="openssh-10.5p1/openbsd-compat/base64.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;pos&apos; can be declared as pointer to const" verbose="Variable &apos;pos&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/base64.c">
+            <location file="openssh-10.5p1/openbsd-compat/base64.c" line="200" column="8" info="Variable &apos;pos&apos; can be declared as pointer to const"/>
+            <symbol>pos</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bcrypt_pbkdf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bcrypt_pbkdf.c" line="0" column="0"/>
+        </error>
+        <error id="multiplySizeof" severity="warning" msg="Multiplying sizeof() with sizeof() indicates a logic error." verbose="Multiplying sizeof() with sizeof() indicates a logic error." cwe="682" inconclusive="true" file0="openssh-10.5p1/openbsd-compat/bcrypt_pbkdf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bcrypt_pbkdf.c" line="130" column="15"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bindresvport.c">
+            <location file="openssh-10.5p1/openbsd-compat/bindresvport.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;s&apos; can be declared as pointer to const" verbose="Variable &apos;s&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/blowfish.c">
+            <location file="openssh-10.5p1/openbsd-compat/blowfish.c" line="75" column="13" info="Variable &apos;s&apos; can be declared as pointer to const"/>
+            <symbol>s</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;p&apos; can be declared as pointer to const" verbose="Variable &apos;p&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/blowfish.c">
+            <location file="openssh-10.5p1/openbsd-compat/blowfish.c" line="76" column="13" info="Variable &apos;p&apos; can be declared as pointer to const"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;s&apos; can be declared as pointer to const" verbose="Variable &apos;s&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/blowfish.c">
+            <location file="openssh-10.5p1/openbsd-compat/blowfish.c" line="100" column="13" info="Variable &apos;s&apos; can be declared as pointer to const"/>
+            <symbol>s</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;p&apos; can be declared as pointer to const" verbose="Variable &apos;p&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/blowfish.c">
+            <location file="openssh-10.5p1/openbsd-compat/blowfish.c" line="101" column="13" info="Variable &apos;p&apos; can be declared as pointer to const"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;iva&apos; can be declared as pointer to const" verbose="Parameter &apos;iva&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/blowfish.c">
+            <location file="openssh-10.5p1/openbsd-compat/blowfish.c" line="607" column="39" info="Parameter &apos;iva&apos; can be declared as pointer to const"/>
+            <symbol>iva</symbol>
+        </error>
+        <error id="va_list_usedBeforeStarted" severity="error" msg="va_list &apos;ap2&apos; used before va_start() was called." verbose="va_list &apos;ap2&apos; used before va_start() was called." cwe="664" file0="openssh-10.5p1/openbsd-compat/bsd-asprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-asprintf.c" line="48" column="10"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;dent&apos; can be declared as pointer to const" verbose="Variable &apos;dent&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-closefrom.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-closefrom.c" line="127" column="20" info="Variable &apos;dent&apos; can be declared as pointer to const"/>
+            <symbol>dent</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bsd-cygwin_util.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-cygwin_util.c" line="0" column="0"/>
+        </error>
+        <error id="clarifyCalculation" severity="style" msg="Clarify calculation precedence for &apos;&amp;&apos; and &apos;?&apos;." verbose="Suspicious calculation. Please use parentheses to clarify the code. The code &apos;&apos;a&amp;b?c:d&apos;&apos; should be written as either &apos;&apos;(a&amp;b)?c:d&apos;&apos; or &apos;&apos;a&amp;(b?c:d)&apos;&apos;." cwe="783" file0="openssh-10.5p1/openbsd-compat/bsd-flock.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-flock.c" line="70" column="30"/>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;r&apos; is assigned a value that is never used." verbose="Variable &apos;r&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-getentropy.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-getentropy.c" line="58" column="9"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bsd-getline.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-getline.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;eptr&apos; can be declared as pointer to const" verbose="Variable &apos;eptr&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-getline.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-getline.c" line="52" column="14" info="Variable &apos;eptr&apos; can be declared as pointer to const"/>
+            <symbol>eptr</symbol>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If SIZE_T_FORMAT is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If SIZE_T_FORMAT is a macro then please configure it." file0="openssh-10.5p1/openbsd-compat/bsd-getline.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-getline.c" line="109" column="20"/>
+        </error>
+        <error id="unknownMacro" severity="error" msg="There is an unknown macro here somewhere. Configuration is required. If TIMEVAL_TO_TIMESPEC is a macro then please configure it." verbose="There is an unknown macro here somewhere. Configuration is required. If TIMEVAL_TO_TIMESPEC is a macro then please configure it." file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="315" column="3"/>
+        </error>
+        <error id="utimeCalled" severity="style" msg="Obsolescent function &apos;utime&apos; called. It is recommended to use &apos;utimensat&apos; instead." verbose="Obsolescent function &apos;utime&apos; called. It is recommended to use &apos;utimensat&apos; instead." cwe="477" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="116" column="10"/>
+        </error>
+        <error id="localtimeCalled" severity="portability" msg="Non reentrant function &apos;localtime&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;localtime_r&apos;." verbose="Non reentrant function &apos;localtime&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;localtime_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="500" column="18"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;p&apos; can be declared as pointer to const" verbose="Variable &apos;p&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="45" column="8" info="Variable &apos;p&apos; can be declared as pointer to const"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;dir&apos; can be declared as pointer to const" verbose="Parameter &apos;dir&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="162" column="13" info="Parameter &apos;dir&apos; can be declared as pointer to const"/>
+            <symbol>dir</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;tm&apos; can be declared as pointer to const" verbose="Variable &apos;tm&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="500" column="13" info="Variable &apos;tm&apos; can be declared as pointer to const"/>
+            <symbol>tm</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;oflags&apos; is assigned a value that is never used." verbose="Variable &apos;oflags&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="178" column="18"/>
+            <symbol>oflags</symbol>
+        </error>
+        <error id="unusedVariable" severity="style" msg="Unused variable: ret" verbose="Unused variable: ret" cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="178" column="6"/>
+            <symbol>ret</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;oflags&apos; is assigned a value that is never used." verbose="Variable &apos;oflags&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="178" column="11"/>
+            <symbol>oflags</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;oflags&apos; is assigned a value that is never used." verbose="Variable &apos;oflags&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="209" column="18"/>
+            <symbol>oflags</symbol>
+        </error>
+        <error id="unusedVariable" severity="style" msg="Unused variable: ret" verbose="Unused variable: ret" cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="209" column="6"/>
+            <symbol>ret</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;oflags&apos; is assigned a value that is never used." verbose="Variable &apos;oflags&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-misc.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-misc.c" line="209" column="11"/>
+            <symbol>oflags</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bsd-poll.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-poll.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;tsp&apos; can be declared as pointer to const" verbose="Variable &apos;tsp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-poll.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-poll.c" line="102" column="23" info="Variable &apos;tsp&apos; can be declared as pointer to const"/>
+            <symbol>tsp</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bsd-pselect.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-pselect.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/bsd-snprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="0" column="0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;maxlen&gt;0&apos; is always true" verbose="Condition &apos;maxlen&gt;0&apos; is always true" cwe="571" file0="openssh-10.5p1/openbsd-compat/bsd-snprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="494" column="19" info="Condition &apos;maxlen&gt;0&apos; is always true"/>
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="491" column="13" info="Assuming that condition &apos;maxlen!=0&apos; is not redundant"/>
+        </error>
+        <error id="redundantAssignment" severity="style" msg="Variable &apos;ch&apos; is reassigned a value before the old one has been used." verbose="Variable &apos;ch&apos; is reassigned a value before the old one has been used." cwe="563" file0="openssh-10.5p1/openbsd-compat/bsd-snprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="479" column="7" info="ch is overwritten"/>
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="473" column="8" info="ch is assigned"/>
+            <symbol>ch</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;value&apos; can be declared as pointer to const" verbose="Parameter &apos;value&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-snprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="506" column="11" info="Parameter &apos;value&apos; can be declared as pointer to const"/>
+            <symbol>value</symbol>
+        </error>
+        <error id="va_list_usedBeforeStarted" severity="error" msg="va_list &apos;args&apos; used before va_start() was called." verbose="va_list &apos;args&apos; used before va_start() was called." cwe="664" file0="openssh-10.5p1/openbsd-compat/bsd-snprintf.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-snprintf.c" line="194" column="10"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;buf&apos; can be declared as pointer to const" verbose="Parameter &apos;buf&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-statvfs.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-statvfs.c" line="58" column="47" info="Parameter &apos;buf&apos; can be declared as pointer to const"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;buf&apos; can be declared as pointer to const" verbose="Parameter &apos;buf&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-statvfs.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-statvfs.c" line="76" column="38" info="Parameter &apos;buf&apos; can be declared as pointer to const"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;tm&apos; can be declared as pointer to const" verbose="Parameter &apos;tm&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/bsd-timegm.c">
+            <location file="openssh-10.5p1/openbsd-compat/bsd-timegm.c" line="50" column="26" info="Parameter &apos;tm&apos; can be declared as pointer to const"/>
+            <symbol>tm</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="0" column="0"/>
+        </error>
+        <error id="gethostbyaddrCalled" severity="style" msg="Obsolescent function &apos;gethostbyaddr&apos; called. It is recommended to use &apos;getnameinfo&apos; instead." verbose="Obsolescent function &apos;gethostbyaddr&apos; called. It is recommended to use &apos;getnameinfo&apos; instead." cwe="477" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="71" column="9"/>
+        </error>
+        <error id="getservbynameCalled" severity="portability" msg="Non reentrant function &apos;getservbyname&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getservbyname_r&apos;." verbose="Non reentrant function &apos;getservbyname&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getservbyname_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="176" column="18"/>
+        </error>
+        <error id="gethostbynameCalled" severity="style" msg="Obsolescent function &apos;gethostbyname&apos; called. It is recommended to use &apos;getaddrinfo&apos; instead." verbose="Obsolescent function &apos;gethostbyname&apos; called. It is recommended to use &apos;getaddrinfo&apos; instead." cwe="477" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="210" column="7"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;hp&apos; can be reduced." verbose="The scope of the variable &apos;hp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="51" column="18"/>
+            <symbol>hp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;tmpserv&apos; can be reduced." verbose="The scope of the variable &apos;tmpserv&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="52" column="7"/>
+            <symbol>tmpserv</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;i&apos; can be reduced." verbose="The scope of the variable &apos;i&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="162" column="6"/>
+            <symbol>i</symbol>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;in&apos; shadows outer variable" verbose="Local variable &apos;in&apos; shadows outer variable" cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="216" column="20" info="Shadow variable"/>
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="161" column="17" info="Shadowed declaration"/>
+            <symbol>in</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;sin&apos; can be declared as pointer to const" verbose="Variable &apos;sin&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="50" column="22" info="Variable &apos;sin&apos; can be declared as pointer to const"/>
+            <symbol>sin</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;sp&apos; can be declared as pointer to const" verbose="Variable &apos;sp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="160" column="18" info="Variable &apos;sp&apos; can be declared as pointer to const"/>
+            <symbol>sp</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;cur&apos; is assigned a value that is never used." verbose="Variable &apos;cur&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/fake-rfc2553.c">
+            <location file="openssh-10.5p1/openbsd-compat/fake-rfc2553.c" line="214" column="7"/>
+            <symbol>cur</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/fmt_scaled.c">
+            <location file="openssh-10.5p1/openbsd-compat/fmt_scaled.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/fnmatch.c">
+            <location file="openssh-10.5p1/openbsd-compat/fnmatch.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;dp&apos; can be declared as pointer to const" verbose="Variable &apos;dp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/getcwd.c">
+            <location file="openssh-10.5p1/openbsd-compat/getcwd.c" line="53" column="17" info="Variable &apos;dp&apos; can be declared as pointer to const"/>
+            <symbol>dp</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;eup&apos; can be declared as pointer to const" verbose="Variable &apos;eup&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/getcwd.c">
+            <location file="openssh-10.5p1/openbsd-compat/getcwd.c" line="64" column="14" info="Variable &apos;eup&apos; can be declared as pointer to const"/>
+            <symbol>eup</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/getgrouplist.c">
+            <location file="openssh-10.5p1/openbsd-compat/getgrouplist.c" line="0" column="0"/>
+        </error>
+        <error id="getgrentCalled" severity="portability" msg="Non reentrant function &apos;getgrent&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getgrent_r&apos;." verbose="Non reentrant function &apos;getgrent&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getgrent_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/getgrouplist.c">
+            <location file="openssh-10.5p1/openbsd-compat/getgrouplist.c" line="70" column="16"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;grp&apos; can be declared as pointer to const" verbose="Variable &apos;grp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/getgrouplist.c">
+            <location file="openssh-10.5p1/openbsd-compat/getgrouplist.c" line="48" column="16" info="Variable &apos;grp&apos; can be declared as pointer to const"/>
+            <symbol>grp</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/getopt_long.c">
+            <location file="openssh-10.5p1/openbsd-compat/getopt_long.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;cstart&apos; can be reduced." verbose="The scope of the variable &apos;cstart&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/getopt_long.c">
+            <location file="openssh-10.5p1/openbsd-compat/getopt_long.c" line="156" column="6"/>
+            <symbol>cstart</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;pos&apos; can be reduced." verbose="The scope of the variable &apos;pos&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/getopt_long.c">
+            <location file="openssh-10.5p1/openbsd-compat/getopt_long.c" line="156" column="55"/>
+            <symbol>pos</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;oli&apos; can be declared as pointer to const" verbose="Variable &apos;oli&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/getopt_long.c">
+            <location file="openssh-10.5p1/openbsd-compat/getopt_long.c" line="311" column="8" info="Variable &apos;oli&apos; can be declared as pointer to const"/>
+            <symbol>oli</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/getrrsetbyname.c">
+            <location file="openssh-10.5p1/openbsd-compat/getrrsetbyname.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;_resp&apos; can be declared as pointer to const" verbose="Variable &apos;_resp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/getrrsetbyname.c">
+            <location file="openssh-10.5p1/openbsd-compat/getrrsetbyname.c" line="195" column="22" info="Variable &apos;_resp&apos; can be declared as pointer to const"/>
+            <symbol>_resp</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="0" column="0"/>
+        </error>
+        <error id="getpwuidCalled" severity="portability" msg="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." verbose="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="396" column="15"/>
+        </error>
+        <error id="getpwnamCalled" severity="portability" msg="Non reentrant function &apos;getpwnam&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwnam_r&apos;." verbose="Non reentrant function &apos;getpwnam&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwnam_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="405" column="14"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;buf&apos; can be reduced." verbose="The scope of the variable &apos;buf&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="705" column="7"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;pp&apos; can be reduced." verbose="The scope of the variable &apos;pp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="976" column="9"/>
+            <symbol>pp</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;pglob&apos; can be declared as pointer to const" verbose="Parameter &apos;pglob&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="364" column="73" info="Parameter &apos;pglob&apos; can be declared as pointer to const"/>
+            <symbol>pglob</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;pwd&apos; can be declared as pointer to const" verbose="Variable &apos;pwd&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="366" column="17" info="Variable &apos;pwd&apos; can be declared as pointer to const"/>
+            <symbol>pwd</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;sc&apos; can be declared as pointer to const" verbose="Variable &apos;sc&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="740" column="11" info="Variable &apos;sc&apos; can be declared as pointer to const"/>
+            <symbol>sc</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;sb&apos; can be declared as pointer to const" verbose="Parameter &apos;sb&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="799" column="18" info="Parameter &apos;sb&apos; can be declared as pointer to const"/>
+            <symbol>sb</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;patend&apos; can be declared as pointer to const" verbose="Parameter &apos;patend&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="904" column="36" info="Parameter &apos;patend&apos; can be declared as pointer to const"/>
+            <symbol>patend</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;str&apos; can be declared as pointer to const" verbose="Parameter &apos;str&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="995" column="17" info="Parameter &apos;str&apos; can be declared as pointer to const"/>
+            <symbol>str</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;fn&apos; can be declared as pointer to const" verbose="Parameter &apos;fn&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="1013" column="15" info="Parameter &apos;fn&apos; can be declared as pointer to const"/>
+            <symbol>fn</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;fn&apos; can be declared as pointer to const" verbose="Parameter &apos;fn&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="1025" column="14" info="Parameter &apos;fn&apos; can be declared as pointer to const"/>
+            <symbol>fn</symbol>
+        </error>
+        <error id="divideSizeof" severity="warning" msg="Division of result of sizeof() on pointer type." verbose="Division of result of sizeof() on pointer type. sizeof() returns the size of the pointer, not the size of the memory area it points to." cwe="682" inconclusive="true" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="811" column="17"/>
+        </error>
+        <error id="divideSizeof" severity="warning" msg="Division of result of sizeof() on pointer type." verbose="Division of result of sizeof() on pointer type. sizeof() returns the size of the pointer, not the size of the memory area it points to." cwe="682" inconclusive="true" file0="openssh-10.5p1/openbsd-compat/glob.c">
+            <location file="openssh-10.5p1/openbsd-compat/glob.c" line="812" column="17"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/inet_aton.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_aton.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;base&apos; can be reduced." verbose="The scope of the variable &apos;base&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/inet_aton.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_aton.c" line="90" column="6"/>
+            <symbol>base</symbol>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="openssh-10.5p1/openbsd-compat/inet_ntoa.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntoa.c" line="54" column="8"/>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 2) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 2) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="openssh-10.5p1/openbsd-compat/inet_ntoa.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntoa.c" line="54" column="8"/>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 3) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 3) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="openssh-10.5p1/openbsd-compat/inet_ntoa.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntoa.c" line="54" column="8"/>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 4) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 4) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="openssh-10.5p1/openbsd-compat/inet_ntoa.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntoa.c" line="54" column="8"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;p&apos; can be declared as pointer to const" verbose="Variable &apos;p&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/inet_ntoa.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntoa.c" line="50" column="8" info="Variable &apos;p&apos; can be declared as pointer to const"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/inet_ntop.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntop.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;ep&apos; can be declared as pointer to const" verbose="Variable &apos;ep&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/inet_ntop.c">
+            <location file="openssh-10.5p1/openbsd-compat/inet_ntop.c" line="117" column="13" info="Variable &apos;ep&apos; can be declared as pointer to const"/>
+            <symbol>ep</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/memmem.c">
+            <location file="openssh-10.5p1/openbsd-compat/memmem.c" line="0" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;pw&apos; can be declared as pointer to const" verbose="Parameter &apos;pw&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="76" column="28" info="Parameter &apos;pw&apos; can be declared as pointer to const"/>
+            <symbol>pw</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;a6&apos; can be reduced." verbose="The scope of the variable &apos;a6&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="423" column="13"/>
+            <symbol>a6</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;a6&apos; can be declared as pointer to const" verbose="Variable &apos;a6&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="423" column="13" info="Variable &apos;a6&apos; can be declared as pointer to const"/>
+            <symbol>a6</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;r&apos; can be reduced." verbose="The scope of the variable &apos;r&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="180" column="6"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;expired&apos; can be reduced." verbose="The scope of the variable &apos;expired&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="180" column="26"/>
+            <symbol>expired</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;r&apos; can be reduced." verbose="The scope of the variable &apos;r&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="244" column="6"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;ssh&apos; can be declared as pointer to const" verbose="Parameter &apos;ssh&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-aix.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-aix.c" line="176" column="29" info="Parameter &apos;ssh&apos; can be declared as pointer to const"/>
+            <symbol>ssh</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;value&apos; can be reduced." verbose="The scope of the variable &apos;value&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-linux.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-linux.c" line="274" column="9"/>
+            <symbol>value</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;fp&apos; can be reduced." verbose="The scope of the variable &apos;fp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-linux.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-linux.c" line="275" column="8"/>
+            <symbol>fp</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;cx&apos; can be declared as pointer to const" verbose="Variable &apos;cx&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-linux.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-linux.c" line="189" column="26" info="Variable &apos;cx&apos; can be declared as pointer to const"/>
+            <symbol>cx</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;lvl&apos; can be declared as pointer to const" verbose="Variable &apos;lvl&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-linux.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-linux.c" line="70" column="36" info="Variable &apos;lvl&apos; can be declared as pointer to const"/>
+            <symbol>lvl</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/port-net.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="0" column="0"/>
+        </error>
+        <error id="uninitvar" severity="error" msg="Uninitialized variable: ifr" verbose="Uninitialized variable: ifr" cwe="457" file0="openssh-10.5p1/openbsd-compat/port-net.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="267" column="11"/>
+            <symbol>ifr</symbol>
+        </error>
+        <error id="redundantInitialization" severity="style" msg="Redundant initialization for &apos;ptr&apos;. The initialized value is overwritten before it is read." verbose="Redundant initialization for &apos;ptr&apos;. The initialized value is overwritten before it is read." cwe="563" file0="openssh-10.5p1/openbsd-compat/port-net.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="337" column="6" info="ptr is overwritten"/>
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="313" column="12" info="ptr is initialized"/>
+            <symbol>ptr</symbol>
+        </error>
+        <error id="redundantAssignment" severity="style" msg="Variable &apos;buf&apos; is reassigned a value before the old one has been used." verbose="Variable &apos;buf&apos; is reassigned a value before the old one has been used." cwe="563" file0="openssh-10.5p1/openbsd-compat/port-net.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="370" column="6" info="buf is overwritten"/>
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="365" column="6" info="buf is assigned"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/openbsd-compat/port-net.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-net.c" line="158" column="2"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;buf&apos; can be declared as pointer to const" verbose="Parameter &apos;buf&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/port-prngd.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-prngd.c" line="149" column="32" info="Parameter &apos;buf&apos; can be declared as pointer to const"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/port-prngd.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-prngd.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/port-solaris.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-solaris.c" line="0" column="0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="The comparison &apos;stat_fd != -1&apos; is always false." verbose="Finding the same expression on both sides of an operator is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" file0="openssh-10.5p1/openbsd-compat/port-solaris.c">
+            <location file="openssh-10.5p1/openbsd-compat/port-solaris.c" line="191" column="14"/>
+            <location file="openssh-10.5p1/openbsd-compat/port-solaris.c" line="143" column="33" info="&apos;stat_fd&apos; is assigned value &apos;-1&apos; here."/>
+        </error>
+        <error id="getpwuidCalled" severity="portability" msg="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." verbose="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/pwcache.c">
+            <location file="openssh-10.5p1/openbsd-compat/pwcache.c" line="67" column="13"/>
+        </error>
+        <error id="getgrgidCalled" severity="portability" msg="Non reentrant function &apos;getgrgid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getgrgid_r&apos;." verbose="Non reentrant function &apos;getgrgid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getgrgid_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/pwcache.c">
+            <location file="openssh-10.5p1/openbsd-compat/pwcache.c" line="102" column="13"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;pw&apos; can be declared as pointer to const" verbose="Variable &apos;pw&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/pwcache.c">
+            <location file="openssh-10.5p1/openbsd-compat/pwcache.c" line="56" column="17" info="Variable &apos;pw&apos; can be declared as pointer to const"/>
+            <symbol>pw</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;gr&apos; can be declared as pointer to const" verbose="Variable &apos;gr&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/pwcache.c">
+            <location file="openssh-10.5p1/openbsd-compat/pwcache.c" line="91" column="16" info="Variable &apos;gr&apos; can be declared as pointer to const"/>
+            <symbol>gr</symbol>
+        </error>
+        <error id="unusedStructMember" severity="style" msg="struct member &apos;ncache::name&apos; is never used." verbose="struct member &apos;ncache::name&apos; is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/pwcache.c">
+            <location file="openssh-10.5p1/openbsd-compat/pwcache.c" line="52" column="9"/>
+            <symbol>ncache::name</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/readpassphrase.c">
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="0" column="0"/>
+        </error>
+        <error id="redundantAssignment" severity="style" msg="Variable &apos;nr&apos; is reassigned a value before the old one has been used." verbose="Variable &apos;nr&apos; is reassigned a value before the old one has been used." cwe="563" file0="openssh-10.5p1/openbsd-compat/readpassphrase.c">
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="132" column="13" info="nr is overwritten"/>
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="72" column="5" info="nr is assigned"/>
+            <symbol>nr</symbol>
+        </error>
+        <error id="redundantContinue" severity="style" msg="&apos;continue&apos; is redundant since it is the last statement in a loop." verbose="&apos;continue&apos; is redundant since it is the last statement in a loop." cwe="561" file0="openssh-10.5p1/openbsd-compat/readpassphrase.c">
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="157" column="4"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;end&apos; can be declared as pointer to const" verbose="Variable &apos;end&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/readpassphrase.c">
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="58" column="16" info="Variable &apos;end&apos; can be declared as pointer to const"/>
+            <symbol>end</symbol>
+        </error>
+        <error id="duplicateConditionalAssign" severity="style" msg="The statement &apos;if (term.c_cc[1]!=_POSIX_VDISABLE) term.c_cc[1]=_POSIX_VDISABLE&apos; is logically equivalent to &apos;term.c_cc[1]=_POSIX_VDISABLE&apos;." verbose="The statement &apos;if (term.c_cc[1]!=_POSIX_VDISABLE) term.c_cc[1]=_POSIX_VDISABLE&apos; is logically equivalent to &apos;term.c_cc[1]=_POSIX_VDISABLE&apos;." cwe="398" file0="openssh-10.5p1/openbsd-compat/readpassphrase.c">
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="99" column="26" info="Condition &apos;term.c_cc[1]!=_POSIX_VDISABLE&apos; is redundant"/>
+            <location file="openssh-10.5p1/openbsd-compat/readpassphrase.c" line="100" column="23" info="Assignment &apos;term.c_cc[1]=_POSIX_VDISABLE&apos;"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/recallocarray.c">
+            <location file="openssh-10.5p1/openbsd-compat/recallocarray.c" line="0" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;msg&apos; can be declared as pointer to const" verbose="Parameter &apos;msg&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/regress/closefromtest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/closefromtest.c" line="30" column="12" info="Parameter &apos;msg&apos; can be declared as pointer to const"/>
+            <symbol>msg</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;res&apos; can be reduced." verbose="The scope of the variable &apos;res&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c" line="72" column="6"/>
+            <symbol>res</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;hver&apos; can be reduced." verbose="The scope of the variable &apos;hver&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c" line="73" column="7"/>
+            <symbol>hver</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;lver&apos; can be reduced." verbose="The scope of the variable &apos;lver&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/opensslvertest.c" line="73" column="13"/>
+            <symbol>lver</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/regress/utimensattest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/utimensattest.c" line="0" column="0"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;msg&apos; can be declared as pointer to const" verbose="Parameter &apos;msg&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/regress/utimensattest.c">
+            <location file="openssh-10.5p1/openbsd-compat/regress/utimensattest.c" line="46" column="12" info="Parameter &apos;msg&apos; can be declared as pointer to const"/>
+            <symbol>msg</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/setenv.c">
+            <location file="openssh-10.5p1/openbsd-compat/setenv.c" line="0" column="0"/>
+        </error>
+        <error id="shadowVariable" severity="style" msg="Local variable &apos;environ&apos; shadows outer variable" verbose="Local variable &apos;environ&apos; shadows outer variable" cwe="398" file0="openssh-10.5p1/openbsd-compat/setenv.c">
+            <location file="openssh-10.5p1/openbsd-compat/setenv.c" line="60" column="16" info="Shadow variable"/>
+            <location file="openssh-10.5p1/openbsd-compat/setenv.c" line="41" column="15" info="Shadowed declaration"/>
+            <symbol>environ</symbol>
+        </error>
+        <error id="constParameter" severity="style" msg="Parameter &apos;argv&apos; can be declared as const array" verbose="Parameter &apos;argv&apos; can be declared as const array" cwe="398" file0="openssh-10.5p1/openbsd-compat/setproctitle.c">
+            <location file="openssh-10.5p1/openbsd-compat/setproctitle.c" line="69" column="42" info="Parameter &apos;argv&apos; can be declared as const array"/>
+            <symbol>argv</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;a&apos; is assigned a value that is never used." verbose="Variable &apos;a&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/sha1.c">
+            <location file="openssh-10.5p1/openbsd-compat/sha1.c" line="102" column="4"/>
+            <symbol>a</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;b&apos; is assigned a value that is never used." verbose="Variable &apos;b&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/sha1.c">
+            <location file="openssh-10.5p1/openbsd-compat/sha1.c" line="102" column="8"/>
+            <symbol>b</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;c&apos; is assigned a value that is never used." verbose="Variable &apos;c&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/sha1.c">
+            <location file="openssh-10.5p1/openbsd-compat/sha1.c" line="102" column="12"/>
+            <symbol>c</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;d&apos; is assigned a value that is never used." verbose="Variable &apos;d&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/sha1.c">
+            <location file="openssh-10.5p1/openbsd-compat/sha1.c" line="102" column="16"/>
+            <symbol>d</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;e&apos; is assigned a value that is never used." verbose="Variable &apos;e&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/sha1.c">
+            <location file="openssh-10.5p1/openbsd-compat/sha1.c" line="102" column="20"/>
+            <symbol>e</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;sc&apos; can be reduced." verbose="The scope of the variable &apos;sc&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/strcasestr.c">
+            <location file="openssh-10.5p1/openbsd-compat/strcasestr.c" line="51" column="10"/>
+            <symbol>sc</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;len&apos; can be reduced." verbose="The scope of the variable &apos;len&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/strcasestr.c">
+            <location file="openssh-10.5p1/openbsd-compat/strcasestr.c" line="52" column="9"/>
+            <symbol>len</symbol>
+        </error>
+        <error id="unusedVariable" severity="style" msg="Unused variable: len" verbose="Unused variable: len" cwe="563" file0="openssh-10.5p1/openbsd-compat/strptime.c">
+            <location file="openssh-10.5p1/openbsd-compat/strptime.c" line="71" column="9"/>
+            <symbol>len</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;spanp&apos; can be reduced." verbose="The scope of the variable &apos;spanp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/strsep.c">
+            <location file="openssh-10.5p1/openbsd-compat/strsep.c" line="56" column="14"/>
+            <symbol>spanp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;c&apos; can be reduced." verbose="The scope of the variable &apos;c&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/openbsd-compat/strsep.c">
+            <location file="openssh-10.5p1/openbsd-compat/strsep.c" line="57" column="6"/>
+            <symbol>c</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/strtoll.c">
+            <location file="openssh-10.5p1/openbsd-compat/strtoll.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/strtoul.c">
+            <location file="openssh-10.5p1/openbsd-compat/strtoul.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/strtoull.c">
+            <location file="openssh-10.5p1/openbsd-compat/strtoull.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/openbsd-compat/vis.c">
+            <location file="openssh-10.5p1/openbsd-compat/vis.c" line="0" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;start&apos; can be declared as pointer to const" verbose="Variable &apos;start&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/vis.c">
+            <location file="openssh-10.5p1/openbsd-compat/vis.c" line="164" column="8" info="Variable &apos;start&apos; can be declared as pointer to const"/>
+            <symbol>start</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;end&apos; can be declared as pointer to const" verbose="Variable &apos;end&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/vis.c">
+            <location file="openssh-10.5p1/openbsd-compat/vis.c" line="176" column="16" info="Variable &apos;end&apos; can be declared as pointer to const"/>
+            <symbol>end</symbol>
+        </error>
+        <error id="getpwentCalled" severity="portability" msg="Non reentrant function &apos;getpwent&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwent_r&apos;." verbose="Non reentrant function &apos;getpwent&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwent_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="82" column="15"/>
+        </error>
+        <error id="cryptCalled" severity="portability" msg="Non reentrant function &apos;crypt&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;crypt_r&apos;." verbose="Non reentrant function &apos;crypt&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;crypt_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="117" column="12"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;pw&apos; can be declared as pointer to const" verbose="Parameter &apos;pw&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="129" column="26" info="Parameter &apos;pw&apos; can be declared as pointer to const"/>
+            <symbol>pw</symbol>
+        </error>
+        <error id="duplicateBreak" severity="style" msg="Consecutive return, break, continue, goto or throw statements are unnecessary." verbose="Consecutive return, break, continue, goto or throw statements are unnecessary. The second statement can never be executed, and so should be removed." cwe="561" inconclusive="true" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="155" column="2"/>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;pw_password&apos; is assigned a value that is never used." verbose="Variable &apos;pw_password&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="131" column="20"/>
+            <symbol>pw_password</symbol>
+        </error>
+        <error id="cryptCalled" severity="portability" msg="Non reentrant function &apos;crypt&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;crypt_r&apos;." verbose="Non reentrant function &apos;crypt&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;crypt_r&apos;." cwe="477" file0="openssh-10.5p1/openbsd-compat/xcrypt.c">
+            <location file="openssh-10.5p1/openbsd-compat/xcrypt.c" line="113" column="13"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/check-perm.c">
+            <location file="openssh-10.5p1/regress/check-perm.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;cp&apos; can be reduced." verbose="The scope of the variable &apos;cp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/check-perm.c">
+            <location file="openssh-10.5p1/regress/check-perm.c" line="96" column="8"/>
+            <symbol>cp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;errmsg&apos; can be reduced." verbose="The scope of the variable &apos;errmsg&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/check-perm.c">
+            <location file="openssh-10.5p1/regress/check-perm.c" line="160" column="7"/>
+            <symbol>errmsg</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;stp&apos; can be declared as pointer to const" verbose="Parameter &apos;stp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/check-perm.c">
+            <location file="openssh-10.5p1/regress/check-perm.c" line="92" column="49" info="Parameter &apos;stp&apos; can be declared as pointer to const"/>
+            <symbol>stp</symbol>
+        </error>
+        <error id="getpwuidCalled" severity="portability" msg="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." verbose="Non reentrant function &apos;getpwuid&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getpwuid_r&apos;." cwe="477" file0="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc" line="34" column="22"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc" line="32" column="23"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;o&apos; can be reduced." verbose="The scope of the variable &apos;o&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/authkeys_fuzz.cc" line="32" column="14"/>
+            <symbol>o</symbol>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/authopt_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/authopt_fuzz.cc" line="13" column="13"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="0" column="0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;prepare_key(st,KEY_RSA,2048)!=0&apos; is always false" verbose="Condition &apos;prepare_key(st,KEY_RSA,2048)!=0&apos; is always false" cwe="570" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="146" column="37" info="Condition &apos;prepare_key(st,KEY_RSA,2048)!=0&apos; is always false"/>
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="146" column="17" info="Calling function &apos;prepare_key&apos; returns 0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;prepare_key(st,KEY_ECDSA,256)!=0&apos; is always false" verbose="Condition &apos;prepare_key(st,KEY_ECDSA,256)!=0&apos; is always false" cwe="570" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="147" column="38" info="Condition &apos;prepare_key(st,KEY_ECDSA,256)!=0&apos; is always false"/>
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="147" column="17" info="Calling function &apos;prepare_key&apos; returns 0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;prepare_key(st,KEY_ED25519,256)!=0&apos; is always false" verbose="Condition &apos;prepare_key(st,KEY_ED25519,256)!=0&apos; is always false" cwe="570" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="148" column="40" info="Condition &apos;prepare_key(st,KEY_ED25519,256)!=0&apos; is always false"/>
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="148" column="17" info="Calling function &apos;prepare_key&apos; returns 0"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="132" column="17"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="134" column="18"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="424" column="8"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="431" column="7"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="441" column="7"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;buf&apos; can be reduced." verbose="The scope of the variable &apos;buf&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="46" column="16"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;r&apos; can be reduced." verbose="The scope of the variable &apos;r&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="47" column="6"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="funcArgNamesDifferent" severity="style" msg="Function &apos;prepare_key&apos; argument 2 names different: declaration &apos;keytype&apos; definition &apos;kt&apos;." verbose="Function &apos;prepare_key&apos; argument 2 names different: declaration &apos;keytype&apos; definition &apos;kt&apos;." cwe="628" inconclusive="true" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="252" column="42"/>
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="27" column="53"/>
+            <symbol>prepare_key</symbol>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="339" column="8"/>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/kex_fuzz.cc" line="345" column="9"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/misc/fuzz-harness/mkcorpus_sntrup761.c">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/mkcorpus_sntrup761.c" line="0" column="0"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc" line="57" column="37"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc" line="40" column="33"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc" line="44" column="38"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc" line="48" column="38"/>
+        </error>
+        <error id="dangerousTypeCast" severity="warning" msg="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" verbose="Potentially invalid type conversion in old-style C cast, clarify/fix with C++ cast" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sig_fuzz.cc" line="52" column="38"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;challenge_buf&apos; can be declared as pointer to const" verbose="Parameter &apos;challenge_buf&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc" line="30" column="37" info="Parameter &apos;challenge_buf&apos; can be declared as pointer to const"/>
+            <symbol>challenge_buf</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;attest&apos; can be declared as pointer to const" verbose="Parameter &apos;attest&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc" line="31" column="42" info="Parameter &apos;attest&apos; can be declared as pointer to const"/>
+            <symbol>attest</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;key&apos; can be declared as pointer to const" verbose="Parameter &apos;key&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc" line="37" column="54" info="Parameter &apos;key&apos; can be declared as pointer to const"/>
+            <symbol>key</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;lenp&apos; can be declared as pointer to const" verbose="Parameter &apos;lenp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc" line="38" column="28" info="Parameter &apos;lenp&apos; can be declared as pointer to const"/>
+            <symbol>lenp</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;nsrksp&apos; can be declared as pointer to const" verbose="Parameter &apos;nsrksp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/ssh-sk-null.cc" line="47" column="13" info="Parameter &apos;nsrksp&apos; can be declared as pointer to const"/>
+            <symbol>nsrksp</symbol>
+        </error>
+        <error id="cstyleCast" severity="style" msg="C-style pointer casting" verbose="C-style pointer casting detected. C++ offers four different kinds of casts as replacements: static_cast, const_cast, dynamic_cast and reinterpret_cast. A C-style cast could evaluate to any of those automatically, thus it is considered safer if the programmer explicitly states which kind of cast is expected." cwe="398" file0="openssh-10.5p1/regress/misc/fuzz-harness/sshsigopt_fuzz.cc">
+            <location file="openssh-10.5p1/regress/misc/fuzz-harness/sshsigopt_fuzz.cc" line="13" column="13"/>
+        </error>
+        <error id="preprocessorErrorDirective" severity="error" msg="#error SK API has changed, sk-dummy.c needs an update" verbose="#error SK API has changed, sk-dummy.c needs an update" file0="openssh-10.5p1/regress/misc/sk-dummy/sk-dummy.c">
+            <location file="openssh-10.5p1/regress/misc/sk-dummy/sk-dummy.c" line="53" column="3"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c">
+            <location file="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c" line="0" column="0"/>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;r&apos; is assigned a value that is never used." verbose="Variable &apos;r&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c">
+            <location file="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c" line="411" column="10"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;r&apos; is assigned a value that is never used." verbose="Variable &apos;r&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c">
+            <location file="openssh-10.5p1/regress/misc/ssh-verify-attestation/ssh-verify-attestation.c" line="416" column="10"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;dir&apos; can be declared as pointer to const" verbose="Variable &apos;dir&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/mkdtemp.c">
+            <location file="openssh-10.5p1/regress/mkdtemp.c" line="43" column="8" info="Variable &apos;dir&apos; can be declared as pointer to const"/>
+            <symbol>dir</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/modpipe.c">
+            <location file="openssh-10.5p1/regress/modpipe.c" line="0" column="0"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/modpipe.c">
+            <location file="openssh-10.5p1/regress/modpipe.c" line="56" column="2"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;s&apos; can be reduced." verbose="The scope of the variable &apos;s&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/modpipe.c">
+            <location file="openssh-10.5p1/regress/modpipe.c" line="87" column="13"/>
+            <symbol>s</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="0" column="0"/>
+        </error>
+        <error id="mktempCalled" severity="warning" msg="Obsolete function &apos;mktemp&apos; called. It is recommended to use &apos;mkstemp&apos; or &apos;mkdtemp&apos; instead." verbose="The function &apos;mktemp&apos; is considered to be dangerous due to race conditions and some implementations generating only up to 26 different filenames out of each template. This function has been removed in POSIX.1-2008. Use &apos;mkstemp&apos; or &apos;mkdtemp&apos; instead." cwe="477" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="328" column="8"/>
+        </error>
+        <error id="getservbyportCalled" severity="portability" msg="Non reentrant function &apos;getservbyport&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getservbyport_r&apos;." verbose="Non reentrant function &apos;getservbyport&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;getservbyport_r&apos;." cwe="477" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="493" column="11"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1409" column="2"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;map_tos(optarg,&amp;Tflag)&apos; is always false" verbose="Condition &apos;map_tos(optarg,&amp;Tflag)&apos; is always false" cwe="570" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="279" column="15" info="Condition &apos;map_tos(optarg,&amp;Tflag)&apos; is always false"/>
+            <location file="openssh-10.5p1/regress/netcat.c" line="279" column="15" info="Calling function &apos;map_tos&apos; returns 0"/>
+        </error>
+        <error id="doubleFree" severity="error" msg="Memory pointed to by &apos;res&apos; is freed twice." verbose="Memory pointed to by &apos;res&apos; is freed twice." cwe="415" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1427" column="2"/>
+            <location file="openssh-10.5p1/regress/netcat.c" line="1423" column="3"/>
+            <symbol>res</symbol>
+        </error>
+        <error id="nullPointer" severity="error" msg="Null pointer dereference" verbose="Null pointer dereference" cwe="476" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="438" column="20" info="Null pointer dereference"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;num_fds&apos; can be reduced." verbose="The scope of the variable &apos;num_fds&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="787" column="9"/>
+            <symbol>num_fds</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;lo&apos; can be reduced." verbose="The scope of the variable &apos;lo&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1101" column="10"/>
+            <symbol>lo</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;cp&apos; can be reduced." verbose="The scope of the variable &apos;cp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1101" column="14"/>
+            <symbol>cp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;x&apos; can be reduced." verbose="The scope of the variable &apos;x&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1102" column="6"/>
+            <symbol>x</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;y&apos; can be reduced." verbose="The scope of the variable &apos;y&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1133" column="8"/>
+            <symbol>y</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;sv&apos; can be declared as pointer to const" verbose="Variable &apos;sv&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="148" column="18" info="Variable &apos;sv&apos; can be declared as pointer to const"/>
+            <symbol>sv</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;host&apos; can be declared as pointer to const" verbose="Parameter &apos;host&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="713" column="20" info="Parameter &apos;host&apos; can be declared as pointer to const"/>
+            <symbol>host</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;port&apos; can be declared as pointer to const" verbose="Parameter &apos;port&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="713" column="32" info="Parameter &apos;port&apos; can be declared as pointer to const"/>
+            <symbol>port</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;end&apos; can be declared as pointer to const" verbose="Variable &apos;end&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1064" column="21" info="Variable &apos;end&apos; can be declared as pointer to const"/>
+            <symbol>end</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;s&apos; can be declared as pointer to const" verbose="Parameter &apos;s&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1218" column="15" info="Parameter &apos;s&apos; can be declared as pointer to const"/>
+            <symbol>s</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;val&apos; can be declared as pointer to const" verbose="Parameter &apos;val&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1218" column="23" info="Parameter &apos;val&apos; can be declared as pointer to const"/>
+            <symbol>val</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;in4&apos; can be declared as pointer to const" verbose="Variable &apos;in4&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1477" column="22" info="Variable &apos;in4&apos; can be declared as pointer to const"/>
+            <symbol>in4</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;in6&apos; can be declared as pointer to const" verbose="Variable &apos;in6&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1478" column="23" info="Variable &apos;in6&apos; can be declared as pointer to const"/>
+            <symbol>in6</symbol>
+        </error>
+        <error id="unusedVariable" severity="style" msg="Unused variable: ret" verbose="Unused variable: ret" cwe="563" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="716" column="9"/>
+            <symbol>ret</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;x&apos; is assigned a value that is never used." verbose="Variable &apos;x&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="716" column="14"/>
+            <symbol>x</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;hi&apos; is assigned a value that is never used." verbose="Variable &apos;hi&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1144" column="6"/>
+            <symbol>hi</symbol>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="1037" column="2"/>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;on&apos; is assigned a value that is never used." verbose="Variable &apos;on&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/netcat.c">
+            <location file="openssh-10.5p1/regress/netcat.c" line="614" column="6"/>
+            <symbol>on</symbol>
+        </error>
+        <error id="localtimeCalled" severity="portability" msg="Non reentrant function &apos;localtime&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;localtime_r&apos;." verbose="Non reentrant function &apos;localtime&apos; called. For threadsafe applications it is recommended to use the reentrant replacement function &apos;localtime_r&apos;." cwe="477" file0="openssh-10.5p1/regress/timestamp.c">
+            <location file="openssh-10.5p1/regress/timestamp.c" line="40" column="12"/>
+        </error>
+        <error id="unsignedLessThanZero" severity="style" msg="Checking if unsigned expression &apos;strftime(buf,sizeof(buf),&quot;%Y%m%dT%H%M%S&quot;,tm)&apos; is less than zero." verbose="The unsigned expression &apos;strftime(buf,sizeof(buf),&quot;%Y%m%dT%H%M%S&quot;,tm)&apos; will never be negative so it is either pointless or an error to check if it is." cwe="570" file0="openssh-10.5p1/regress/timestamp.c">
+            <location file="openssh-10.5p1/regress/timestamp.c" line="42" column="53" info="Unsigned less than zero"/>
+            <symbol>strftime(buf,sizeof(buf),"%Y%m%dT%H%M%S",tm)</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;tm&apos; can be declared as pointer to const" verbose="Variable &apos;tm&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/timestamp.c">
+            <location file="openssh-10.5p1/regress/timestamp.c" line="35" column="13" info="Variable &apos;tm&apos; can be declared as pointer to const"/>
+            <symbol>tm</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/unittests/bitmap/tests.c">
+            <location file="openssh-10.5p1/regress/unittests/bitmap/tests.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;msg&apos; can be reduced." verbose="The scope of the variable &apos;msg&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c" line="71" column="11"/>
+            <symbol>msg</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;tmp&apos; can be reduced." verbose="The scope of the variable &apos;tmp&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c" line="71" column="17"/>
+            <symbol>tmp</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;msglen&apos; can be reduced." verbose="The scope of the variable &apos;msglen&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_ed25519.c" line="72" column="12"/>
+            <symbol>msglen</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;kat&apos; can be reduced." verbose="The scope of the variable &apos;kat&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c" line="70" column="14"/>
+            <symbol>kat</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;msg&apos; can be reduced." verbose="The scope of the variable &apos;msg&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c" line="95" column="11"/>
+            <symbol>msg</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;msglen&apos; can be reduced." verbose="The scope of the variable &apos;msglen&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c" line="96" column="19"/>
+            <symbol>msglen</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;kat&apos; can be declared as pointer to const" verbose="Variable &apos;kat&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c">
+            <location file="openssh-10.5p1/regress/unittests/crypto/test_mldsa.c" line="97" column="22" info="Variable &apos;kat&apos; can be declared as pointer to const"/>
+            <symbol>kat</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/unittests/hostkeys/test_iterate.c">
+            <location file="openssh-10.5p1/regress/unittests/hostkeys/test_iterate.c" line="0" column="0"/>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/unittests/kex/test_kex.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_kex.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;buf&apos; can be reduced." verbose="The scope of the variable &apos;buf&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/kex/test_kex.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_kex.c" line="34" column="16"/>
+            <symbol>buf</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;r&apos; can be reduced." verbose="The scope of the variable &apos;r&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/kex/test_kex.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_kex.c" line="35" column="6"/>
+            <symbol>r</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;keytype&apos; is assigned a value that is never used." verbose="Variable &apos;keytype&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/unittests/kex/test_kex.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_kex.c" line="90" column="11"/>
+            <symbol>keytype</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;result&apos; can be reduced." verbose="The scope of the variable &apos;result&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/kex/test_proposal.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_proposal.c" line="40" column="8"/>
+            <symbol>result</symbol>
+        </error>
+        <error id="shadowFunction" severity="style" msg="Local variable &apos;tests&apos; shadows outer function" verbose="Local variable &apos;tests&apos; shadows outer function" cwe="398" file0="openssh-10.5p1/regress/unittests/kex/test_proposal.c">
+            <location file="openssh-10.5p1/regress/unittests/kex/test_proposal.c" line="45" column="4" info="Shadow variable"/>
+            <location file="openssh-10.5p1/regress/unittests/test_helper/test_helper.h" line="39" column="6" info="Shadowed declaration"/>
+            <symbol>tests</symbol>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;*pattern!=&apos;*&apos;&apos; is always true" verbose="Condition &apos;*pattern!=&apos;*&apos;&apos; is always true" cwe="571" file0="openssh-10.5p1/regress/unittests/match/tests.c">
+            <location file="openssh-10.5p1/regress/unittests/match/tests.c" line="39" column="36" info="Condition &apos;*pattern!=&apos;*&apos;&apos; is always true"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;npatterns&apos; can be reduced." verbose="The scope of the variable &apos;npatterns&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/match/tests.c">
+            <location file="openssh-10.5p1/regress/unittests/match/tests.c" line="115" column="17"/>
+            <symbol>npatterns</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;ninputs&apos; can be reduced." verbose="The scope of the variable &apos;ninputs&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/regress/unittests/match/tests.c">
+            <location file="openssh-10.5p1/regress/unittests/match/tests.c" line="143" column="17"/>
+            <symbol>ninputs</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;cp&apos; can be declared as pointer to const" verbose="Variable &apos;cp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/misc/test_hpdelim.c">
+            <location file="openssh-10.5p1/regress/unittests/misc/test_hpdelim.c" line="27" column="21" info="Variable &apos;cp&apos; can be declared as pointer to const"/>
+            <symbol>cp</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;port&apos; can be declared as pointer to const" verbose="Variable &apos;port&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/misc/test_hpdelim.c">
+            <location file="openssh-10.5p1/regress/unittests/misc/test_hpdelim.c" line="27" column="26" info="Variable &apos;port&apos; can be declared as pointer to const"/>
+            <symbol>port</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;ts&apos; can be declared as pointer to const" verbose="Variable &apos;ts&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/misc/test_ptimeout.c">
+            <location file="openssh-10.5p1/regress/unittests/misc/test_ptimeout.c" line="28" column="23" info="Variable &apos;ts&apos; can be declared as pointer to const"/>
+            <symbol>ts</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;cp&apos; can be declared as pointer to const" verbose="Variable &apos;cp&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/misc/test_strdelim.c">
+            <location file="openssh-10.5p1/regress/unittests/misc/test_strdelim.c" line="27" column="21" info="Variable &apos;cp&apos; can be declared as pointer to const"/>
+            <symbol>cp</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_fuzz.c" line="0" column="0"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c" line="57" column="2"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c" line="63" column="2"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_basic.c" line="69" column="2"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_getput_fuzz.c" line="51" column="3"/>
+        </error>
+        <error id="bzeroCalled" severity="style" msg="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." verbose="Obsolescent function &apos;bzero&apos; called. It is recommended to use &apos;memset&apos; instead." cwe="477" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="115" column="2"/>
+        </error>
+        <error id="nullPointerOutOfResources" severity="warning" msg="If resource allocation fails, then there is a possible null pointer dereference: out" verbose="If resource allocation fails, then there is a possible null pointer dereference: out" cwe="476" inconclusive="true" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="39" column="9" info="Null pointer dereference"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assignment &apos;out=tmpfile()&apos;, assigned value is 0"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assuming allocation function fails"/>
+            <symbol>out</symbol>
+        </error>
+        <error id="nullPointerOutOfResources" severity="warning" msg="If resource allocation fails, then there is a possible null pointer dereference: out" verbose="If resource allocation fails, then there is a possible null pointer dereference: out" cwe="476" inconclusive="true" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="40" column="34" info="Null pointer dereference"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assignment &apos;out=tmpfile()&apos;, assigned value is 0"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assuming allocation function fails"/>
+            <symbol>out</symbol>
+        </error>
+        <error id="nullPointerOutOfResources" severity="warning" msg="If resource allocation fails, then there is a possible null pointer dereference: out" verbose="If resource allocation fails, then there is a possible null pointer dereference: out" cwe="476" inconclusive="true" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="41" column="2" info="Null pointer dereference"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assignment &apos;out=tmpfile()&apos;, assigned value is 0"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assuming allocation function fails"/>
+            <symbol>out</symbol>
+        </error>
+        <error id="nullPointerOutOfResources" severity="warning" msg="If resource allocation fails, then there is a possible null pointer dereference: out" verbose="If resource allocation fails, then there is a possible null pointer dereference: out" cwe="476" inconclusive="true" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="42" column="2" info="Null pointer dereference"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assignment &apos;out=tmpfile()&apos;, assigned value is 0"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assuming allocation function fails"/>
+            <symbol>out</symbol>
+        </error>
+        <error id="nullPointerOutOfResources" severity="warning" msg="If resource allocation fails, then there is a possible null pointer dereference: out" verbose="If resource allocation fails, then there is a possible null pointer dereference: out" cwe="476" inconclusive="true" file0="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c">
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="46" column="9" info="Null pointer dereference"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assignment &apos;out=tmpfile()&apos;, assigned value is 0"/>
+            <location file="openssh-10.5p1/regress/unittests/sshbuf/test_sshbuf_misc.c" line="32" column="15" info="Assuming allocation function fails"/>
+            <symbol>out</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;k4&apos; can be declared as pointer to const" verbose="Variable &apos;k4&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/sshkey/test_sshkey.c">
+            <location file="openssh-10.5p1/regress/unittests/sshkey/test_sshkey.c" line="241" column="53" info="Variable &apos;k4&apos; can be declared as pointer to const"/>
+            <symbol>k4</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;k4&apos; is assigned a value that is never used." verbose="Variable &apos;k4&apos; is assigned a value that is never used." cwe="563" file0="openssh-10.5p1/regress/unittests/sshkey/test_sshkey.c">
+            <location file="openssh-10.5p1/regress/unittests/sshkey/test_sshkey.c" line="241" column="53"/>
+            <symbol>k4</symbol>
+        </error>
+        <error id="invalidPrintfArgType_sint" severity="portability" msg="%zd in format string (no. 1) requires &apos;ssize_t&apos; but the argument type is &apos;size_t {aka unsigned long}&apos;." verbose="%zd in format string (no. 1) requires &apos;ssize_t&apos; but the argument type is &apos;size_t {aka unsigned long}&apos;." cwe="686" file0="openssh-10.5p1/regress/unittests/test_helper/fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/test_helper/fuzz.c" line="160" column="3"/>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;p&apos; can be declared as pointer to const" verbose="Parameter &apos;p&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/test_helper/fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/test_helper/fuzz.c" line="155" column="14" info="Parameter &apos;p&apos; can be declared as pointer to const"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="constParameterPointer" severity="style" msg="Parameter &apos;fuzz&apos; can be declared as pointer to const" verbose="Parameter &apos;fuzz&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/test_helper/fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/test_helper/fuzz.c" line="258" column="33" info="Parameter &apos;fuzz&apos; can be declared as pointer to const"/>
+            <symbol>fuzz</symbol>
+        </error>
+        <error id="invalidPrintfArgType_uint" severity="warning" msg="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." verbose="%u in format string (no. 1) requires &apos;unsigned int&apos; but the argument type is &apos;signed int&apos;." cwe="686" file0="openssh-10.5p1/regress/unittests/test_helper/fuzz.c">
+            <location file="openssh-10.5p1/regress/unittests/test_helper/fuzz.c" line="303" column="3"/>
+        </error>
+        <error id="syntaxError" severity="error" msg="syntax error" verbose="syntax error" file0="openssh-10.5p1/regress/unittests/test_helper/test_helper.c">
+            <location file="openssh-10.5p1/regress/unittests/test_helper/test_helper.c" line="746" column="22"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;loc&apos; can be declared as pointer to const" verbose="Variable &apos;loc&apos; can be declared as pointer to const" cwe="398" file0="openssh-10.5p1/regress/unittests/utf8/tests.c">
+            <location file="openssh-10.5p1/regress/unittests/utf8/tests.c" line="59" column="8" info="Variable &apos;loc&apos; can be declared as pointer to const"/>
+            <symbol>loc</symbol>
+        </error>
+        <error id="normalCheckLevelMaxBranches" severity="information" msg="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." verbose="Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches." file0="openssh-10.5p1/smult_curve25519_ref.c">
+            <location file="openssh-10.5p1/smult_curve25519_ref.c" line="0" column="0"/>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;u&apos; can be reduced." verbose="The scope of the variable &apos;u&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/smult_curve25519_ref.c">
+            <location file="openssh-10.5p1/smult_curve25519_ref.c" line="66" column="16"/>
+            <symbol>u</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;u&apos; can be reduced." verbose="The scope of the variable &apos;u&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/smult_curve25519_ref.c">
+            <location file="openssh-10.5p1/smult_curve25519_ref.c" line="94" column="16"/>
+            <symbol>u</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;t&apos; can be reduced." verbose="The scope of the variable &apos;t&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/smult_curve25519_ref.c">
+            <location file="openssh-10.5p1/smult_curve25519_ref.c" line="113" column="16"/>
+            <symbol>t</symbol>
+        </error>
+        <error id="variableScope" severity="style" msg="The scope of the variable &apos;b&apos; can be reduced." verbose="The scope of the variable &apos;b&apos; can be reduced. Warning: Be careful when fixing this message, especially when there are inner loops. Here is an example where cppcheck will write that the scope for &apos;i&apos; can be reduced:\012void f(int x)\012{\012    int i = 0;\012    if (x) {\012        // it&apos;s safe to move &apos;int i = 0;&apos; here\012        for (int n = 0; n &lt; 10; ++n) {\012            // it is possible but not safe to move &apos;int i = 0;&apos; here\012            do_something(&amp;i);\012        }\012    }\012}\012When you see this message it is always safe to reduce the variable scope 1 level." cwe="398" file0="openssh-10.5p1/smult_curve25519_ref.c">
+            <location file="openssh-10.5p1/smult_curve25519_ref.c" line="142" column="16"/>
+            <symbol>b</symbol>
+        </error>
+        <error id="toomanyconfigs" severity="information" msg="Too many #ifdef configurations - cppcheck only checks 12 configurations. Use --force to check all configurations. For more details, use --enable=information." verbose="The checking of the file will be interrupted because there are too many #ifdef configurations. Checking of all #ifdef configurations can be forced by --force command line option or from GUI preferences. However that may increase the checking time. For more details, use --enable=information." cwe="398"/>
+    </errors>
+</results>

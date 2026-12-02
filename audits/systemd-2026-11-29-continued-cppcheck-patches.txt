@@ -1,0 +1,22 @@
+Checking systemd-260.5/src/shared/fstab-util.c ...
+systemd-260.5/src/shared/fstab-util.c:0:0: warning: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+1/4 files checked 14% done
+Checking systemd-260.5/src/shutdown/umount.c ...
+systemd-260.5/src/shutdown/umount.c:236:90: warning: There is an unknown macro here somewhere. Configuration is required. If PID_FMT is a macro then please configure it. [unknownMacro]
+                                log_debug_errno(r, "Failed to read process name of PID " PID_FMT ": %m", pid);
+                                                                                         ^
+2/4 files checked 36% done
+Checking systemd-260.5/src/basic/time-util.c ...
+Checking systemd-260.5/src/basic/time-util.c: SIZEOF_TIME_T=4...
+systemd-260.5/src/basic/alloc-util.h:51:7: warning: There is an unknown macro here somewhere. Configuration is required. If memdup is a macro then please configure it. [unknownMacro]
+void* memdup(const void *p, size_t l) _alloc_(2);
+      ^
+3/4 files checked 96% done
+Checking systemd-260.5/src/core/taint.c ...
+systemd-260.5/src/core/taint.c:0:0: warning: Limiting analysis of branches. Use --check-level=exhaustive to analyze all branches. [normalCheckLevelMaxBranches]
+
+^
+4/4 files checked 100% done
+nofile:0:0: warning: Too many #ifdef configurations - cppcheck only checks 1 configurations. Use --force to check all configurations. For more details, use --enable=information. [toomanyconfigs]

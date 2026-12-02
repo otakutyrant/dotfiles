@@ -1,0 +1,13 @@
+OpenCode 2.0.32 continuation scanner evidence — 2026-11-27 UTC
+
+Entity: package/opencode. Host release nixos-26.05. Supplier nixpkgs-unstable locked at 02c087f3fe673c9e317f206a627cb6b910336dbe.
+Selected output: /nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32; NAR sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=.
+Pinned source: /nix/store/8ikp8slnxq9xw7qd1x1qjf8lzq8mr718-source; NAR sha256-KATNzF7z3PoUo30KC13Gm8uC6HA2a9bmJCZRfqY5D44=.
+Source root bun.lock SHA-256 9d78379cd264584a495440a217b9d2ecab524c9a56f7f8b4b5bed3926daa330d; same as prior partial audit.
+
+External scanner: OSV-Scanner 2.3.3 at /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner.
+Exact command inside trusted sandbox --no-nix-daemon:
+  timeout 600 /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan --lockfile /nix/store/8ikp8slnxq9xw7qd1x1qjf8lzq8mr718-source/bun.lock --offline-vulnerabilities --download-offline-databases --format json --all-packages --output opencode-osv-current.json
+Run approximately 2026-11-27 11:58–12:00 UTC; scanner exit 1 for advisories, not timeout. Stderr confirms one lockfile, 3,288 parsed packages and a loaded local npm offline DB; stdout empty. JSON output SHA-256 eaef6ca72d81580c8e6ccd59170ecd6bae4ad49b8b827f15ac8a20e01ffe7de4. Parsed JSON contains 2,640 package/version records, 71 affected records and 378 package/advisory matches. Full sanitized JSON and stderr retained next to report. The scanner did not expose the offline database's source update timestamp; retrieval time is this run.
+
+Coverage: complete root bun.lock input for OSV-supported npm identities; not an installed ELF SBOM. Monorepo development and unrelated workspace entries are included. Do not infer affected CLI reachability from these match counts. The prior Trivy installed-output scan recognized zero package inputs; see opencode-2026-11-17-scanner.txt.

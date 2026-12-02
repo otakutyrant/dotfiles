@@ -1,0 +1,9 @@
+Entity: package/gnome-keyring 50.0, selected secrets daemon scope
+Coverage key: nixos-26.05, stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Time: 2026-11-29 CST during this continuation; exact second not recorded.
+Output: /nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0, NAR sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=
+Scanner: Vulnix 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix
+NVD Data.fs cache copied from systemd dedicated workspace, retrieved 2026-11-29 00:05 CST; source publication time unavailable.
+Exact command in dedicated ~/tmp/dotfiles-audit-gnome-keyring-20261127 through installed trusted sandbox with its Nix-daemon trust check:
+sandbox nu -c 'let result = (^/nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json --cache-dir .keyring-vulnix-cache /nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0 | complete); $result.stdout | save keyring-vulnix.json; $result.stderr | save keyring-vulnix.stderr.txt; print $result.exit_code'
+Launcher exit 0; Vulnix exit 2, 12 package version-match rows; stderr empty. JSON archived without edits as gnome-keyring-2026-11-29-continued-vulnix.json. Version/closure matches do not prove daemon load or advisory trigger. Previous OSV input from an inferred closure filtered local identities and provided no coverage; previous Cppcheck/Trivy evidence remains separate.

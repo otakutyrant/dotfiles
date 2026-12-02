@@ -1,0 +1,18 @@
+Entity: package/docker 29.9.1, nixos-26.05, stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+UTC scan time: 2026-11-28 21:20-21:21 (2026-11-29 CST)
+Dedicated checkout: ~/tmp/dotfiles-audit-docker-20261127
+Trusted launcher: installed sandbox with --no-nix-daemon for Trivy, installed sandbox with Nix-daemon trust check for Vulnix.
+Trivy: 0.72.0, /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy. DB schema 2, UpdatedAt 2026-11-28T19:00:28.355904588Z, DownloadedAt 2026-11-28T21:20:47.967083868Z, NextUpdate 2026-11-29T19:00:28.355904027Z.
+First exact command (inside trusted launcher):
+timeout 180s /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output docker-trivy-containerd.json --cache-dir .docker-trivy-cache /nix/store/lmgfx004y7q210lgrgj8v3si6rqi8nsg-docker-containerd-29.9.1
+Scanner exit 0; downloaded DB; 4 Go targets, 97 vulnerability records, 25 HIGH/CRITICAL records.
+Remaining exact command pattern, run sequentially inside trusted launcher for each specified label/path:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --skip-db-update --scanners vuln --format json --output docker-trivy-<label>.json --cache-dir .docker-trivy-cache <path>
+runc: /nix/store/lxy5idfbfarmaly8nhdf7vcla6sjgbfx-docker-runc-29.9.1, exit 0, 1 Go target, 26 records, 8 HIGH/CRITICAL.
+tini: /nix/store/00i2kdi947y903my6fq7qli2bf6xl319-docker-tini-29.9.1, exit 0, 0 recognized targets, no vulnerability coverage.
+buildx: /nix/store/lysra4j49iq5lrp30jqs90vnbmw43cf1-docker-buildx-0.31.1, exit 0, 1 Go target, 106 records, 47 HIGH/CRITICAL including one scanner CRITICAL grpc-go record.
+compose: /nix/store/8vqxpgcwk0sic3iarapqclcyabf77yc3-docker-compose-5.4.0, exit 0, 1 Go target, 47 records, 16 HIGH/CRITICAL.
+Five raw Trivy JSONs are docker-2026-11-29-continued-trivy-<label>.json. These are dependency/version matches, not proven exploitability. The earlier Docker CLI/Moby scans remain separate evidence.
+Vulnix: 1.12.4, /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix. Cached NVD Data.fs retrieved 2026-11-29 00:05 CST, source publication time unavailable. Exact command inside trusted sandbox:
+vulnix --closure --json --cache-dir .docker-vulnix-cache /nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1
+Vulnix exit 2, seven Nix package rows, empty stderr; sanitized JSON archived as docker-2026-11-29-continued-vulnix.json. The full launcher command is in the coordinator invocation record; this line gives scanner arguments.

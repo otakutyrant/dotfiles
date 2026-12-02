@@ -1,0 +1,106 @@
+[
+ {
+  "name": "brotli-1.2.0",
+  "pname": "brotli",
+  "version": "1.2.0",
+  "derivation": "/nix/store/1r89rryy56vgd91c83r7rw961h7xw8ih-brotli-1.2.0.drv",
+  "affected_by": [
+   "CVE-2026-111497"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-111497": 9.8
+  },
+  "description": {
+   "CVE-2026-111497": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1."
+  }
+ },
+ {
+  "name": "gcc-15.3.0",
+  "pname": "gcc",
+  "version": "15.3.0",
+  "derivation": "/nix/store/ss9rn8rmcy4h5i7s4v7bswf1br6yfxdz-gcc-15.3.0.drv",
+  "affected_by": [
+   "CVE-2023-4039"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-4039": 4.8
+  },
+  "description": {
+   "CVE-2023-4039": "**DISPUTED**A failure in the -fstack-protector feature in GCC-based toolchains \nthat target AArch64 allows an attacker to exploit an existing buffer \noverflow in dynamically-sized local variables in your application \nwithout this being detected. This stack-protector failure only applies \nto C99-style dynamically-sized local variables or those created using \nalloca(). The stack-protector operates as intended for statically-sized \nlocal variables.\n\nThe default behavior when the stack-protector \ndetects an overflow is to terminate your application, resulting in \ncontrolled loss of availability. An attacker who can exploit a buffer \noverflow without triggering the stack-protector might be able to change \nprogram flow control to cause an uncontrolled loss of availability or to\n go further and affect confidentiality or integrity. NOTE: The GCC project argues that this is a missed hardening bug and not a vulnerability by itself."
+  }
+ },
+ {
+  "name": "glibc-2.42-100",
+  "pname": "glibc",
+  "version": "2.42-100",
+  "derivation": "/nix/store/p1csz0bl2pjkix69c89w1pcj58lxq3zi-glibc-2.42-100.drv",
+  "affected_by": [
+   "CVE-2025-15281",
+   "CVE-2026-4046",
+   "CVE-2026-4437",
+   "CVE-2026-4438",
+   "CVE-2026-5435",
+   "CVE-2026-5450",
+   "CVE-2026-5928",
+   "CVE-2026-6238"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-5435": 7.3,
+   "CVE-2026-4438": 5.4,
+   "CVE-2026-4437": 7.5,
+   "CVE-2026-5450": 9.8,
+   "CVE-2026-6238": 6.5,
+   "CVE-2025-15281": 7.5,
+   "CVE-2026-4046": 7.5,
+   "CVE-2026-5928": 7.5
+  },
+  "description": {
+   "CVE-2026-5435": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+   "CVE-2026-4438": "Calling gethostbyaddr or gethostbyaddr_r with a configured nsswitch.conf that specifies the library's DNS backend in the GNU C library version 2.34 to version 2.43 could result in an invalid DNS hostname being returned to the caller in violation of the DNS specification.",
+   "CVE-2026-4437": "Calling gethostbyaddr or gethostbyaddr_r with a configured nsswitch.conf that specifies the library's DNS backend in the GNU C Library version 2.34 to version 2.43 could, with a crafted response from the configured DNS server, result in a violation of the DNS specification that causes the application to treat a non-answer section of the DNS response as a valid answer.",
+   "CVE-2026-5450": "Calling the scanf family of functions with a %mc (malloc'd character match) in the GNU C Library version 2.7 to version 2.43 with a format width specifier with an explicit width greater than 1024 could result in a one byte heap buffer overflow.",
+   "CVE-2026-6238": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.0.1 to version 2.43 fail to validate the RDATA content against the RDATA length in a DNS response when processing A6, CERT, LOC, TKEY or TSIG records, which may allow an attacker to craft a DNS response, causing a target application to crash or read uninitialized memory.\n\nThese functions are for application debugging only and hence not in the path of code executed by the DNS resolver.  Further, they have been deprecated since version 2.34 and should not be used by any new applications.  Applications should consider porting away from these interfaces since they may be removed in future versions.",
+   "CVE-2025-15281": "Calling wordexp with WRDE_REUSE in conjunction with WRDE_APPEND in the GNU C Library version 2.0 to version 2.42 may cause the interface to return uninitialized memory in the we_wordv member, which on subsequent calls to wordfree may abort the process.",
+   "CVE-2026-4046": "The iconv() function in the GNU C Library versions 2.43 and earlier may crash due to an assertion failure when converting inputs from the IBM1390 or IBM1399 character sets, which may be used to remotely crash an application.\n\n\n\nThis vulnerability can be trivially mitigated by removing the IBM1390 and IBM1399 character sets from systems that do not need them.",
+   "CVE-2026-5928": "Calling the ungetwc function on a FILE stream with wide characters encoded in a character set that has overlaps between its single byte and multi-byte character encodings, in the GNU C Library version 2.43 or earlier, may result in an attempt to read bytes before an allocated buffer, potentially resulting in unintentional disclosure of neighboring data in the heap, or a program crash.\n\nA bug in the wide character pushback implementation (_IO_wdefault_pbackfail in libio/wgenops.c) causes ungetwc() to operate on the regular character buffer (fp->_IO_read_ptr) instead of the actual wide-stream read pointer (fp->_wide_data->_IO_read_ptr). The program crash may happen in cases where fp->_IO_read_ptr is not initialized and hence points to NULL. The buffer under-read requires a special situation where the input character encoding is such that there are overlaps between single byte representations and multibyte representations in that encoding, resulting in spurious matches. The spurious match case is not possible in the standard Unicode character sets."
+  }
+ },
+ {
+  "name": "nghttp2-1.69.0",
+  "pname": "nghttp2",
+  "version": "1.69.0",
+  "derivation": "/nix/store/f1m10914mg6shrwalfwzdwfbxv3hkmja-nghttp2-1.69.0.drv",
+  "affected_by": [
+   "CVE-2026-58055"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-58055": 5.4
+  },
+  "description": {
+   "CVE-2026-58055": "nghttp2's nghttpx proxy through 1.69.0 forwards an HTTP/1.1 Upgrade request that also carries a Content-Length header and body onto reusable keep-alive backend connections, re-adding the Upgrade and Connection headers while passing Content-Length verbatim. A backend that resolves the resulting ambiguous message in the attacker's favor enables HTTP request/response smuggling and cross-client response-queue poisoning."
+  }
+ },
+ {
+  "name": "zlib-1.3.2",
+  "pname": "zlib",
+  "version": "1.3.2",
+  "derivation": "/nix/store/4h14gh40cmy92iwbsv9z0rxcchi0c980-zlib-1.3.2.drv",
+  "affected_by": [
+   "CVE-2023-6992",
+   "CVE-2026-27820"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-6992": 4.0,
+   "CVE-2026-27820": 9.8
+  },
+  "description": {
+   "CVE-2023-6992": "Cloudflare version of zlib library was found to be vulnerable to memory corruption issues affecting the deflation algorithm implementation (deflate.c). The issues resulted from improper input validation and heap-based buffer overflow.\nA local attacker could exploit the problem during compression using a crafted malicious file potentially leading to denial of service of the software.\nPatches: The issue has been patched in commit  8352d10 https://github.com/cloudflare/zlib/commit/8352d108c05db1bdc5ac3bdf834dad641694c13c . The upstream repository is not affected.\n",
+   "CVE-2026-27820": "zlib is a Ruby interface for the zlib compression/decompression library. Versions 3.0.0 and below, 3.1.0, 3.1.1, 3.2.0 and 3.2.1 contain a buffer overflow vulnerability in the Zlib::GzipReader. The zstream_buffer_ungets function prepends caller-provided bytes ahead of previously produced output but fails to guarantee the backing Ruby string has enough capacity before the memmove shifts the existing data. This can lead to memory corruption when the buffer length exceeds capacity. This issue has been fixed in versions 3.0.1, 3.1.2 and 3.2.3."
+  }
+ }
+]

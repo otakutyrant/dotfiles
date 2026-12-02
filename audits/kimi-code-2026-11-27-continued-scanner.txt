@@ -1,0 +1,20 @@
+Entity: package/kimi-code 2.0.2
+Input: /nix/store/7whbw76rnj4vnpw5abibm6v74ss1n74a-source/pnpm-lock.yaml
+Input SHA-256: 7b9643cee40805bdb4ce191dc8271f5729d3055f1e3dff7c62fcbc1cee68aea9
+Tool: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy, version 0.72.0
+
+Successful scan's exact external command (invoked inside Nushell):
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --timeout 15m --no-progress --format json --output /home/otakutyrant/tmp/dotfiles-audit-kimi-code-20261127/trivy-current.json /nix/store/7whbw76rnj4vnpw5abibm6v74ss1n74a-source/pnpm-lock.yaml
+Start: 2026-11-27 05:51:52.503612495 UTC
+Completion: 2026-11-27 06:00:20.993033886 UTC
+Exit: 0 (Trivy default exit policy allows findings)
+DB: schema 2, UpdatedAt 2026-11-27 01:08:23.411024963 UTC, DownloadedAt 2026-11-27 06:00:20.93079925 UTC; repository mirror.gcr.io/aquasec/trivy-db:2.
+Scope: one nonempty pnpm lockfile, 1,140 resolved packages, one pnpm language target; development/test dependencies suppressed by Trivy. It does not establish the installed SEA's SBOM or scan its Node/ELF runtime.
+Sanitized results: 216 advisory matches: critical 3, high 78, medium 109, low 26. Critical database matches: CVE-2026-41242 protobufjs 7.5.4 (definition type-field code injection); CVE-2026-90711 proxy-addr 2.0.7 (IPv4-mapped IPv6 trust-subnet IP spoofing); CVE-2026-59873 tar 7.5.13 (crafted gzip bomb resource exhaustion). These are matches, not confirmed reachable vulnerabilities. Other findings were skipped in aggregate.
+Raw JSON output SHA-256: 732cbd99b177342eab4ffc78a2080cb4d2aa884593d409f7657abad17033aa53. The JSON was used for this sanitized summary and removed after review.
+
+Initial failed attempt's exact external command:
+/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output /home/otakutyrant/tmp/dotfiles-audit-kimi-code-20261127/trivy-current.json /nix/store/7whbw76rnj4vnpw5abibm6v74ss1n74a-source/pnpm-lock.yaml
+Start: 2026-11-27 05:46:41.527490783 UTC
+End: 2026-11-27 05:51:41.733975763 UTC
+Exit: 1; its default five-minute timeout expired while downloading the DB, before any scan result. This attempt was not counted as scan coverage.

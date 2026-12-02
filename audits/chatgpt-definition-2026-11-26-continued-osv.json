@@ -1,0 +1,340 @@
+{
+  "results": [
+    {
+      "source": {
+        "path": "/home/otakutyrant/tmp/dotfiles-audit-chatgpt-definition-20261126/audits/.chatgpt-components.cdx.json",
+        "type": "sbom"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "@parcel/watcher",
+            "version": "2.5.6",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@parcel/watcher-linux-x64-glibc",
+            "version": "2.5.6",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/binding-mock",
+            "version": "10.2.2",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/bindings-cpp",
+            "version": "12.0.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/bindings-interface",
+            "version": "1.2.2",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-byte-length",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-cctalk",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-delimiter",
+            "version": "11.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-delimiter",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-inter-byte-timeout",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-packet-length",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-readline",
+            "version": "11.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-readline",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-ready",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-regex",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-slip-encoder",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/parser-spacepacket",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@serialport/stream",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@worklouder/device-kit-oai",
+            "version": "0.2.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "@worklouder/wl-device-kit",
+            "version": "0.2.2",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "atob-lite",
+            "version": "2.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "better-sqlite3",
+            "version": "12.9.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "bindings",
+            "version": "1.5.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "debug",
+            "version": "4.3.4",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "debug",
+            "version": "4.4.3",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "detect-libc",
+            "version": "2.1.2",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "esptool-js",
+            "version": "0.6.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "file-uri-to-path",
+            "version": "1.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "is-extglob",
+            "version": "2.1.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "is-glob",
+            "version": "4.0.3",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "ms",
+            "version": "2.1.2",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "ms",
+            "version": "2.1.3",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-addon-api",
+            "version": "7.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-addon-api",
+            "version": "7.1.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-addon-api",
+            "version": "8.9.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-gyp-build",
+            "version": "4.8.4",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-hid",
+            "version": "3.4.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "node-pty",
+            "version": "1.1.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "openai-codex-electron",
+            "version": "26.917.71314",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "pako",
+            "version": "2.1.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "picomatch",
+            "version": "4.0.4",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "pkg-prebuilds",
+            "version": "1.1.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "semver",
+            "version": "7.8.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "serialport",
+            "version": "12.0.0",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "tslib",
+            "version": "2.8.1",
+            "ecosystem": "npm"
+          }
+        },
+        {
+          "package": {
+            "name": "wl-lvgl-wasm",
+            "version": "0.1.0",
+            "ecosystem": "npm"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}

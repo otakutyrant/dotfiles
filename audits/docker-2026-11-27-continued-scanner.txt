@@ -1,0 +1,27 @@
+Docker continuation evidence; 2026-11-27 CST
+
+Trusted worker: /home/otakutyrant/.local/bin/codex-sandbox --no-nix-daemon exec <bounded package/docker prompt>
+Working directory: /home/otakutyrant/tmp/dotfiles-audit-docker-20261127
+Checkout commit: 37360702005f8fad244f642d02464af81a354e4f
+Host release line: nixos-26.05
+Stable nixpkgs locked revision: cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+
+Independent host-side read-only `nix hash path` identity verification:
+/nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1 sha256-rvdJnRQtKS9oYeGNJs0tQpjRTO85uZSoYqS/GQO9bRY=
+/nix/store/lmgfx004y7q210lgrgj8v3si6rqi8nsg-docker-containerd-29.9.1 sha256-pid7oIvYqLxuwGhyynbPgtsAPBK92B1yWM8ZBVLU6qc=
+/nix/store/lxy5idfbfarmaly8nhdf7vcla6sjgbfx-docker-runc-29.9.1 sha256-GmAdAlutIvpC816V9wPrhcp0mhcOW5es+gPLrND/ivg=
+/nix/store/00i2kdi947y903my6fq7qli2bf6xl319-docker-tini-29.9.1 sha256-/nfffCQJlkkdsYImvFupuQZOOTouHOGUK6M30Nk/JOM=
+/nix/store/lysra4j49iq5lrp30jqs90vnbmw43cf1-docker-buildx-0.31.1 sha256-aVY6NJ9I9YtJcswdOgQKqN3TIvE5a/+zZX8e2Lwlhj8=
+/nix/store/8vqxpgcwk0sic3iarapqclcyabf77yc3-docker-compose-5.4.0 sha256-aBxDQPPunSjErbkz5J3Hz2aSGNEaSPHT6oT1wqYLvOI=
+
+Installed daemon symlinks checked as data:
+libexec/docker/containerd -> /nix/store/lmgfx004y7q210lgrgj8v3si6rqi8nsg-docker-containerd-29.9.1/bin/containerd
+libexec/docker/containerd-shim-runc-v2 -> same output/bin/containerd-shim-runc-v2
+libexec/docker/runc -> /nix/store/lxy5idfbfarmaly8nhdf7vcla6sjgbfx-docker-runc-29.9.1/bin/runc
+libexec/docker/docker-init -> /nix/store/00i2kdi947y903my6fq7qli2bf6xl319-docker-tini-29.9.1/bin/tini-static
+
+Attempted inside trusted sandbox:
+timeout 180s /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy rootfs --scanners vuln --format json --output docker-trivy-containerd.json --cache-dir .trivy-cache /nix/store/lmgfx004y7q210lgrgj8v3si6rqi8nsg-docker-containerd-29.9.1
+Scanner version: Trivy 0.72.0 (from previous verified scan).
+Result: no JSON result and no completed database retrieval observed before worker SIGINT. Codex sandbox launcher exited 254 after SIGINT; scanner command's own exit status was not returned. This attempt establishes no new vulnerability coverage.
+Earlier completed scanner: audits/docker-2026-11-17-scanner.txt, Trivy 0.72.0, DB UpdatedAt 2026-11-17T06:59:44.233351399Z, actual CLI and daemon Go metadata only.

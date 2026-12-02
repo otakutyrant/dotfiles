@@ -1,0 +1,20 @@
+MPV continuation scanner and identity evidence — 2026-11-27 UTC
+
+Entity: package/mpv-with-scripts; host release nixos-26.05; stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67.
+Dedicated workspace: ~/tmp/dotfiles-audit-mpv-20261127; retained.
+Current Home Manager selection evaluated in trusted sandbox with daemon access:
+  nix eval --raw --impure --expr '(builtins.getFlake (toString ./. )).homeConfigurations.otakutyrant.config.programs.mpv.package.outPath'
+  exit 0; /nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0
+  nix hash path on that output: exit 0; sha256-yDw94VrobsO0Ux0tAzjdT7uf90/Tl2Ze63xNxzrHWOE=
+  Selected unwrapped mpv output: /nix/store/w1750dghwihm6cjdqci4rb9wqj821z7s-mpv-0.41.0
+  NAR: sha256-L2iw0UUT6tRsAfEWTSdW2su2pamSeneLy4KtyIRNr/8=
+  Deriver: /nix/store/mk6q7q37cg8niiph4h1a2rcpnjnhlh5c-mpv-0.41.0.drv
+  Derivation env patches: empty. Pinned recipe is pkgs/by-name/mp/mpv-unwrapped/package.nix at locked nixpkgs revision.
+
+Vulnix 1.12.4 exact command inside trusted generic sandbox with daemon access:
+  timeout 90 /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --closure --json /nix/store/i69679vy2a8qkdfab1rknj3a1l10iw0n-mpv-with-scripts-0.41.0
+  Run on 2026-11-27 05:53–05:55 UTC; timeout exit 124. Standard output and error each zero bytes, retained in separate files. No NVD database retrieval/update date was established. No advisory results or coverage were produced; the scanner run is failed, not clean.
+
+Upstream advisory evidence: CVE-2026-123095, published 2026-11-05, affected mpv 0.29.0–<0.42.0, CVSS 7.7 High; https://osv.dev/vulnerability/CVE-2026-123095 . Upstream fix c3096515dcd26c14004f985538b5aa41db613856 adds a control-character rejection to player/lua/ytdl_hook.lua; https://github.com/mpv-player/mpv/commit/c3096515dcd26c14004f985538b5aa41db613856 . The selected output's binary contained ytdl_hook.lua, url_is_safe and the pre-fix playlist error marker, but not the new control-character error marker. Static artifact and derivation checks did not execute the player or source.
+
+Prior Trivy 0.72.0 output scan: see mpv-2026-11-17-scanner.txt; zero recognized dependency inputs. No supported dependency advisory scan is complete in this continuation.

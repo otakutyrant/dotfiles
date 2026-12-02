@@ -1,0 +1,24 @@
+Entity: package/chatgpt 26.917.71314, installed Home Manager override
+Evidence verification UTC: 2026-11-26 16:12–16:14 (requested filename dated 2026-11-27)
+Method: precise reuse of prior OSV scan, permitted by audit request; no new scanner run claimed.
+
+Prior scanner: OSV Scanner 2.3.3, osv-scalibr 0.4.2
+Prior command, from audits/chatgpt-definition-2026-11-26-continued-scanner.txt:
+sandbox --no-nix-daemon nu -c '^/nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan source --sbom audits/.chatgpt-components.cdx.json --format json --all-packages --output audits/.chatgpt-osv-verify.json; print $env.LAST_EXIT_CODE'
+Prior retrieval: approximately 2026-11-26 13:02 UTC, default online deps.dev lookup; no database update date reported.
+Prior scanner and launcher exit: 0.
+Prior recognized dependency count: 46 npm package/version pairs; no vulnerability entries.
+Prior SBOM SHA-256: d18a58263cabf9ef8c45137771cd590fbd9e3494eaaf295c3ae821a3b51ba791.
+Prior OSV result SHA-256: a0d9b6b5a466155e2def5530d703a8c2b556bd502df3df17b01bf4d964f2a957.
+Prior component inventory SHA-256: 47db578608d3a03dbe3f062f9df3e67a1dc6a8220a64bd022e295ee4133a289b.
+
+Verification commands executed in this worker:
+nix hash path /nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314
+sha256sum /nix/store/4acxaa18pfv6d15mnzc1baxswrz57fyr-chatgpt-26.917.71314/lib/chatgpt/resources/app.asar
+sha256sum audits/chatgpt-definition-2026-11-26-continued-components.json
+sha256sum audits/chatgpt-definition-2026-11-26-continued-sbom.json audits/chatgpt-definition-2026-11-26-continued-osv.json
+nu -c 'let c = (open audits/chatgpt-definition-2026-11-26-continued-components.json); print {asar_sha256: $c.asar_sha256, metadata_count: ($c.metadata_files | length), unique_pairs: ($c.metadata_files | each {|x| $"($x.name)@($x.version)" } | uniq | length)}'
+
+Verification outputs: NAR sha256-WwC/aPBOdyuIlHavaeDjVdHKEzTDdRKrQnhMcDmJgUY=; ASAR SHA-256 4b3e6216a481c499f3175d18b867bba816b407a7efd4b37ebc23aa829f3f54de; inventory SHA-256 47db578608d3a03dbe3f062f9df3e67a1dc6a8220a64bd022e295ee4133a289b; SBOM SHA-256 d18a58263cabf9ef8c45137771cd590fbd9e3494eaaf295c3ae821a3b51ba791; OSV JSON SHA-256 a0d9b6b5a466155e2def5530d703a8c2b556bd502df3df17b01bf4d964f2a957; 55 metadata files; 46 unique pairs. The OSV JSON has 46 package records and zero vulnerability entries. These match the prior evidence and same installed artifact. Commands exited 0.
+
+Limits: Reuse covers only package metadata identified in the exact ASAR and its unpacked companion of the same NAR output. It does not cover opaque Electron, bundled Codex, native binaries, metadata-free JavaScript, Nix closure dependencies, Debian source authenticity, or runtime behavior. Prior Trivy 0.72.0 scan on this output recognized zero language-specific files and cannot extend this coverage.

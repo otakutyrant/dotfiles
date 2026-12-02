@@ -1,0 +1,27 @@
+AccountsService 23.13.9 continuation — sanitized scanner evidence
+
+Entity: package/accountsservice
+Host release: nixos-26.05
+Supplying package set: stable nixpkgs cd4ea8d57de16f4810bc5f14207bac45fbf19f67
+Dotfiles checkout: 756390439992d84555f901c2edc1730c1e127aa2
+Target: /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Target NAR hash: sha256-5OkxCBGdgyKf90BTcTq01akLC7yZ2hROF/v0hYhheYA=
+Source archive hash: sha256-rdpM3q4k+gmS598///nv+nCQvjrCM6Pt/fadWpybkk8=
+Runtime closure: 38 Nix store paths, verified with nix path-info -r.
+Tool: vulnix 1.12.4, pinned Nix store path /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4.
+
+The initial Codex worker invoked Vulnix on the closure, but was stopped by a Codex usage-limit error before it saved stdout/stderr or an exit status. It is not counted as a completed scan. The second bounded Codex worker started the same scanner and inspected NVD feed availability. A HEAD request to https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-modified.json.gz returned HTTP 200, with Last-Modified 2026-11-26 15:15:06 UTC; this only proves endpoint reachability, not database retrieval or scan completion. That worker was interrupted after roughly three minutes without a result.
+
+Bounded attempt A: trusted generic sandbox with --no-nix-daemon, 2026-11-26 16:17:28–16:17:35 UTC.
+Exact scanner command inside Nushell:
+timeout 180s /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --cache-dir ./vulnix-cache --closure --json /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Exit status: 1. stdout: 0 bytes; stderr: 5455 bytes. Nix reported that /nix/var/nix was absent, selected a private chroot store, and returned `path ... is not valid` from `nix path-info -r --json`. No vulnerability database or artifact scan completed. The raw stderr remains in the dedicated workspace as vulnix-scan.stderr.txt; it contains Nix store paths and a Python traceback, no secret values.
+
+Bounded attempt B: trusted generic sandbox with the launcher's default Nix-daemon trust check, 2026-11-26 16:17:56–16:20:56 UTC.
+Exact scanner command inside Nushell:
+timeout 180s /nix/store/b2vgx6c015fx59vvb7f7msffcx49v0p0-vulnix-1.12.4/bin/vulnix --cache-dir ./vulnix-cache --closure --json /nix/store/cl0mxr0l99516fxji27ip3i7q7x26ndr-accountsservice-23.13.9
+Exit status: 124 (timeout). stdout: 0 bytes; stderr: 0 bytes. The workspace Vulnix cache held only small database metadata files; no completed advisory feed or scan result was present. Database publication/retrieval time: unavailable. This attempt is failed coverage, not a zero-vulnerability result.
+
+Final identity check: trusted generic sandbox with Nix daemon, 2026-11-26 17:06:54 UTC. `vulnix --version` returned 1.12.4; `nix path-info -r TARGET` returned 38 paths; `nix hash path TARGET` and `nix hash file SOURCE_ARCHIVE` returned the hashes above. These are identity checks, not vulnerability scans.
+
+Inherited evidence: accountsservice-2026-11-17-scanner.txt records Trivy 0.72.0 scanning the same installed output. It recognized zero Nix package targets and did not cover dependency advisories. No current advisory match is claimed.

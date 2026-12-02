@@ -1,0 +1,25 @@
+Entity: package/codex base upstream CLI 0.163.0
+Actual execution date: 2026-11-26 UTC (requested artifact filename uses 2026-11-27)
+Host release: nixos-26.05
+Supplying nixpkgs-unstable lock: 02c087f3fe673c9e317f206a627cb6b910336dbe
+Source commit: 83086188ae0614bd882818ff1aa23f3194962012
+Source NAR: sha256-Fa9dfiGJy+uqSF4A0EM6AQQhhjQdu+jfhKzqXid9PNA=
+Cargo.lock SHA-256: 17cdd862471774ba7aef836aaf0a0a3ed76bd23e503b1fc7278c89d1f2719d03
+Installed output NAR: sha256-wAxtoAMxGq7uUcwTJdQZlbcOCecdeYO0Zj1+zgOey70=
+
+Scanner: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy
+Version command: /nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy --version
+Version output: Version: 0.72.0
+Exact scan invocation (repository root; full stdout/stderr retained):
+nu --no-config-file -c '^/nix/store/4mzpzjszdjmga05m7r5vi23260mk2db6-trivy-0.72.0/bin/trivy fs --scanners vuln --pkg-types library --format json --output audits/trivy-cargo-2026-11-27.json --cache-dir audit-trivy-cache codex-83086188ae0614bd882818ff1aa23f3194962012/codex-rs/Cargo.lock; print $env.LAST_EXIT_CODE' > audits/trivy-cargo-2026-11-27.log 2>&1
+Observed start: 2026-11-26T16:20:36Z
+Observed finish: 2026-11-26T16:23:00Z
+Exit status: Nu printed 0; outer command exited 0. Trivy default exit-code policy does not fail on findings.
+Database: mirror.gcr.io/aquasec/trivy-db:2, schema version 2; UpdatedAt 2026-11-26T13:14:47.38824716Z; DownloadedAt 2026-11-26T16:23:00.476794908Z.
+Recognized input: one Cargo.lock, 1,474 Cargo package records.
+Findings: 35 records: CRITICAL 1, HIGH 16, MEDIUM 14, LOW 4.
+Critical: CVE-2026-115905 / GHSA-m665-v7pm-7grj, zip 2.4.2, fixed 9.0.5. Advisory severity is not Codex exploitability.
+High: 16 records listed individually with prerequisites in audit-worker-report-2026-11-27.md.
+Other findings: 18 medium/low records skipped in aggregate.
+Original sandbox output: audits/trivy-cargo-2026-11-27.json (Trivy JSON), audits/trivy-cargo-2026-11-27.log (scanner log). Durable copies: audits/codex-package-2026-11-27-continued-trivy.json and audits/codex-package-2026-11-27-continued-trivy.log. These contain public package/advisory metadata and no known credentials.
+Coverage limit: one workspace dependency lock, including packages beyond compiled targets; no native-binary or native-library inventory.

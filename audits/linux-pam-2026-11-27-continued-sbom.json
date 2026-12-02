@@ -1,0 +1,23 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "library",
+      "name": "linux-pam",
+      "version": "1.7.2",
+      "cpe": "cpe:2.3:a:linux-pam:linux-pam:1.7.2:*:*:*:*:*:*:*",
+      "bom-ref": "linux-pam-1.7.2"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "linux-pam",
+      "version": "1.7.2",
+      "cpe": "cpe:2.3:a:linux-pam:linux-pam:1.7.2:*:*:*:*:*:*:*",
+      "bom-ref": "linux-pam-1.7.2-package"
+    }
+  ]
+}

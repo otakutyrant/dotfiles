@@ -1,0 +1,22 @@
+Kimi Code 2.8.1 dependency scanner evidence (UTC 2026-12-02)
+
+Tool: Trivy 0.76.2, /nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy
+Input: /nix/store/0cvln6792jnx38536l7lfmigakyf9x46-source/pnpm-lock.yaml
+Input SHA-256: a6621f5893e0c8332665d8fbf417548cf6d08c41bd8f0b510e9b72e4b4d79d7d
+Scope: one actual pnpm lockfile; library vulnerabilities, including development dependencies. This is dependency matching, not proof of inclusion in or exploitability of the native executable. The final scan ran with --offline-scan and --disable-telemetry against a previously downloaded public vulnerability database; it did not run upstream code or access credentials.
+
+Exact primary command:
+/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy fs --scanners vuln --pkg-types library --include-dev-deps --skip-db-update --offline-scan --format json --output /home/otakutyrant/tmp/trivy-kimi-281-offline-raw.json --cache-dir /home/otakutyrant/tmp/trivy-kimi-281-cache --disable-telemetry --skip-version-check /nix/store/0cvln6792jnx38536l7lfmigakyf9x46-source/pnpm-lock.yaml
+Exit status: 0 (no --exit-code threshold was set). Trivy detected one pnpm file and 2,311 package records. Raw JSON: /home/otakutyrant/tmp/trivy-kimi-281-offline-raw.json, SHA-256 b7653ab06441aded035b261dd79f437205483d4b3ce1b41ecd03946eeeae0a97.
+
+Database metadata from /home/otakutyrant/tmp/trivy-kimi-281-cache/db/metadata.json: UpdatedAt 2026-12-02T01:05:16.495951898Z; DownloadedAt 2026-12-02T07:08:53.351438664Z; NextUpdate 2026-12-03T01:05:16.495951658Z. Initial database source: mirror.gcr.io/aquasec/trivy-db:2.
+
+Sanitized results: 316 advisory matches. Critical: 5. Noncritical aggregate: 311. Critical matches: CVE-2026-137199 cross-spawn 7.0.6; CVE-2026-41242 protobufjs 7.5.4; CVE-2026-90711 proxy-addr 2.0.7; CVE-2026-9277 shell-quote 1.8.3; CVE-2026-59873 tar 7.5.13. No package names or advisories below critical are itemized here.
+
+An earlier all-dependencies scan without --offline-scan produced the same package and advisory records as the primary offline scan. Exact command:
+/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy fs --scanners vuln --pkg-types library --include-dev-deps --skip-db-update --format json --output /home/otakutyrant/tmp/trivy-kimi-281-all-raw.json --cache-dir /home/otakutyrant/tmp/trivy-kimi-281-cache --disable-telemetry --skip-version-check /nix/store/0cvln6792jnx38536l7lfmigakyf9x46-source/pnpm-lock.yaml
+Exit status: 0. Raw JSON SHA-256: 9082f1d59aaae74345c9479f9d09e9f29344cb6ffd55c104b24a54b95b8e4cdf.
+
+An initial scan omitted --include-dev-deps and reported 1,272 package records, 220 matches (4 critical, 216 noncritical). Exact initial command:
+/nix/store/8j3xrr3fmdlsngmpq54gnvcw91p21pla-trivy-0.76.2/bin/trivy fs --scanners vuln --pkg-types library --format json --output /home/otakutyrant/tmp/trivy-kimi-281-raw.json --cache-dir /home/otakutyrant/tmp/trivy-kimi-281-cache --disable-telemetry --skip-version-check /nix/store/0cvln6792jnx38536l7lfmigakyf9x46-source/pnpm-lock.yaml
+Exit status: 0. The primary all-dependencies offline scan supersedes its counts.
