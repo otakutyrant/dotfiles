@@ -268,6 +268,7 @@ nur --list
 | `nur check`                           | Run the complete deterministic quality workflow                    |
 | `nur build-nixos`, `nur build-home`   | Build without activating                                           |
 | `nur switch-nixos`, `nur switch-home` | Build and activate the selected configuration                      |
+| `nur assess-repo PACKAGE...`          | Compare declared packages' upstream issue and PR activity          |
 
 Focused tasks such as `nur lint-markdown` and `nur typecheck-nix` are available
 for iteration. The checks include Nixfmt, Statix, and Deadnix for Nix; StyLua,
@@ -275,6 +276,83 @@ Selene, and LuaLS for Lua; nufmt and nu-lint for Nushell; and Prettier for
 Markdown. Raw-data validation covers YAML, TOML, JSON, and desktop entries.
 Deterministic tests exercise architecture boundaries and sandbox shell
 compatibility.
+
+`nur assess-repo ironbar gcr awww` compares one or more declared Nix packages'
+upstream repositories without using an AI model. Package names resolve through
+the checked-in [package source map](data/package-repositories.json), generated
+from pinned Nix package metadata, local package declarations, and packages
+selected by enabled NixOS or Home Manager options. A package without a supported
+issue and PR forge returns a row with unavailable scores. The Status column
+marks packages whose Nix license metadata says `free = false` or whose local
+declaration explicitly marks them unfree. This describes the package license; it
+does not establish whether an upstream repository is private. It returns one
+Nushell record per package. Monthly PR and issue counts are followed by the
+monthly Health Score and its tier. Yearly PR and issue counts and the Yearly
+Health Score follow. Counts show Closed + Merged / Opened for PRs and Closed /
+Opened for issues.
+
+"Opened" counts work created in the rolling 30-day window that is still open at
+assessment time. Closed and merged work is excluded from that count. "Closed"
+counts work resolved in the window regardless of its creation date; for PRs it
+includes closed without merging and merged. The same count rules apply to the
+rolling 365-day window. The yearly window includes the month.
+
+The quadrant-gated activity score gives PRs and issues separate internal metric
+scores for each window. When `closed > 0`, a metric scores
+`closed / (closed + open + C) + w * ln(closed + 1)`; otherwise it scores
+`-open / (open + C)`. The confidence constant `C` damps sparse samples: it is 5
+monthly and 10 yearly. The logarithmic volume weight `w = 0.05` rewards
+sustained closure volume with diminishing returns, so
+`(100, 100) > (10, 10) > (0, 0)`. Zero closed and zero open scores zero; an
+open-only backlog scores below zero.
+
+PR and issue metric scores are combined with PR weight `0.6`, issue weight
+`0.4`, baseline `B = 0.5`, and single-metric discount `epsilon = 0.2`:
+
+| Health Score | Tier                 | Meaning                                                                   |
+| ------------ | -------------------- | ------------------------------------------------------------------------- |
+| `> 0.5`      | Dual-active          | Both PRs and issues close work; `B + 0.6 * P + 0.4 * I` clears the gate.  |
+| `(0, 0.5)`   | Single-metric active | Only one closes work; `min(0.45, 0.2 * max(P, I))` stays positive.        |
+| `0`          | Idle                 | Neither dimension has closed or open work.                                |
+| `< 0`        | Pure backlog         | No closures and at least one open item; this is not proof of abandonment. |
+
+Scores are ranking values, not probabilities; dual-active scores can exceed one.
+Health Score uses the monthly window, while Yearly Health Score uses the rolling
+365-day window. The saved report sorts by monthly score, then yearly score. Both
+remain unrounded numeric values for Nushell sorting. `--left` renders a text
+table; `--color` colors the monthly tier green, yellow, or red. Run a pipeline
+inside Nur to sort by both scores:
+
+```nu
+nur --quiet --commands 'nur assess-repo ironbar gcr awww | sort-by --reverse "Health Score" "Yearly Health Score"'
+```
+
+The standalone `nur` process writes text to its caller, so a pipeline in the
+calling shell receives a byte stream. `nur --commands` keeps the pipeline within
+Nushell. The repository's `.envrc` sets `NUR_QUIET=1` to suppress Nur's banner
+when direnv has loaded it; `--quiet` does the same for standalone invocations.
+
+For GitHub packages, the command uses Search totals for issues and PRs
+separately instead of sampling a fixed page of 100 recent records. Authenticated
+assessments batch all ten counts into one GraphQL request per repository, spaced
+at least three seconds apart. Without authentication, ten REST searches per
+repository are spaced seven seconds apart. Results GitHub marks incomplete are
+rejected on the REST path. No `+` marker is needed for a 100-record cutoff
+because the counts are not capped by the response page size. Search indexing can
+lag behind live activity. For GitHub API access, the command uses `GH_TOKEN` or
+`GITHUB_TOKEN` when set, then the active `gh` login, and falls back to anonymous
+requests. It never prints the credential. Use `--at` with an ISO 8601 timestamp
+to compare repositories over identical windows across separate invocations. Open
+status is evaluated when each request runs, even with `--at`. Run this networked
+assessment explicitly, outside `nur check`.
+
+GNOME GitLab packages use date-filtered GraphQL connection counts. Codeberg
+Forgejo packages use paginated issue and pull-request lists, stopping when the
+yearly date boundary is reached and rejecting scans over 100 pages. Forgejo
+requests pause two seconds per page; GitLab requests pause three seconds per
+package. The map lists every currently declared package, including packages for
+which no compatible public forge URL was resolved, so assessment coverage is
+visible.
 
 ### Panoptor
 

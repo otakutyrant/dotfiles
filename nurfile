@@ -396,6 +396,657 @@ export def "nur check" [] {
     nur verify
 }
 
+# Count GitHub search results for one kind of work in the rolling window.
+def activity-count [
+    repository: string
+    qualifiers: string
+    date_field: string
+    since: string
+    headers: record
+    pause: duration
+] {
+    sleep $pause
+    let query = $"repo:($repository) ($qualifiers) ($date_field):>=($since)"
+    let parameters = {q: $query, per_page: 1} | url build-query
+    let response = (
+        http get --headers $headers --max-time 45sec $"https://api.github.com/search/issues?($parameters)"
+    )
+    if $response.incomplete_results {
+        error make {
+            msg: $"GitHub returned incomplete search results for ($repository): ($qualifiers)"
+        }
+    }
+    $response.total_count
+}
+
+# C damps sparse samples: a few closures cannot immediately dominate larger
+# workloads. The logarithmic term rewards closure volume with diminishing
+# returns, so (100 closed, 100 open) > (10, 10) > (0, 0). With no closures,
+# zero work scores zero and an open-only backlog scores strictly below zero.
+def calc-metric-score [
+    closed: int
+    open: int
+    --confidence: int = 5
+    --volume-weight: float = 0.05
+] {
+    if $closed < 0 or $open < 0 or $confidence <= 0 or $volume_weight < 0 {
+        error make {
+            msg: "Metric counts and volume weight must be nonnegative; confidence must be positive"
+        }
+    }
+    if $closed > 0 {
+        $closed / ($closed + $open + $confidence) + $volume_weight * (($closed + 1) | math ln)
+    } else {
+        (0 - $open) / ($open + $confidence)
+    }
+}
+
+# Quadrant-gated combination uses 0 and 0.5 as tier invariants, not display cutoffs:
+# - >0.5: both PR and issue closure scores are positive (dual-active).
+# - (0, 0.5): exactly one is positive (single-metric active); epsilon keeps
+#   it positive and the 0.9*B cap keeps it below every dual-active score.
+# - 0: both dimensions have zero closures and zero open items (idle).
+# - <0: neither closes work and at least one has an open backlog. This signals
+#   pure backlog in the window; it is not proof that maintainers abandoned it.
+# PRs carry 60% and issues 40% within dual-active and backlog tiers. The
+# baseline B=0.5 separates dual-active from the single-metric tier.
+def combine-activity-scores [
+    pr_score: float
+    issue_score: float
+    --baseline: float = 0.5
+    --pr-weight: float = 0.6
+    --issue-weight: float = 0.4
+    --epsilon: float = 0.2
+] {
+    if $baseline <= 0 or $pr_weight <= 0 or $issue_weight <= 0 or $epsilon <= 0 {
+        error make {msg: "Activity score baseline, weights, and discount must be positive"}
+    }
+    if $pr_score > 0 and $issue_score > 0 {
+        $baseline + $pr_weight * $pr_score + $issue_weight * $issue_score
+    } else if $pr_score > 0 or $issue_score > 0 {
+        [
+            ($baseline * 0.9)
+            ($epsilon * ([$pr_score $issue_score] | math max))
+        ] | math min
+    } else if $pr_score == 0 and $issue_score == 0 {
+        0.0
+    } else {
+        $pr_weight * $pr_score + $issue_weight * $issue_score
+    }
+}
+
+def health-tier [score: float] {
+    if $score > 0.5 {
+        "Dual-active"
+    } else if $score > 0 {
+        "Single-metric active"
+    } else if $score == 0 {
+        "Idle"
+    } else {
+        "Pure backlog"
+    }
+}
+
+def format-health-score [score] {
+    if $score == null {
+        'n/a'
+    } else {
+        $score | math round --precision 4 | into string
+    }
+}
+
+def color-health-tiers [] {
+    str replace --all 'Dual-active' $"(ansi green)Dual-active(ansi reset)"
+    | str replace --all 'Single-metric active' $"(ansi yellow)Single-metric active(ansi reset)"
+    | str replace --all 'Pure backlog' $"(ansi red)Pure backlog(ansi reset)"
+}
+
+# "Open" is work created in the window and still open now. Closed and merged
+# work is counted by resolution date, regardless of its creation date. Monthly
+# C=5 reacts to recent activity; yearly C=10 asks for more evidence. The
+# monthly and yearly scores share the tier formula; the yearly score is the
+# second sort key without reviving separate PR/issue ratios.
+def activity-row [name: string, counts: record] {
+    let monthly_pr_score = calc-metric-score ($counts.prs_closed_month + $counts.prs_merged_month) $counts.prs_opened_month
+    let monthly_issue_score = calc-metric-score $counts.issues_solved_month $counts.issues_opened_month
+    let yearly_pr_score = calc-metric-score ($counts.prs_closed_year + $counts.prs_merged_year) $counts.prs_opened_year --confidence 10
+    let yearly_issue_score = calc-metric-score $counts.issues_solved_year $counts.issues_opened_year --confidence 10
+    let monthly_health = combine-activity-scores $monthly_pr_score $monthly_issue_score
+    let yearly_health = combine-activity-scores $yearly_pr_score $yearly_issue_score
+    {
+        Repository: $name
+        "Monthly PRs Counts": $"($counts.prs_closed_month + $counts.prs_merged_month) / ($counts.prs_opened_month)"
+        "Monthly Issues Counts": $"($counts.issues_solved_month) / ($counts.issues_opened_month)"
+        "Health Score": $monthly_health
+        "Health Tier": (health-tier $monthly_health)
+        "Yearly PRs Counts": $"($counts.prs_closed_year + $counts.prs_merged_year) / ($counts.prs_opened_year)"
+        "Yearly Issues Counts": $"($counts.issues_solved_year) / ($counts.issues_opened_year)"
+        "Yearly Health Score": $yearly_health
+    }
+}
+
+# Batch the ten count queries through one authenticated GraphQL request.
+def assess-repository-graphql [
+    repository: string
+    year_start: string
+    month_start: string
+    headers: record
+    pause: duration
+] {
+    let searches = [
+        {
+            alias: issues_opened_year
+            qualifiers: "is:issue is:open"
+            field: created
+            since: $year_start
+        }
+        {
+            alias: issues_solved_year
+            qualifiers: "is:issue is:closed"
+            field: closed
+            since: $year_start
+        }
+        {
+            alias: prs_opened_year
+            qualifiers: "is:pr is:open"
+            field: created
+            since: $year_start
+        }
+        {
+            alias: prs_merged_year
+            qualifiers: "is:pr is:merged"
+            field: merged
+            since: $year_start
+        }
+        {
+            alias: prs_closed_year
+            qualifiers: "is:pr is:closed is:unmerged"
+            field: closed
+            since: $year_start
+        }
+        {
+            alias: issues_opened_month
+            qualifiers: "is:issue is:open"
+            field: created
+            since: $month_start
+        }
+        {
+            alias: issues_solved_month
+            qualifiers: "is:issue is:closed"
+            field: closed
+            since: $month_start
+        }
+        {
+            alias: prs_opened_month
+            qualifiers: "is:pr is:open"
+            field: created
+            since: $month_start
+        }
+        {
+            alias: prs_merged_month
+            qualifiers: "is:pr is:merged"
+            field: merged
+            since: $month_start
+        }
+        {
+            alias: prs_closed_month
+            qualifiers: "is:pr is:closed is:unmerged"
+            field: closed
+            since: $month_start
+        }
+    ]
+    let fields = (
+        $searches
+        | each {|search|
+            let qualifier = $"repo:($repository) ($search.qualifiers) ($search.field):>=($search.since)"
+            $search.alias + ": search(query: " + ($qualifier | to json --raw) + ", type: ISSUE, first: 1) { issueCount }"
+        }
+        | str join "\n"
+    )
+    let parts = $repository | split row "/"
+    let owner = $parts.0 | to json --raw
+    let name = $parts.1 | to json --raw
+    let query = "query { repository(owner: " + $owner + ", name: " + $name + ") { nameWithOwner }\n" + $fields + "\nrateLimit { cost remaining resetAt } }"
+    sleep $pause
+    let response = (
+        http post --allow-errors --full --headers $headers --content-type application/json --max-time 45sec https://api.github.com/graphql {query: $query}
+    )
+    if $response.status != 200 or (($response.body.errors? | default []) | is-not-empty) {
+        error make {
+            msg: $"GitHub GraphQL assessment failed for ($repository): HTTP ($response.status)"
+        }
+    }
+    let data = $response.body.data
+    if $data.repository == null {
+        error make {msg: $"GitHub repository not found: ($repository)"}
+    }
+    let counts = {
+        issues_opened_year: $data.issues_opened_year.issueCount
+        issues_solved_year: $data.issues_solved_year.issueCount
+        prs_opened_year: $data.prs_opened_year.issueCount
+        prs_merged_year: $data.prs_merged_year.issueCount
+        prs_closed_year: $data.prs_closed_year.issueCount
+        issues_opened_month: $data.issues_opened_month.issueCount
+        issues_solved_month: $data.issues_solved_month.issueCount
+        prs_opened_month: $data.prs_opened_month.issueCount
+        prs_merged_month: $data.prs_merged_month.issueCount
+        prs_closed_month: $data.prs_closed_month.issueCount
+    }
+    activity-row $data.repository.nameWithOwner $counts
+}
+
+def assess-repository-rest [
+    repository: string
+    year_start: string
+    month_start: string
+    headers: record
+    pause: duration
+] {
+    let details = (
+        http get --headers $headers --max-time 45sec $"https://api.github.com/repos/($repository)"
+    )
+    let name = $details.full_name
+    let issues_opened_year = ((activity-count
+        $name
+        "is:issue is:open"
+        created
+        $year_start
+        $headers
+        $pause
+    ))
+    let issues_solved_year = ((activity-count
+        $name
+        "is:issue is:closed"
+        closed
+        $year_start
+        $headers
+        $pause
+    ))
+    let prs_opened_year = (activity-count $name "is:pr is:open" created $year_start $headers $pause)
+    let prs_merged_year = ((activity-count
+        $name
+        "is:pr is:merged"
+        merged
+        $year_start
+        $headers
+        $pause
+    ))
+    let prs_closed_year = ((activity-count
+        $name
+        "is:pr is:closed is:unmerged"
+        closed
+        $year_start
+        $headers
+        $pause
+    ))
+    let issues_opened_month = ((activity-count
+        $name
+        "is:issue is:open"
+        created
+        $month_start
+        $headers
+        $pause
+    ))
+    let issues_solved_month = (
+        (activity-count
+            $name
+            "is:issue is:closed"
+            closed
+            $month_start
+            $headers
+            $pause
+        )
+    )
+    let prs_opened_month = ((activity-count
+        $name
+        "is:pr is:open"
+        created
+        $month_start
+        $headers
+        $pause
+    ))
+    let prs_merged_month = ((activity-count
+        $name
+        "is:pr is:merged"
+        merged
+        $month_start
+        $headers
+        $pause
+    ))
+    let prs_closed_month = ((activity-count
+        $name
+        "is:pr is:closed is:unmerged"
+        closed
+        $month_start
+        $headers
+        $pause
+    ))
+
+    activity-row $name {
+        issues_opened_year: $issues_opened_year
+        issues_solved_year: $issues_solved_year
+        prs_opened_year: $prs_opened_year
+        prs_merged_year: $prs_merged_year
+        prs_closed_year: $prs_closed_year
+        issues_opened_month: $issues_opened_month
+        issues_solved_month: $issues_solved_month
+        prs_opened_month: $prs_opened_month
+        prs_merged_month: $prs_merged_month
+        prs_closed_month: $prs_closed_month
+    }
+}
+
+# GitLab exposes exact connection counts for date-filtered issues and merge requests.
+def assess-repository-gitlab [
+    repository: string
+    year_start: string
+    month_start: string
+    now: string
+    pause: duration
+] {
+    let parts = $repository | parse --regex '^https://(?<host>[^/]+)/(?<path>.+)$' | first
+    let path = $parts.path | to json --raw
+    let searches = [
+        {
+            alias: issues_opened_year
+            field: issues
+            filter: $"state: opened, createdAfter: \"($year_start)\""
+        }
+        {
+            alias: issues_solved_year
+            field: issues
+            filter: $"state: closed, closedAfter: \"($year_start)\""
+        }
+        {
+            alias: prs_opened_year
+            field: mergeRequests
+            filter: $"state: opened, createdAfter: \"($year_start)\""
+        }
+        {
+            alias: prs_merged_year
+            field: mergeRequests
+            filter: $"state: merged, mergedAfter: \"($year_start)\""
+        }
+        {
+            alias: prs_closed_year
+            field: mergeRequests
+            filter: $"state: closed, closedAfter: \"($year_start)\", closedBefore: \"($now)\""
+        }
+        {
+            alias: issues_opened_month
+            field: issues
+            filter: $"state: opened, createdAfter: \"($month_start)\""
+        }
+        {
+            alias: issues_solved_month
+            field: issues
+            filter: $"state: closed, closedAfter: \"($month_start)\""
+        }
+        {
+            alias: prs_opened_month
+            field: mergeRequests
+            filter: $"state: opened, createdAfter: \"($month_start)\""
+        }
+        {
+            alias: prs_merged_month
+            field: mergeRequests
+            filter: $"state: merged, mergedAfter: \"($month_start)\""
+        }
+        {
+            alias: prs_closed_month
+            field: mergeRequests
+            filter: $"state: closed, closedAfter: \"($month_start)\", closedBefore: \"($now)\""
+        }
+    ]
+    let fields = $searches | each {|item| $item.alias + ": " + $item.field + "(" + $item.filter + ") { count }" } | str join "\n"
+    let query = "query { project(fullPath: " + $path + ") { " + $fields + " } }"
+    let parameters = {query: $query} | url build-query
+    sleep $pause
+    let response = http get --allow-errors --full --max-time 45sec $"https://($parts.host)/api/graphql?($parameters)"
+    if $response.status != 200 or (($response.body.errors? | default []) | is-not-empty) or $response.body.data.project == null {
+        error make {
+            msg: $"GitLab assessment failed for ($repository): HTTP ($response.status) ($response.body.errors? | default [])"
+        }
+    }
+    let data = $response.body.data.project
+    activity-row $repository {
+        issues_opened_year: $data.issues_opened_year.count
+        issues_solved_year: $data.issues_solved_year.count
+        prs_opened_year: $data.prs_opened_year.count
+        prs_merged_year: $data.prs_merged_year.count
+        prs_closed_year: $data.prs_closed_year.count
+        issues_opened_month: $data.issues_opened_month.count
+        issues_solved_month: $data.issues_solved_month.count
+        prs_opened_month: $data.prs_opened_month.count
+        prs_merged_month: $data.prs_merged_month.count
+        prs_closed_month: $data.prs_closed_month.count
+    }
+}
+
+# Forgejo has date-filtered lists rather than count queries, so stop at the
+# first page wholly before the yearly boundary and reject truncated scans.
+def forgejo-rows [url: string, since: string, date_field: string] {
+    mut rows = []
+    mut page = 1
+    loop {
+        if $page > 100 {
+            error make {msg: $"Forgejo scan exceeded 100 pages: ($url)"}
+        }
+        sleep 2sec
+        let separator = if ($url | str contains '?') { '&' } else { '?' }
+        let response = http get --allow-errors --full --max-time 45sec $"($url)($separator)page=($page)&limit=50"
+        if $response.status != 200 {
+            error make {msg: $"Forgejo assessment failed: HTTP ($response.status) ($url)"}
+        }
+        let batch = $response.body
+        if ($batch | is-empty) { break }
+        $rows = $rows | append $batch
+        let last_date = $batch | last | get $date_field | into datetime
+        if $last_date < ($since | into datetime) or ($batch | length) < 50 { break }
+        $page = $page + 1
+    }
+    $rows
+}
+
+def forgejo-count [rows: list<any>, field: string, since: string] {
+    $rows | where {|row|
+        let value = $row | get -o $field
+        $value != null and ($value | into datetime) >= ($since | into datetime)
+    } | length
+}
+
+def assess-repository-forgejo [repository: string, year_start: string, month_start: string] {
+    let api = $repository | str replace --regex '^https://([^/]+)/(.*)$' 'https://$1/api/v1/repos/$2'
+    let since_query = $year_start | str replace '+00:00' 'Z'
+    let issues = (forgejo-rows
+        $"($api)/issues?state=all&type=issues&sort=latest"
+        $year_start
+        created_at
+    )
+    let closed_issues = (forgejo-rows
+        $"($api)/issues?state=closed&type=issues&sort=recentupdate&since=($since_query)"
+        $year_start
+        updated_at
+    )
+    let prs = (forgejo-rows
+        $"($api)/pulls?state=all&sort=recentupdate"
+        $year_start
+        updated_at
+    )
+    activity-row $repository {
+        issues_opened_year: ((forgejo-count
+            ($issues | where state == open)
+            created_at
+            $year_start
+        ))
+        issues_solved_year: (forgejo-count $closed_issues closed_at $year_start)
+        prs_opened_year: ((forgejo-count
+            ($prs | where state == open)
+            created_at
+            $year_start
+        ))
+        prs_merged_year: (forgejo-count $prs merged_at $year_start)
+        prs_closed_year: (
+            $prs
+            | where {|pr| $pr.merged_at == null and $pr.closed_at != null and ($pr.closed_at | into datetime) >= ($year_start | into datetime)}
+            | length
+        )
+        issues_opened_month: ((forgejo-count
+            ($issues | where state == open)
+            created_at
+            $month_start
+        ))
+        issues_solved_month: (forgejo-count $closed_issues closed_at $month_start)
+        prs_opened_month: ((forgejo-count
+            ($prs | where state == open)
+            created_at
+            $month_start
+        ))
+        prs_merged_month: (forgejo-count $prs merged_at $month_start)
+        prs_closed_month: (
+            $prs
+            | where {|pr| $pr.merged_at == null and $pr.closed_at != null and ($pr.closed_at | into datetime) >= ($month_start | into datetime)}
+            | length
+        )
+    }
+}
+
+# Compare declared Nix packages' upstream activity over rolling 365-day and
+# 30-day windows. GitHub search indexing can lag; REST rejects incomplete
+# results. Return typed records for Nushell sorting unless display flags are set.
+export def "nur assess-repo" [
+    --color
+    --left
+    --at: string = ""
+    ...packages: string
+] {
+    if ($packages | is-empty) {
+        error make {msg: "Provide at least one declared Nix package name"}
+    }
+    let sources = open data/package-repositories.json
+
+    let gh_token = $env.GH_TOKEN? | default ""
+    let github_token = $env.GITHUB_TOKEN? | default ""
+    let token = (if ($gh_token | is-not-empty) {
+        $gh_token
+    } else if ($github_token | is-not-empty) {
+        $github_token
+    } else if (which gh | is-not-empty) {
+        let auth = (^gh auth token --hostname github.com | complete)
+        if $auth.exit_code == 0 { $auth.stdout | str trim } else { "" }
+    } else {
+        ""
+    })
+    let public_headers = {
+        Accept: "application/vnd.github+json"
+        User-Agent: "dotfiles-nur-assess-repo"
+    }
+    let headers = (if ($token | is-empty) {
+        $public_headers
+    } else {
+        $public_headers | merge {Authorization: $"Bearer ($token)"}
+    })
+    let pause = if ($token | is-empty) { 7sec } else { 3sec }
+    let now = (
+        if ($at | is-empty) {
+            date now
+        } else {
+            $at | into datetime
+        }
+    ) | date to-timezone UTC
+    let year_start = $now - 365day | format date "%Y-%m-%dT%H:%M:%S+00:00"
+    let month_start = $now - 30day | format date "%Y-%m-%dT%H:%M:%S+00:00"
+    let now_text = $now | format date "%Y-%m-%dT%H:%M:%S+00:00"
+    let rows = (
+        $packages
+        | each {|package|
+            let id = if ($package | str starts-with 'package/') { $package } else { $"package/($package)" }
+            let matches = $sources | where package == $id
+            if ($matches | is-empty) {
+                error make {msg: $"Package is not declared in the source map: ($package)"}
+            }
+            let source = $matches | first
+            let repository = $source.repository
+            let unfree = ($source.licenseStatus? | default 'unknown') == 'unfree'
+            let status = if $repository == null {
+                if $unfree { 'Unfree package; no forge URL' } else { 'No forge URL resolved' }
+            } else if $unfree { 'Assessed; unfree package' } else { 'Assessed' }
+            let result = if $repository == null {
+                {
+                    Repository: null
+                    'Monthly PRs Counts': null
+                    'Monthly Issues Counts': null
+                    'Health Score': null
+                    'Health Tier': null
+                    'Yearly PRs Counts': null
+                    'Yearly Issues Counts': null
+                    'Yearly Health Score': null
+                }
+            } else if ($repository | str starts-with 'https://github.com/') {
+                let name = $repository | str replace 'https://github.com/' ''
+                if ($token | is-empty) {
+                    assess-repository-rest $name $year_start $month_start $headers $pause
+                } else {
+                    assess-repository-graphql $name $year_start $month_start $headers $pause
+                }
+            } else if ($repository | str starts-with 'https://gitlab.') {
+                assess-repository-gitlab $repository $year_start $month_start $now_text 3sec
+            } else if ($repository | str starts-with 'https://codeberg.org/') {
+                assess-repository-forgejo $repository $year_start $month_start
+            } else {
+                error make {msg: $"Unsupported forge: ($repository)"}
+            }
+            $result | upsert Repository $repository | insert Package ($id | str replace 'package/' '') | move Package --before Repository | insert Status $status
+        }
+        | collect
+    )
+    if $left {
+        let display = (
+            $rows
+            | each {|row|
+                {
+                    Package: $row.Package
+                    Repository: $row.Repository
+                    "Monthly PRs Counts": $row."Monthly PRs Counts"
+                    "Monthly Issues Counts": $row."Monthly Issues Counts"
+                    "Health Score": (format-health-score $row."Health Score")
+                    "Health Tier": $row."Health Tier"
+                    "Yearly PRs Counts": $row."Yearly PRs Counts"
+                    "Yearly Issues Counts": $row."Yearly Issues Counts"
+                    "Yearly Health Score": (format-health-score $row."Yearly Health Score")
+                    Status: $row.Status
+                }
+            }
+            | table --theme basic --index false --width 300
+        )
+        if $color {
+            $display | color-health-tiers
+        } else {
+            $display
+        }
+    } else if $color {
+        $rows
+        | each {|row|
+            {
+                Package: $row.Package
+                Repository: $row.Repository
+                "Monthly PRs Counts": $row."Monthly PRs Counts"
+                "Monthly Issues Counts": $row."Monthly Issues Counts"
+                "Health Score": (format-health-score $row."Health Score")
+                "Health Tier": $row."Health Tier"
+                "Yearly PRs Counts": $row."Yearly PRs Counts"
+                "Yearly Issues Counts": $row."Yearly Issues Counts"
+                "Yearly Health Score": (format-health-score $row."Yearly Health Score")
+                Status: $row.Status
+            }
+        }
+        | table --theme basic --index false --width 260
+        | color-health-tiers
+    } else {
+        $rows
+    }
+}
+
 # Build the NixOS configuration without activating it.
 export def "nur build-nixos" [] {
     ^nh os build ".#nixos" --no-update-lock-file
