@@ -69,20 +69,8 @@ in
     force = true;
   };
 
-  # These packages are introduced specifically for Codex-driven development.
-  # codex-rules.nix asserts that every package referenced by a generated rule
-  # is declared in the final merged home.packages value.
+  # General diagnostics and file utilities for Codex-driven development.
   home.packages = [
-    pkgs.shellcheck # Codex uses ShellCheck to lint maintained sh and Bash scripts.
-    pkgs.shfmt # Codex uses shfmt to format maintained sh and Bash scripts.
-    pkgs.actionlint # Codex uses actionlint to validate GitHub Actions workflows.
-    pkgs.difftastic # Codex uses the `difft` binary for syntax-aware code review.
-    pkgs.deadnix
-    pkgs.nufmt
-    pkgs.statix
-    pkgs.desktop-file-utils
-    pkgs.selene
-    pkgs.nu-lint
     pkgs.strace # Codex uses strace to diagnose process and system-call behavior.
     pkgs.rsync # Codex uses rsync for efficient, metadata-aware file synchronization.
     pkgs.lsof # Codex uses lsof to identify processes that hold files or sockets.

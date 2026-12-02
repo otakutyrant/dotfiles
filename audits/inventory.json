@@ -18,11 +18,11 @@
     "currentEligibleByType": {
       "definitions": 14,
       "options": 44,
-      "declaredPackages": 159
+      "declaredPackages": 165
     },
-    "currentEligibleCount": 217,
-    "currentContextOnlyCount": 134,
-    "retiredCount": 18
+    "currentEligibleCount": 223,
+    "currentContextOnlyCount": 133,
+    "retiredCount": 21
   },
   "lockSha256": "b22986c522e01811dbe6148add6e7254672078aadd7937363dc4298c116ff1e4",
   "releaseContext": {
@@ -112,7 +112,7 @@
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:53994faa5a7f90e4b9c087e29e991a906d218fb527096600568be779a3f08fa1",
+      "version": "sha256:5a6e8f3eaeeb36033f9cdfbd60376a870c7841f42c2e5b476cece84d45987a16",
       "location": "home/options/programs/codex.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
@@ -244,6 +244,25 @@
           "scope": "services.accounts-daemon enabled by programs.regreet",
           "declarations": [
             "nixos/modules/desktop.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/antigravity-ide-fhs",
+      "priority": 0,
+      "version": "2.9.0",
+      "location": "home/modules/development.nix; flake.nix",
+      "contexts": "declaration: unstable.antigravity-ide-fhs; FHS-wrapped agentic IDE selected for Home Manager",
+      "audit": "\u2014 / \u2014; pending",
+      "variants": [
+        {
+          "name": "antigravity-ide",
+          "path": "/nix/store/nnl7hdmrqlfpqxkxkwdb058h4vhyzy7i-antigravity-ide-2.9.0",
+          "version": "2.9.0",
+          "scope": "declaration: unstable.antigravity-ide-fhs",
+          "declarations": [
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -389,19 +408,19 @@
       "id": "package/deadnix",
       "priority": 0,
       "version": "1.3.2",
-      "location": "flake.nix; home/options/programs/codex-rules.nix; home/options/programs/codex.nix",
-      "contexts": "development shell and Home Manager Codex-managed tool for Nix linting and edits",
+      "location": "flake.nix; home/options/programs/codex-rules.nix; home/modules/development.nix",
+      "contexts": "development shell and Home Manager development tool for Nix linting and edits",
       "audit": "2026-11-17 / 1.3.2; completed; ledger.md#2026-11-17--packagedeadnix",
       "variants": [
         {
           "name": "deadnix",
           "path": "/nix/store/9x7fsnlpdiw59hd39k35x5qxn4vya7ks-deadnix-1.3.2",
           "version": "1.3.2",
-          "scope": "development shell and Home Manager Codex-managed tool",
+          "scope": "development shell and Home Manager development tool",
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -955,7 +974,7 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:7ae5bb40af6a62141053c0f601363bdcf3d875b0d7d806a5723806b34f0442f8",
+      "version": "sha256:dc92bf3724e121570154c1a465129543bf8941a1767c2bcffbcdf043ad0517b0",
       "location": "home/modules/development.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1517,43 +1536,52 @@
     {
       "id": "package/nodejs",
       "priority": 1,
-      "version": "24.21.0",
-      "location": "",
-      "contexts": "home",
+      "version": "24.22.3",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: nodejs, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "nodejs",
-          "path": "/nix/store/q3ydkdhaj4y6k9pbpnriv5miqdgs1gsf-nodejs-24.21.0",
-          "version": "24.21.0",
+          "path": "/nix/store/b71pp6v8i9v6cjv6d3qnhbsb29p73bcz-nodejs-24.22.3",
+          "version": "24.22.3",
           "scope": "home"
+        },
+        {
+          "name": "nodejs",
+          "path": "/nix/store/b71pp6v8i9v6cjv6d3qnhbsb29p73bcz-nodejs-24.22.3",
+          "version": "24.22.3",
+          "scope": "declaration: nodejs",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
         }
       ]
     },
     {
       "id": "package/nushell",
       "priority": 1,
-      "version": "0.112.2",
-      "location": "flake.nix, home/options/env.nix, home/options/programs/nushell/default.nix, home/options/services/image-resize-daemon.nix, home/options/services/localsend.nix, home/options/xdg.nix, nixos/options/users.nix, ",
+      "version": "0.116.1",
+      "location": "flake.nix, home/options/env.nix, home/options/programs/nushell/default.nix, home/options/services/image-resize-daemon.nix, home/options/services/localsend.nix, home/options/xdg.nix, nixos/options/users.nix, home/modules/development.nix",
       "contexts": "declaration: nushell, home, system/fonts",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "nushell",
-          "path": "/nix/store/3p0fifa01g6bk3fi0ikbblvpgzzwz1dh-nushell-0.112.2",
-          "version": "0.112.2",
+          "path": "/nix/store/6hdhm5wcmyw2abi6hiig484f86l0gpl7-nushell-0.116.1",
+          "version": "0.116.1",
           "scope": "home"
         },
         {
           "name": "nushell",
-          "path": "/nix/store/3p0fifa01g6bk3fi0ikbblvpgzzwz1dh-nushell-0.112.2",
-          "version": "0.112.2",
+          "path": "/nix/store/6hdhm5wcmyw2abi6hiig484f86l0gpl7-nushell-0.116.1",
+          "version": "0.116.1",
           "scope": "system/fonts"
         },
         {
           "name": "nushell",
-          "path": "/nix/store/3p0fifa01g6bk3fi0ikbblvpgzzwz1dh-nushell-0.112.2",
-          "version": "0.112.2",
+          "path": "/nix/store/6hdhm5wcmyw2abi6hiig484f86l0gpl7-nushell-0.116.1",
+          "version": "0.116.1",
           "scope": "declaration: nushell",
           "declarations": [
             "flake.nix",
@@ -1562,7 +1590,8 @@
             "home/options/services/image-resize-daemon.nix",
             "home/options/services/localsend.nix",
             "home/options/xdg.nix",
-            "nixos/options/users.nix"
+            "nixos/options/users.nix",
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2535,7 +2564,7 @@
       "id": "package/ShellCheck",
       "priority": 2,
       "version": "0.11.0",
-      "location": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: shellcheck, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2552,7 +2581,7 @@
           "scope": "declaration: shellcheck",
           "declarations": [
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2577,7 +2606,7 @@
       "id": "package/actionlint",
       "priority": 2,
       "version": "1.7.12",
-      "location": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: actionlint, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2594,7 +2623,7 @@
           "scope": "declaration: actionlint",
           "declarations": [
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2697,6 +2726,31 @@
           "scope": "declaration: baobab",
           "declarations": [
             "home/modules/gui-clients.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/basedpyright",
+      "priority": 2,
+      "version": "1.40.2",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: basedpyright, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "basedpyright",
+          "path": "/nix/store/12im7s9dg72qwr44vrdv1nl3jbb7b6vx-basedpyright-1.40.2",
+          "version": "1.40.2",
+          "scope": "home"
+        },
+        {
+          "name": "basedpyright",
+          "path": "/nix/store/12im7s9dg72qwr44vrdv1nl3jbb7b6vx-basedpyright-1.40.2",
+          "version": "1.40.2",
+          "scope": "declaration: basedpyright",
+          "declarations": [
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2848,6 +2902,58 @@
       ]
     },
     {
+      "id": "package/cargo-machete",
+      "priority": 2,
+      "version": "0.10.0",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: cargo-machete, home",
+      "audit": "— / —; retired 2026-12-02 (removed from development profile; prior status: pending)",
+      "variants": [
+        {
+          "name": "cargo-machete",
+          "path": "/nix/store/qlf8nc7l6py75vi1c4q3m8bdq3cfbif4-cargo-machete-0.10.0",
+          "version": "0.10.0",
+          "scope": "home"
+        },
+        {
+          "name": "cargo-machete",
+          "path": "/nix/store/qlf8nc7l6py75vi1c4q3m8bdq3cfbif4-cargo-machete-0.10.0",
+          "version": "0.10.0",
+          "scope": "declaration: cargo-machete",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ],
+      "retired": "2026-12-02"
+    },
+    {
+      "id": "package/clang-tools",
+      "priority": 2,
+      "version": "21.1.8",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: clang-tools, home",
+      "audit": "— / —; retired 2026-12-02 (removed from development profile; prior status: pending)",
+      "variants": [
+        {
+          "name": "clang-tools",
+          "path": "/nix/store/9sjxh2mca2a9w7kp66jpx1qpg72gj7vs-clang-tools-21.1.8",
+          "version": "21.1.8",
+          "scope": "home"
+        },
+        {
+          "name": "clang-tools",
+          "path": "/nix/store/9sjxh2mca2a9w7kp66jpx1qpg72gj7vs-clang-tools-21.1.8",
+          "version": "21.1.8",
+          "scope": "declaration: clang-tools",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ],
+      "retired": "2026-12-02"
+    },
+    {
       "id": "package/codeql",
       "priority": 2,
       "version": "2.25.4",
@@ -2926,6 +3032,32 @@
       ]
     },
     {
+      "id": "package/cppcheck",
+      "priority": 2,
+      "version": "2.22.0",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: cppcheck, home",
+      "audit": "— / —; retired 2026-12-02 (removed from development profile; prior status: pending)",
+      "variants": [
+        {
+          "name": "cppcheck",
+          "path": "/nix/store/lzgx0ad2s26x3jfl18yjm0w4prdvq3x4-cppcheck-2.22.0",
+          "version": "2.22.0",
+          "scope": "home"
+        },
+        {
+          "name": "cppcheck",
+          "path": "/nix/store/lzgx0ad2s26x3jfl18yjm0w4prdvq3x4-cppcheck-2.22.0",
+          "version": "2.22.0",
+          "scope": "declaration: cppcheck",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ],
+      "retired": "2026-12-02"
+    },
+    {
       "id": "package/curl",
       "priority": 2,
       "version": "8.22.0",
@@ -2970,7 +3102,7 @@
       "id": "package/desktop-file-utils",
       "priority": 2,
       "version": "0.28",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, home/options/xdg.nix, ",
+      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, home/options/xdg.nix, ",
       "contexts": "declaration: desktop-file-utils, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2988,7 +3120,7 @@
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix",
+            "home/modules/development.nix",
             "home/options/xdg.nix"
           ]
         }
@@ -2998,7 +3130,7 @@
       "id": "package/difftastic",
       "priority": 2,
       "version": "0.69.0",
-      "location": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: difftastic, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -3015,7 +3147,7 @@
           "scope": "declaration: difftastic",
           "declarations": [
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -4420,7 +4552,7 @@
       "id": "package/nu-lint",
       "priority": 2,
       "version": "1.1.2",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: nu-lint, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -4438,7 +4570,7 @@
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -4580,7 +4712,7 @@
       "id": "package/nufmt",
       "priority": 2,
       "version": "0.1.6-unstable-2026-11-13",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: nufmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -4598,7 +4730,7 @@
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -4743,6 +4875,31 @@
       ]
     },
     {
+      "id": "package/oxlint",
+      "priority": 2,
+      "version": "1.94.0",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: oxlint, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "oxlint",
+          "path": "/nix/store/hmn05znifzrn72qd22mhnh5f3i5qrl3d-oxlint-1.94.0",
+          "version": "1.94.0",
+          "scope": "home"
+        },
+        {
+          "name": "oxlint",
+          "path": "/nix/store/hmn05znifzrn72qd22mhnh5f3i5qrl3d-oxlint-1.94.0",
+          "version": "1.94.0",
+          "scope": "declaration: oxlint",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/page",
       "priority": 2,
       "version": "4.6.3",
@@ -4868,22 +5025,22 @@
     {
       "id": "package/prettier",
       "priority": 2,
-      "version": "3.8.3",
+      "version": "3.9.10",
       "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix",
       "contexts": "declaration: prettier, development shell and home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "prettier",
-          "path": "/nix/store/nvsw9a1cxf0xmg74m171y9i6a7kbqdy5-prettier-3.8.3",
-          "version": "3.8.3",
+          "path": "/nix/store/q9yh9b0pyknkkjpy6yrra4rg55sx90sp-prettier-3.9.10",
+          "version": "3.9.10",
           "scope": "declaration: prettier",
           "declarations": ["flake.nix"]
         },
         {
           "name": "prettier",
-          "path": "/nix/store/2lda5iggil1cgj0n91ib698g2kvk7009-prettier-3.8.3",
-          "version": "3.8.3",
+          "path": "/nix/store/q9yh9b0pyknkkjpy6yrra4rg55sx90sp-prettier-3.9.10",
+          "version": "3.9.10",
           "scope": "home",
           "declarations": ["home/modules/development.nix", "home/options/programs/codex-rules.nix"]
         }
@@ -5135,6 +5292,31 @@
       ]
     },
     {
+      "id": "package/ruff",
+      "priority": 2,
+      "version": "0.17.4",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: ruff, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "ruff",
+          "path": "/nix/store/bggicj79fcjd3xrnv0zag1l71p6dl1c3-ruff-0.17.4",
+          "version": "0.17.4",
+          "scope": "home"
+        },
+        {
+          "name": "ruff",
+          "path": "/nix/store/bggicj79fcjd3xrnv0zag1l71p6dl1c3-ruff-0.17.4",
+          "version": "0.17.4",
+          "scope": "declaration: ruff",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/scc",
       "priority": 2,
       "version": "3.7.0",
@@ -5180,7 +5362,7 @@
       "id": "package/selene",
       "priority": 2,
       "version": "0.31.0",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: selene, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -5198,7 +5380,7 @@
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -5207,7 +5389,7 @@
       "id": "package/shfmt",
       "priority": 2,
       "version": "3.13.1",
-      "location": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: shfmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -5224,7 +5406,7 @@
           "scope": "declaration: shfmt",
           "declarations": [
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -5274,7 +5456,7 @@
       "id": "package/statix",
       "priority": 2,
       "version": "0-unstable-2026-05-14",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: statix, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -5292,7 +5474,7 @@
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
-            "home/options/programs/codex.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -5616,6 +5798,31 @@
           "path": "/nix/store/0x5nvyf90vrs18csy5iqgzr5nnmbn5rn-vscode-langservers-extracted-1.116.02821",
           "version": "1.116.02821",
           "scope": "declaration: vscode-langservers-extracted",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/vulture",
+      "priority": 2,
+      "version": "2.16",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: vulture, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "python3.14-vulture",
+          "path": "/nix/store/1g75ghvrww0rpxlm9i49jb26xggp8xii-python3.14-vulture-2.16",
+          "version": "2.16",
+          "scope": "home"
+        },
+        {
+          "name": "python3.14-vulture",
+          "path": "/nix/store/1g75ghvrww0rpxlm9i49jb26xggp8xii-python3.14-vulture-2.16",
+          "version": "2.16",
+          "scope": "declaration: vulture",
           "declarations": [
             "home/modules/development.nix"
           ]
@@ -5957,6 +6164,31 @@
           "declarations": [
             "home/modules/development.nix",
             "home/options/programs/codex-rules.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/yamllint",
+      "priority": 2,
+      "version": "1.38.0",
+      "location": "home/modules/development.nix",
+      "contexts": "declaration: yamllint, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "python3.14-yamllint",
+          "path": "/nix/store/562nj8b0d3mdd9y8n8davfgf4glsqaa4-python3.14-yamllint-1.38.0",
+          "version": "1.38.0",
+          "scope": "home"
+        },
+        {
+          "name": "python3.14-yamllint",
+          "path": "/nix/store/562nj8b0d3mdd9y8n8davfgf4glsqaa4-python3.14-yamllint-1.38.0",
+          "version": "1.38.0",
+          "scope": "declaration: yamllint",
+          "declarations": [
+            "home/modules/development.nix"
           ]
         }
       ]
