@@ -911,17 +911,17 @@ def assess-repository-forgejo [repository: string, year_start: string, month_sta
     }
 }
 
-# Compare declared Nix packages' upstream activity over rolling 365-day and
-# 30-day windows. GitHub search indexing can lag; REST rejects incomplete
-# results. Return typed records for Nushell sorting unless display flags are set.
+# Compare declared Nix packages' upstream activity or a GitHub repository
+# over rolling 365-day and 30-day windows. GitHub search indexing can lag; REST
+# rejects incomplete results. Return typed records unless display flags are set.
 export def "nur assess-repo" [
     --color
     --left
     --at: string = ""
-    ...packages: string
+    ...targets: string
 ] {
-    if ($packages | is-empty) {
-        error make {msg: "Provide at least one declared Nix package name"}
+    if ($targets | is-empty) {
+        error make {msg: "Provide a declared Nix package name or GitHub repository"}
     }
     let sources = open data/package-repositories.json
 
@@ -958,19 +958,36 @@ export def "nur assess-repo" [
     let month_start = $now - 30day | format date "%Y-%m-%dT%H:%M:%S+00:00"
     let now_text = $now | format date "%Y-%m-%dT%H:%M:%S+00:00"
     let rows = (
-        $packages
-        | each {|package|
-            let id = if ($package | str starts-with 'package/') { $package } else { $"package/($package)" }
-            let matches = $sources | where package == $id
-            if ($matches | is-empty) {
-                error make {msg: $"Package is not declared in the source map: ($package)"}
+        $targets
+        | each {|target|
+            let direct = not ($target | str starts-with 'package/') and ($target | str contains '/')
+            let source = if $direct {
+                let parts = $target | parse --regex '^(?:https://github[.]com/)?(?<owner>[A-Za-z0-9-]+)/(?<repo>[A-Za-z0-9._-]+)/?$' | get -o 0
+                if $parts == null {
+                    error make {msg: $"Expected owner/repo or a GitHub repository URL: ($target)"}
+                }
+                {
+                    package_name: null
+                    repository: $"https://github.com/($parts.owner)/($parts.repo)"
+                    unfree: false
+                }
+            } else {
+                let id = if ($target | str starts-with 'package/') { $target } else { $"package/($target)" }
+                let matches = $sources | where package == $id
+                if ($matches | is-empty) {
+                    error make {msg: $"Package is not declared in the source map: ($target)"}
+                }
+                let package = $matches | first
+                {
+                    package_name: ($id | str replace 'package/' '')
+                    repository: $package.repository
+                    unfree: (($package.licenseStatus? | default 'unknown') == 'unfree')
+                }
             }
-            let source = $matches | first
             let repository = $source.repository
-            let unfree = ($source.licenseStatus? | default 'unknown') == 'unfree'
             let status = if $repository == null {
-                if $unfree { 'Unfree package; no forge URL' } else { 'No forge URL resolved' }
-            } else if $unfree { 'Assessed; unfree package' } else { 'Assessed' }
+                if $source.unfree { 'Unfree package; no forge URL' } else { 'No forge URL resolved' }
+            } else if $direct { 'Assessed; direct repository' } else if $source.unfree { 'Assessed; unfree package' } else { 'Assessed' }
             let result = if $repository == null {
                 {
                     Repository: null
@@ -996,7 +1013,7 @@ export def "nur assess-repo" [
             } else {
                 error make {msg: $"Unsupported forge: ($repository)"}
             }
-            $result | upsert Repository $repository | insert Package ($id | str replace 'package/' '') | move Package --before Repository | insert Status $status
+            $result | upsert Repository $repository | insert Package $source.package_name | move Package --before Repository | insert Status $status
         }
         | collect
     )

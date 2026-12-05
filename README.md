@@ -259,16 +259,16 @@ environment. From the repository root, discover tasks with:
 nur --list
 ```
 
-| Task                                  | Purpose                                                            |
-| ------------------------------------- | ------------------------------------------------------------------ |
-| `nur format`                          | Format Nix, Lua, Nushell, and Markdown                             |
-| `nur lint`                            | Run formatting checks and static linters                           |
-| `nur typecheck`                       | Evaluate NixOS and Home Manager; run LuaLS and Nushell diagnostics |
-| `nur verify`                          | Check architecture, validate raw data, and run deterministic tests |
-| `nur check`                           | Run the complete deterministic quality workflow                    |
-| `nur build-nixos`, `nur build-home`   | Build without activating                                           |
-| `nur switch-nixos`, `nur switch-home` | Build and activate the selected configuration                      |
-| `nur assess-repo PACKAGE...`          | Compare declared packages' upstream issue and PR activity          |
+| Task                                  | Purpose                                                                   |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| `nur format`                          | Format Nix, Lua, Nushell, and Markdown                                    |
+| `nur lint`                            | Run formatting checks and static linters                                  |
+| `nur typecheck`                       | Evaluate NixOS and Home Manager; run LuaLS and Nushell diagnostics        |
+| `nur verify`                          | Check architecture, validate raw data, and run deterministic tests        |
+| `nur check`                           | Run the complete deterministic quality workflow                           |
+| `nur build-nixos`, `nur build-home`   | Build without activating                                                  |
+| `nur switch-nixos`, `nur switch-home` | Build and activate the selected configuration                             |
+| `nur assess-repo TARGET...`           | Compare declared packages or GitHub repositories by issue and PR activity |
 
 Focused tasks such as `nur lint-markdown` and `nur typecheck-nix` are available
 for iteration. The checks include Nixfmt, Statix, and Deadnix for Nix; StyLua,
@@ -278,18 +278,21 @@ Deterministic tests exercise architecture boundaries and sandbox shell
 compatibility.
 
 `nur assess-repo ironbar gcr awww` compares one or more declared Nix packages'
-upstream repositories without using an AI model. Package names resolve through
-the checked-in [package source map](data/package-repositories.json), generated
-from pinned Nix package metadata, local package declarations, and packages
-selected by enabled NixOS or Home Manager options. A package without a supported
-issue and PR forge returns a row with unavailable scores. The Status column
-marks packages whose Nix license metadata says `free = false` or whose local
-declaration explicitly marks them unfree. This describes the package license; it
-does not establish whether an upstream repository is private. It returns one
-Nushell record per package. Monthly PR and issue counts are followed by the
-monthly Health Score and its tier. Yearly PR and issue counts and the Yearly
-Health Score follow. Counts show Closed + Merged / Opened for PRs and Closed /
-Opened for issues.
+upstream repositories without using an AI model. Pass a GitHub `owner/repo`,
+such as `nur assess-repo senna-lang/herdr-agent-usage`, or its full URL to
+assess a repository absent from the package source map. Package names resolve
+through the checked-in [package source map](data/package-repositories.json),
+generated from pinned Nix package metadata, local package declarations, and
+packages selected by enabled NixOS or Home Manager options. A package without a
+supported issue and PR forge returns a row with unavailable scores. The Status
+column marks packages whose Nix license metadata says `free = false` or whose
+local declaration explicitly marks them unfree. This describes the package
+license; it does not establish whether an upstream repository is private. Direct
+repository rows have an empty Package field and a direct repository Status. The
+task returns one Nushell record per target. Monthly PR and issue counts are
+followed by the monthly Health Score and its tier. Yearly PR and issue counts
+and the Yearly Health Score follow. Counts show Closed + Merged / Opened for PRs
+and Closed / Opened for issues.
 
 "Opened" counts work created in the rolling 30-day window that is still open at
 assessment time. Closed and merged work is excluded from that count. "Closed"
