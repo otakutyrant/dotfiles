@@ -144,15 +144,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1794452609,
-        "narHash": "sha256-Xky/VkTMRuL4SY1allbikB41j3LvqYNum+ILJ6cLCBo=",
-        "ref": "refs/heads/main",
-        "rev": "a502e0ed604e5b4b55da3dc84b67d1ab6b49586e",
-        "revCount": 62,
+        "lastModified": 1796289845,
+        "narHash": "sha256-h2QTm92GOBPwfQ0YlCVtFhc2rSKnsU7YRTViK+loRCM=",
+        "ref": "xdg-shared-skills",
+        "rev": "08145ffa22cfff87b58c6e347120751fffd7826b",
+        "revCount": 63,
         "type": "git",
         "url": "https://github.com/otakutyrant/tyrant-skills"
       },
       "original": {
+        "ref": "xdg-shared-skills",
         "type": "git",
         "url": "https://github.com/otakutyrant/tyrant-skills"
       }

@@ -150,6 +150,13 @@ def --wrapped main [
         }
     }
 
+    let data_home = $env.XDG_DATA_HOME? | default ($host_home | path join ".local/share")
+    let shared_skills = $data_home | path join "agents/skills"
+    if ($state_dir != null) and ($shared_skills | path exists) {
+        # Make XDG-backed skill links work without exposing the rest of host data.
+        $arguments = $arguments | append ["--ro-bind" $shared_skills $shared_skills]
+    }
+
     # Do not inherit secrets or ambient authority through environment variables.
     # Rebuild a small deterministic environment after clearing everything.
     $arguments = $arguments | append [
@@ -171,7 +178,7 @@ def --wrapped main [
         "--setenv" "XDG_CACHE_HOME"
         ($host_home | path join ".cache")
         "--setenv" "XDG_DATA_HOME"
-        ($host_home | path join ".local/share")
+        $data_home
         "--setenv" "XDG_STATE_HOME"
         ($host_home | path join ".local/state")
         "--setenv" "XDG_RUNTIME_DIR"

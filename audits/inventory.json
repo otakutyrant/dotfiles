@@ -24,7 +24,7 @@
     "currentContextOnlyCount": 132,
     "retiredCount": 21
   },
-  "lockSha256": "b22986c522e01811dbe6148add6e7254672078aadd7937363dc4298c116ff1e4",
+  "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
     "setOn": "2026-12-01",
     "hostNixOSRelease": "nixos-26.11",
@@ -88,7 +88,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:7b72ced1506c44399e4492d9e7765ce8a8729f948946bdcd88efe1e779f43dce",
+      "version": "sha256:82be38ed4d6e2310f6fe68650c05e9b1b1614eb95641a6d870732875c5f1ffb7",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -102,6 +102,14 @@
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab; completed; ledger.md#2026-11-13--modulehomeconfigurationnix"
     },
     {
+      "id": "module/home/options/programs/agent-skills.nix",
+      "priority": 0,
+      "version": "sha256:1dc3dfd5dc589570ecb4d9541d7a75fdbf638e083c7f4adbcf6ab92ffe7196b0",
+      "location": "home/options/programs/agent-skills.nix",
+      "contexts": "shared coding-agent skill installation and discovery links",
+      "audit": "— / —; pending"
+    },
+    {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
       "version": "sha256:b2e5049d8534c5ed5c246591a954bc653951cd3410d8f0b1205e4cfdff367d89",
@@ -112,7 +120,7 @@
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:824587394c3438b950f08852ba4b4a449b86ac860f649de2abcb99852dc5d66b",
+      "version": "sha256:a57fe20139d128057dc1dbd89dc02695c37042fd352b7703f763ad7e646330df",
       "location": "home/options/programs/codex.nix",
       "contexts": "Codex package wrapper and explicit sandbox writable roots for ~/tmp and ~/Projects",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
@@ -1001,7 +1009,7 @@
     {
       "id": "input/tyrant-skills",
       "priority": 1,
-      "version": "cd959e922dfd5082eaa974f47bc168fc8d0a3d73",
+      "version": "08145ffa22cfff87b58c6e347120751fffd7826b",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
       "audit": "\u2014 / \u2014; pending"
@@ -6830,7 +6838,7 @@
     },
     {
       "path": "home/files/Projects/AGENTS.md",
-      "sha256": "c918644ae0b2ca11c9b78692fa2e4901170cc87ed859612ab1fe434aa5145972"
+      "sha256": "74493fbbaafa743a3f03eb04ef82041f465f083b20a459d586f217c92781d46e"
     },
     {
       "path": "home/files/applications/poweroff.desktop",
@@ -6882,7 +6890,7 @@
     },
     {
       "path": "home/files/bin/sandbox",
-      "sha256": "80b4f90be8f4c7faa5c25e2a3447ac03b2bb3d37a7cfe1598e67bf5383e60590"
+      "sha256": "b3b64c180e6b766fdda762eaa9e5ade077431cb5c3e214bba35a070f1f1f5e86"
     },
     {
       "path": "home/files/codex/safety.rules",

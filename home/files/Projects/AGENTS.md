@@ -21,7 +21,7 @@ When a reusable workflow belongs in a skill, create or update its directory and
 `SKILL.md` in `~/Projects/tyrant-skills`, validate it with the skill creator's
 validator, and update that repository's README when it is user-facing. Commit
 and push `tyrant-skills` first so the dotfiles flake can consume a published
-revision. Then declare the skill in `dotfiles/home/options/programs/codex.nix`,
-update the pinned `tyrant-skills` flake input, and run the requested
-`nh home switch` from `~/Projects/dotfiles`. Verify the installed symlink and
-skill metadata after activation; record any durable workflow improvement here.
+revision. Then update the pinned `tyrant-skills` flake input and run the
+requested `nh home switch` from `~/Projects/dotfiles`. The shared skills module
+installs the collection under `$XDG_DATA_HOME/agents/skills`. Verify the
+installed skill and its agent discovery links after activation.

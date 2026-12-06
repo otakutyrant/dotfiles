@@ -96,9 +96,13 @@ checkout; do not replace or vendor it without explicit direction.
 
 - `flake.nix` is the sole integration point for NixOS, Home Manager, overlays,
   local packages, and development-shell outputs.
-- Installed Codex skills are owned by this repository. Declare every installed
-  skill through the dotfiles configuration instead of placing it only in mutable
-  Codex state.
+- Declare all installed general-purpose agent skills, including `tyrant-skills`,
+  through dotfiles and install them under `$XDG_DATA_HOME/agents/skills`. Every
+  declared agent must use that directory for shared skills. Use supported
+  discovery settings or link from the agent's discovery path to the shared
+  directory or its skill directories. Keep the source of each link in the XDG
+  data tree. Report any agent that cannot use this layout, with the specific
+  discovery limitation and what was verified.
 - `nixos/configuration.nix` owns system configuration; files under `nixos/` may
   use `lib/` but must not import `home/` directly.
 - `home/configuration.nix` owns user configuration; files under `home/` may use

@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  tyrantSkills,
   ...
 }:
 
@@ -51,15 +50,6 @@ in
     enable = true;
     package = codexWithFasterScrolling;
     context = builtins.readFile ../../files/AGENTS.md;
-    # Declare every installed skill through Home Manager so dotfiles owns the
-    # complete directories under CODEX_HOME/skills. Codex rejects a symlinked
-    # SKILL.md whose canonical path escapes the skill root.
-    skills.english-writing-teacher = "${tyrantSkills}/english-writing-teacher";
-    skills.project-agents-md = "${tyrantSkills}/project-agents-md";
-    # Keep AGENTS.md structure separate from full project-convention adoption.
-    skills.tyrant-agent-md-specification = "${tyrantSkills}/tyrant-agent-md-specification";
-    skills.prompts-as-comments = "${tyrantSkills}/prompts-as-comments";
-    skills.review-command-permissions = "${tyrantSkills}/review-command-permissions";
   };
 
   # Keep project routing below ~/Projects instead of loading it in every Codex

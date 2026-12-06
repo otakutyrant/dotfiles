@@ -16,9 +16,8 @@
       url = "git+file:///home/otakutyrant/Projects/Zhongdou-Sans";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Install Tyrant skills from a Git revision pinned alongside every other
-    # external input; its Home Manager module owns the Codex skill path.
-    tyrant-skills.url = "git+https://github.com/otakutyrant/tyrant-skills";
+    # Keep the shared skill collection reproducible through a pinned Git revision.
+    tyrant-skills.url = "git+https://github.com/otakutyrant/tyrant-skills?ref=xdg-shared-skills";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       # Flake input keyword: `follows` makes Home Manager reuse this flake's

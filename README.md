@@ -234,12 +234,24 @@ applications and desktop entries are managed through
 
 ## Agents and security reviews
 
-[The Codex module](home/options/programs/codex.nix) declares installed skills
-from the pinned `tyrant-skills` input. Global instructions and workspace routing
-are maintained as source files under `home/files`, while
-[command policy](home/options/programs/codex-rules.nix) declares tool rules and
-checks that referenced tool packages are installed. Codex, Kimi, and Grok Build
-have trusted sandbox launchers for working with untrusted repositories.
+All installed general-purpose agent skills, including the pinned `tyrant-skills`
+collection, live in `$XDG_DATA_HOME/agents/skills`. Every declared agent must
+load shared skills from that directory through native settings or discovery
+links that point into the XDG data tree. The
+[shared skills module](home/options/programs/agent-skills.nix) owns installation
+and the discovery links for Codex, Kimi Code, Grok Build, OpenCode, and Cindy.
+Cindy uses its existing `~/.agents/skills` discovery path as a link entry point.
+`auto-resume` requires Cindy's session scheduler.
+
+Antigravity IDE remains an exception. Its documented global skill directory is
+`~/.gemini/config/skills`. Google's custom discovery manifest documents support
+for Antigravity App, CLI, and IDE extensions, with the standalone IDE omitted.
+Support for external skill directories in the standalone IDE is unverified.
+
+Global instructions and workspace routing are maintained under `home/files`.
+[Command policy](home/options/programs/codex-rules.nix) declares tool rules and
+checks that referenced packages are installed. Codex, Kimi, and Grok Build have
+trusted sandbox launchers for working with untrusted repositories.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 That module installs the user-owned
