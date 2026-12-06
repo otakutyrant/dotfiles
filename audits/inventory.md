@@ -58,6 +58,10 @@ eligible, 132 context-only, and 21 retired. The option includes the
 commit-pinned continuation plugin and timer, the temporary pinned Agent
 Usage fork and its build tools, and Kimi's session-identity hook.
 
+Codex's command policy now permits narrow Herdr inspection commands, and its
+package wrapper grants workspace-write access to `~/Projects`. The wrapper's
+changed sandbox scope is pending review under its new identity.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable

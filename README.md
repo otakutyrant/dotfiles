@@ -248,6 +248,9 @@ user-owned fork at a pinned PR commit. Its install hook builds the patched Go
 binary rather than using the older release binary. The Kimi module installs
 Herdr's Kimi integration so the plugin can match usage to the exact session.
 
+Codex sessions opened from dotfiles can edit the trusted plugin checkout through
+the wrapper's explicit writable-root setting.
+
 Security review is part of repository maintenance. The ordered
 [audit inventory](audits/inventory.md) and its
 [identity snapshot](audits/inventory.json) track declared packages, inputs,

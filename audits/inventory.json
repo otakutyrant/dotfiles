@@ -104,17 +104,17 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:e391eb1e954e1388b0b15bb77a7018ac38197c168324ac6aaeeb39822bfc5415",
+      "version": "sha256:b3f72fb74978741e68a2fd43641098dde1d86f6c4c921c7a62a40783254f752c",
       "location": "home/options/programs/codex-rules.nix",
-      "contexts": "local module/helper",
+      "contexts": "Codex command policy; narrow Herdr inspection allowances and prompt for PR creation",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:5a6e8f3eaeeb36033f9cdfbd60376a870c7841f42c2e5b476cece84d45987a16",
+      "version": "sha256:824587394c3438b950f08852ba4b4a449b86ac860f649de2abcb99852dc5d66b",
       "location": "home/options/programs/codex.nix",
-      "contexts": "local module/helper",
+      "contexts": "Codex package wrapper and explicit sandbox writable roots for ~/tmp and ~/Projects",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
@@ -404,15 +404,27 @@
     },
     {
       "id": "package/codex-with-faster-scrolling",
+      "maintenance": {
+        "repository": "https://github.com/openai/codex",
+        "monthlyPrCounts": "1426 / 0",
+        "monthlyIssuesCounts": "1367 / 4166",
+        "monthlyHealthScore": 1.558961560207514,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "16102 / 158",
+        "yearlyIssuesCounts": "11763 / 28641",
+        "yearlyHealthScore": 1.6882883615495223,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix",
-      "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex",
-    "audit": "2026-12-02 / nixos-26.11, 0.173.0 partial (wrapper); ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
+      "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex; grants workspace-write access to ~/tmp and ~/Projects",
+      "audit": "— / —; pending re-audit after wrapper writable-root change; prior 2026-12-03 / nixos-26.11, 0.173.0 partial (wrapper), shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; prior same-identity review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
       "variants": [
         {
           "name": "codex-with-faster-scrolling",
-          "path": "/nix/store/kpxdrg14klsjbwvfv58rvs6y32pzdfx7-codex-with-faster-scrolling",
+          "path": "/nix/store/g0kqgvsvf0gq4yd2l04pw5w7wlpkhjl1-codex-with-faster-scrolling",
           "version": "0.173.0",
           "scope": "Home Manager programs.codex.package wrapper around base unstable.codex"
         }

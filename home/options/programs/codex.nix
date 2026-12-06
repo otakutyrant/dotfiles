@@ -32,14 +32,15 @@ let
     inherit (codexLatest) version;
     paths = [ codexLatest ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
-    # Sequential audits prepare dedicated checkouts under ~/tmp. Give the outer
-    # workspace-write Codex session that tree; codex-sandbox still enforces the
-    # worker's separate Bubblewrap boundary.
+    # Sequential audits prepare dedicated checkouts under ~/tmp. The trusted
+    # Projects under ~/Projects are user-owned or explicitly trusted and need
+    # direct edits from Codex sessions opened in dotfiles. codex-sandbox still
+    # enforces a separate Bubblewrap boundary for untrusted repositories.
     # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
     postBuild = ''
       wrapProgram $out/bin/codex \
         --add-flags "--config tui.mouse_scroll_speed=3.0" \
-        --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\"]'"
+        --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\",\"${config.home.homeDirectory}/Projects\"]'"
     '';
   };
 in

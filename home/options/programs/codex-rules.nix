@@ -293,6 +293,55 @@ in
           ];
         }
         {
+          packages = [ pkgs.herdr ];
+          rules = [
+            {
+              pattern = [
+                "herdr"
+                "plugin"
+                "list"
+              ];
+              justification = "Read installed Herdr plugin registrations";
+              match = [
+                "herdr plugin list"
+                "herdr plugin list --json"
+              ];
+              notMatch = [ "herdr plugin link /tmp/plugin" ];
+            }
+            {
+              pattern = [
+                "herdr"
+                "plugin"
+                "action"
+                "list"
+              ];
+              justification = "Read declared Herdr plugin actions without invoking them";
+              match = [ "herdr plugin action list --plugin otakutyrant.continuations" ];
+              notMatch = [ "herdr plugin action invoke otakutyrant.continuations.fire" ];
+            }
+            {
+              pattern = [
+                "herdr"
+                "agent"
+                "list"
+              ];
+              justification = "Read Herdr agent metadata without reading terminal output or sending input";
+              match = [ "herdr agent list" ];
+              notMatch = [ "herdr agent prompt w1:p1 continue" ];
+            }
+            {
+              pattern = [
+                "herdr"
+                "status"
+                "server"
+              ];
+              justification = "Read local Herdr server liveness and socket metadata";
+              match = [ "herdr status server --json" ];
+              notMatch = [ "herdr server stop" ];
+            }
+          ];
+        }
+        {
           packages = [ pkgs.gh ];
           rules = [
             {
@@ -306,6 +355,15 @@ in
                 "gh auth status"
                 "gh auth status --show-token"
               ];
+            }
+            {
+              pattern = [
+                "gh"
+                "issue"
+                "list"
+              ];
+              justification = "List GitHub issues without changing them";
+              match = [ "gh issue list" ];
             }
             {
               pattern = [
@@ -326,6 +384,16 @@ in
                 ]
               ];
               justification = "Observe GitHub Actions runs without changing them";
+            }
+            {
+              pattern = [
+                "gh"
+                "pr"
+                "create"
+              ];
+              decision = "prompt";
+              justification = "Review PR creation, remote writes, and hook or browser options";
+              match = [ "gh pr create --title change --body details" ];
             }
             {
               pattern = [
