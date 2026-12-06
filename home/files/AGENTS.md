@@ -120,6 +120,14 @@ Codex command rules are managed by dotfiles. Persist command policy changes in
 `home/files/codex/safety.rules`, then activate Home Manager. The installed
 `tools.rules` and `safety.rules` files are immutable Nix sources.
 
+# Prefer noninteractive command workflows.
+
+Avoid interactive terminals and commands that wait for repeated input when a
+noninteractive method can complete the same task. In particular, stage selected
+Git changes with explicit paths or a prepared patch instead of `git add -p`. Use
+an interactive terminal only when the task requires it, and explain its purpose
+before opening one.
+
 # Prefer Nix's new command interface.
 
 Use `nix <subcommand>` whenever it provides the required operation. For example,
