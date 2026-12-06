@@ -3,9 +3,9 @@
 This ledger preserves audit progress and evidence across version changes and
 workspace cleanup. Inventory maintenance is allowed without an audit request;
 auditing an entity requires an explicit user request. No new audit was started
-on 2026-10-31. The ordered inventory is [inventory.md](inventory.md), with exact
-identities, declaration details, and the current queue selector in
-[inventory.json](inventory.json).
+on 2026-10-31. The ordered inventory, exact identities, declaration details, and
+current queue selector are in [inventory.json](inventory.json). Scope and
+interpretation are in [inventory.md](inventory.md).
 
 The 2026-11-26 standing-scope clarification below supersedes earlier directions
 to process every pending inventory row. Historical entries and their stated next
@@ -3978,6 +3978,273 @@ both inventory files; no audit was claimed. The next active P0 entity is
   root Cargo manifest and nested AGENTS.md files were inspected as data with no
   malicious control content identified. Optional Kimi review skipped due to
   unverified quota availability.
+
+## 2026-12-03 — `package/cindy` 0.1.153 continuation
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Priority: P0, desktop agent with access to user files and the session.
+- Identity: NixOS 26.11, `nixpkgs-unstable`
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`, global Debian SHA-256
+  `7b9e867639b76ce353ca0a9a2067389e8919c089f6f1cb4ce8d99e1b1466422f`.
+- Reviewed on 2026-12-03 CST. Status: **partial**. Reused prior npm scanner
+  evidence. The sandboxed worker and independent static review verified
+  release-byte identity, packaging, and native component inventory. No critical
+  issue was established in the inspected scope. Non-critical observations were
+  skipped.
+- [Continuation report](cindy-package-2026-12-03-continuation.md) records the
+  worker command, permissions, and remaining native advisory, runtime
+  authorization, and build-provenance limits. Retain
+  `~/tmp/audit-cindy-20261202`. The prior ledger entry remains historical
+  evidence.
+
+## 2026-12-03 — `package/codex` 0.173.0 and Nix wrapper continuation
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Priority: P0, coding agent and associated runtime companions.
+- Identity: NixOS 26.11, `nixpkgs-unstable`
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`, upstream commit
+  `1920a2494b8717bb64337a9b49a3fac4af586109`. Reuses the exact identity and
+  RustSec scanner evidence recorded on 2026-12-02.
+- 2026-12-03 CST. Status: **partial**. The sandbox worker resumed after the
+  usage-limit interruption and finished its static review. The installed Linux
+  executable records runtime dependencies matching all 25 retained RustSec
+  matches, 19 unscored. Neither review established a critical issue. Affected
+  feature reachability and runtime behavior remain unverified.
+- [Continuation report](codex-package-2026-12-03-0173-continuation.md) records
+  the retained workspace, worker commands, and exact dependency comparison.
+
+## 2026-12-03 — `package/kimi-code` 2.8.1 continuation
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Priority: P0, coding agent running user-authorized tools.
+- Identity: NixOS 26.11 and pinned unstable
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`; upstream commit
+  `62402f173c5a838a1c1f8fa263b637a22486fa39`. Reuses the same source and lock
+  scan recorded on 2026-12-02, and verified installed ELF SHA-256
+  `5dc0f0e93b3846dc69b2a180b2b4b9d58c28eeab6933c4e169b2e7027aa5e184`.
+- 2026-12-03 CST. Status: **partial**. The worker finished the static SEA
+  inspection and found two matching package-version markers among five critical
+  lockfile leads. No critical issue was substantiated in the inspected scope.
+  Source-to-ELF correspondence and remaining runtime evidence are still open.
+- [Continuation report](kimi-code-2026-12-03-281-continuation.md) records the
+  retained workspace, worker invocation, and evidence.
+
+## 2026-12-03 — `package/grok-build` 1.0.98 continuation
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Priority: P0, coding agent with local process and network access.
+- Identity: NixOS 26.11, pinned unstable recipe and unchanged Linux x86-64
+  release SHA-256
+  `60e9ae9afbe0f06ed154877593a31a26460b6bc61374ebab1ec1009261c5b0aa`.
+- 2026-12-03 CST. Status: **partial**. Verified that the four loadable segments
+  match the pinned download and identified the binary's embedded release
+  revision. No attestation or exact public source for that revision was found.
+  The existing lockfile advisory remains unresolved in the release binary. No
+  critical issue was substantiated.
+- [Continuation report](grok-build-2026-12-03-1098-continuation.md) records the
+  worker invocation and evidence. Retain the existing workspace.
+
+## 2026-12-03 — `module/nixos/options/networking.nix` on NixOS 26.11
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Identity: target SHA-256
+  `75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d`, NixOS
+  26.11, stable nixpkgs `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. The earlier
+  26.05 evaluation remains historical.
+- 2026-12-03 CST. Status: **partial**. The generated firewall script of the
+  current generation contains only Wi-Fi-scoped LocalSend port rules. Trivy
+  scanned the exact option file with zero secret results. No critical issue was
+  substantiated. Live ruleset access was denied and resolver behavior was not
+  verified.
+- [Continuation report](nixos-networking-option-2026-12-03-continuation.md)
+  records the dedicated workspace, worker invocation, and evidence.
+
+## 2026-12-03 — `package/docker` 29.9.3 on NixOS 26.11
+
+- Authorization: resume open ledger audits before starting new queue items.
+- Identity: NixOS 26.11 stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; the running system generation
+  selects Docker CLI and Moby 29.9.3. The previously inventoried 29.9.1 remains
+  in historical audit evidence.
+- 2026-12-03 CST. Status: **partial**. Trivy rootfs scanned the current Go
+  artifacts offline, including a repeat with a fresh database that confirmed
+  zero critical matches and no recognized native tini target. No critical issue
+  was substantiated. Runtime and native coverage remain open.
+- [Continuation report](docker-2026-12-03-2993-continuation.md) records exact
+  selected component paths, worker and scanner commands, and limits.
+
+## 2026-12-03 — `package/nix` 2.35.6 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; active client and daemon select
+  Nix 2.35.6. The NAR matched the source derivation's fixed hash.
+- 2026-12-03 CST. Status: **partial**. The sandbox worker resumed and finished;
+  both static passes established no critical issue. Cppcheck covered targeted
+  C++ files with parser limitations. Native dependency advisories and live
+  daemon enforcement remain unverified.
+- [Continuation report](nix-package-2026-12-03-2356-continuation.md).
+
+## 2026-12-03 — `package/opencode` 2.4.1 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11, unstable nixpkgs
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`; installed OpenCode 2.4.1. The
+  exact fixed-output source NAR was retrieved and verified.
+- 2026-12-03 CST. Status: **completed for the installed Linux package's static
+  critical-issue scope**. Current Bun and Rust lockfiles were scanned. The
+  single Critical Bun advisory applies to Windows; the static source and
+  independent packaging passes substantiated no critical Linux issue. Runtime
+  enforcement and exhaustive ELF membership were outside the review.
+- [Continuation report](opencode-2026-12-03-241-continuation.md).
+
+## 2026-12-03 — `package/openssh` 10.6p2 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`, installed OpenSSH 10.6p2. Exact
+  source archive fixed hash verified.
+- 2026-12-03 CST. Status: **partial**. Both client static reviews finished
+  without a substantiated critical issue. Targeted Cppcheck had parser
+  limitations and native dependency advisories remain open.
+- [Continuation report](openssh-2026-12-03-106p2-continuation.md).
+
+## 2026-12-03 — `package/polkit` 128 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; system generation uses polkit 128.
+  Verified exact upstream source NAR.
+- 2026-12-03 CST. Status: **partial**. Both static passes substantiated no
+  critical issue in the sampled authorization paths. Cppcheck had parser limits.
+  Runtime authorization and native advisory coverage remain open.
+- [Continuation report](polkit-2026-12-03-128-continuation.md).
+
+## 2026-12-03 — `package/sudo` 1.9.17p2 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11 and exact current sudo 1.9.17p2 output. The original
+  release archive has the same fixed hash as in the previous source audit.
+- 2026-12-03 CST. Status: **partial**. Verified generated policy and native
+  closure advisory scan of exact current output. No critical issue was
+  established. Live sudoers and enforced privilege behavior remain unverified.
+- [Continuation report](sudo-2026-12-03-1917p2-continuation.md).
+
+## 2026-12-03 — `package/systemd` 262.2 on NixOS 26.11
+
+- Authorization: resume outstanding ledger audits.
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; installed systemd 262.2. Exact
+  source NAR fixed hash verified.
+- Status: **completed for sampled Manager authorization, selected live units and
+  current dependency closure**. Both scanner Critical matches were excluded by
+  upstream version or package identity. The selected system sockets and Ironbar
+  user unit were checked live. No critical issue was substantiated. Dynamic
+  privilege tests and broader user units were outside this scoped conclusion.
+- [Continuation report](systemd-2026-12-03-2622-continuation.md).
+
+## 2026-12-03 — Native closure follow-up for Nix, OpenSSH and polkit
+
+- [Closure scan evidence](native-closure-2026-12-03-evidence.md) records exact
+  commands, scan scope and triage. The cached NVD scan evaluated all three exact
+  installed outputs. Critical scanner records did not apply to the matched
+  version or product. Static parser and runtime limits remain.
+
+## 2026-12-03 — Omasend candidate at `6063a12` (external, undeclared)
+
+- Authorization: the user requested a clone and audit, with a dotfiles
+  declaration conditional on no problem found.
+- Identity: `huacnlee/omasend` 0.5.0 at
+  `6063a12b1260a6909804941bb8dfbd5a0bfcb29d`, outside the trusted-owner list. It
+  is not declared in dotfiles; package-set availability was not verified.
+- Status: **partial**. Primary review, independent Codex subagent, and a bounded
+  `codex-sandbox --no-nix-daemon exec` review identified a pre-approval resource
+  exhaustion path and a broken GUI package recipe. No malicious or critical
+  behavior was established. Other non-critical issues were skipped. No lockfile
+  vulnerability scanner was available inside the worker, and no source build or
+  runtime test was performed. Kimi quota was not established and Kimi was
+  skipped.
+- [Report and exact worker command](omasend-2026-12-03-6063a12.md). The
+  untrusted checkout is retained at `/home/otakutyrant/tmp/omasend` while
+  coverage is incomplete. Next: upstream resource bounds, dependency scan,
+  reproducible Nix package and runtime interoperability tests. The conditional
+  dotfiles declaration was not made; LocalSend remains active.
+
+## 2026-12-03 — `definition/home/pkgs/blobmoji.nix` (P3)
+
+- Authorization: start P3 before the outstanding higher-priority items.
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`, recipe digest
+  `3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559`; upstream
+  commit `2c0082184ed2af9558ed2f5b83d84732441359fa`.
+- 2026-12-03 CST. Status: **completed for the local recipe and deployed font
+  structure**. Independent and sandboxed static reviews agreed only the font is
+  shipped. FontTools and Trivy results are retained in the report. No critical
+  issue was established in this scope.
+- [Audit report](blobmoji-definition-2026-12-03.md).
+
+## 2026-12-03 — `definition/home/pkgs/sarasa-fixed-sc.nix` (P3)
+
+- Identity: NixOS 26.11, stable nixpkgs
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; local recipe SHA-256
+  `15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f`; official
+  archive 1.0.37 hash verified.
+- Status: **completed for the local recipe and installed font structure**. Both
+  static reviews found no critical issue. Scanner evidence is retained.
+- [Audit report](sarasa-fixed-sc-definition-2026-12-03.md).
+
+## 2026-12-03 — `package/adw-gtk3` (P3)
+
+- NixOS 26.11, 6.5. Current selected output
+  `/nix/store/143kirh859kdbkbm2hmyk3282ynbb2ld-adw-gtk3-6.5`.
+- Status: **partial**. Exact source and installed theme files reviewed. No
+  critical issue identified. Automatic approval review denied the dedicated
+  model-worker launch. Workspace retained.
+- [Audit report](adw-gtk3-2026-12-03.md).
+
+## 2026-12-03 — `package/adwaita-icon-theme` (P3)
+
+- NixOS 26.11, 51.0. Current selected output
+  `/nix/store/2zgca187kzj7nayadg54ad1ay6pb1f22-adwaita-icon-theme-51.0`.
+- Status: **partial**. Confirmed current ReGreet selection. Reviewed exact
+  release controls and installed SVG and cursor files. No critical issue
+  identified in this coverage.
+- [Audit report](adwaita-icon-theme-2026-12-03.md).
+
+## 2026-12-03 — `package/bibata-cursors` (P3)
+
+- NixOS 26.11, 2.0.7. Current selected output
+  `/nix/store/1f7mszv55r14nmaajkzmkrdm132q68d6-bibata-cursors-2.0.7`.
+- Status: **partial**. Reviewed exact source controls, 672 compiled cursors and
+  1,068 aliases. No critical issue identified. Separate bitmap source and
+  dependency advisory coverage remain open.
+- [Audit report](bibata-cursors-2026-12-03.md).
+
+## 2026-12-03 — `package/blobmoji` (P3)
+
+- NixOS 26.11, unstable-2025-09-29. Current selected output
+  `/nix/store/7dpiaqz81l9l6vafrc1sp82r8fym5cv1-blobmoji-unstable-2025-09-29`.
+- Status: **completed for the installed font and its integration**. Current font
+  bytes match the already-audited artifact. Reviewed its Fontconfig selection
+  and reused the exact scanner and review evidence. No critical issue
+  identified.
+- [Audit report](blobmoji-2026-12-03.md).
+
+## 2026-12-03 — `package/gnome-themes-extra` (P3)
+
+- **Retired from the active queue.** Current NixOS 26.11 evaluation resolves
+  ReGreet `theme.package` to `null`, with `theme.name` set to Adwaita. The
+  current system closure contains Adwaita icon theme 51.0 and no
+  `gnome-themes-extra`. The old 3.28 row remains as historical context.
+
+## 2026-12-03 — `package/nerd-fonts-symbols-only` (P3)
+
+- NixOS 26.11, 3.5.0. Current selected output
+  `/nix/store/3xmbzzzisyiv8xcbpa6q9882zk4h99n5-nerd-fonts-symbols-only-3.5.0`.
+- Status: **partial**. Verified the release archive and both installed fonts. No
+  critical issue identified. Font generation provenance and renderer coverage
+  remain open.
+- [Audit report](nerd-fonts-symbols-only-2026-12-03.md).
 
 ## Template for the next authorized audit
 

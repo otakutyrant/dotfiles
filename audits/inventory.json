@@ -17,12 +17,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 14,
-      "options": 45,
-      "declaredPackages": 168
+      "options": 46,
+      "declaredPackages": 167
     },
     "currentEligibleCount": 227,
     "currentContextOnlyCount": 132,
-    "retiredCount": 21
+    "retiredCount": 22
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -136,7 +136,7 @@
     {
       "id": "module/home/options/programs/grok.nix",
       "priority": 0,
-      "version": "sha256:ef5bd5b37f429784b0f04f41f85f3b0e71981c1c724c73b5af467f74189d3bc3",
+      "version": "sha256:e646e6b785e0c1b3153e0c4001eec3aae623689c12cc6c6c1bb2c0b1af25bd4a",
       "location": "home/options/programs/grok.nix",
       "contexts": "local module/helper; Grok Build package, credentials, and sandbox state",
       "audit": "— / —; pending"
@@ -225,7 +225,7 @@
       "version": "sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d",
       "location": "nixos/options/networking.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-26 / sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, high finding; 2026-11-29 proposed-config remediation verified, pending full re-audit and deployment; ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
+      "audit": "2026-12-03 / nixos-26.11, sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, generated firewall verified, live rules unverified; ledger.md#2026-12-03--modulenixosoptionsnetworkingnix-on-nixos-2611; prior 26.05 partial with high finding and remediation ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
     },
     {
       "id": "module/nixos/options/nix.nix",
@@ -238,10 +238,10 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6",
+      "version": "sha256:135111078b9c47ff8e688d4de05f15043342c9052179d06e9cf4364f28e1dc03",
       "location": "nixos/options/security.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
+      "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
     },
     {
       "id": "module/nixos/options/users.nix",
@@ -361,7 +361,7 @@
       "contexts": "declared local.cindy international edition in Home Manager; recipe called with pinned nixpkgs-unstable",
       "sourceUrl": "https://github.com/makecindy/cindy/releases/download/v0.1.153/cindy-0.1.153-linux-x64-global.deb",
       "sourceSha256": "7b9e867639b76ce353ca0a9a2067389e8919c089f6f1cb4ce8d99e1b1466422f",
-      "audit": "2026-12-02 / nixos-26.11, 0.1.153; partial; ledger.md#2026-12-02--packagecindy-unstable-package-set; prior 2026-11-29 / nixos-26.05, 0.1.121 partial; ledger.md#2026-11-29--packagecindy-continuation",
+      "audit": "2026-12-03 / nixos-26.11, 0.1.153; partial; ledger.md#2026-12-03--packagecindy-01153-continuation; prior same-identity review ledger.md#2026-12-02--packagecindy-unstable-package-set; prior 2026-11-29 / nixos-26.05, 0.1.121 partial; ledger.md#2026-11-29--packagecindy-continuation",
       "variants": [
         {
           "name": "cindy",
@@ -396,7 +396,7 @@
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix; home/modules/development.nix",
       "contexts": "declared unstable.codex as base package for Home Manager wrapper; installed wrapper is a separate entity",
-      "audit": "2026-12-02 / nixos-26.11, 0.173.0 partial; ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
+      "audit": "2026-12-03 / nixos-26.11, 0.173.0; partial, shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; prior same-identity review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
       "variants": [
         {
           "name": "codex",
@@ -412,18 +412,6 @@
     },
     {
       "id": "package/codex-with-faster-scrolling",
-      "maintenance": {
-        "repository": "https://github.com/openai/codex",
-        "monthlyPrCounts": "1426 / 0",
-        "monthlyIssuesCounts": "1367 / 4166",
-        "monthlyHealthScore": 1.558961560207514,
-        "monthlyHealthTier": "Dual-active",
-        "yearlyPrCounts": "16102 / 158",
-        "yearlyIssuesCounts": "11763 / 28641",
-        "yearlyHealthScore": 1.6882883615495223,
-        "status": "Assessed",
-        "asOf": "2026-11-29T20:08:13Z"
-      },
       "priority": 0,
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix",
@@ -481,15 +469,15 @@
     {
       "id": "package/docker",
       "priority": 0,
-      "version": "29.9.1",
+      "version": "29.9.3",
       "location": "nixos/modules/development.nix",
       "contexts": "NixOS virtualisation.docker.enable; user access configured separately in nixos/options/users.nix",
-      "audit": "2026-11-29 / nixos-26.05, 29.9.1 CLI sha256-rvdJnRQtKS9oYeGNJs0tQpjRTO85uZSoYqS/GQO9bRY=; partial, advisory triage and tini coverage; ledger.md#2026-11-29--packagedocker-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagedocker-continuation",
+      "audit": "2026-12-03 / nixos-26.11, 29.9.3; partial, current Go outputs scanned with fresh database; ledger.md#2026-12-03--packagedocker-2993-on-nixos-2611; prior 2026-11-29 / nixos-26.05, 29.9.1 CLI sha256-rvdJnRQtKS9oYeGNJs0tQpjRTO85uZSoYqS/GQO9bRY=; partial, advisory triage and tini coverage; ledger.md#2026-11-29--packagedocker-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagedocker-continuation",
       "variants": [
         {
           "name": "docker",
-          "path": "/nix/store/kmjc4q8yylkr0xgdc7f344zbhnrbf66v-docker-29.9.1",
-          "version": "29.9.1",
+          "path": "/nix/store/pq5n988ki50yjli8z6jxvhafanbk9qdw-docker-29.9.3",
+          "version": "29.9.3",
           "scope": "NixOS virtualisation.docker.enable; package and daemon integration"
         }
       ]
@@ -540,7 +528,7 @@
       "contexts": "Grok Build coding agent from pinned nixpkgs-unstable recipe with local 1.0.98 source override; prebuilt xAI binary, sandboxed CLI; public source repository not yet matched to this release",
       "sourceUrl": "https://x.ai/cli/grok-1.0.98-linux-x86_64",
       "sourceSha256": "60e9ae9afbe0f06ed154877593a31a26460b6bc61374ebab1ec1009261c5b0aa",
-      "audit": "2026-12-02 / nixos-26.11, 1.0.98 partial with critical advisory lead and release reachability unverified; ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial in ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary",
+      "audit": "2026-12-03 / nixos-26.11, 1.0.98; partial, release revision identified, advisory reachability unverified; ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial in ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary",
       "variants": [
         {
           "name": "grok-build",
@@ -590,7 +578,7 @@
       "version": "2.8.1",
       "location": "home/pkgs/kimi-code.nix; home/options/programs/kimi.nix; flake.nix",
       "contexts": "local derivation called with pinned nixpkgs-unstable, Home Manager package, XDG Kimi Code home",
-      "audit": "2026-12-02 / nixos-26.11, 2.8.1; partial, source-to-SEA and runtime behavior unverified; ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
+      "audit": "2026-12-03 / nixos-26.11, 2.8.1; partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
       "variants": [
         {
           "name": "kimi-code",
@@ -653,15 +641,15 @@
     {
       "id": "package/nix",
       "priority": 0,
-      "version": "2.34.9",
+      "version": "2.35.6",
       "location": "nixos/options/nix.nix; flake.nix",
       "contexts": "NixOS daemon and package manager with configured substituters, trusted keys, and build sandbox",
-      "audit": "2026-11-27 / nixos-26.05 / 2.34.9 / sha256-X5mix2xNPouzUKrkhoMG8+RFqrpeii7Nc4Dx75ChOUU=; partial, native dependency scan absent; ledger.md#2026-11-27--packagenix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packagenix",
+      "audit": "2026-12-03 / nixos-26.11, 2.35.6; partial, current daemon source and package reviewed; ledger.md#2026-12-03--packagenix-2356-on-nixos-2611; prior 2026-11-27 / nixos-26.05 / 2.34.9 / sha256-X5mix2xNPouzUKrkhoMG8+RFqrpeii7Nc4Dx75ChOUU=; partial, native dependency scan absent; ledger.md#2026-11-27--packagenix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packagenix",
       "variants": [
         {
           "name": "nix",
-          "path": "/nix/store/5np0yidzrnyjbb243hvgqpgpss865p0n-nix-2.34.9",
-          "version": "2.34.9",
+          "path": "/nix/store/pk7xa9f9jdjlhivyx6pldkczyxvrd8sw-nix-2.35.6",
+          "version": "2.35.6",
           "scope": "NixOS Nix daemon and client package"
         }
       ]
@@ -685,21 +673,21 @@
     {
       "id": "package/opencode",
       "priority": 0,
-      "version": "2.0.32",
+      "version": "2.4.1",
       "location": "home/modules/development.nix; flake.nix",
       "contexts": "unstable OpenCode agent selected for Home Manager",
-      "audit": "2026-11-27 / nixos-26.05 / 2.0.32 / sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=; partial, ELF membership unverified; ledger.md#2026-11-27--packageopencode-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopencode",
+      "audit": "2026-12-03 / nixos-26.11, 2.4.1; completed for installed Linux static critical-issue scope; ledger.md#2026-12-03--packageopencode-241-on-nixos-2611; prior 2026-11-27 / nixos-26.05 / 2.0.32 / sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=; partial, ELF membership unverified; ledger.md#2026-11-27--packageopencode-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopencode",
       "variants": [
         {
           "name": "opencode",
-          "path": "/nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32",
-          "version": "2.0.32",
+          "path": "/nix/store/qnd23pbnbg4n2c768mpwad9fhbn71km5-opencode-2.4.1",
+          "version": "2.4.1",
           "scope": "home"
         },
         {
           "name": "opencode",
-          "path": "/nix/store/9ysv2ynpka84idp745mcd8l0ayc2f102-opencode-2.0.32",
-          "version": "2.0.32",
+          "path": "/nix/store/qnd23pbnbg4n2c768mpwad9fhbn71km5-opencode-2.4.1",
+          "version": "2.4.1",
           "scope": "declaration: unstable.opencode",
           "declarations": [
             "home/modules/development.nix"
@@ -710,27 +698,27 @@
     {
       "id": "package/openssh",
       "priority": 0,
-      "version": "10.5p1",
+      "version": "10.6p2",
       "location": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix",
       "contexts": "Home Manager SSH client and user ssh-agent; no dotfiles sshd service declaration",
-      "audit": "2026-11-27 / 10.5p1; partial, prior high finding retained; ledger.md#2026-11-27--packageopenssh-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopenssh",
+      "audit": "2026-12-03 / nixos-26.11, 10.6p2; partial, current client static review and limited C scan; ledger.md#2026-12-03--packageopenssh-106p2-on-nixos-2611; prior 2026-11-27 / 10.5p1; partial, prior high finding retained; ledger.md#2026-11-27--packageopenssh-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopenssh",
       "variants": [
         {
           "name": "openssh",
-          "path": "/nix/store/43zp0r021jgfnxpp2zmvm59ivfl85w3k-openssh-10.5p1",
-          "version": "10.5p1",
+          "path": "/nix/store/r8ifq0dl070z8namhk6mirxschy9lc8a-openssh-10.6p2",
+          "version": "10.6p2",
           "scope": "home"
         },
         {
           "name": "openssh",
-          "path": "/nix/store/43zp0r021jgfnxpp2zmvm59ivfl85w3k-openssh-10.5p1",
-          "version": "10.5p1",
+          "path": "/nix/store/r8ifq0dl070z8namhk6mirxschy9lc8a-openssh-10.6p2",
+          "version": "10.6p2",
           "scope": "system/fonts"
         },
         {
           "name": "openssh",
-          "path": "/nix/store/43zp0r021jgfnxpp2zmvm59ivfl85w3k-openssh-10.5p1",
-          "version": "10.5p1",
+          "path": "/nix/store/r8ifq0dl070z8namhk6mirxschy9lc8a-openssh-10.6p2",
+          "version": "10.6p2",
           "scope": "declaration: openssh",
           "declarations": [
             "home/options/programs/ssh.nix"
@@ -741,21 +729,21 @@
     {
       "id": "package/polkit",
       "priority": 0,
-      "version": "127",
+      "version": "128",
       "location": "nixos/options/security.nix; home/options/services/default.nix",
       "contexts": "NixOS Polkit authorization service and Home Manager graphical authentication agent",
-      "audit": "2026-11-28 / 127; partial, authorization path needs validation; ledger.md#2026-11-28--packagepolkit-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packagepolkit",
+      "audit": "2026-12-03 / nixos-26.11, 128; partial, current static authorization and limited C scan; ledger.md#2026-12-03--packagepolkit-128-on-nixos-2611; prior 2026-11-28 / 127; partial, authorization path needs validation; ledger.md#2026-11-28--packagepolkit-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packagepolkit",
       "variants": [
         {
           "name": "polkit",
           "path": "/nix/store/j60ficc8brjjf89bphgh2v69bzdn3l06-polkit-127-bin",
-          "version": "127",
+          "version": "128",
           "scope": "system/fonts"
         },
         {
           "name": "polkit",
-          "path": "/nix/store/j3p0ihpnzyd4cmyr2ils1sf0hb7s5h29-polkit-127",
-          "version": "127",
+          "path": "/nix/store/ylgd6gwn87ff2ixyi7ffsb5vkaciqsgs-polkit-128",
+          "version": "128",
           "scope": "system/fonts"
         }
       ]
@@ -819,11 +807,11 @@
       "version": "1.9.17p2",
       "location": "nixos/options/security.nix; nixos/options/users.nix",
       "contexts": "NixOS sudo wheel password policy and wheel group membership",
-      "audit": "2026-11-29 / 1.9.17p2; partial, live sudoers unreadable; ledger.md#2026-11-28--packagesudo-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesudo",
+      "audit": "2026-12-03 / nixos-26.11, 1.9.17p2; partial, generated policy verified and closure scanned; ledger.md#2026-12-03--packagesudo-1917p2-on-nixos-2611; prior 2026-11-29 / 1.9.17p2; partial, live sudoers unreadable; ledger.md#2026-11-28--packagesudo-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesudo",
       "variants": [
         {
           "name": "sudo",
-          "path": "/nix/store/cpv89w5mbgdgrl6cvb25g8qv8bvf8vxc-sudo-1.9.17p2",
+          "path": "/nix/store/yfc6sadm6zij5px1vs1pfvpj0yffx6a5-sudo-1.9.17p2",
           "version": "1.9.17p2",
           "scope": "system/fonts"
         }
@@ -832,21 +820,21 @@
     {
       "id": "package/systemd",
       "priority": 0,
-      "version": "260.5",
+      "version": "262.2",
       "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix; home/options/services/gnome-keyring.nix",
       "contexts": "NixOS system and user service manager; directly referenced Home Manager systemctl/systemd-run/busctl commands",
-      "audit": "2026-11-29 / 260.5 + current user environment; partial, live units unavailable; ledger.md#2026-11-29--packagesystemd-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesystemd",
+      "audit": "2026-12-03 / nixos-26.11, 262.2; completed for sampled Manager authorization, live units, and current closure; ledger.md#2026-12-03--packagesystemd-2622-on-nixos-2611; prior 2026-11-29 / 260.5 + current user environment; partial, live units unavailable; ledger.md#2026-11-29--packagesystemd-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesystemd",
       "variants": [
         {
           "name": "systemd",
-          "path": "/nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5",
-          "version": "260.5",
+          "path": "/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2",
+          "version": "262.2",
           "scope": "system/fonts"
         },
         {
           "name": "systemd",
-          "path": "/nix/store/kmzlca218j6j1ar292fxj7707qzypij8-systemd-260.5",
-          "version": "260.5",
+          "path": "/nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2",
+          "version": "262.2",
           "scope": "declaration: systemd",
           "declarations": [
             "home/options/services/swayidle.nix",
@@ -1033,7 +1021,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:cebc5d12f40540a572dc6c6ec1d5c97c119b1c80ad70bf81d4aa736fb713ae2e",
+      "version": "sha256:920b906fd3461aa430f0e4422950a17ef69cd351454eed43ddac764e565aa586",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1041,7 +1029,7 @@
     {
       "id": "module/home/modules/home-manager.nix",
       "priority": 1,
-      "version": "sha256:3f0be1617c3c14fa698bf8f7a79cb2495bbd38e7d56e81c6a7fb380be635081b",
+      "version": "sha256:8994ae28ab5a18900111b2f1be5d89732463277a9a05d95ef88512338d93a786",
       "location": "home/modules/home-manager.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1145,7 +1133,7 @@
     {
       "id": "module/home/options/services/swayidle.nix",
       "priority": 1,
-      "version": "sha256:9ba3f2c272b280367ab28b58c80d3f55977852508c4e7b5c72dac242712ec2c5",
+      "version": "sha256:b89c1a61ac881b1d59e030c3c64b66913b0798cf554ab5a6d543c90e11a41efe",
       "location": "home/options/services/swayidle.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1177,7 +1165,7 @@
     {
       "id": "module/nixos/options/bluetooth.nix",
       "priority": 1,
-      "version": "sha256:6363900ef444d90b00cc59788ec7d3d15eeb8cd3d1113e7cc2e27d4594c89e5c",
+      "version": "sha256:780e82a5bcd724f3fd1bdf4eba77478dd6335e5d7072bd9024dde8692fe8f5dd",
       "location": "nixos/options/bluetooth.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -1292,18 +1280,6 @@
     },
     {
       "id": "package/gcc-wrapper",
-      "maintenance": {
-        "repository": null,
-        "monthlyPrCounts": null,
-        "monthlyIssuesCounts": null,
-        "monthlyHealthScore": null,
-        "monthlyHealthTier": null,
-        "yearlyPrCounts": null,
-        "yearlyIssuesCounts": null,
-        "yearlyHealthScore": null,
-        "status": "No forge URL resolved",
-        "asOf": "2026-11-29T20:08:13Z"
-      },
       "priority": 1,
       "version": "16.2.0",
       "location": "home/modules/development.nix; home/options/programs/herdr.nix",
@@ -1329,6 +1305,23 @@
           "name": "gcc-wrapper",
           "path": "/nix/store/ifybrwbk9v444cbc1nw2w40l7dfkxpjd-gcc-wrapper-16.2.0",
           "version": "16.2.0",
+          "scope": "declaration: activation build tool",
+          "declarations": ["home/options/programs/herdr.nix"]
+        }
+      ]
+    },
+    {
+      "id": "package/go",
+      "priority": 1,
+      "version": "1.27.4",
+      "location": "home/options/programs/herdr.nix",
+      "contexts": "stable nixpkgs Go toolchain selected for the temporary Herdr Agent Usage install hook",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "go",
+          "path": "/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4",
+          "version": "1.27.4",
           "scope": "declaration: activation build tool",
           "declarations": ["home/options/programs/herdr.nix"]
         }
@@ -1386,18 +1379,6 @@
     },
     {
       "id": "package/git-minimal",
-      "maintenance": {
-        "repository": null,
-        "monthlyPrCounts": null,
-        "monthlyIssuesCounts": null,
-        "monthlyHealthScore": null,
-        "monthlyHealthTier": null,
-        "yearlyPrCounts": null,
-        "yearlyIssuesCounts": null,
-        "yearlyHealthScore": null,
-        "status": "No forge URL resolved",
-        "asOf": "2026-11-29T20:08:13Z"
-      },
       "priority": 1,
       "version": "2.56.1",
       "location": "flake.nix; home/options/programs/herdr.nix",
@@ -1418,23 +1399,6 @@
           "path": "/nix/store/yny85c6c9zy1kgyqgzyz1s08dxd9xv7i-git-minimal-2.56.1",
           "version": "2.56.1",
           "scope": "declaration: activation source fetch",
-          "declarations": ["home/options/programs/herdr.nix"]
-        }
-      ]
-    },
-    {
-      "id": "package/go",
-      "priority": 1,
-      "version": "1.27.4",
-      "location": "home/options/programs/herdr.nix",
-      "contexts": "stable nixpkgs Go toolchain selected for the temporary Herdr Agent Usage install hook",
-      "audit": "— / —; pending",
-      "variants": [
-        {
-          "name": "go",
-          "path": "/nix/store/94mdpmz6bvm0mib9db3b2shbf4dlzlzf-go-1.27.4",
-          "version": "1.27.4",
-          "scope": "declaration: activation build tool",
           "declarations": ["home/options/programs/herdr.nix"]
         }
       ]
@@ -1857,18 +1821,6 @@
     },
     {
       "id": "package/python3",
-      "maintenance": {
-        "repository": null,
-        "monthlyPrCounts": null,
-        "monthlyIssuesCounts": null,
-        "monthlyHealthScore": null,
-        "monthlyHealthTier": null,
-        "yearlyPrCounts": null,
-        "yearlyIssuesCounts": null,
-        "yearlyHealthScore": null,
-        "status": "No forge URL resolved",
-        "asOf": "2026-11-29T20:08:13Z"
-      },
       "priority": 1,
       "version": "3.13.15",
       "location": "home/modules/development.nix; home/options/programs/herdr.nix",
@@ -2519,7 +2471,7 @@
     {
       "id": "module/home/modules/cli-utilities.nix",
       "priority": 2,
-      "version": "sha256:ef52799048029a887db630ab85778449665de1f7420784a3874b3e164d4a9498",
+      "version": "sha256:6e83905ee55db399548a9dc4ea224c0e742d60f022b429b9feb1637eb5a1f059",
       "location": "home/modules/cli-utilities.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -2543,7 +2495,7 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:f5712ee5a45c9f15a29cd097bf04d3ac188735bd8f4223e86ca1601b99b2b12a",
+      "version": "sha256:04604fe3bfc6bb15596f019da3add7c27a9c028c695250d1cd78f16633f0029a",
       "location": "home/options/programs/default.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -2615,7 +2567,7 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:b9b90a72c471c72ff5c36d93233af8807a89c48c7044b5d3d2c37adfcb58e8f7",
+      "version": "sha256:484e55e605ae6c3352738ca3c7b7fc630f3d7db5922a996cf0ca317b5de27906",
       "location": "home/options/xdg.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -2639,7 +2591,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:5cc9f30117aaad43e612d7dfacfc37f709818d28d3d76af078d0bf05e6d2150c",
+      "version": "sha256:520d7fea3e55f5732bc81a594bdad55030749b42f49b66206ceed3c57912cfe6",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending",
@@ -6407,7 +6359,7 @@
       "version": "sha256:3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559",
       "location": "home/pkgs/blobmoji.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-03 / nixos-26.11, sha256:3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559; completed for local recipe and deployed font structure; ledger.md#2026-12-03--definitionhomepkgsblobmojinix-p3"
     },
     {
       "id": "definition/home/pkgs/sarasa-fixed-sc.nix",
@@ -6415,7 +6367,7 @@
       "version": "sha256:15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f",
       "location": "home/pkgs/sarasa-fixed-sc.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-03 / nixos-26.11, sha256:15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f; completed for local recipe and installed font structure; ledger.md#2026-12-03--definitionhomepkgssarasa-fixed-scnix-p3"
     },
     {
       "id": "definition/home/pkgs/zhongdou-sans.nix",
@@ -6431,11 +6383,11 @@
       "version": "6.5",
       "location": "home/options/gtk.nix",
       "contexts": "declaration: adw-gtk3, home GTK theme",
-      "audit": "— / —; pending",
+      "audit": "2026-12-03 / nixos-26.11, 6.5; partial; ledger.md#2026-12-03--packageadw-gtk3-p3",
       "variants": [
         {
           "name": "adw-gtk3",
-          "path": "/nix/store/810k6sdri8mwgnp64cgi6s82vh682is8-adw-gtk3-6.5",
+          "path": "/nix/store/143kirh859kdbkbm2hmyk3282ynbb2ld-adw-gtk3-6.5",
           "version": "6.5",
           "scope": "home",
           "declarations": ["home/options/gtk.nix"]
@@ -6445,15 +6397,15 @@
     {
       "id": "package/adwaita-icon-theme",
       "priority": 3,
-      "version": "50.0",
+      "version": "51.0",
       "location": "nixos/modules/desktop.nix",
       "contexts": "declaration: ReGreet icon and cursor theme",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-03 / nixos-26.11, 51.0; partial; ledger.md#2026-12-03--packageadwaita-icon-theme-p3",
       "variants": [
         {
           "name": "adwaita-icon-theme",
-          "path": "/nix/store/gg3mgbsb3ad1pvcjwcrbgsknv8jswqqp-adwaita-icon-theme-50.0",
-          "version": "50.0",
+          "path": "/nix/store/2zgca187kzj7nayadg54ad1ay6pb1f22-adwaita-icon-theme-51.0",
+          "version": "51.0",
           "scope": "declaration: adwaita-icon-theme",
           "declarations": [
             "nixos/modules/desktop.nix"
@@ -6467,17 +6419,17 @@
       "version": "2.0.7",
       "location": "home/configuration.nix, home/options/env.nix",
       "contexts": "declaration: bibata-cursors, home",
-      "audit": "— / —; pending",
+      "audit": "2026-12-03 / nixos-26.11, 2.0.7; partial; ledger.md#2026-12-03--packagebibata-cursors-p3",
       "variants": [
         {
           "name": "bibata-cursors",
-          "path": "/nix/store/qq7dv8rrm03makpzz0hllhr10qc33lmv-bibata-cursors-2.0.7",
+          "path": "/nix/store/1f7mszv55r14nmaajkzmkrdm132q68d6-bibata-cursors-2.0.7",
           "version": "2.0.7",
           "scope": "home"
         },
         {
           "name": "bibata-cursors",
-          "path": "/nix/store/qq7dv8rrm03makpzz0hllhr10qc33lmv-bibata-cursors-2.0.7",
+          "path": "/nix/store/1f7mszv55r14nmaajkzmkrdm132q68d6-bibata-cursors-2.0.7",
           "version": "2.0.7",
           "scope": "declaration: bibata-cursors",
           "declarations": [
@@ -6493,17 +6445,17 @@
       "version": "unstable-2025-09-29",
       "location": "nixos/modules/desktop.nix, ",
       "contexts": "declaration: local.blobmoji, system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-03 / nixos-26.11, unstable-2025-09-29; completed for the installed font and its integration; ledger.md#2026-12-03--packageblobmoji-p3",
       "variants": [
         {
           "name": "blobmoji",
-          "path": "/nix/store/pi4zsdqpy9qvivzcabkzkwrnw823rxma-blobmoji-unstable-2025-09-29",
+          "path": "/nix/store/7dpiaqz81l9l6vafrc1sp82r8fym5cv1-blobmoji-unstable-2025-09-29",
           "version": "unstable-2025-09-29",
           "scope": "system/fonts"
         },
         {
           "name": "blobmoji",
-          "path": "/nix/store/pi4zsdqpy9qvivzcabkzkwrnw823rxma-blobmoji-unstable-2025-09-29",
+          "path": "/nix/store/7dpiaqz81l9l6vafrc1sp82r8fym5cv1-blobmoji-unstable-2025-09-29",
           "version": "unstable-2025-09-29",
           "scope": "declaration: local.blobmoji",
           "declarations": [
@@ -6562,10 +6514,11 @@
     },
     {
       "id": "package/gnome-themes-extra",
+      "retired": "2026-12-03",
       "priority": 3,
       "version": "3.28",
       "location": "nixos/modules/desktop.nix",
-      "contexts": "declaration: services.displayManager.regreet.theme.package",
+      "contexts": "former ReGreet GTK theme package selection; current theme.package evaluates to null",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
@@ -6646,21 +6599,21 @@
     {
       "id": "package/nerd-fonts-symbols-only",
       "priority": 3,
-      "version": "3.4.0",
+      "version": "3.5.0",
       "location": "nixos/modules/desktop.nix, ",
       "contexts": "declaration: nerd-fonts.symbols-only, system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-03 / nixos-26.11, 3.5.0; partial; ledger.md#2026-12-03--packagenerd-fonts-symbols-only-p3",
       "variants": [
         {
           "name": "nerd-fonts-symbols-only",
-          "path": "/nix/store/gcqdzl6n7q338123m56bg0lyckfqqg4v-nerd-fonts-symbols-only-3.4.0",
-          "version": "3.4.0",
+          "path": "/nix/store/3xmbzzzisyiv8xcbpa6q9882zk4h99n5-nerd-fonts-symbols-only-3.5.0",
+          "version": "3.5.0",
           "scope": "system/fonts"
         },
         {
           "name": "nerd-fonts-symbols-only",
-          "path": "/nix/store/gcqdzl6n7q338123m56bg0lyckfqqg4v-nerd-fonts-symbols-only-3.4.0",
-          "version": "3.4.0",
+          "path": "/nix/store/3xmbzzzisyiv8xcbpa6q9882zk4h99n5-nerd-fonts-symbols-only-3.5.0",
+          "version": "3.5.0",
           "scope": "declaration: nerd-fonts.symbols-only",
           "declarations": [
             "nixos/modules/desktop.nix"
@@ -6834,7 +6787,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "dcb6a79d94f903366883c71fab9dd5159b946415fe32995195421af0d375ff69"
+      "sha256": "851fd21bb802ddbb47b219668d8c1b8ca14d2e7200b31745195f2c1395d73aaf"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -6886,7 +6839,7 @@
     },
     {
       "path": "home/files/bin/page",
-      "sha256": "329b76acabf8a68b553f1e2a0f2afeaf1744b9901b5b0a875a14074ed8722eac"
+      "sha256": "94539034af86aa0b956e363b12127adfc0b97bbbd824eef93974a0e56b0285aa"
     },
     {
       "path": "home/files/bin/sandbox",

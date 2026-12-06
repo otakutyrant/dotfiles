@@ -1,7 +1,7 @@
 # Security audit inventory
 
 Initially reconciled: 2026-11-12; scope updated 2026-11-26 and identities
-reconciled 2026-12-02. Inventory preparation alone does not authorize an audit.
+reconciled 2026-12-03. Inventory preparation alone does not authorize an audit.
 The user requested sequential audits of the full queue on 2026-11-12 and
 explicitly directed continuation after critical findings; see
 [ledger.md](ledger.md). Within each tier, IDs sort alphabetically for a
@@ -52,11 +52,17 @@ and snapshot counts are also recorded in [inventory.json](inventory.json); the
 scope change is recorded in
 [ledger.md](ledger.md#2026-11-26--standing-audit-scope-narrowed).
 
-The 2026-12-06 Herdr update adds its option and two package rows, and
-places gawk in the declared-package queue. The current counts are 227
-eligible, 132 context-only, and 21 retired. The option includes the
-commit-pinned continuation plugin and timer, the temporary pinned Agent
-Usage fork and its build tools, and Kimi's session-identity hook.
+The 2026-12-03 P3 reconciliation retired the former ReGreet selection of
+`gnome-themes-extra`. ReGreet now uses the toolkit’s built-in Adwaita theme and
+has no separate GTK theme package. The current counts are 222 eligible, 133
+context-only and 22 retired.
+
+The 2026-12-06 updates add the shared agent-skills option and the
+Herdr option and package. The current counts are 227 eligible, 132 context-only,
+and 22 retired. The Herdr option's scope includes the GitHub-installed,
+commit-pinned continuation plugin and timer, plus the temporary pinned Agent
+Usage fork and its Go build tool. The Kimi option now installs Herdr's
+session-identity hook.
 
 Codex's command policy now permits narrow Herdr inspection commands, and its
 package wrapper grants workspace-write access to `~/Projects`. The wrapper's
