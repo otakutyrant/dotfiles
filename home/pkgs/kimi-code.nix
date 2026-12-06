@@ -22,8 +22,8 @@ let
   src = fetchFromGitHub {
     owner = "MoonshotAI";
     repo = "kimi-code";
-    rev = "62402f173c5a838a1c1f8fa263b637a22486fa39";
-    hash = "sha256-vfZ5PmQiSkDTl/g2J1QaiQtHBZY7P1W5mXzDoblWcs4=";
+    rev = "914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58";
+    hash = "sha256-DA/n7uuGJjM6q9ZDRUqjtIXzD4xAMPHxL363NLMeOKQ=";
   };
   appPackage = builtins.fromJSON (builtins.readFile "${src}/apps/kimi-code/package.json");
   nativeTarget = "linux-x64";
@@ -75,7 +75,7 @@ stdenv.mkDerivation {
     inherit (appPackage) version;
     inherit src pnpm pnpmWorkspaces;
     fetcherVersion = 5;
-    hash = "sha256-NJ2AG6AYYAdtxTrshOxEQ3qaxAmHRkX44vkwWSeOHAI=";
+    hash = "sha256-NSr1GLiiro0rOIn1iA7fPi+IiQCCBKbfHDwtGDhfRcM=";
   };
 
   nativeBuildInputs = [

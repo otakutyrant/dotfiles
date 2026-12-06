@@ -77,10 +77,10 @@
     {
       "id": "definition/home/pkgs/kimi-code.nix",
       "priority": 0,
-      "version": "sha256:8b73fc49d2f600d9829e5ddad295e084e9c2f21ae8abef890b3c325b20613d48",
+      "version": "sha256:7623337c6d7b203b17252c7d78e6b99776ccb241dece394fb70eb1759e80e927",
       "location": "home/pkgs/kimi-code.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "— / —; pending re-audit; prior 2026-11-12 / sha256:919a71fe62a3a4b84acffdfa60c6bbcd8c7dc9b2e739f684edc036c1bd07cd00; critical-found (lockfile advisories, reachability unverified); ledger.md#2026-11-12--definitionhomepkgskimi-codenix"
+      "audit": "— / —; pending re-audit (Kimi Code 2.9.0 source and dependency hash); prior 2026-11-12 / sha256:919a71fe62a3a4b84acffdfa60c6bbcd8c7dc9b2e739f684edc036c1bd07cd00; critical-found (lockfile advisories, reachability unverified); ledger.md#2026-11-12--definitionhomepkgskimi-codenix"
     },
     {
       "id": "input/flake-utils",
@@ -772,15 +772,15 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 0,
-      "version": "2.8.1",
+      "version": "2.9.0",
       "location": "home/pkgs/kimi-code.nix; home/options/programs/kimi.nix; flake.nix",
       "contexts": "local derivation called with pinned nixpkgs-unstable, Home Manager package, XDG Kimi Code home, high default thinking effort",
-      "audit": "— / —; pending re-audit (default thinking effort changed); prior 2026-12-03 / nixos-26.11, 2.8.1 partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
+      "audit": "— / —; pending re-audit (2.9.0 source and dependencies); prior 2026-12-03 / nixos-26.11, 2.8.1 partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
       "variants": [
         {
           "name": "kimi-code",
-          "path": "/nix/store/r2hcj2y2qcplk68g7rxbnzkvhgnj2g5g-kimi-code-2.8.1",
-          "version": "2.8.1",
+          "path": "/nix/store/3r20cwhlzsjhspx9c2hshxnfikyspmm6-kimi-code-2.9.0",
+          "version": "2.9.0",
           "scope": "local derivation and Home Manager package",
           "declarations": [
             "home/pkgs/kimi-code.nix",

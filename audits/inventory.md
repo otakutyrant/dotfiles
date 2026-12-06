@@ -85,7 +85,10 @@ calendar-driven repeat within a release. Historical reports retain their
 original, narrower identity claims.
 
 The 12 currently selected local recipes called with `final.callPackage` use the
-stable package set. Cindy and Kimi Code use `unstablePackages.callPackage`.
+stable package set. Cindy and Kimi Code use `unstablePackages.callPackage`. The
+local Kimi Code recipe pins upstream CLI 2.9.0 at
+`914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58`; earlier 2.8.1 reviews remain
+historical and do not cover this source and dependency identity.
 `local.zhongdou-sans` selects an external flake package whose `nixpkgs` input
 follows stable. The dormant `home/pkgs/zhongdou-sans.nix` recipe is not
 selected. Options can also use unstable packages, so each option audit must
