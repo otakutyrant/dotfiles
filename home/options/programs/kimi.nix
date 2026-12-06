@@ -16,7 +16,10 @@
     "kimi-code/server/.keep".text = "";
   };
 
-  home.sessionVariables.KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
+  home.sessionVariables = {
+    KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
+    KIMI_MODEL_THINKING_EFFORT = "high";
+  };
   home.packages = [ pkgs.local.kimi-code ];
 
   # Herdr's hook reports the exact Kimi session ID used by Agent Usage.
