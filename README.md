@@ -109,14 +109,16 @@ navigation and editing habits.
 
 ### Keyboard hierarchy
 
-Sway manages GUI clients, Kitty manages terminal windows and tabs, and Neovim
-manages files and tabpages. Each layer has a distinct modifier:
+Sway manages GUI clients, Kitty manages terminal windows, Herdr manages agent
+panes and tabs, and Neovim manages files and tabpages. Each layer has a distinct
+modifier:
 
-| Layer  | Modifier       | Numbered destination              | Close     |
-| ------ | -------------- | --------------------------------- | --------- |
-| Sway   | `Super`        | `Super+1` … `Super+0`: workspaces | `Super+q` |
-| Kitty  | `Alt`          | `Alt+1` … `Alt+0`: tabs           | `Alt+q`   |
-| Neovim | `Space` leader | `Space+1` … `Space+0`: tabpages   | `Space+q` |
+| Layer  | Modifier        | Numbered destination              | Close                    |
+| ------ | --------------- | --------------------------------- | ------------------------ |
+| Sway   | `Super`         | `Super+1` … `Super+0`: workspaces | `Super+q`                |
+| Kitty  | `Alt`           | `Alt+1` … `Alt+0`: tabs           | `Alt+q`                  |
+| Herdr  | `Ctrl+W` prefix | `Ctrl+W`, then `1` … `9`: tabs    | `Ctrl+W`, then `x`: pane |
+| Neovim | `Space` leader  | `Space+1` … `Space+0`: tabpages   | `Space+q`                |
 
 Sway and Kitty use their modifier with `h/j/k/l` to move focus. In Sway,
 `Super+s` and `Super+v` select split orientation; `Super+-` and `Super+|`
@@ -124,12 +126,16 @@ arrange containers vertically and horizontally, and `Super+t` selects a tabbed
 layout. Kitty uses `Alt+s` and `Alt+v` to launch horizontal and vertical splits,
 with `Alt+n` for a new tab.
 
+In Herdr, press `Ctrl+W`, release it, then press `h/j/k/l` to move between
+panes. The same prefix followed by `?` shows all active bindings.
+
 `Super+Shift+l` locks the screen while keeping the Sway session and running
 applications open.
 
 The authoritative bindings live in the
 [Sway configuration](home/files/config/sway/config),
-[Kitty module](home/options/programs/kitty.nix), and
+[Kitty module](home/options/programs/kitty.nix),
+[Herdr configuration](home/files/herdr/config.toml), and
 [Neovim configuration](home/files/config/nvim).
 
 ## Repository structure

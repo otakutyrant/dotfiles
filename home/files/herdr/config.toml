@@ -1,0 +1,28 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+w"
+
+# Agent Usage publishes these tokens for every open agent pane.
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [
+    "state_icon",
+    "$title",
+  ],
+  [
+    "$provider",
+    "$limit_high",
+    { token = "$limit_mid", fg = "#e0af68" },
+    { token = "$limit_low", fg = "#f7768e" },
+  ],
+  [
+    "$cache_high",
+    { token = "$cache_mid", fg = "#e0af68" },
+    { token = "$cache_low", fg = "#f7768e" },
+  ],
+  [
+    "$context",
+  ],
+]
