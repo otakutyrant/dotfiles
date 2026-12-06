@@ -40,6 +40,7 @@ in
   };
   programs.fd.enable = true; # Friendly alternative to find.
   programs.google-chrome.enable = true;
+  programs.firefox.enable = true;
   programs.obs-studio = {
     enable = true;
     package = withFcitxQt {
