@@ -173,6 +173,37 @@ Home Manager options declare supported settings; raw files use `source`, with
 templates rendered when evaluated package paths or XDG locations are needed.
 Small generated values stay in Nix.
 
+### Network-isolated commands
+
+[The `no-network` helper](lib/no-network.nix) uses the external Bubblewrap
+tool's `--unshare-net` option to enforce least privilege for commands whose
+intended use is entirely local: they should not have network access. The
+declaration rule lives in [AGENTS.md](AGENTS.md). Home Manager modules can use
+the same helper in package lists or package-valued options:
+
+```nix
+let
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
+in
+{
+  home.packages = [ (noNetwork pkgs.local.tree) ];
+  programs.fd.package = noNetwork pkgs.fd;
+}
+```
+
+The wrapper keeps local filesystem access and rewrites desktop entries that name
+the original executable by its store path. It blocks direct network sockets for
+those commands, but a reachable host Unix socket can still provide access to a
+network-capable service. Only explicitly selected packages use the helper;
+commands they launch through other packages are not automatically wrapped. Tools
+that fetch dependencies, schemas, or other remote content retain network access.
+
+The NixOS earlyoom service uses systemd `PrivateNetwork` in
+[its system option](nixos/options/system.nix), preserving the root service's
+process access without using a package wrapper. NixOS session roots,
+authentication and network services, and data-only packages are not selected for
+the helper.
+
 ### XDG discipline
 
 Keep the home directory tidy by following the XDG Base Directory specification

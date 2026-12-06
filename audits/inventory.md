@@ -58,14 +58,39 @@ has no separate GTK theme package. The current counts are 222 eligible, 133
 context-only and 22 retired.
 
 The 2026-12-06 updates add the shared agent-skills option and the Herdr option
-and package. The current counts are 227 eligible, 132 context-only, and 22
-retired. The Herdr option's scope includes the GitHub-installed, commit-pinned
+and package. The current counts are 227 eligible, 133 context-only, and 22
+retired after adding the shared network wrapper helper. The Herdr option's scope includes the GitHub-installed, commit-pinned
 continuation plugin and timer, plus the temporary pinned Agent Usage fork and
 its Go build tool. The Kimi option now installs Herdr's session-identity hook.
 
 Codex's command policy now permits narrow Herdr inspection commands, and its
 package wrapper grants workspace-write access to `~/Projects`. The wrapper's
 changed sandbox scope is pending review under its new identity.
+
+The Home Manager Tree selection now uses the reusable `lib/no-network.nix`
+Bubblewrap wrapper with a private network namespace. The underlying `local.tree`
+derivation remains available for other references; only the selected profile
+command is covered by this wrapper.
+
+Additional Home Manager file utilities and static analysis tools now select
+network-isolated packages. Several program options do the same, and Yazi uses
+wrapped Ouch for archive previews. Other package selections retain their prior
+network behavior pending individual review of runtime use and launch paths. YAML
+Language Server and the VS Code JSON language server retain network access
+because their default schema features can download catalogs or schemas. Prisma
+Language Server also remains unwrapped because it can delegate work to a project
+Prisma CLI.
+
+The expanded local-tool selection also covers supported Wayland clients and
+their service or autostart launch paths. The wrapper rewrites desktop entries
+that embed an original store-absolute executable path. The flake development
+shell continues to select its own tools for development workflows.
+
+The 2026-12-07 NixOS review added the previously missing earlyoom package row.
+Its root service now uses systemd `PrivateNetwork`, preserving its ability to
+inspect and kill host processes. Current counts are 228 eligible, 133 context
+only, and 22 retired. System session roots, authentication and network services,
+and data-only packages do not use the executable Bubblewrap helper.
 
 ## Release and package-set identity
 

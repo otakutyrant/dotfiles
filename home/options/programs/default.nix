@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 
 let
+  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
   withFcitxQt = pkgs.callPackage ../../../lib/wrap-with-fcitx-qt.nix { };
   # Home Manager calls Anki's withAddons function after reading this package.
   # Wrap that final package so the add-on and Fcitx wrappers are both retained.
@@ -25,7 +26,7 @@ in
     enable = true;
     package = ankiWithFcitx;
   };
-  programs.btop.enable = true; # System monitor.
+  programs.btop.enable = true; # System monitor; show the host's network interfaces.
   programs.calibre = {
     enable = true;
     package = withFcitxQt {
@@ -38,7 +39,10 @@ in
       ];
     };
   };
-  programs.fd.enable = true; # Friendly alternative to find.
+  programs.fd = {
+    enable = true;
+    package = noNetwork pkgs.fd;
+  }; # Friendly alternative to find.
   programs.google-chrome.enable = true;
   programs.firefox.enable = true;
   programs.obs-studio = {
@@ -55,7 +59,10 @@ in
       ];
     };
   };
-  programs.ripgrep.enable = true; # Grep alternative.
+  programs.ripgrep = {
+    enable = true;
+    package = noNetwork pkgs.ripgrep;
+  }; # Grep alternative.
   programs.yt-dlp.enable = true; # YouTube downloader.
 
   # Anki's module owns this file through home.file, so merge force through that

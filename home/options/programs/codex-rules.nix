@@ -6,6 +6,7 @@
 }:
 
 let
+  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
   cfg = config.programs.codex;
 
   # A pattern element is either one literal argument or a list of alternatives
@@ -124,9 +125,9 @@ in
       managedTools = [
         {
           packages = [
-            pkgs.shellcheck
-            pkgs.actionlint
-            pkgs.difftastic
+            (noNetwork pkgs.shellcheck)
+            (noNetwork pkgs.actionlint)
+            (noNetwork pkgs.difftastic)
           ];
           rules = [
             {
@@ -149,7 +150,7 @@ in
           ];
         }
         {
-          packages = [ pkgs.shfmt ];
+          packages = [ (noNetwork pkgs.shfmt) ];
           rules = [
             {
               pattern = [ "shfmt" ];
@@ -162,12 +163,12 @@ in
           # These tools also remain in the flake development shell so repository
           # checks are reproducible without activating this Home Manager profile.
           packages = [
-            pkgs.deadnix
-            pkgs.nufmt
-            pkgs.statix
-            pkgs.desktop-file-utils
-            pkgs.selene
-            pkgs.nu-lint
+            (noNetwork pkgs.deadnix)
+            (noNetwork pkgs.nufmt)
+            (noNetwork pkgs.statix)
+            (noNetwork pkgs.desktop-file-utils)
+            (noNetwork pkgs.selene)
+            (noNetwork pkgs.nu-lint)
           ];
           rules = [
             {
@@ -456,7 +457,7 @@ in
           ];
         }
         {
-          packages = [ pkgs.scc ];
+          packages = [ (noNetwork pkgs.scc) ];
           rules = [
             {
               pattern = [ "scc" ];
@@ -514,9 +515,9 @@ in
         {
           packages = [
             pkgs.stylua
-            pkgs.nixfmt
+            (noNetwork pkgs.nixfmt)
             pkgs.prettier
-            pkgs.taplo
+            (noNetwork pkgs.taplo)
           ];
           rules = [
             {

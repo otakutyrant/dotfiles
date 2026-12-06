@@ -5,6 +5,7 @@
 }:
 
 let
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
   withFcitxQt = pkgs.callPackage ../../lib/wrap-with-fcitx-qt.nix { };
   # Keep the released BGR888 stride fix and Nushell completion until both are
   # available from the pinned nixpkgs package.
@@ -38,7 +39,7 @@ in
         "wpspdf"
       ];
     }) # Qt office suite; Sway needs Fcitx's Qt input module.
-    pkgs.local.wkeys # On-screen Wayland keyboard, Rust-powered.
+    (noNetwork pkgs.local.wkeys) # On-screen Wayland keyboard, Rust-powered.
     (withFcitxQt {
       package = pkgs.wechat;
       executables = [ "wechat" ];
@@ -68,9 +69,9 @@ in
       ];
     }) # Qt configuration interfaces need the same Sway-specific override.
     pkgs.local.nutstore # Sync client.
-    pkgs.waytrogen # Wallpaper chooser, Rust-powered.
-    pkgs.pwvucontrol # Graphical mixer for PipeWire, Rust-powered.
-    pkgs.photocraft # Rust image editor with layered PSD support.
+    (noNetwork pkgs.waytrogen) # Wallpaper chooser, Rust-powered.
+    (noNetwork pkgs.pwvucontrol) # Graphical mixer for PipeWire, Rust-powered.
+    (noNetwork pkgs.photocraft) # Rust image editor with layered PSD support.
     pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
     pkgs.local.nmrs # GTK4 NetworkManager frontend.
     pkgs.qbittorrent # Bittorrent client.
@@ -78,16 +79,16 @@ in
     # Wayland
     pkgs.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
     pkgs.swayidle # Idle timeout manager used by the Home Manager service.
-    pkgs.swaylock # Screen locker invoked by Sway key bindings and idle timeouts.
-    wayshot
+    (noNetwork pkgs.swaylock) # Screen locker invoked by Sway key bindings and idle timeouts.
+    (noNetwork wayshot)
     # Rust selector used for click-to-monitor and drag-to-region screenshots.
-    pkgs.local.waysip
+    (noNetwork pkgs.local.waysip)
     # Provides wl-copy/wl-paste and wl-clip, which is similar to xclip on Wayland.
-    pkgs.wl-clipboard-rs
+    (noNetwork pkgs.wl-clipboard-rs)
     # Used to send Ctrl+V after selecting a Clipcat item from the menu.
-    pkgs.local.wdotool
-    pkgs.awww # Rust wallpaper daemon used by Waytrogen.
-    pkgs.local.nwg-notifications # Patched notification daemon with readable action buttons.
+    (noNetwork pkgs.local.wdotool)
+    (noNetwork pkgs.awww) # Rust wallpaper daemon used by Waytrogen.
+    (noNetwork pkgs.local.nwg-notifications) # Patched notification daemon with readable action buttons.
 
     # GNOME
     pkgs.nautilus # File manager.

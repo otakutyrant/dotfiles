@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
+let
+  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
+in
 {
   # Yazi replaces Joshuto with native previews, archive previews, and an
   # explicit Vim-like navigation layer for this workstation.
@@ -10,7 +13,7 @@
 
     # Keep archive previews available through the packaged Yazi plugin and its
     # existing ouch package instead of maintaining a separate preview script.
-    extraPackages = [ pkgs.ouch ];
+    extraPackages = [ (noNetwork pkgs.ouch) ];
     plugins = {
       ouch = pkgs.yaziPlugins.ouch;
     };

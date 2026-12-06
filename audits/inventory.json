@@ -18,10 +18,10 @@
     "currentEligibleByType": {
       "definitions": 14,
       "options": 46,
-      "declaredPackages": 167
+      "declaredPackages": 168
     },
-    "currentEligibleCount": 227,
-    "currentContextOnlyCount": 132,
+    "currentEligibleCount": 228,
+    "currentContextOnlyCount": 133,
     "retiredCount": 22
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
@@ -117,9 +117,9 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:b2e5049d8534c5ed5c246591a954bc653951cd3410d8f0b1205e4cfdff367d89",
+      "version": "sha256:ab7dbd46d2d898753f0f59acf347bc4f8f5d211ff15ad1d6065af787ed90a37c",
       "location": "home/options/programs/codex-rules.nix",
-      "contexts": "Codex command policy; narrow Herdr inspection and reload allowances, GitHub repository view, and prompt for PR creation",
+      "contexts": "Codex command policy; managed package checks follow network-isolated local tools; narrow Herdr inspection and reload allowances, GitHub repository view, and prompt for PR creation",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
@@ -191,6 +191,14 @@
       "location": "lib/import-modules.nix",
       "contexts": "local module/helper",
       "audit": "2026-11-14 / sha256:ffbd0992a557cc1f2dc221168a03a913ce52f5122de9c19e0308a8ccea7c2240; completed; ledger.md#2026-11-14--modulelibimport-modulesnix"
+    },
+    {
+      "id": "module/lib/no-network.nix",
+      "priority": 0,
+      "version": "sha256:f1796f0fd27a9effe94c93d19839242e8532e14af040b5830b701c22d1d08616",
+      "location": "lib/no-network.nix",
+      "contexts": "local helper; Bubblewrap network namespace boundary for selected command packages, including store-absolute desktop launches",
+      "audit": "— / —; pending"
     },
     {
       "id": "module/lib/wrap-with-fcitx-qt.nix",
@@ -364,18 +372,19 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 0,
-      "version": "0.12.0",
-      "location": "home/modules/development.nix",
-      "contexts": "declared command sandbox dependency",
-      "audit": "2026-11-29 / nixos-26.05, 0.12.0 sha256-vgxXkxZsOF362MyeCF3Qgi8pNZ0JxEk/0Tw4QAj6gyc=; completed for exact identity; ledger.md#2026-11-29--packagebubblewrap-continuation; prior 2026-11-26 partial ledger.md#2026-11-26--packagebubblewrap-continuation",
+      "version": "0.13.1",
+      "location": "home/modules/development.nix, home/modules/cli-utilities.nix",
+      "contexts": "declared command sandbox dependency; Tree network namespace wrapper",
+      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05, 0.12.0 sha256-vgxXkxZsOF362MyeCF3Qgi8pNZ0JxEk/0Tw4QAj6gyc=; completed for exact identity; ledger.md#2026-11-29--packagebubblewrap-continuation; prior 2026-11-26 partial ledger.md#2026-11-26--packagebubblewrap-continuation",
       "variants": [
         {
           "name": "bubblewrap",
-          "path": "/nix/store/nnnh2ks97pxsv3cswhmvir8vzi0gc63m-bubblewrap-0.12.0",
-          "version": "0.12.0",
+          "path": "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1",
+          "version": "0.13.1",
           "scope": "declared command sandbox dependency",
           "declarations": [
-            "home/modules/development.nix"
+            "home/modules/development.nix",
+            "home/modules/cli-utilities.nix"
           ]
         }
       ]
@@ -556,19 +565,25 @@
       "priority": 0,
       "version": "1.3.2",
       "location": "flake.nix; home/options/programs/codex-rules.nix; home/modules/development.nix",
-      "contexts": "development shell and Home Manager development tool for Nix linting and edits",
-      "audit": "2026-11-17 / 1.3.2; completed; ledger.md#2026-11-17--packagedeadnix",
+      "contexts": "development shell tool and network-isolated Home Manager Nix linter",
+      "audit": "— / —; pending re-audit; prior 2026-11-17 / 1.3.2; completed; ledger.md#2026-11-17--packagedeadnix",
       "variants": [
         {
           "name": "deadnix",
-          "path": "/nix/store/9x7fsnlpdiw59hd39k35x5qxn4vya7ks-deadnix-1.3.2",
+          "path": "/nix/store/l0f5yihs07zcv3lc6msq67aky119c5gs-deadnix-1.3.2",
           "version": "1.3.2",
-          "scope": "development shell and Home Manager development tool",
+          "scope": "development shell and original package",
           "declarations": [
             "flake.nix",
             "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
+        },
+        {
+          "name": "deadnix",
+          "path": "/nix/store/gcq4xmzzknbmgrb0sf7j1fyg1q62h1lh-deadnix-without-network",
+          "version": "1.3.2",
+          "scope": "home"
         }
       ]
     },
@@ -628,6 +643,22 @@
           "path": "/nix/store/pq5n988ki50yjli8z6jxvhafanbk9qdw-docker-29.9.3",
           "version": "29.9.3",
           "scope": "NixOS virtualisation.docker.enable; package and daemon integration"
+        }
+      ]
+    },
+    {
+      "id": "package/earlyoom",
+      "priority": 0,
+      "version": "1.9.0",
+      "location": "nixos/options/system.nix",
+      "contexts": "NixOS services.earlyoom.package; root memory monitor isolated with systemd PrivateNetwork, not a Bubblewrap package wrapper; upstream https://github.com/rfjakob/earlyoom; maintenance assessment pending",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "earlyoom",
+          "path": "/nix/store/fnb9rb1slx210p8hy6mwslb312aip9rl-earlyoom-1.9.0",
+          "version": "1.9.0",
+          "scope": "NixOS services.earlyoom.package and systemd service"
         }
       ]
     },
@@ -1318,17 +1349,17 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:dc92bf3724e121570154c1a465129543bf8941a1767c2bcffbcdf043ad0517b0",
+      "version": "sha256:b4902d4dadae4092d90ef3196e3055ab642708618f3c659cd4626e6ecfc00c30",
       "location": "home/modules/development.nix",
-      "contexts": "local module/helper",
+      "contexts": "local module/helper; selected local static analysis and language server commands use private network namespaces; schema-downloading servers retain network access",
       "audit": "\u2014 / \u2014; pending"
     },
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:920b906fd3461aa430f0e4422950a17ef69cd351454eed43ddac764e565aa586",
+      "version": "sha256:1de0bf6d798fb9d4c83b61a54c9704569caf6dabc325059dd07f0a06a663f917",
       "location": "home/modules/gui-clients.nix",
-      "contexts": "local module/helper",
+      "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -1390,17 +1421,17 @@
     {
       "id": "module/home/options/programs/yazi.nix",
       "priority": 1,
-      "version": "sha256:5e9370ede2ad73db54ae40dc7687d4fd35fbdc6f8788b3b84faf07e47851512d",
+      "version": "sha256:8bdd6add325ed7f827e57c1434469bc715ecc35779fc6ec4964a7824762762a1",
       "location": "home/options/programs/yazi.nix",
-      "contexts": "local module/helper",
+      "contexts": "Yazi configuration and network-isolated Ouch preview command",
       "audit": "\u2014 / \u2014; pending"
     },
     {
       "id": "module/home/options/services/clipcat.nix",
       "priority": 1,
-      "version": "sha256:f10c48836b76638b77ee210a4befbd6b64015309f2b16773629aa695f3386915",
+      "version": "sha256:37ba48c8c5be72a6fac8d9d7d113dfa1ba1f58a01c5a2110c309959ae598dff8",
       "location": "home/options/services/clipcat.nix",
-      "contexts": "local module/helper",
+      "contexts": "Clipcat service selects the network-isolated package",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -1438,9 +1469,9 @@
     {
       "id": "module/home/options/services/swayidle.nix",
       "priority": 1,
-      "version": "sha256:b89c1a61ac881b1d59e030c3c64b66913b0798cf554ab5a6d543c90e11a41efe",
+      "version": "sha256:61d2eb58d66295facd218375a338cac1d71484aa9b52946e23049ee0f5778ef7",
       "location": "home/options/services/swayidle.nix",
-      "contexts": "local module/helper",
+      "contexts": "Swayidle invokes network-isolated Swaylock for idle locking",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -1544,18 +1575,24 @@
       "priority": 1,
       "version": "0.26.0",
       "location": "home/modules/cli-utilities.nix; home/options/services/clipcat.nix",
-      "contexts": "declaration: stable nixpkgs clipcat, home",
+      "contexts": "declaration: stable nixpkgs clipcat; network-isolated Home Manager package and service",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "clipcat",
           "path": "/nix/store/prmhg6zj7rasrh47c6ydli0pwf3mqp28-clipcat-0.26.0",
           "version": "0.26.0",
-          "scope": "declaration: stable nixpkgs clipcat, home",
+          "scope": "declaration: stable nixpkgs clipcat",
           "declarations": [
             "home/modules/cli-utilities.nix",
             "home/options/services/clipcat.nix"
           ]
+        },
+        {
+          "name": "clipcat",
+          "path": "/nix/store/0xj3a5h755qzlmakh8833xvrk9r70dsq-clipcat-without-network",
+          "version": "0.26.0",
+          "scope": "home"
         }
       ]
     },
@@ -2743,20 +2780,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "1.8.5",
+      "version": "1.8.6",
       "location": "home/modules/gui-clients.nix, home/options/services/swayidle.nix, ",
       "contexts": "declaration: swaylock, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "swaylock",
-          "path": "/nix/store/q3j12p3rcx3pzd2ffc0kywc4asxj1r4m-swaylock-1.8.5",
+          "path": "/nix/store/xq1rb6a8qhmjcqdkjqrf4aly124dimqk-swaylock-without-network",
           "version": "1.8.5",
           "scope": "home"
         },
         {
           "name": "swaylock",
-          "path": "/nix/store/q3j12p3rcx3pzd2ffc0kywc4asxj1r4m-swaylock-1.8.5",
+          "path": "/nix/store/5cmxgky8sz3wp6lk9vsina6wgcqaffps-swaylock-1.8.6",
           "version": "1.8.5",
           "scope": "declaration: swaylock",
           "declarations": [
@@ -2952,13 +2989,13 @@
       "variants": [
         {
           "name": "wdotool",
-          "path": "/nix/store/4crwzy6zcan6c34nh7qybqamys507kyb-wdotool-0.5.3",
+          "path": "/nix/store/9dana3vr6h26v35a6jzfsd0y9xvwh6qx-wdotool-without-network",
           "version": "0.5.3",
           "scope": "home"
         },
         {
           "name": "wdotool",
-          "path": "/nix/store/4crwzy6zcan6c34nh7qybqamys507kyb-wdotool-0.5.3",
+          "path": "/nix/store/f6czjnpgiga6mvsal8023bsmirml14x7-wdotool-0.5.3",
           "version": "0.5.3",
           "scope": "declaration: local.wdotool",
           "declarations": [
@@ -3037,13 +3074,13 @@
       "variants": [
         {
           "name": "wkeys",
-          "path": "/nix/store/9l1qxs4vyfs9pxm03mzravc9jckqs4p2-wkeys-0.1.2-unstable-2026-02-16",
+          "path": "/nix/store/zsk7qbznjij0g4xgblky64s0xj68y8xf-wkeys-without-network",
           "version": "0.1.2-unstable-2026-02-16",
           "scope": "home"
         },
         {
           "name": "wkeys",
-          "path": "/nix/store/9l1qxs4vyfs9pxm03mzravc9jckqs4p2-wkeys-0.1.2-unstable-2026-02-16",
+          "path": "/nix/store/w9avmwfsvjvh6d814c7ampvwrh60iz14-wkeys-0.1.2-unstable-2026-02-16",
           "version": "0.1.2-unstable-2026-02-16",
           "scope": "declaration: local.wkeys",
           "declarations": [
@@ -3074,7 +3111,7 @@
       "variants": [
         {
           "name": "wl-clipboard-rs",
-          "path": "/nix/store/sd83z2189pfyx8nb4s4cbmwx98lvh7vc-wl-clipboard-rs-0.9.5",
+          "path": "/nix/store/bk3prc31svpqi5r850pfc7pxc3qlk1mj-wl-clipboard-rs-without-network",
           "version": "0.9.5",
           "scope": "home"
         },
@@ -3304,9 +3341,9 @@
     {
       "id": "module/home/modules/cli-utilities.nix",
       "priority": 2,
-      "version": "sha256:6e83905ee55db399548a9dc4ea224c0e742d60f022b429b9feb1637eb5a1f059",
+      "version": "sha256:ae5852de8a7cb9b4f7f5f3faa95ce7b86ac7ccd05f0523391ed998e62a572904",
       "location": "home/modules/cli-utilities.nix",
-      "contexts": "local module/helper",
+      "contexts": "local module/helper; selected local file and Wayland commands wrapped with Bubblewrap network namespaces",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -3328,9 +3365,9 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:04604fe3bfc6bb15596f019da3add7c27a9c028c695250d1cd78f16633f0029a",
+      "version": "sha256:5e5ad410fe0c622031ead516e1ed07158b9a48765f6bd2b065d43f45bf139eed",
       "location": "home/options/programs/default.nix",
-      "contexts": "local module/helper",
+      "contexts": "Anki, Calibre, OBS, btop, and network-isolated fd and ripgrep program options",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -3384,9 +3421,9 @@
     {
       "id": "module/home/options/services/nwg-notifications.nix",
       "priority": 2,
-      "version": "sha256:38b973483514165e4e79738727f169ba72566375a1e6c792fb1937e7f22c186d",
+      "version": "sha256:204e2b8aa58d603ff578f9c512a8e504f3627207521962868c7e6a279ec97259",
       "location": "home/options/services/nwg-notifications.nix",
-      "contexts": "local module/helper",
+      "contexts": "notification service launches the network-isolated daemon",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -3400,9 +3437,9 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:484e55e605ae6c3352738ca3c7b7fc630f3d7db5922a996cf0ca317b5de27906",
+      "version": "sha256:ca2cd219404f358a5ea2e30d2b9313caae7ec56a497db54af6a6de0211834494",
       "location": "home/options/xdg.nix",
-      "contexts": "local module/helper",
+      "contexts": "local XDG configuration; Awww autostart and desktop database activation use network-isolated executables",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -3458,9 +3495,9 @@
     {
       "id": "module/nixos/options/system.nix",
       "priority": 2,
-      "version": "sha256:a868a2d2f653e49d92c27b4f4204f84e1bf7d6c85e5b9358c37428ac4a683914",
+      "version": "sha256:b74bf313dbafa2be36b003c1c2fea94aade1e111c649e0767f535cab72ccd266",
       "location": "nixos/options/system.nix",
-      "contexts": "local module/helper",
+      "contexts": "local module/helper; earlyoom uses systemd PrivateNetwork while retaining host process privileges",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -3485,13 +3522,13 @@
       "variants": [
         {
           "name": "ShellCheck",
-          "path": "/nix/store/dmv5z5gasfrxpcmgj9ibssl6xkmiqjfv-shellcheck-0.11.0-bin",
+          "path": "/nix/store/mv78yx4a4f27nfwc99g5y4g7sinx2038-ShellCheck-without-network",
           "version": "0.11.0",
           "scope": "home"
         },
         {
           "name": "ShellCheck",
-          "path": "/nix/store/dmv5z5gasfrxpcmgj9ibssl6xkmiqjfv-shellcheck-0.11.0-bin",
+          "path": "/nix/store/gm8jkqq246ryz3zdpwkyz6z4rk6wf63a-shellcheck-0.11.0-bin",
           "version": "0.11.0",
           "scope": "declaration: shellcheck",
           "declarations": [
@@ -3539,13 +3576,13 @@
       "variants": [
         {
           "name": "actionlint",
-          "path": "/nix/store/figyvziz6dxyr2xxm0zb49ixvdb7y5iy-actionlint-1.7.12",
+          "path": "/nix/store/xnxpdhvhp79fmd6a24v07xi0qn4qwqjf-actionlint-without-network",
           "version": "1.7.12",
           "scope": "home"
         },
         {
           "name": "actionlint",
-          "path": "/nix/store/figyvziz6dxyr2xxm0zb49ixvdb7y5iy-actionlint-1.7.12",
+          "path": "/nix/store/ayswr3ffn6166yaiic0mswfdvk86g5cb-actionlint-1.7.12",
           "version": "1.7.12",
           "scope": "declaration: actionlint",
           "declarations": [
@@ -3640,7 +3677,7 @@
       "variants": [
         {
           "name": "awww",
-          "path": "/nix/store/frs9a8rhckzrl6q1yvk9z0l7wq02vd8k-awww-0.12.1",
+          "path": "/nix/store/2n6ab066hsn07l55b2cq3x5wqd7lsd9v-awww-without-network",
           "version": "0.12.1",
           "scope": "home"
         },
@@ -3715,7 +3752,7 @@
       "variants": [
         {
           "name": "basedpyright",
-          "path": "/nix/store/12im7s9dg72qwr44vrdv1nl3jbb7b6vx-basedpyright-1.40.2",
+          "path": "/nix/store/x8nj8lj2fjxjjk91y0qx24gvfqqxccy6-basedpyright-without-network",
           "version": "1.40.2",
           "scope": "home"
         },
@@ -3848,14 +3885,14 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "1.4.7",
+      "version": "1.4.8",
       "location": "",
       "contexts": "home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "btop",
-          "path": "/nix/store/0lm773whp9aba59lxrf7fqz7x6yfcblw-btop-1.4.7",
+          "path": "/nix/store/1r7v9ccgc6bkksxz3svx3s8rdhlnygbs-btop-1.4.8",
           "version": "1.4.7",
           "scope": "home"
         }
@@ -4179,13 +4216,13 @@
       "variants": [
         {
           "name": "desktop-file-utils",
-          "path": "/nix/store/k9z9jzv4vz189nsqjm6g90dswxl5sjw0-desktop-file-utils-0.28",
+          "path": "/nix/store/0lqivbgb7xy0gzfykxfg6vnqw5114ryx-desktop-file-utils-without-network",
           "version": "0.28",
           "scope": "home"
         },
         {
           "name": "desktop-file-utils",
-          "path": "/nix/store/k9z9jzv4vz189nsqjm6g90dswxl5sjw0-desktop-file-utils-0.28",
+          "path": "/nix/store/5fidqgcym618vnmr01f3hcva7dmxi2q0-desktop-file-utils-0.28",
           "version": "0.28",
           "scope": "declaration: desktop-file-utils",
           "declarations": [
@@ -4212,20 +4249,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.69.0",
+      "version": "0.72.0",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: difftastic, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "difftastic",
-          "path": "/nix/store/sf4dnfv34ig1wydm92pzwp4isrir0q5i-difftastic-0.69.0",
+          "path": "/nix/store/nfsvdgqd4qlcggxpb2ry0q2b3i1asrwi-difftastic-without-network",
           "version": "0.69.0",
           "scope": "home"
         },
         {
           "name": "difftastic",
-          "path": "/nix/store/sf4dnfv34ig1wydm92pzwp4isrir0q5i-difftastic-0.69.0",
+          "path": "/nix/store/z65xbb4cifq0vii3r7ycm5r8pq5qbs1h-difftastic-0.72.0",
           "version": "0.69.0",
           "scope": "declaration: difftastic",
           "declarations": [
@@ -4439,14 +4476,14 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "10.4.2",
+      "version": "10.5.2",
       "location": "",
       "contexts": "home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "fd",
-          "path": "/nix/store/64g3rjnzshg5y2hfsm3zn8dr05mhh47z-fd-10.4.2",
+          "path": "/nix/store/q2qw9c8l2zxjsnyx7djh3l73a1v71ywg-fd-without-network",
           "version": "10.4.2",
           "scope": "home"
         }
@@ -4467,20 +4504,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "5.47",
+      "version": "5.48",
       "location": "home/modules/cli-utilities.nix, ",
       "contexts": "declaration: file, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "file",
-          "path": "/nix/store/qy7lcra3vjxrrgnn15v18swv9yrrd6hw-file-5.47",
+          "path": "/nix/store/0x4zi5zlxd3561civixysq1wsnssif6s-file-without-network",
           "version": "5.47",
           "scope": "home"
         },
         {
           "name": "file",
-          "path": "/nix/store/qy7lcra3vjxrrgnn15v18swv9yrrd6hw-file-5.47",
+          "path": "/nix/store/k68d9fb7wdrpy4pkzdmy8zqv1r4f8qqc-file-5.48",
           "version": "5.47",
           "scope": "declaration: file",
           "declarations": [
@@ -4848,7 +4885,7 @@
         },
         {
           "name": "gnused",
-          "path": "/nix/store/r3fwyjb1k9v7y6qd5l2jq1sx3b46dx2y-gnused-4.10",
+          "path": "/nix/store/paq0s10bdk279xwcpakr4dx8n2xcrrh1-gnused-without-network",
           "version": "4.10",
           "scope": "home",
           "declarations": ["home/modules/cli-utilities.nix"]
@@ -5383,20 +5420,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "3.18.1",
+      "version": "3.19.2",
       "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: lua-language-server, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "lua-language-server",
-          "path": "/nix/store/pphp3krih1kan1f5abx8032glqw27fp0-lua-language-server-3.18.1",
+          "path": "/nix/store/0g3i9vbmc19nc82jiqzia49vfbvvch6x-lua-language-server-without-network",
           "version": "3.18.1",
           "scope": "home"
         },
         {
           "name": "lua-language-server",
-          "path": "/nix/store/pphp3krih1kan1f5abx8032glqw27fp0-lua-language-server-3.18.1",
+          "path": "/nix/store/44pq2kd3v4a5y05a2iq0m1qirzjgv92r-lua-language-server-3.19.2",
           "version": "3.18.1",
           "scope": "declaration: lua-language-server",
           "declarations": [
@@ -5788,13 +5825,13 @@
       "variants": [
         {
           "name": "nixfmt",
-          "path": "/nix/store/ffrsk7yvqqmlj7d40hs2prkqgly2gr2q-nixfmt-1.5.0",
+          "path": "/nix/store/chmc33mfi388y6jlbpibcn20a26kk450-nixfmt-without-network",
           "version": "1.5.0",
           "scope": "home"
         },
         {
           "name": "nixfmt",
-          "path": "/nix/store/ffrsk7yvqqmlj7d40hs2prkqgly2gr2q-nixfmt-1.5.0",
+          "path": "/nix/store/1y0g9ijrwlrrsdi11j24h7nqg3qjym0b-nixfmt-1.5.0",
           "version": "1.5.0",
           "scope": "declaration: nixfmt",
           "declarations": [
@@ -6001,20 +6038,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "1.1.2",
+      "version": "1.9.2",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: nu-lint, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "nu-lint",
-          "path": "/nix/store/31l07094rfhvi67l046byv214055k3n7-nu-lint-1.1.2",
+          "path": "/nix/store/z2x81g52i8x619g3n44qd9bdsvw3911x-nu-lint-without-network",
           "version": "1.1.2",
           "scope": "home"
         },
         {
           "name": "nu-lint",
-          "path": "/nix/store/31l07094rfhvi67l046byv214055k3n7-nu-lint-1.1.2",
+          "path": "/nix/store/yc6c2g5fbsiqw9bn8ln91mfwv4bn7ypm-nu-lint-1.9.2",
           "version": "1.1.2",
           "scope": "declaration: nu-lint",
           "declarations": [
@@ -6264,7 +6301,7 @@
       "variants": [
         {
           "name": "nufmt",
-          "path": "/nix/store/3y4f71g362hvyhxhgxg24gqg3125yqwz-nufmt-0.1.6-unstable-2026-11-13",
+          "path": "/nix/store/771mx96ka1w65h4mf75nkm406jliln9m-nufmt-without-network",
           "version": "0.1.6-unstable-2026-11-13",
           "scope": "home"
         },
@@ -6342,7 +6379,7 @@
       "variants": [
         {
           "name": "nwg-notifications",
-          "path": "/nix/store/9y3m4hn83qlcnbb3gw35qp7dq9v6nfpm-nwg-notifications-0.7.0",
+          "path": "/nix/store/5vm0kfvmqx6pvq91hbk7jj8ilw015b0v-nwg-notifications-without-network",
           "version": "0.7.0",
           "scope": "home"
         },
@@ -6420,20 +6457,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.8.0",
+      "version": "0.8.3",
       "location": "home/modules/cli-utilities.nix, home/options/programs/yazi.nix, ",
       "contexts": "declaration: ouch, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "ouch",
-          "path": "/nix/store/jf5hfkgbm6nan11bkc62bxln88vbf2kd-ouch-0.8.0",
+          "path": "/nix/store/bcgn7cpf4wprj0yrdj04l0rgvqrcjaka-ouch-without-network",
           "version": "0.8.0",
           "scope": "home"
         },
         {
           "name": "ouch",
-          "path": "/nix/store/jf5hfkgbm6nan11bkc62bxln88vbf2kd-ouch-0.8.0",
+          "path": "/nix/store/flcipp9n3273y5l21cgpn5irxlcrq1q4-ouch-0.8.3",
           "version": "0.8.0",
           "scope": "declaration: ouch",
           "declarations": [
@@ -6502,7 +6539,7 @@
       "variants": [
         {
           "name": "oxlint",
-          "path": "/nix/store/hmn05znifzrn72qd22mhnh5f3i5qrl3d-oxlint-1.94.0",
+          "path": "/nix/store/6ckkcgk4yr6np6x86wa87r9hnnpdidi0-oxlint-without-network",
           "version": "1.94.0",
           "scope": "home"
         },
@@ -6645,7 +6682,7 @@
       "variants": [
         {
           "name": "photocraft",
-          "path": "/nix/store/nxwnim0l20dp0y7rk8m8zrj1xi2ilir0-photocraft-0.23.1",
+          "path": "/nix/store/njsci1sh4gymx2jkzmhj578sczlzj1vp-photocraft-without-network",
           "version": "0.23.1",
           "scope": "home"
         },
@@ -6783,13 +6820,13 @@
       "variants": [
         {
           "name": "prisma-language-server",
-          "path": "/nix/store/cx9y7s7kzgsmb1g9w1kkr3vzmjfrg0zd-prisma-language-server-31.1.0",
+          "path": "/nix/store/f7skwwvb3njqq3xpki915ndagz3511b7-prisma-language-server-31.1.0",
           "version": "31.1.0",
           "scope": "home"
         },
         {
           "name": "prisma-language-server",
-          "path": "/nix/store/cx9y7s7kzgsmb1g9w1kkr3vzmjfrg0zd-prisma-language-server-31.1.0",
+          "path": "/nix/store/f7skwwvb3njqq3xpki915ndagz3511b7-prisma-language-server-31.1.0",
           "version": "31.1.0",
           "scope": "declaration: prisma-language-server",
           "declarations": [
@@ -6860,20 +6897,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.5.2",
+      "version": "0.5.3",
       "location": "home/modules/gui-clients.nix, ",
       "contexts": "declaration: pwvucontrol, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "pwvucontrol",
-          "path": "/nix/store/6caxkghfplgn3vdhyhmcbbbwg655vjfk-pwvucontrol-0.5.2",
+          "path": "/nix/store/8fzc9f0y7c4mvhibq95bwh2wbvb6vgan-pwvucontrol-without-network",
           "version": "0.5.2",
           "scope": "home"
         },
         {
           "name": "pwvucontrol",
-          "path": "/nix/store/6caxkghfplgn3vdhyhmcbbbwg655vjfk-pwvucontrol-0.5.2",
+          "path": "/nix/store/nx22p2imqvf8kdgs01d112x00h03xsny-pwvucontrol-0.5.3",
           "version": "0.5.2",
           "scope": "declaration: pwvucontrol",
           "declarations": [
@@ -6996,20 +7033,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "15.1.0",
+      "version": "15.2.0",
       "location": "flake.nix, ",
       "contexts": "declaration: ripgrep, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "ripgrep",
-          "path": "/nix/store/jmxrpp9mj5l669s0y4f4rfdh10ln51xj-ripgrep-15.1.0",
+          "path": "/nix/store/464z16m99440s9mwywpa8fkj72m80gxq-ripgrep-without-network",
           "version": "15.1.0",
           "scope": "home"
         },
         {
           "name": "ripgrep",
-          "path": "/nix/store/jmxrpp9mj5l669s0y4f4rfdh10ln51xj-ripgrep-15.1.0",
+          "path": "/nix/store/id565p054gxbv72j78n3zjv7z6r58gpz-ripgrep-15.2.0",
           "version": "15.1.0",
           "scope": "declaration: ripgrep",
           "declarations": [
@@ -7111,7 +7148,7 @@
       "variants": [
         {
           "name": "ruff",
-          "path": "/nix/store/bggicj79fcjd3xrnv0zag1l71p6dl1c3-ruff-0.17.4",
+          "path": "/nix/store/4xn5fprvjqm5ngaid7llxg8xgaksf8l9-ruff-without-network",
           "version": "0.17.4",
           "scope": "home"
         },
@@ -7141,14 +7178,14 @@
         "asOf": "2026-12-02T18:56:56Z"
       },
       "priority": 2,
-      "version": "3.7.0",
+      "version": "4.1.0",
       "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
       "contexts": "declaration: scc, home and Codex rules",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "scc",
-          "path": "/nix/store/894rh4hjsj32b31iwgzgw99qvvmz5w3g-scc-3.7.0",
+          "path": "/nix/store/i29ak5ckxfvj6dnpn1lvy6cng1yyffyd-scc-without-network",
           "version": "3.7.0",
           "scope": "home",
           "declarations": ["home/modules/cli-utilities.nix", "home/options/programs/codex-rules.nix"]
@@ -7195,20 +7232,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.31.0",
+      "version": "0.32.0",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: selene, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "selene",
-          "path": "/nix/store/sq1q6dh3i6q3vf5dafjmybk4jyjdykjf-selene-0.31.0",
+          "path": "/nix/store/snkv3dm3yn7q1cawp07v9qbf4qg1lyq1-selene-without-network",
           "version": "0.31.0",
           "scope": "home"
         },
         {
           "name": "selene",
-          "path": "/nix/store/sq1q6dh3i6q3vf5dafjmybk4jyjdykjf-selene-0.31.0",
+          "path": "/nix/store/imf7mfp34212ji1hqbpwmj94bnxk8j30-selene-0.32.0",
           "version": "0.31.0",
           "scope": "declaration: selene",
           "declarations": [
@@ -7234,20 +7271,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "3.13.1",
+      "version": "3.14.1",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: shfmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "shfmt",
-          "path": "/nix/store/p3g5gmn0qafj5xn2yrqxdqh00pdj426y-shfmt-3.13.1",
+          "path": "/nix/store/4p0rd6ksl422ca9wxq1axbwf12fh1nbs-shfmt-without-network",
           "version": "3.13.1",
           "scope": "home"
         },
         {
           "name": "shfmt",
-          "path": "/nix/store/p3g5gmn0qafj5xn2yrqxdqh00pdj426y-shfmt-3.13.1",
+          "path": "/nix/store/pd7sqdb96qnw08h1lwjw2m7433cp4cmx-shfmt-3.14.1",
           "version": "3.13.1",
           "scope": "declaration: shfmt",
           "declarations": [
@@ -7325,20 +7362,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0-unstable-2026-05-14",
+      "version": "0.6.0-unstable-2026-11-20",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
       "contexts": "declaration: statix, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "statix",
-          "path": "/nix/store/a29s5apc8g2623r4pcykd2gkwysxkywa-statix-0-unstable-2026-05-14",
+          "path": "/nix/store/711880hdi7fspbjypbj5mzm6wvn3zi02-statix-without-network",
           "version": "0-unstable-2026-05-14",
           "scope": "home"
         },
         {
           "name": "statix",
-          "path": "/nix/store/a29s5apc8g2623r4pcykd2gkwysxkywa-statix-0-unstable-2026-05-14",
+          "path": "/nix/store/djsgva9pg9gdfnsbwz0q1r5jr3ma8kdg-statix-0.6.0-unstable-2026-11-20",
           "version": "0-unstable-2026-05-14",
           "scope": "declaration: statix",
           "declarations": [
@@ -7446,20 +7483,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.14.29",
+      "version": "0.16.0",
       "location": "home/modules/development.nix, ",
       "contexts": "declaration: tailwindcss-language-server, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "tailwindcss-language-server",
-          "path": "/nix/store/9iyakds9q7bq4szqxpi1l90ihnsa9z8b-tailwindcss-language-server-0.14.29",
+          "path": "/nix/store/945b7sgp7xh0x8i4y1pb9cam9jsff0ij-tailwindcss-language-server-without-network",
           "version": "0.14.29",
           "scope": "home"
         },
         {
           "name": "tailwindcss-language-server",
-          "path": "/nix/store/9iyakds9q7bq4szqxpi1l90ihnsa9z8b-tailwindcss-language-server-0.14.29",
+          "path": "/nix/store/w91hfc3db50vprmsv2v7qk8gqy63dp2i-tailwindcss-language-server-0.16.0",
           "version": "0.14.29",
           "scope": "declaration: tailwindcss-language-server",
           "declarations": [
@@ -7490,13 +7527,13 @@
       "variants": [
         {
           "name": "taplo",
-          "path": "/nix/store/gb12inm4692hgk2s1004ancx7mvjkvkr-taplo-0.10.0",
+          "path": "/nix/store/bdpli5q4c2855nqwhiiswjp2ln1ygr31-taplo-without-network",
           "version": "0.10.0",
           "scope": "home"
         },
         {
           "name": "taplo",
-          "path": "/nix/store/gb12inm4692hgk2s1004ancx7mvjkvkr-taplo-0.10.0",
+          "path": "/nix/store/i2lwycl2dgq8wbsw75rdd3a0ibz271jq-taplo-0.10.0",
           "version": "0.10.0",
           "scope": "declaration: taplo",
           "declarations": [
@@ -7582,18 +7619,18 @@
       "priority": 2,
       "version": "1.3.0-unstable-2026-03-14",
       "location": "home/modules/cli-utilities.nix, ",
-      "contexts": "declaration: local.tree, home",
+      "contexts": "declaration: local.tree, home; Home Manager selects a Bubblewrap --unshare-net wrapper",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "tree",
-          "path": "/nix/store/gdlzz9yx51n177vxw5kxjxc4pddm9cp4-tree-1.3.0-unstable-2026-03-14",
+          "path": "/nix/store/4n56dpxhcf78cl3qc41vyr955fzmw2gg-tree-without-network",
           "version": "1.3.0-unstable-2026-03-14",
           "scope": "home"
         },
         {
           "name": "tree",
-          "path": "/nix/store/gdlzz9yx51n177vxw5kxjxc4pddm9cp4-tree-1.3.0-unstable-2026-03-14",
+          "path": "/nix/store/5sv7ijmbai7zy4wf5bz5gmrl6yfas55z-tree-1.3.0-unstable-2026-03-14",
           "version": "1.3.0-unstable-2026-03-14",
           "scope": "declaration: local.tree",
           "declarations": [
@@ -7645,20 +7682,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "5.9.3",
+      "version": "7.0.2",
       "location": "home/modules/development.nix, ",
       "contexts": "declaration: typescript, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "typescript",
-          "path": "/nix/store/zflmnlfwn6j44rvmd7vxxc4wrqabbcaf-typescript-5.9.3",
+          "path": "/nix/store/xiwphgb45jg3hfw6md3akjxd9lmnfz3j-typescript-without-network",
           "version": "5.9.3",
           "scope": "home"
         },
         {
           "name": "typescript",
-          "path": "/nix/store/zflmnlfwn6j44rvmd7vxxc4wrqabbcaf-typescript-5.9.3",
+          "path": "/nix/store/fl8z6g5291i5af4mwwlx2rfcbnzy1v8r-typescript-7.0.2",
           "version": "5.9.3",
           "scope": "declaration: typescript",
           "declarations": [
@@ -7682,20 +7719,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "5.3.0",
+      "version": "6.1.0",
       "location": "home/modules/development.nix, ",
       "contexts": "declaration: typescript-language-server, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "typescript-language-server",
-          "path": "/nix/store/z2ff0pkmfvqdcmqy66d0182lcs4v806w-typescript-language-server-5.3.0",
+          "path": "/nix/store/8wg312bjz2h5555z1r3lb65w57plla4w-typescript-language-server-without-network",
           "version": "5.3.0",
           "scope": "home"
         },
         {
           "name": "typescript-language-server",
-          "path": "/nix/store/z2ff0pkmfvqdcmqy66d0182lcs4v806w-typescript-language-server-5.3.0",
+          "path": "/nix/store/sjv2c2w1i82ll6mvin0fj4pwkda5pq9w-typescript-language-server-6.1.0",
           "version": "5.3.0",
           "scope": "declaration: typescript-language-server",
           "declarations": [
@@ -7742,13 +7779,13 @@
       "variants": [
         {
           "name": "vimv",
-          "path": "/nix/store/bbcbw6ra1f2cx170amw31fa3a8qym2c9-vimv-0-unstable-2019-10-31",
+          "path": "/nix/store/c6k37k6ckwf7qxn83rqnzgb8sfmrq4cm-vimv-without-network",
           "version": "0-unstable-2019-10-31",
           "scope": "home"
         },
         {
           "name": "vimv",
-          "path": "/nix/store/bbcbw6ra1f2cx170amw31fa3a8qym2c9-vimv-0-unstable-2019-10-31",
+          "path": "/nix/store/lz178k08r1598f5wyqy9i0wpq8faarkj-vimv-0-unstable-2019-10-31",
           "version": "0-unstable-2019-10-31",
           "scope": "declaration: vimv",
           "declarations": [
@@ -7772,20 +7809,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "1.116.02821",
+      "version": "1.143.17232",
       "location": "home/modules/development.nix, ",
       "contexts": "declaration: vscode-langservers-extracted, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "vscode-langservers-extracted",
-          "path": "/nix/store/0x5nvyf90vrs18csy5iqgzr5nnmbn5rn-vscode-langservers-extracted-1.116.02821",
+          "path": "/nix/store/07nbr40bqq1r4hk8ql6lwn1prar33pca-vscode-langservers-extracted-1.143.17232",
           "version": "1.116.02821",
           "scope": "home"
         },
         {
           "name": "vscode-langservers-extracted",
-          "path": "/nix/store/0x5nvyf90vrs18csy5iqgzr5nnmbn5rn-vscode-langservers-extracted-1.116.02821",
+          "path": "/nix/store/07nbr40bqq1r4hk8ql6lwn1prar33pca-vscode-langservers-extracted-1.143.17232",
           "version": "1.116.02821",
           "scope": "declaration: vscode-langservers-extracted",
           "declarations": [
@@ -7816,7 +7853,7 @@
       "variants": [
         {
           "name": "python3.14-vulture",
-          "path": "/nix/store/1g75ghvrww0rpxlm9i49jb26xggp8xii-python3.14-vulture-2.16",
+          "path": "/nix/store/7m161cpgcac3ah6br3n1pzwjg1mcx95d-vulture-without-network",
           "version": "2.16",
           "scope": "home"
         },
@@ -7853,7 +7890,7 @@
       "variants": [
         {
           "name": "wayshot",
-          "path": "/nix/store/1x2aldd5s07dahbcknajmf6bb57ic5hr-wayshot-1.7.1",
+          "path": "/nix/store/ssq3vvfzm733xq2dgj47hxnqrrhr0grr-wayshot-without-network",
           "version": "1.7.1",
           "scope": "home"
         },
@@ -7890,13 +7927,13 @@
       "variants": [
         {
           "name": "waysip",
-          "path": "/nix/store/jcbavrb1nzwl6x7z0qkxjbjbg9xcbrbp-waysip-0.7.0",
+          "path": "/nix/store/6mmza9r8hbq0k0wxq8s9v61ps4synxdf-waysip-without-network",
           "version": "0.7.0",
           "scope": "home"
         },
         {
           "name": "waysip",
-          "path": "/nix/store/jcbavrb1nzwl6x7z0qkxjbjbg9xcbrbp-waysip-0.7.0",
+          "path": "/nix/store/m8dm1hqxxpzi81p9m8sppcr70dipd2xa-waysip-0.7.0",
           "version": "0.7.0",
           "scope": "declaration: local.waysip",
           "declarations": [
@@ -7927,7 +7964,7 @@
       "variants": [
         {
           "name": "waytrogen",
-          "path": "/nix/store/cakar1l67vvczvh0w81x7ssjyzmd7b2n-waytrogen-1.0.1",
+          "path": "/nix/store/iwg83x5bwfi0y70xw8xirvdm1pipfv5y-waytrogen-without-network",
           "version": "1.0.1",
           "scope": "home"
         },
@@ -8010,20 +8047,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "0.10.0",
+      "version": "0.11.0",
       "location": "home/modules/cli-utilities.nix, ",
       "contexts": "declaration: wiremix, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "wiremix",
-          "path": "/nix/store/1d1g7n0s8krb63dy3m7sd57fwn654ldw-wiremix-0.10.0",
+          "path": "/nix/store/in0zbr6irm869jbyy9ly725yikanppgh-wiremix-without-network",
           "version": "0.10.0",
           "scope": "home"
         },
         {
           "name": "wiremix",
-          "path": "/nix/store/1d1g7n0s8krb63dy3m7sd57fwn654ldw-wiremix-0.10.0",
+          "path": "/nix/store/ksc7bq81c9h3rkklj2jznhamk68yfya3-wiremix-0.11.0",
           "version": "0.10.0",
           "scope": "declaration: wiremix",
           "declarations": [
@@ -8218,20 +8255,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "1.23.0",
+      "version": "2.0.0",
       "location": "home/modules/development.nix, ",
       "contexts": "declaration: yaml-language-server, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "yaml-language-server",
-          "path": "/nix/store/hv81fnrkibxg5dfim0n34nypnx4mb589-yaml-language-server-1.23.0",
+          "path": "/nix/store/9hzck5vvnci43pqn0rjxla904ga7a6lz-yaml-language-server-2.0.0",
           "version": "1.23.0",
           "scope": "home"
         },
         {
           "name": "yaml-language-server",
-          "path": "/nix/store/hv81fnrkibxg5dfim0n34nypnx4mb589-yaml-language-server-1.23.0",
+          "path": "/nix/store/9hzck5vvnci43pqn0rjxla904ga7a6lz-yaml-language-server-2.0.0",
           "version": "1.23.0",
           "scope": "declaration: yaml-language-server",
           "declarations": [
@@ -8288,7 +8325,7 @@
       "variants": [
         {
           "name": "python3.14-yamllint",
-          "path": "/nix/store/562nj8b0d3mdd9y8n8davfgf4glsqaa4-python3.14-yamllint-1.38.0",
+          "path": "/nix/store/12dik409h1p3glz1sqfx5q9shqw9inbk-yamllint-without-network",
           "version": "1.38.0",
           "scope": "home"
         },

@@ -4,6 +4,9 @@
   ...
 }:
 
+let
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
+in
 {
   # Small command-line and desktop integration utilities used across workflows.
   home.packages = [
@@ -13,7 +16,7 @@
 
     config.programs.ssh.package # SSH client and related secure-shell utilities.
 
-    pkgs.file # Yazi uses this command to detect file types and MIME types.
+    (noNetwork pkgs.file) # Yazi uses this command to detect file types and MIME types.
 
     config.programs.direnv.package # Per-directory environment loader.
 
@@ -30,19 +33,19 @@
     config.programs.starship.package # Cross-shell command prompt.
     pkgs.local.nur # Task runner.
     pkgs.page # Pager, based on Neovim.
-    pkgs.ouch # Archive compression and extraction, also used for Yazi previews.
-    pkgs.vimv # Batch files renamer, based on Neovim.
-    pkgs.scc # Source code lines counter.
-    pkgs.local.tree # Treer, optimized for document comments.
-    pkgs.gnused # Maintained stream editor for in-place text replacement.
+    (noNetwork pkgs.ouch) # Archive compression and extraction, also used for Yazi previews.
+    (noNetwork pkgs.vimv) # Batch files renamer, based on Neovim.
+    (noNetwork pkgs.scc) # Source code lines counter.
+    (noNetwork pkgs.local.tree) # Treer, optimized for document comments.
+    (noNetwork pkgs.gnused) # Maintained stream editor for in-place text replacement.
     pkgs.macchina # System information shower, an alternative to lsb-release.
-    pkgs.clipcat # Clipboard manager with Wayland history support.
+    (noNetwork pkgs.clipcat) # Clipboard manager with Wayland history support.
     pkgs.rqbit # BitTorrent client, an alternative to Fragments or qBittorrent.
 
     # Media tools, Rust-powered
     pkgs.local.imageflow # Image tool, an alternative to ImageMagick.
     pkgs.local.oximedia # Video converter, an alternative to ffmpeg or mediainfo.
-    pkgs.wiremix # Rust terminal mixer for stream volumes, routing, and device profiles.
+    (noNetwork pkgs.wiremix) # Rust terminal mixer for stream volumes, routing, and device profiles.
 
     # Miscellanea
     pkgs.scowl # English words.

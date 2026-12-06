@@ -115,6 +115,12 @@ checkout; do not replace or vendor it without explicit direction.
 - `lib/import-modules.nix` recursively discovers module and option files in
   deterministic order. Adding a file beneath an imported `modules` or `options`
   directory does not require a central import-list edit.
+- When declaring a new package or package-valued option, check whether its
+  executable needs network access. Select it through `lib/no-network.nix` when
+  its intended use is entirely local. The helper uses Bubblewrap to enforce
+  least privilege by denying direct network access. For a NixOS service that
+  cannot use a package wrapper, use an appropriate systemd network restriction
+  when the service is entirely local.
 - Keep deployable raw content out of inline Nix strings. Put each script,
   application configuration, rule file, desktop entry, or other independently
   sourced artifact under `home/files` or `nixos/files`, then install it from its

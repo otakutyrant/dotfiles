@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
+let
+  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
+in
 {
   services.swayidle = {
     enable = true;
@@ -13,7 +16,7 @@
     timeouts = [
       {
         timeout = 600;
-        command = "${pkgs.swaylock}/bin/swaylock -f";
+        command = "${noNetwork pkgs.swaylock}/bin/swaylock -f";
       }
       {
         timeout = 601;

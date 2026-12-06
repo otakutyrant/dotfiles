@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
+in
 {
   # Editors, language tooling, compilers, and developer services. Within each
   # language, list compilers or interpreters, runtimes, package managers,
@@ -39,27 +42,27 @@
     ## Database
     pkgs.postgresql
     pkgs.prisma-engines # Provides Prisma schema-engine for NixOS.
-    pkgs.prisma-language-server
+    pkgs.prisma-language-server # May delegate to a project Prisma CLI.
 
     ## Python
     pkgs.python3 # Python interpreter and runtime.
     pkgs.uv # Package manager.
-    pkgs.python3Packages.vulture # Finds unused Python code.
-    pkgs.ruff # Python linter, formatter, and diagnostic language server.
-    pkgs.basedpyright # Python type checker and language server.
+    (noNetwork pkgs.python3Packages.vulture) # Finds unused Python code.
+    (noNetwork pkgs.ruff) # Python linter, formatter, and diagnostic language server.
+    (noNetwork pkgs.basedpyright) # Python type checker and language server.
     # Project pytest versions run through uv.
 
     ## TypeScript
-    pkgs.typescript # TypeScript compiler and type checker.
+    (noNetwork pkgs.typescript) # TypeScript compiler and type checker.
     pkgs.nodejs # JavaScript runtime for TypeScript tooling.
     # Stay on pnpm 10 for Kimi Code compatibility while receiving security fixes.
     pkgs.pnpm_10 # NPM package manager.
-    pkgs.oxlint # JavaScript and TypeScript linter; also serves Neovim diagnostics.
+    (noNetwork pkgs.oxlint) # JavaScript and TypeScript linter; also serves Neovim diagnostics.
     pkgs.prettier # Shared formatter for TypeScript, JavaScript, and web formats.
     # Project Vitest versions run through pnpm.
-    pkgs.typescript-language-server
-    pkgs.vscode-langservers-extracted
-    pkgs.tailwindcss-language-server
+    (noNetwork pkgs.typescript-language-server)
+    pkgs.vscode-langservers-extracted # JSON schemas can be loaded over HTTP.
+    (noNetwork pkgs.tailwindcss-language-server)
 
     ## Rust
     pkgs.rustup # Rust toolchain manager; provides rustc, Clippy, rustfmt, Cargo test, and rust-analyzer proxies.
@@ -68,40 +71,40 @@
     pkgs.gcc # Provides `cc` for tools that expect a compiler on PATH.
 
     ## Shell
-    pkgs.shellcheck # Linter for the remaining POSIX desktop-session script.
-    pkgs.shfmt # Formatter for maintained sh and Bash scripts.
+    (noNetwork pkgs.shellcheck) # Linter for the remaining POSIX desktop-session script.
+    (noNetwork pkgs.shfmt) # Formatter for maintained sh and Bash scripts.
 
     ## Lua
     pkgs.lua # Lua interpreter and runtime.
-    pkgs.selene # Lua linter.
+    (noNetwork pkgs.selene) # Lua linter.
     pkgs.stylua # Lua formatter.
-    pkgs.lua-language-server # Lua editor diagnostics and completion.
+    (noNetwork pkgs.lua-language-server) # Lua editor diagnostics and completion.
 
     ## Nix, note that installing Nix causes conflicts, so it is not included here.
-    pkgs.deadnix # Finds unused Nix bindings and arguments for decluttering.
-    pkgs.statix # Linter for suspicious or non-idiomatic Nix expressions.
-    pkgs.nixfmt # Nix formatter.
+    (noNetwork pkgs.deadnix) # Finds unused Nix bindings and arguments for decluttering.
+    (noNetwork pkgs.statix) # Linter for suspicious or non-idiomatic Nix expressions.
+    (noNetwork pkgs.nixfmt) # Nix formatter.
     pkgs.nixd # Nix language server.
 
     ## Nushell
     pkgs.nushell # Interpreter also selected by programs.nushell.
-    pkgs.nu-lint # Nushell linter for style and unused code.
-    pkgs.nufmt # Nushell formatter.
+    (noNetwork pkgs.nu-lint) # Nushell linter for style and unused code.
+    (noNetwork pkgs.nufmt) # Nushell formatter.
 
     ## YAML
-    pkgs.yamllint # YAML linter.
+    (noNetwork pkgs.yamllint) # YAML linter.
     pkgs.prettier # Formats YAML and the other web formats configured in Neovim.
-    pkgs.yaml-language-server
+    pkgs.yaml-language-server # SchemaStore catalogs and schemas can be downloaded.
 
     ## TOML
-    pkgs.taplo # TOML linter, formatter, and language server in one package.
+    (noNetwork pkgs.taplo) # TOML linter, formatter, and language server in one package.
 
     ## Workflow and desktop files
-    pkgs.actionlint # Linter for GitHub Actions workflows.
-    pkgs.desktop-file-utils # Provides desktop-file-validate for launcher entries.
+    (noNetwork pkgs.actionlint) # Linter for GitHub Actions workflows.
+    (noNetwork pkgs.desktop-file-utils) # Provides desktop-file-validate for launcher entries.
 
     ## Code review
-    pkgs.difftastic # Provides difft for syntax-aware diffs.
+    (noNetwork pkgs.difftastic) # Provides difft for syntax-aware diffs.
 
     ## SAST
     pkgs.codeql # Static analysis for source-code security reviews.

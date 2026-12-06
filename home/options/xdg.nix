@@ -7,6 +7,7 @@
 
 let
   home = config.home.homeDirectory;
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
   # Raw templates keep application-native syntax out of Nix. The shared helper
   # fills in package executables and evaluated XDG paths while building the
   # profile, avoiding hardcoded default locations in deployed configuration.
@@ -85,7 +86,7 @@ in
   xdg.configFile."autostart/awww-daemon.desktop".source =
     renderTemplate ../files/config/autostart/awww-daemon.desktop
       {
-        awwwDaemon = "${pkgs.awww}/bin/awww-daemon";
+        awwwDaemon = "${noNetwork pkgs.awww}/bin/awww-daemon";
       };
   xdg.configFile."autostart/gnome-text-editor-scratchpad.desktop".source =
     renderTemplate ../files/config/autostart/gnome-text-editor-scratchpad.desktop
@@ -127,7 +128,7 @@ in
   # and can report that no application supports a newly added URI scheme.
   # no-bash-allow: Home Manager activation requires its shell DAG interface.
   home.activation.updateUserDesktopDatabase = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    run ${pkgs.desktop-file-utils}/bin/update-desktop-database ${lib.escapeShellArg "${config.xdg.dataHome}/applications"}
+    run ${noNetwork pkgs.desktop-file-utils}/bin/update-desktop-database ${lib.escapeShellArg "${config.xdg.dataHome}/applications"}
   '';
 
   # Rime stores static configuration beside generated databases. Force only

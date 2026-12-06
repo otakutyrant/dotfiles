@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
+let
+  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
+in
 {
   # The notification daemon is a background Wayland client. Supervise it so a
   # compositor/output reset during resume cannot leave notifications disabled.
@@ -11,7 +14,7 @@
     };
 
     Service = {
-      ExecStart = "${pkgs.local.nwg-notifications}/bin/nwg-notifications --wm sway";
+      ExecStart = "${noNetwork pkgs.local.nwg-notifications}/bin/nwg-notifications --wm sway";
       Restart = "always";
       RestartSec = 2;
     };
