@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   # Keep Kimi Code's mutable configuration and session state under its own
@@ -13,4 +18,10 @@
 
   home.sessionVariables.KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
   home.packages = [ pkgs.local.kimi-code ];
+
+  # Herdr's hook reports the exact Kimi session ID used by Agent Usage.
+  # no-bash-allow: Home Manager activation runs Herdr's integration installer through its required shell interface.
+  home.activation.installHerdrKimiIntegration = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    KIMI_CODE_HOME=${lib.escapeShellArg "${config.xdg.configHome}/kimi-code"} ${lib.getExe pkgs.herdr} integration install kimi
+  '';
 }

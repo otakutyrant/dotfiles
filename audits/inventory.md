@@ -52,6 +52,12 @@ and snapshot counts are also recorded in [inventory.json](inventory.json); the
 scope change is recorded in
 [ledger.md](ledger.md#2026-11-26--standing-audit-scope-narrowed).
 
+The 2026-12-06 Herdr update adds its option and two package rows, and
+places gawk in the declared-package queue. The current counts are 227
+eligible, 132 context-only, and 21 retired. The option includes the
+commit-pinned continuation plugin and timer, the temporary pinned Agent
+Usage fork and its build tools, and Kimi's session-identity hook.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
