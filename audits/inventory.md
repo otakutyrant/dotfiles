@@ -57,12 +57,11 @@ The 2026-12-03 P3 reconciliation retired the former ReGreet selection of
 has no separate GTK theme package. The current counts are 222 eligible, 133
 context-only and 22 retired.
 
-The 2026-12-06 updates add the shared agent-skills option and the
-Herdr option and package. The current counts are 227 eligible, 132 context-only,
-and 22 retired. The Herdr option's scope includes the GitHub-installed,
-commit-pinned continuation plugin and timer, plus the temporary pinned Agent
-Usage fork and its Go build tool. The Kimi option now installs Herdr's
-session-identity hook.
+The 2026-12-06 updates add the shared agent-skills option and the Herdr option
+and package. The current counts are 227 eligible, 132 context-only, and 22
+retired. The Herdr option's scope includes the GitHub-installed, commit-pinned
+continuation plugin and timer, plus the temporary pinned Agent Usage fork and
+its Go build tool. The Kimi option now installs Herdr's session-identity hook.
 
 Codex's command policy now permits narrow Herdr inspection commands, and its
 package wrapper grants workspace-write access to `~/Projects`. The wrapper's
