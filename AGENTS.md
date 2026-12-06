@@ -168,15 +168,18 @@ when realization is unnecessary. Do not execute example code on the host.
 
 # Security audit inventory and ledger
 
-Maintain `audits/inventory.md` as the ordered inventory of locally declared
-packages and modules, `audits/inventory.json` as its full identity and source
-snapshot, and `audits/ledger.md` as the durable audit history. Update both
-inventory files together. Audit only when the user explicitly requests it.
-Adding, removing, or updating a declaration requires inventory maintenance,
-never an automatic audit. An audit request covers one entity at a time unless
-the user explicitly requests multiple entities audited in parallel. Codex and
-Kimi may audit the same entity concurrently under the workflow below; inventory
-preparation alone does not authorize an audit.
+Maintain `audits/inventory.json` as the ordered inventory of locally declared
+packages and modules, including full identities, sources, and package
+maintenance assessments. Keep `audits/inventory.md` for scope and
+interpretation, and `audits/ledger.md` for durable audit history. Update the
+JSON and affected explanatory text together. Render inventory rows with
+`nur inventory`; do not duplicate them in Markdown or a separate maintenance
+data file. Audit only when the user explicitly requests it. Adding, removing, or
+updating a declaration requires inventory maintenance, never an automatic audit.
+An audit request covers one entity at a time unless the user explicitly requests
+multiple entities audited in parallel. Codex and Kimi may audit the same entity
+concurrently under the workflow below; inventory preparation alone does not
+authorize an audit.
 
 The user's current standing audit scope, clarified on 2026-11-26, is the
 currently declared packages and repository-owned `home/options` and
@@ -225,7 +228,7 @@ not infer new coverage or broaden its original scope.
   version or revision for every completed or partial audit, linking its ledger
   entry. Never invent dates or mark an unaudited version as covered.
 - For an entity that has never been audited, keep only its latest version and
-  identity in both inventory files. Overwrite earlier unaudited values without
+  identity in the JSON inventory. Overwrite earlier unaudited values without
   adding version-change or inventory-maintenance history. Once an audit starts,
   preserve its exact audited identity and outcome in the ledger and reports.
 - Update affected rows in the same change as a declaration. Archive removed

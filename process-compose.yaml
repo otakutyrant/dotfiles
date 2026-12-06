@@ -95,6 +95,6 @@ processes:
       paths:
         - path: .
           include:
-            ["*.nix", "*.nu", "*.lua", "*.yaml", "*.yml", "*.toml", "*.json", "*.desktop", "*.md", "nurfile"]
+            ["*.nix", "*.nu", "*.lua", "*.yaml", "*.yml", "*.toml", "*.json", "*.desktop", "*.md", "*.html", "nurfile"]
           exclude: [".direnv/**"]
         - path: home/files/bin

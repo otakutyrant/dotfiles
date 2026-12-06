@@ -1,0 +1,716 @@
+<!doctype html>
+<!-- Self-contained inventory page. Nur embeds the current JSON at the data marker. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dotfiles inventory</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: #0b1220;
+        color: #e9eef7;
+        font-synthesis: none;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: #8cd8ff;
+      }
+      a:hover {
+        color: #c4ecff;
+      }
+      .shell {
+        max-width: 1600px;
+        margin: auto;
+        padding: 30px 28px 60px;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        gap: 24px;
+        align-items: end;
+        margin-bottom: 28px;
+      }
+      .eyebrow {
+        color: #7bd5dc;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        letter-spacing: -0.045em;
+        margin: 7px 0 9px;
+      }
+      .lede {
+        color: #a7b5ca;
+        margin: 0;
+        max-width: 670px;
+        line-height: 1.55;
+      }
+      .meta {
+        color: #9aabc2;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .stat {
+        border: 1px solid #2a3850;
+        border-radius: 16px;
+        padding: 17px 20px;
+        background: linear-gradient(145deg, #17253a, #111b2b);
+      }
+      .stat strong {
+        display: block;
+        font-size: 1.8rem;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat span {
+        display: block;
+        margin-top: 8px;
+        color: #a9b9cf;
+        font-size: 0.82rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+      .search {
+        flex: 1 1 300px;
+        min-width: 180px;
+      }
+      .search input,
+      select {
+        width: 100%;
+        border: 1px solid #33455e;
+        border-radius: 10px;
+        background: #152238;
+        color: #e9eef7;
+        padding: 10px 12px;
+        outline: none;
+      }
+      .search input:focus,
+      select:focus,
+      button:focus-visible {
+        outline: 2px solid #84dce2;
+        outline-offset: 2px;
+      }
+      select {
+        width: auto;
+        min-width: 135px;
+      }
+      .panel {
+        border: 1px solid #2a3850;
+        border-radius: 16px;
+        background: #111b2b;
+        overflow: hidden;
+      }
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 18px;
+        border-bottom: 1px solid #26364a;
+      }
+      .panel-head h2 {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .count {
+        color: #9aabc2;
+        font-size: 0.84rem;
+        white-space: nowrap;
+      }
+      .table-wrap {
+        overflow: auto;
+        max-height: calc(100vh - 290px);
+        min-height: 360px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 0.86rem;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        text-align: left;
+        color: #a9b9cf;
+        background: #1a2940;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      th button {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        text-transform: inherit;
+        letter-spacing: inherit;
+        font-weight: 700;
+      }
+      th button:hover {
+        color: #e9eef7;
+      }
+      .sort-indicator {
+        color: #84dce2;
+        font-size: 0.85rem;
+      }
+      th,
+      td {
+        padding: 11px 13px;
+        border-bottom: 1px solid #25344a;
+        vertical-align: top;
+      }
+      tbody tr:hover,
+      tbody tr.selected {
+        background: #1b3048;
+      }
+      td button {
+        border: 0;
+        padding: 0;
+        background: none;
+        color: #d8f4ff;
+        text-align: left;
+        font-weight: 650;
+        overflow-wrap: anywhere;
+      }
+      td button:hover {
+        text-decoration: underline;
+      }
+      .muted {
+        color: #9aaac0;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.79rem;
+        overflow-wrap: anywhere;
+      }
+      .maintenance-summary {
+        min-width: 220px;
+      }
+      .maintenance-summary .scores {
+        margin: 6px 0;
+        color: #c8e1f0;
+        font-variant-numeric: tabular-nums;
+      }
+      .maintenance-summary .repository {
+        color: #9aaac0;
+        font-size: 0.76rem;
+        overflow-wrap: anywhere;
+      }
+      .tag {
+        display: inline-block;
+        border: 1px solid #406277;
+        background: #163849;
+        color: #a5e5f4;
+        padding: 3px 7px;
+        border-radius: 7px;
+        white-space: nowrap;
+        font-size: 0.75rem;
+      }
+      .tag.p0 {
+        border-color: #a96072;
+        color: #ffd0d8;
+        background: #482333;
+      }
+      .tag.p1 {
+        border-color: #a88754;
+        color: #f8deb1;
+        background: #45341f;
+      }
+      .tag.p3 {
+        border-color: #526f6a;
+        color: #b5d9c5;
+        background: #203b32;
+      }
+      .tag.retired,
+      .tag.backlog {
+        border-color: #835668;
+        color: #e9b9c9;
+        background: #3b2431;
+      }
+      .tag.completed,
+      .tag.active {
+        border-color: #497764;
+        color: #b7efd0;
+        background: #1c3b32;
+      }
+      .details-row td {
+        background: #16273b;
+        padding: 0;
+      }
+      .detail {
+        padding: 18px 22px 24px;
+      }
+      .detail h3 {
+        font-size: 1.05rem;
+        margin: 0 0 15px;
+        overflow-wrap: anywhere;
+      }
+      .detail dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        column-gap: 24px;
+      }
+      .detail .field {
+        min-width: 0;
+      }
+      .detail dt {
+        margin: 17px 0 5px;
+        color: #8dabc2;
+        font-size: 0.71rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .detail dd {
+        margin: 0;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        font-size: 0.86rem;
+      }
+      .empty {
+        padding: 38px 18px;
+        text-align: center;
+        color: #9aabc2;
+      }
+      @media (max-width: 1100px) {
+        .table-wrap {
+          max-height: 560px;
+        }
+      }
+      @media (max-width: 700px) {
+        .shell {
+          padding: 22px 14px 40px;
+        }
+        header {
+          display: block;
+        }
+        .meta {
+          margin-top: 12px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .controls {
+          align-items: stretch;
+        }
+        select {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div>
+          <div class="eyebrow">Dotfiles · local snapshot</div>
+          <h1>Package &amp; module inventory</h1>
+          <p class="lede">
+            Browse declared entities, audit coverage, and upstream maintenance
+            activity. This page is generated from the repository’s JSON and
+            works offline.
+          </p>
+        </div>
+        <div class="meta" id="snapshot-date"></div>
+      </header>
+      <section class="stats" aria-label="Inventory summary">
+        <div class="stat">
+          <strong id="total-count">—</strong><span>Inventory entries</span>
+        </div>
+        <div class="stat">
+          <strong id="eligible-count">—</strong><span>Current audit queue</span>
+        </div>
+        <div class="stat">
+          <strong id="retired-count">—</strong><span>Retired entries</span>
+        </div>
+        <div class="stat">
+          <strong id="maintenance-count">—</strong
+          ><span>Maintenance assessments</span>
+        </div>
+      </section>
+      <div class="controls">
+        <label class="search"
+          ><input
+            id="search"
+            type="search"
+            placeholder="Search IDs, locations, versions, repositories…"
+            aria-label="Search inventory"
+        /></label>
+        <select id="priority" aria-label="Filter by priority">
+          <option value="">All priorities</option>
+          <option value="0">P0</option>
+          <option value="1">P1</option>
+          <option value="2">P2</option>
+          <option value="3">P3</option>
+        </select>
+        <select id="status" aria-label="Filter by audit status">
+          <option value="">All statuses</option>
+        </select>
+      </div>
+      <section class="panel" aria-label="Inventory rows">
+        <div class="panel-head">
+          <h2>Inventory and maintenance</h2>
+          <span class="count" id="visible-count"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="columns"></thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <div class="empty" id="empty" hidden>No matching entries.</div>
+        </div>
+      </section>
+    </main>
+    <script>
+      "use strict";
+      const bytes = Uint8Array.from(atob("__INVENTORY_BASE64__"), (character) =>
+        character.charCodeAt(0),
+      );
+      const inventory = JSON.parse(new TextDecoder().decode(bytes));
+      const entities = inventory.entities;
+      const state = {
+        selected: null,
+        sortKey: "priority",
+        sortDirection: "asc",
+      };
+      const element = (id) => document.getElementById(id);
+      const statusOf = (entity) => {
+        const parts = entity.audit.split(";");
+        const current = (
+          parts[0].trim().toLowerCase().startsWith("retired")
+            ? parts[0]
+            : parts[1] || parts[0]
+        ).trim();
+        if (/^retired/i.test(current)) return "Retired";
+        if (/pending re-audit/i.test(current)) return "Pending re-audit";
+        if (/critical.found/i.test(current)) return "Critical found";
+        if (/^completed/i.test(current)) return "Completed";
+        if (/^partial/i.test(current)) return "Partial";
+        if (/^blocked/i.test(current)) return "Blocked";
+        if (/^pending/i.test(current)) return "Pending";
+        return current || "Unknown";
+      };
+      const score = (value) => (value == null ? "—" : Number(value).toFixed(4));
+      const shortVersion = (value) =>
+        value?.startsWith("sha256:") ? value.slice(0, 19) + "…" : value || "—";
+      const columns = [
+        {
+          key: "priority",
+          label: "Priority",
+          value: (entity) => entity.priority,
+        },
+        { key: "id", label: "Entity ID", value: (entity) => entity.id },
+        {
+          key: "version",
+          label: "Version / digest",
+          value: (entity) => entity.version,
+        },
+        {
+          key: "location",
+          label: "Declaration / context",
+          value: (entity) => entity.location || entity.contexts,
+        },
+        {
+          key: "audit",
+          label: "Audit status",
+          value: statusOf,
+        },
+        {
+          key: "maintenance",
+          label: "Maintenance",
+          value: (entity) => entity.maintenance?.monthlyHealthScore,
+        },
+      ];
+      const collator = new Intl.Collator(undefined, {
+        numeric: true,
+        sensitivity: "base",
+      });
+      const tag = (value, className = "") => {
+        const span = document.createElement("span");
+        span.className = `tag ${className}`;
+        span.textContent = value;
+        return span;
+      };
+      const cell = (row, value, className = "") => {
+        const td = document.createElement("td");
+        td.className = className;
+        if (value instanceof Node) td.append(value);
+        else td.textContent = value ?? "—";
+        row.append(td);
+      };
+      const maintenanceSummary = (data) => {
+        if (!data) return "No assessment";
+        const summary = document.createElement("div");
+        summary.className = "maintenance-summary";
+        const tierClass =
+          data.monthlyHealthTier === "Pure backlog"
+            ? "backlog"
+            : data.monthlyHealthTier === "Dual-active"
+              ? "active"
+              : "";
+        summary.append(tag(data.monthlyHealthTier || data.status, tierClass));
+        const scores = document.createElement("div");
+        scores.className = "scores";
+        scores.textContent = `Month ${score(data.monthlyHealthScore)} · Year ${score(data.yearlyHealthScore)}`;
+        const repository = document.createElement("div");
+        repository.className = "repository";
+        repository.textContent = data.repository || "No mapped repository";
+        summary.append(scores, repository);
+        return summary;
+      };
+      const addDetail = (list, label, value) => {
+        if (value == null || value === "") return;
+        const field = document.createElement("div");
+        field.className = "field";
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+        const dd = document.createElement("dd");
+        if (label === "Repository" && /^https?:\/\//.test(value)) {
+          const link = document.createElement("a");
+          link.href = value;
+          link.rel = "noopener noreferrer";
+          link.target = "_blank";
+          link.textContent = value;
+          dd.append(link);
+        } else {
+          dd.textContent =
+            typeof value === "string" ? value : JSON.stringify(value, null, 2);
+        }
+        field.append(dt, dd);
+        list.append(field);
+      };
+      function detailRow(entity) {
+        const row = document.createElement("tr");
+        row.className = "details-row";
+        const cell = document.createElement("td");
+        cell.colSpan = columns.length;
+        const panel = document.createElement("div");
+        panel.className = "detail";
+        const heading = document.createElement("h3");
+        heading.textContent = entity.id;
+        const list = document.createElement("dl");
+        addDetail(list, "Priority", `P${entity.priority}`);
+        addDetail(list, "Version / digest", entity.version);
+        addDetail(list, "Declaration", entity.location);
+        addDetail(list, "Context", entity.contexts);
+        addDetail(list, "Audit status", statusOf(entity));
+        addDetail(list, "Audit record", entity.audit);
+        if (entity.maintenance) {
+          const data = entity.maintenance;
+          addDetail(list, "Repository", data.repository);
+          addDetail(list, "Maintenance status", data.status);
+          addDetail(list, "Monthly PRs · closed / open", data.monthlyPrCounts);
+          addDetail(
+            list,
+            "Monthly issues · closed / open",
+            data.monthlyIssuesCounts,
+          );
+          addDetail(
+            list,
+            "Monthly score / tier",
+            `${score(data.monthlyHealthScore)} · ${data.monthlyHealthTier || "—"}`,
+          );
+          addDetail(list, "Yearly PRs · closed / open", data.yearlyPrCounts);
+          addDetail(
+            list,
+            "Yearly issues · closed / open",
+            data.yearlyIssuesCounts,
+          );
+          addDetail(list, "Yearly score", score(data.yearlyHealthScore));
+          addDetail(list, "Assessed at", data.asOf);
+        }
+        for (const [key, value] of Object.entries(entity)) {
+          if (
+            ![
+              "id",
+              "priority",
+              "version",
+              "location",
+              "contexts",
+              "audit",
+              "maintenance",
+            ].includes(key)
+          )
+            addDetail(list, key, value);
+        }
+        panel.append(heading, list);
+        cell.append(panel);
+        row.append(cell);
+        return row;
+      }
+      function compareEntities(a, b) {
+        const column = columns.find((item) => item.key === state.sortKey);
+        const left = column.value(a);
+        const right = column.value(b);
+        if (left == null && right == null) return collator.compare(a.id, b.id);
+        if (left == null) return 1;
+        if (right == null) return -1;
+        const order = state.sortDirection === "asc" ? 1 : -1;
+        const comparison =
+          typeof left === "number" && typeof right === "number"
+            ? left - right
+            : collator.compare(String(left), String(right));
+        return comparison * order || collator.compare(a.id, b.id);
+      }
+      function sortBy(key) {
+        if (state.sortKey === key) {
+          state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDirection = key === "maintenance" ? "desc" : "asc";
+        }
+        render();
+      }
+      function render() {
+        const query = element("search").value.trim().toLowerCase();
+        const priority = element("priority").value;
+        const status = element("status").value;
+        const visible = entities
+          .filter((entity) => {
+            if (priority && String(entity.priority) !== priority) return false;
+            if (status && statusOf(entity) !== status) return false;
+            if (!query) return true;
+            return [
+              entity.id,
+              entity.version,
+              entity.location,
+              entity.contexts,
+              entity.audit,
+              entity.maintenance?.repository,
+              entity.maintenance?.status,
+              entity.maintenance?.monthlyHealthTier,
+            ].some((value) =>
+              String(value || "")
+                .toLowerCase()
+                .includes(query),
+            );
+          })
+          .sort(compareEntities);
+        const heading = document.createElement("tr");
+        for (const column of columns) {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.setAttribute(
+            "aria-sort",
+            state.sortKey === column.key
+              ? state.sortDirection === "asc"
+                ? "ascending"
+                : "descending"
+              : "none",
+          );
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = column.label;
+          button.title =
+            column.key === "maintenance"
+              ? "Sort by monthly maintenance score"
+              : `Sort by ${column.label.toLowerCase()}`;
+          button.addEventListener("click", () => sortBy(column.key));
+          const indicator = document.createElement("span");
+          indicator.className = "sort-indicator";
+          indicator.setAttribute("aria-hidden", "true");
+          indicator.textContent =
+            state.sortKey === column.key
+              ? state.sortDirection === "asc"
+                ? "▲"
+                : "▼"
+              : "↕";
+          button.append(indicator);
+          th.append(button);
+          heading.append(th);
+        }
+        element("columns").replaceChildren(heading);
+        const body = document.createDocumentFragment();
+        for (const entity of visible) {
+          const row = document.createElement("tr");
+          row.dataset.id = entity.id;
+          if (entity.id === state.selected) row.classList.add("selected");
+          const select = document.createElement("button");
+          select.type = "button";
+          select.textContent = entity.id;
+          select.setAttribute(
+            "aria-expanded",
+            String(entity.id === state.selected),
+          );
+          select.addEventListener("click", () => {
+            state.selected = state.selected === entity.id ? null : entity.id;
+            render();
+          });
+          cell(row, tag(`P${entity.priority}`, `p${entity.priority}`));
+          cell(row, select);
+          cell(row, shortVersion(entity.version), "mono");
+          cell(row, entity.location || entity.contexts || "—", "muted");
+          const auditStatus = statusOf(entity);
+          cell(row, tag(auditStatus, auditStatus.toLowerCase().split(" ")[0]));
+          cell(row, maintenanceSummary(entity.maintenance));
+          body.append(row);
+          if (entity.id === state.selected) body.append(detailRow(entity));
+        }
+        element("rows").replaceChildren(body);
+        element("empty").hidden = visible.length !== 0;
+        element("visible-count").textContent =
+          `${visible.length} of ${entities.length}`;
+      }
+      const statuses = [...new Set(entities.map(statusOf))].sort();
+      for (const status of statuses) {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        element("status").append(option);
+      }
+      element("total-count").textContent = entities.length;
+      element("eligible-count").textContent =
+        inventory.auditQueue.currentEligibleCount;
+      element("retired-count").textContent = inventory.auditQueue.retiredCount;
+      element("maintenance-count").textContent = entities.filter(
+        (entity) => entity.maintenance,
+      ).length;
+      element("snapshot-date").textContent =
+        `Reconciled ${inventory.reconciled} · ${inventory.releaseContext.hostNixOSRelease}`;
+      for (const id of ["search", "priority", "status"])
+        element(id).addEventListener(
+          id === "search" ? "input" : "change",
+          render,
+        );
+      render();
+    </script>
+  </body>
+</html>

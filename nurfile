@@ -36,6 +36,10 @@ def markdown-files [] {
     checked-files ".md"
 }
 
+def html-files [] {
+    checked-files ".html"
+}
+
 def formatted-nu-files [] {
 
     # The list placeholder is not valid source; check Home Manager's rendered
@@ -134,12 +138,21 @@ export def "nur format-markdown" [] {
     }
 }
 
+# Format the generated inventory page's checked-in HTML template.
+export def "nur format-html" [] {
+    let files = (html-files)
+    if ($files | is-not-empty) {
+        ^prettier --write ...$files
+    }
+}
+
 # Format every source language with an approved safe formatter.
 export def "nur format" [] {
     nur format-nix
     nur format-lua
     nur format-nushell
     nur format-markdown
+    nur format-html
 }
 
 # Check Nix formatting, suspicious constructs, and unused bindings.
@@ -185,12 +198,21 @@ export def "nur lint-markdown" [] {
     }
 }
 
+# Check checked-in HTML templates without rewriting them.
+export def "nur lint-html" [] {
+    let files = (html-files)
+    if ($files | is-not-empty) {
+        ^prettier --check ...$files
+    }
+}
+
 # Run all source linters without modifying files.
 export def "nur lint" [] {
     nur lint-nix
     nur lint-lua
     nur lint-nushell
     nur lint-markdown
+    nur lint-html
 }
 
 # Evaluate both supported Nix configuration outputs.
@@ -386,6 +408,8 @@ export def "nur verify" [] {
     nur architecture
     nur check-shell
     nur validate-data
+    # The repository-checks Panoptor role owns HTML template edits.
+    nur lint-html
     nur test
 }
 
@@ -394,6 +418,53 @@ export def "nur check" [] {
     nur lint
     nur typecheck
     nur verify
+}
+
+# Generate a self-contained browser view from the current JSON snapshot.
+# Use --no-open when saving a page for review or automation.
+export def "nur inventory" [--output: path, --no-open] {
+    let inventory = try {
+        open --raw audits/inventory.json
+    } catch {|failure|
+        error make {msg: $"Could not read audit inventory: ($failure.msg)"}
+    }
+    # Validate the source before creating a page that appears authoritative.
+    let parsed = try {
+        $inventory | from json
+    } catch {|failure|
+        error make {msg: $"Invalid audit inventory JSON: ($failure.msg)"}
+    }
+    if $parsed.entities? == null {
+        error make {msg: "Audit inventory JSON has no entities."}
+    }
+    let template = try {
+        open --raw tasks/inventory-page.html
+    } catch {|failure|
+        error make {msg: $"Could not read inventory page template: ($failure.msg)"}
+    }
+    let marker = "__INVENTORY_BASE64__"
+    if not ($template | str contains $marker) {
+        error make {msg: "Inventory page template has no data marker."}
+    }
+    let page = $template | str replace $marker ($inventory | encode base64)
+    let destination = if $output == null {
+        (^mktemp --directory | str trim | path join inventory.html)
+    } else {
+        $output | path expand
+    }
+    if ($destination | path exists) {
+        error make {msg: $"Inventory page already exists: ($destination)"}
+    }
+    try {
+        $page | save $destination
+    } catch {|failure|
+        error make {msg: $"Could not save inventory page: ($failure.msg)"}
+    }
+    if not $no_open {
+        let opened = (^xdg-open $destination | complete)
+        ensure-success $opened "Opening inventory page"
+    }
+    $destination
 }
 
 # Count GitHub search results for one kind of work in the rolling window.

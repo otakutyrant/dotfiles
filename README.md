@@ -270,12 +270,12 @@ Codex sessions opened from dotfiles can edit the trusted plugin checkout through
 the wrapper's explicit writable-root setting.
 
 Security review is part of repository maintenance. The ordered
-[audit inventory](audits/inventory.md) and its
-[identity snapshot](audits/inventory.json) track declared packages, inputs,
-modules, versions, revisions, and local content digests. The
-[ledger](audits/ledger.md) records review scope, scanner evidence, limitations,
-and outcomes. Changes invalidate coverage of the previous identity while
-preserving audit history.
+[audit inventory](audits/inventory.json) tracks declared packages, inputs,
+modules, versions, revisions, local content digests, and upstream maintenance
+assessments. [Inventory guidance](audits/inventory.md) explains the scope; run
+`nur inventory` to open its local web view. The [ledger](audits/ledger.md)
+records review scope, scanner evidence, limitations, and outcomes. Changes
+invalidate coverage of the previous identity while preserving audit history.
 
 Audits start only on an explicit request and run through trusted sandbox
 launchers. A completed review requires the recorded manual review and an
