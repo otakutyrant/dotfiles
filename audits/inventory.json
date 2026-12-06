@@ -136,7 +136,7 @@
     {
       "id": "module/home/options/programs/herdr.nix",
       "priority": 0,
-      "version": "sha256:1b59ddc99975cb214d443ce967ed1028d99b457ecd060fb7978b8b2be4d0b10a",
+      "version": "sha256:4c3746a690c4139c2033d0804bc83c270a204b7394d775d71a59c60efcc44bf8",
       "location": "home/options/programs/herdr.nix",
       "contexts": "Herdr TUI with Ctrl+W prefix and Agent Usage sidebar config, commit-pinned GitHub continuation plugin installation, pinned temporary Agent Usage fork installation and Go build hook, and periodic user timer",
       "plugin": "otakutyrant/herdr-continuations@3c783c0b0bf063d9c230755464357a87f7332013; version 0.2.0; Python command and manifest",
@@ -6999,6 +6999,10 @@
     {
       "path": "home/files/herdr/config.toml",
       "sha256": "7f236271b5f192f55f79c4629b8c36cce08ed027a48213441514a1e79f8a986f"
+    },
+    {
+      "path": "home/files/herdr/usagebar-config.toml",
+      "sha256": "caf8da2709c0141e9d17294e33326987b054704645531453365d1a799f5f6e72"
     },
     {
       "path": "home/files/libexec/codeql.nu",

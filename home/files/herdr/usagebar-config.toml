@@ -1,0 +1,3 @@
+# Show each available provider quota window in Herdr's Agent Usage sidebar row.
+[ui]
+sidebar_windows = "all"

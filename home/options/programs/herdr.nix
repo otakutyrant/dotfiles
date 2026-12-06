@@ -11,6 +11,10 @@ let
   # Temporary until senna-lang/herdr-agent-usage merges the Kimi support PR.
   usagebarRevision = "697a30defac549bc43b9c4d6bfcaabdc2ae5d5e7";
   pluginRegistry = "${config.xdg.configHome}/herdr/plugins.json";
+  herdrConfig = "${config.xdg.configHome}/herdr/config.toml";
+  usagebarConfig = "${config.xdg.configHome}/herdr/plugins/config/usagebar/config.toml";
+  herdrConfigSource = ../../files/herdr/config.toml;
+  usagebarConfigSource = ../../files/herdr/usagebar-config.toml;
 in
 {
   home.packages = [
@@ -18,7 +22,26 @@ in
     pkgs.python3
   ];
 
-  xdg.configFile."herdr/config.toml".source = ../../files/herdr/config.toml;
+  xdg.configFile."herdr/config.toml".source = herdrConfigSource;
+  xdg.configFile."herdr/plugins/config/usagebar/config.toml".source = usagebarConfigSource;
+
+  # Migrate only the exact live files applied before Home Manager owned them.
+  # Changed user files remain in place so activation reports a conflict.
+  # no-bash-allow: Home Manager activation uses its required shell interface for this guarded migration.
+  home.activation.migrateHerdrConfigs = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    if [ -f ${lib.escapeShellArg herdrConfig} ] && [ ! -L ${lib.escapeShellArg herdrConfig} ] &&
+       ${pkgs.diffutils}/bin/cmp -s ${lib.escapeShellArg herdrConfig} ${herdrConfigSource} &&
+       [ ! -e ${lib.escapeShellArg "${herdrConfig}.pre-home-manager-20261206"} ] &&
+       [ ! -L ${lib.escapeShellArg "${herdrConfig}.pre-home-manager-20261206"} ]; then
+      ${pkgs.coreutils}/bin/mv ${lib.escapeShellArg herdrConfig} ${lib.escapeShellArg "${herdrConfig}.pre-home-manager-20261206"}
+    fi
+    if [ -f ${lib.escapeShellArg usagebarConfig} ] && [ ! -L ${lib.escapeShellArg usagebarConfig} ] &&
+       ${pkgs.diffutils}/bin/cmp -s ${lib.escapeShellArg usagebarConfig} ${usagebarConfigSource} &&
+       [ ! -e ${lib.escapeShellArg "${usagebarConfig}.pre-home-manager-20261206"} ] &&
+       [ ! -L ${lib.escapeShellArg "${usagebarConfig}.pre-home-manager-20261206"} ]; then
+      ${pkgs.coreutils}/bin/mv ${lib.escapeShellArg usagebarConfig} ${lib.escapeShellArg "${usagebarConfig}.pre-home-manager-20261206"}
+    fi
+  '';
 
   # Herdr manages GitHub plugin sources in its XDG registry. Migrate the old
   # local link once; Herdr refuses a managed install over a linked plugin.
