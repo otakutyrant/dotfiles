@@ -1,3 +1,9 @@
 # Show each available provider quota window in Herdr's Agent Usage sidebar row.
 [ui]
 sidebar_windows = "all"
+
+# Codex stores its sessions under the XDG configuration home. Without an
+# explicit profile, Agent Usage reads the legacy ~/.codex account instead.
+[[codex.profiles]]
+id = "codex"
+codex_home = "@codexHome@"

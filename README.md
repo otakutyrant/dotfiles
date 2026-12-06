@@ -265,6 +265,8 @@ The module also installs the temporary Kimi-capable Agent Usage plugin from the
 user-owned fork at a pinned PR commit. Its install hook builds the patched Go
 binary rather than using the older release binary. The Kimi module installs
 Herdr's Kimi integration so the plugin can match usage to the exact session.
+Agent Usage declares Codex's XDG configuration home explicitly so its sidebar
+reads the active account's session quota instead of the legacy default account.
 
 Codex sessions opened from dotfiles can edit the trusted plugin checkout through
 the wrapper's explicit writable-root setting.

@@ -14,7 +14,9 @@ let
   herdrConfig = "${config.xdg.configHome}/herdr/config.toml";
   usagebarConfig = "${config.xdg.configHome}/herdr/plugins/config/usagebar/config.toml";
   herdrConfigSource = ../../files/herdr/config.toml;
-  usagebarConfigSource = ../../files/herdr/usagebar-config.toml;
+  usagebarConfigSource = pkgs.replaceVars ../../files/herdr/usagebar-config.toml {
+    codexHome = config.home.sessionVariables.CODEX_HOME;
+  };
 in
 {
   home.packages = [
