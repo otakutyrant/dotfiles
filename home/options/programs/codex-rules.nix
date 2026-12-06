@@ -339,6 +339,16 @@ in
               match = [ "herdr status server --json" ];
               notMatch = [ "herdr server stop" ];
             }
+            {
+              pattern = [
+                "herdr"
+                "server"
+                "reload-config"
+              ];
+              justification = "Reload local Herdr configuration without stopping panes";
+              match = [ "herdr server reload-config" ];
+              notMatch = [ "herdr server stop" ];
+            }
           ];
         }
         {
@@ -424,6 +434,16 @@ in
                 "list"
               ];
               justification = "List repositories visible to the authenticated GitHub account";
+            }
+            {
+              pattern = [
+                "gh"
+                "repo"
+                "view"
+              ];
+              justification = "Read repository metadata without changing GitHub state";
+              match = [ "gh repo view otakutyrant/herdr-continuations --json url,visibility" ];
+              notMatch = [ "gh repo create otakutyrant/herdr-continuations --public" ];
             }
             {
               pattern = [

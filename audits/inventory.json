@@ -104,9 +104,9 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:b3f72fb74978741e68a2fd43641098dde1d86f6c4c921c7a62a40783254f752c",
+      "version": "sha256:b2e5049d8534c5ed5c246591a954bc653951cd3410d8f0b1205e4cfdff367d89",
       "location": "home/options/programs/codex-rules.nix",
-      "contexts": "Codex command policy; narrow Herdr inspection allowances and prompt for PR creation",
+      "contexts": "Codex command policy; narrow Herdr inspection and reload allowances, GitHub repository view, and prompt for PR creation",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
