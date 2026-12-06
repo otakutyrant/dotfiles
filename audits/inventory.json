@@ -52,6 +52,11 @@
     },
     "coverageKey": "Host NixOS release, entity version and relevant source/artifact hashes, local recipe or option and owned-artifact digests, patches, dependencies, enabled configuration, and actual supplying package set(s). Locked revisions are provenance; a revision change alone does not invalidate unchanged entity inputs. No calendar-only re-audit or retroactive change to historical coverage."
   },
+  "packageMaintenance": {
+    "snapshot": "2026-11-30",
+    "basis": "Upstream PR and issue activity. This maintenance assessment is separate from the security audit status.",
+    "count": 183
+  },
   "entities": [
     {
       "id": "definition/home/pkgs/chatgpt.nix",
@@ -253,6 +258,18 @@
     },
     {
       "id": "package/accountsservice",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "23.13.9",
       "location": "nixos/modules/desktop.nix",
@@ -272,6 +289,18 @@
     },
     {
       "id": "package/antigravity-ide-fhs",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 0,
       "version": "2.9.0",
       "location": "home/modules/development.nix; flake.nix",
@@ -291,6 +320,18 @@
     },
     {
       "id": "package/autostart-clash-verge",
+      "maintenance": {
+        "repository": "https://github.com/clash-verge-rev/clash-verge-rev",
+        "monthlyPrCounts": "150 / 12",
+        "monthlyIssuesCounts": "89 / 64",
+        "monthlyHealthScore": 1.5047531998958785,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "886 / 22",
+        "yearlyIssuesCounts": "1356 / 514",
+        "yearlyHealthScore": 1.7154915882841184,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.5.2-derived",
       "location": "nixos/modules/desktop.nix",
@@ -310,6 +351,18 @@
     },
     {
       "id": "package/bubblewrap",
+      "maintenance": {
+        "repository": "https://github.com/containers/bubblewrap",
+        "monthlyPrCounts": "2 / 6",
+        "monthlyIssuesCounts": "0 / 6",
+        "monthlyHealthScore": 0.041755353655911875,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "42 / 28",
+        "yearlyIssuesCounts": "27 / 29",
+        "yearlyHealthScore": 1.1581164573106746,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.12.0",
       "location": "home/modules/development.nix",
@@ -329,6 +382,18 @@
     },
     {
       "id": "package/chatgpt",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "26.1117.41037",
       "location": "home/modules/development.nix",
@@ -355,6 +420,18 @@
     },
     {
       "id": "package/cindy",
+      "maintenance": {
+        "repository": "https://github.com/makecindy/cindy",
+        "monthlyPrCounts": "2868 / 634",
+        "monthlyIssuesCounts": "907 / 1569",
+        "monthlyHealthScore": 1.511983601649317,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "6918 / 939",
+        "yearlyIssuesCounts": "2594 / 3273",
+        "yearlyHealthScore": 1.626662005664676,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.1.153",
       "location": "home/modules/development.nix; home/pkgs/cindy.nix",
@@ -376,6 +453,18 @@
     },
     {
       "id": "package/clash-verge-rev",
+      "maintenance": {
+        "repository": "https://github.com/clash-verge-rev/clash-verge-rev",
+        "monthlyPrCounts": "150 / 12",
+        "monthlyIssuesCounts": "89 / 64",
+        "monthlyHealthScore": 1.5047531998958785,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "886 / 22",
+        "yearlyIssuesCounts": "1356 / 514",
+        "yearlyHealthScore": 1.7154915882841184,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.5.2",
       "location": "nixos/modules/desktop.nix",
@@ -392,6 +481,18 @@
     },
     {
       "id": "package/codex",
+      "maintenance": {
+        "repository": "https://github.com/openai/codex",
+        "monthlyPrCounts": "1426 / 0",
+        "monthlyIssuesCounts": "1367 / 4166",
+        "monthlyHealthScore": 1.558961560207514,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "16102 / 158",
+        "yearlyIssuesCounts": "11763 / 28641",
+        "yearlyHealthScore": 1.6882883615495223,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix; home/modules/development.nix",
@@ -412,6 +513,18 @@
     },
     {
       "id": "package/codex-with-faster-scrolling",
+      "maintenance": {
+        "repository": "https://github.com/openai/codex",
+        "monthlyPrCounts": "1426 / 0",
+        "monthlyIssuesCounts": "1367 / 4166",
+        "monthlyHealthScore": 1.558961560207514,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "16102 / 158",
+        "yearlyIssuesCounts": "11763 / 28641",
+        "yearlyHealthScore": 1.6882883615495223,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix",
@@ -428,6 +541,18 @@
     },
     {
       "id": "package/deadnix",
+      "maintenance": {
+        "repository": "https://github.com/astro/deadnix",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "2 / 3",
+        "yearlyIssuesCounts": "4 / 1",
+        "yearlyHealthScore": 0.7518137935753919,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "1.3.2",
       "location": "flake.nix; home/options/programs/codex-rules.nix; home/modules/development.nix",
@@ -449,6 +574,18 @@
     },
     {
       "id": "package/direnv",
+      "maintenance": {
+        "repository": "https://github.com/direnv/direnv",
+        "monthlyPrCounts": "2 / 10",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.6840762142320265,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "92 / 27",
+        "yearlyIssuesCounts": "79 / 17",
+        "yearlyHealthScore": 1.4496387017794312,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.37.1",
       "location": "home/options/programs/direnv.nix",
@@ -468,6 +605,18 @@
     },
     {
       "id": "package/docker",
+      "maintenance": {
+        "repository": "https://github.com/docker/cli",
+        "monthlyPrCounts": "81 / 31",
+        "monthlyIssuesCounts": "6 / 6",
+        "monthlyHealthScore": 1.2276808663718846,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "624 / 187",
+        "yearlyIssuesCounts": "87 / 52",
+        "yearlyHealthScore": 1.4722655654046402,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "29.9.3",
       "location": "nixos/modules/development.nix",
@@ -484,6 +633,18 @@
     },
     {
       "id": "package/gcr",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/gcr",
+        "monthlyPrCounts": "1 / 1",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": 0.035502900377028024,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "3 / 3",
+        "yearlyIssuesCounts": "3 / 14",
+        "yearlyHealthScore": 0.726259162500439,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "3.41.2",
       "location": "home/options/services/gnome-keyring.nix",
@@ -503,6 +664,18 @@
     },
     {
       "id": "package/gnome-keyring",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/gnome-keyring",
+        "monthlyPrCounts": "0 / 4",
+        "monthlyIssuesCounts": "2 / 4",
+        "monthlyHealthScore": 0.047349759250317466,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "15 / 8",
+        "yearlyIssuesCounts": "17 / 19",
+        "yearlyHealthScore": 1.0615384565089112,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "50.0",
       "location": "home/options/services/gnome-keyring.nix",
@@ -522,6 +695,18 @@
     },
     {
       "id": "package/grok-build",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "1.0.98",
       "location": "home/options/programs/grok.nix",
@@ -574,6 +759,18 @@
     },
     {
       "id": "package/kimi-code",
+      "maintenance": {
+        "repository": "https://github.com/MoonshotAI/kimi-code",
+        "monthlyPrCounts": "707 / 176",
+        "monthlyIssuesCounts": "44 / 193",
+        "monthlyHealthScore": 1.3234365480361936,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "3098 / 637",
+        "yearlyIssuesCounts": "452 / 1375",
+        "yearlyHealthScore": 1.4582460134352646,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.8.1",
       "location": "home/pkgs/kimi-code.nix; home/options/programs/kimi.nix; flake.nix",
@@ -595,6 +792,18 @@
     },
     {
       "id": "package/linux-pam",
+      "maintenance": {
+        "repository": "https://github.com/linux-pam/linux-pam",
+        "monthlyPrCounts": "19 / 4",
+        "monthlyIssuesCounts": "5 / 1",
+        "monthlyHealthScore": 1.2146681965522197,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "76 / 6",
+        "yearlyIssuesCounts": "32 / 19",
+        "yearlyHealthScore": 1.405732553371754,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "1.7.2",
       "location": "nixos/options/security.nix; nixos/modules/desktop.nix",
@@ -611,6 +820,18 @@
     },
     {
       "id": "package/mpv-with-scripts",
+      "maintenance": {
+        "repository": "https://github.com/mpv-player/mpv",
+        "monthlyPrCounts": "79 / 50",
+        "monthlyIssuesCounts": "43 / 36",
+        "monthlyHealthScore": 1.2656378397640686,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "893 / 127",
+        "yearlyIssuesCounts": "522 / 212",
+        "yearlyHealthScore": 1.629902138584108,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.41.0",
       "location": "home/options/programs/mpv.nix; home/files/config/mpv/scripts",
@@ -640,6 +861,18 @@
     },
     {
       "id": "package/nix",
+      "maintenance": {
+        "repository": "https://github.com/NixOS/nix",
+        "monthlyPrCounts": "111 / 52",
+        "monthlyIssuesCounts": "38 / 33",
+        "monthlyHealthScore": 1.3112547704900173,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1575 / 355",
+        "yearlyIssuesCounts": "1389 / 280",
+        "yearlyHealthScore": 1.6836451973973021,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.35.6",
       "location": "nixos/options/nix.nix; flake.nix",
@@ -672,6 +905,18 @@
     },
     {
       "id": "package/opencode",
+      "maintenance": {
+        "repository": "https://github.com/anomalyco/opencode",
+        "monthlyPrCounts": "2417 / 1189",
+        "monthlyIssuesCounts": "2653 / 1239",
+        "monthlyHealthScore": 1.565315583399518,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "25911 / 1326",
+        "yearlyIssuesCounts": "30537 / 2848",
+        "yearlyHealthScore": 1.9477559634057755,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "2.4.1",
       "location": "home/modules/development.nix; flake.nix",
@@ -697,6 +942,18 @@
     },
     {
       "id": "package/openssh",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "10.6p2",
       "location": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix",
@@ -728,6 +985,18 @@
     },
     {
       "id": "package/polkit",
+      "maintenance": {
+        "repository": "https://github.com/polkit-org/polkit",
+        "monthlyPrCounts": "5 / 3",
+        "monthlyIssuesCounts": "1 / 2",
+        "monthlyHealthScore": 0.8483849584572714,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "69 / 14",
+        "yearlyIssuesCounts": "14 / 29",
+        "yearlyHealthScore": 1.2324375289645961,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "128",
       "location": "nixos/options/security.nix; home/options/services/default.nix",
@@ -750,6 +1019,18 @@
     },
     {
       "id": "package/regreet",
+      "maintenance": {
+        "repository": "https://github.com/rharish101/ReGreet",
+        "monthlyPrCounts": "2 / 2",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.7468213122712422,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "19 / 3",
+        "yearlyIssuesCounts": "23 / 2",
+        "yearlyHealthScore": 1.2725401876707216,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "0.5.0 + layout patch",
       "location": "nixos/modules/desktop.nix; nixos/files/greetd/regreet-layout.patch",
@@ -803,6 +1084,18 @@
     },
     {
       "id": "package/sudo",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "1.9.17p2",
       "location": "nixos/options/security.nix; nixos/options/users.nix",
@@ -819,6 +1112,18 @@
     },
     {
       "id": "package/systemd",
+      "maintenance": {
+        "repository": "https://github.com/systemd/systemd",
+        "monthlyPrCounts": "506 / 109",
+        "monthlyIssuesCounts": "103 / 59",
+        "monthlyHealthScore": 1.516127154271749,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "3796 / 327",
+        "yearlyIssuesCounts": "867 / 479",
+        "yearlyHealthScore": 1.689411743223391,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 0,
       "version": "262.2",
       "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix; home/options/services/gnome-keyring.nix",
@@ -1196,6 +1501,18 @@
     },
     {
       "id": "package/bluez",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "5.86",
       "location": "",
@@ -1212,6 +1529,18 @@
     },
     {
       "id": "package/clipcat",
+      "maintenance": {
+        "repository": "https://github.com/xrelkd/clipcat",
+        "monthlyPrCounts": "43 / 0",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 1.2315552992954133,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "354 / 1",
+        "yearlyIssuesCounts": "19 / 4",
+        "yearlyHealthScore": 1.5482990176775506,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.26.0",
       "location": "home/modules/cli-utilities.nix; home/options/services/clipcat.nix",
@@ -1232,6 +1561,18 @@
     },
     {
       "id": "package/dbus",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.16.2",
       "location": ", home/options/env.nix",
@@ -1280,6 +1621,18 @@
     },
     {
       "id": "package/gcc-wrapper",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "16.2.0",
       "location": "home/modules/development.nix; home/options/programs/herdr.nix",
@@ -1329,6 +1682,18 @@
     },
     {
       "id": "package/git",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "2.54.0",
       "location": "home/options/programs/git.nix, ",
@@ -1354,6 +1719,18 @@
     },
     {
       "id": "package/git-lfs",
+      "maintenance": {
+        "repository": "https://github.com/git-lfs/git-lfs",
+        "monthlyPrCounts": "5 / 17",
+        "monthlyIssuesCounts": "0 / 5",
+        "monthlyHealthScore": 0.05495463172931758,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "107 / 45",
+        "yearlyIssuesCounts": "52 / 37",
+        "yearlyHealthScore": 1.3262670814820756,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "3.7.1",
       "location": "home/modules/cli-utilities.nix, ",
@@ -1379,6 +1756,18 @@
     },
     {
       "id": "package/git-minimal",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "2.56.1",
       "location": "flake.nix; home/options/programs/herdr.nix",
@@ -1405,6 +1794,18 @@
     },
     {
       "id": "package/google-chrome",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "155.0.8059.84",
       "location": "",
@@ -1421,6 +1822,18 @@
     },
     {
       "id": "package/gvfs",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/gvfs",
+        "monthlyPrCounts": "5 / 5",
+        "monthlyIssuesCounts": "3 / 5",
+        "monthlyHealthScore": 0.8737863636069318,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "93 / 19",
+        "yearlyIssuesCounts": "50 / 37",
+        "yearlyHealthScore": 1.3784979723132236,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.60.3",
       "location": "",
@@ -1437,6 +1850,18 @@
     },
     {
       "id": "package/home-manager",
+      "maintenance": {
+        "repository": "https://github.com/nix-community/home-manager",
+        "monthlyPrCounts": "65 / 30",
+        "monthlyIssuesCounts": "11 / 20",
+        "monthlyHealthScore": 1.1876099974787748,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1406 / 170",
+        "yearlyIssuesCounts": "459 / 195",
+        "yearlyHealthScore": 1.648511167011838,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0-unstable-2026-04-24",
       "location": "home/modules/home-manager.nix, ",
@@ -1462,6 +1887,18 @@
     },
     {
       "id": "package/ironbar",
+      "maintenance": {
+        "repository": "https://github.com/JakeStanger/ironbar",
+        "monthlyPrCounts": "31 / 1",
+        "monthlyIssuesCounts": "5 / 7",
+        "monthlyHealthScore": 1.2601570279947847,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "299 / 8",
+        "yearlyIssuesCounts": "98 / 47",
+        "yearlyHealthScore": 1.5818496964179145,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.19.0",
       "location": "home/modules/gui-clients.nix, home/options/services/ironbar.nix, ",
@@ -1488,6 +1925,18 @@
     },
     {
       "id": "package/kitty",
+      "maintenance": {
+        "repository": "https://github.com/kovidgoyal/kitty",
+        "monthlyPrCounts": "77 / 1",
+        "monthlyIssuesCounts": "75 / 2",
+        "monthlyHealthScore": 1.6397960961670963,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "715 / 4",
+        "yearlyIssuesCounts": "770 / 3",
+        "yearlyHealthScore": 1.8120004148527271,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.49.1",
       "location": "home/options/env.nix, home/options/programs/kitty.nix, ",
@@ -1514,6 +1963,18 @@
     },
     {
       "id": "package/localsend",
+      "maintenance": {
+        "repository": "https://github.com/localsend/localsend",
+        "monthlyPrCounts": "48 / 37",
+        "monthlyIssuesCounts": "24 / 40",
+        "monthlyHealthScore": 1.1402625602232914,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "244 / 139",
+        "yearlyIssuesCounts": "325 / 280",
+        "yearlyHealthScore": 1.36467689173428,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.17.0",
       "location": "home/options/services/localsend.nix; nixos/modules/desktop.nix",
@@ -1539,6 +2000,18 @@
     },
     {
       "id": "package/neovim",
+      "maintenance": {
+        "repository": "https://github.com/neovim/neovim",
+        "monthlyPrCounts": "303 / 33",
+        "monthlyIssuesCounts": "113 / 57",
+        "monthlyHealthScore": 1.5576583442078145,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "4353 / 180",
+        "yearlyIssuesCounts": "1477 / 402",
+        "yearlyHealthScore": 1.7849989318212447,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.12.4",
       "location": "home/modules/development.nix, ",
@@ -1564,6 +2037,18 @@
     },
     {
       "id": "package/network-manager-applet",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.36.0",
       "location": "home/modules/gui-clients.nix, ",
@@ -1589,6 +2074,18 @@
     },
     {
       "id": "package/networkmanager",
+      "maintenance": {
+        "repository": "https://gitlab.freedesktop.org/NetworkManager/NetworkManager",
+        "monthlyPrCounts": "15 / 22",
+        "monthlyIssuesCounts": "3 / 17",
+        "monthlyHealthScore": 0.8731892631753055,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "241 / 75",
+        "yearlyIssuesCounts": "234 / 123",
+        "yearlyHealthScore": 1.4724589962107777,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.56.0",
       "location": "",
@@ -1605,6 +2102,18 @@
     },
     {
       "id": "package/nodejs",
+      "maintenance": {
+        "repository": "https://github.com/nodejs/node",
+        "monthlyPrCounts": "494 / 193",
+        "monthlyIssuesCounts": "192 / 113",
+        "monthlyHealthScore": 1.4674561715609948,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "5172 / 592",
+        "yearlyIssuesCounts": "2610 / 394",
+        "yearlyHealthScore": 1.7977132701350138,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 1,
       "version": "24.22.3",
       "location": "home/modules/development.nix",
@@ -1630,6 +2139,18 @@
     },
     {
       "id": "package/nushell",
+      "maintenance": {
+        "repository": "https://github.com/nushell/nushell",
+        "monthlyPrCounts": "225 / 26",
+        "monthlyIssuesCounts": "776 / 11",
+        "monthlyHealthScore": 1.7149877989047135,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1794 / 48",
+        "yearlyIssuesCounts": "1427 / 161",
+        "yearlyHealthScore": 1.8084694107449273,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.116.1",
       "location": "flake.nix, home/options/env.nix, home/options/programs/nushell/default.nix, home/options/services/image-resize-daemon.nix, home/options/services/localsend.nix, home/options/xdg.nix, nixos/options/users.nix, home/modules/development.nix",
@@ -1668,6 +2189,18 @@
     },
     {
       "id": "package/nutstore",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "6.4.3",
       "location": "home/modules/gui-clients.nix, ",
@@ -1709,6 +2242,18 @@
     },
     {
       "id": "package/nvidia-x11",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "620.73.04",
       "location": "nixos/options/nvidia.nix",
@@ -1734,6 +2279,18 @@
     },
     {
       "id": "package/ouch.yazi",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0-unstable-2026-03-03",
       "location": "home/options/programs/yazi.nix",
@@ -1753,6 +2310,18 @@
     },
     {
       "id": "package/pnpm",
+      "maintenance": {
+        "repository": "https://github.com/pnpm/pnpm",
+        "monthlyPrCounts": "947 / 3",
+        "monthlyIssuesCounts": "167 / 0",
+        "monthlyHealthScore": 1.7914558296685006,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "5378 / 4",
+        "yearlyIssuesCounts": "3920 / 0",
+        "yearlyHealthScore": 1.9206140977077255,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "10.34.7",
       "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -1779,6 +2348,18 @@
     },
     {
       "id": "package/postgresql",
+      "maintenance": {
+        "repository": "https://github.com/postgres/postgres",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "17.11",
       "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -1821,6 +2402,18 @@
     },
     {
       "id": "package/python3",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "3.13.15",
       "location": "home/modules/development.nix; home/options/programs/herdr.nix",
@@ -1846,6 +2439,18 @@
     },
     {
       "id": "package/qbittorrent",
+      "maintenance": {
+        "repository": "https://github.com/qbittorrent/qBittorrent",
+        "monthlyPrCounts": "81 / 57",
+        "monthlyIssuesCounts": "65 / 92",
+        "monthlyHealthScore": 1.2163486392790899,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "730 / 129",
+        "yearlyIssuesCounts": "597 / 448",
+        "yearlyHealthScore": 1.5560825477236486,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "5.2.2",
       "location": "home/modules/gui-clients.nix, home/options/xdg.nix, ",
@@ -1893,6 +2498,18 @@
     },
     {
       "id": "package/rofi",
+      "maintenance": {
+        "repository": "https://github.com/davatorium/rofi",
+        "monthlyPrCounts": "4 / 3",
+        "monthlyIssuesCounts": "10 / 3",
+        "monthlyHealthScore": 1.0184632650512127,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "32 / 16",
+        "yearlyIssuesCounts": "37 / 14",
+        "yearlyHealthScore": 1.251304383616815,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 1,
       "version": "2.0.0",
       "location": "home/modules/gui-clients.nix",
@@ -1910,6 +2527,18 @@
     },
     {
       "id": "package/rqbit",
+      "maintenance": {
+        "repository": "https://github.com/ikatson/rqbit",
+        "monthlyPrCounts": "4 / 47",
+        "monthlyIssuesCounts": "1 / 13",
+        "monthlyHealthScore": 0.6260558554203122,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "81 / 85",
+        "yearlyIssuesCounts": "37 / 50",
+        "yearlyHealthScore": 1.1336669838364477,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "9.1.0",
       "location": "home/modules/cli-utilities.nix, home/options/services/rqbit.nix, ",
@@ -1936,6 +2565,18 @@
     },
     {
       "id": "package/rustup",
+      "maintenance": {
+        "repository": "https://github.com/rust-lang/rustup",
+        "monthlyPrCounts": "68 / 12",
+        "monthlyIssuesCounts": "20 / 9",
+        "monthlyHealthScore": 1.403207761539445,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "440 / 21",
+        "yearlyIssuesCounts": "209 / 47",
+        "yearlyHealthScore": 1.6644087653035964,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.29.0",
       "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -1962,6 +2603,18 @@
     },
     {
       "id": "package/steam",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.0.0.85",
       "location": "",
@@ -1994,6 +2647,18 @@
     },
     {
       "id": "package/sway",
+      "maintenance": {
+        "repository": "https://github.com/swaywm/sway",
+        "monthlyPrCounts": "7 / 30",
+        "monthlyIssuesCounts": "5 / 34",
+        "monthlyHealthScore": 0.7436729810895015,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "115 / 101",
+        "yearlyIssuesCounts": "114 / 147",
+        "yearlyHealthScore": 1.2110817654705568,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.12",
       "location": "home/options/services/swayidle.nix, nixos/modules/desktop.nix, ",
@@ -2028,6 +2693,18 @@
     },
     {
       "id": "package/swayidle",
+      "maintenance": {
+        "repository": "https://github.com/swaywm/swayidle",
+        "monthlyPrCounts": "0 / 1",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.16666666666666666,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "2 / 4",
+        "yearlyIssuesCounts": "4 / 4",
+        "yearlyHealthScore": 0.7290360157976141,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.9.0",
       "location": "home/modules/gui-clients.nix, ",
@@ -2053,6 +2730,18 @@
     },
     {
       "id": "package/swaylock",
+      "maintenance": {
+        "repository": "https://github.com/swaywm/swaylock",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 2",
+        "monthlyHealthScore": 0.03193147180559946,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "15 / 7",
+        "yearlyIssuesCounts": "17 / 8",
+        "yearlyHealthScore": 1.116520811110831,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.8.5",
       "location": "home/modules/gui-clients.nix, home/options/services/swayidle.nix, ",
@@ -2079,6 +2768,18 @@
     },
     {
       "id": "package/ticktick",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "8.0.10",
       "location": "home/modules/gui-clients.nix, ",
@@ -2104,6 +2805,18 @@
     },
     {
       "id": "package/typora",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.14.9",
       "location": "home/modules/gui-clients.nix",
@@ -2129,6 +2842,18 @@
     },
     {
       "id": "package/udisks",
+      "maintenance": {
+        "repository": "https://github.com/storaged-project/udisks",
+        "monthlyPrCounts": "2 / 3",
+        "monthlyIssuesCounts": "1 / 5",
+        "monthlyHealthScore": 0.7031849486348786,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "85 / 11",
+        "yearlyIssuesCounts": "32 / 23",
+        "yearlyHealthScore": 1.3816157225117098,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "2.11.2",
       "location": "",
@@ -2145,6 +2870,18 @@
     },
     {
       "id": "package/uv",
+      "maintenance": {
+        "repository": "https://github.com/astral-sh/uv",
+        "monthlyPrCounts": "194 / 99",
+        "monthlyIssuesCounts": "37 / 49",
+        "monthlyHealthScore": 1.2841830994344403,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "4320 / 558",
+        "yearlyIssuesCounts": "1168 / 637",
+        "yearlyHealthScore": 1.6801040440328507,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.11.21",
       "location": "home/modules/development.nix, ",
@@ -2195,6 +2932,18 @@
     },
     {
       "id": "package/wdotool",
+      "maintenance": {
+        "repository": "https://github.com/cushycush/wdotool",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 2",
+        "monthlyHealthScore": 0.03193147180559946,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "49 / 4",
+        "yearlyIssuesCounts": "8 / 10",
+        "yearlyHealthScore": 1.2422575626619499,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.5.3",
       "location": "home/modules/gui-clients.nix, ",
@@ -2220,6 +2969,18 @@
     },
     {
       "id": "package/wechat",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "4.1.1.4",
       "location": "home/modules/gui-clients.nix, home/options/xdg.nix",
@@ -2256,6 +3017,18 @@
     },
     {
       "id": "package/wkeys",
+      "maintenance": {
+        "repository": "https://github.com/ptazithos/wkeys",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "2 / 5",
+        "yearlyIssuesCounts": "1 / 0",
+        "yearlyHealthScore": 0.6537731839289962,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.1.2-unstable-2026-02-16",
       "location": "home/modules/gui-clients.nix, ",
@@ -2281,6 +3054,18 @@
     },
     {
       "id": "package/wl-clipboard-rs",
+      "maintenance": {
+        "repository": "https://github.com/YaLTeR/wl-clipboard-rs",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "17 / 3",
+        "yearlyIssuesCounts": "12 / 1",
+        "yearlyHealthScore": 1.1867057920600288,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.9.5",
       "location": "home/modules/gui-clients.nix, ",
@@ -2306,6 +3091,18 @@
     },
     {
       "id": "package/xdg-desktop-portal",
+      "maintenance": {
+        "repository": "https://github.com/flatpak/xdg-desktop-portal",
+        "monthlyPrCounts": "19 / 11",
+        "monthlyIssuesCounts": "15 / 11",
+        "monthlyHealthScore": 1.1645864154624752,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "209 / 34",
+        "yearlyIssuesCounts": "66 / 53",
+        "yearlyHealthScore": 1.4448104150130847,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.20.4",
       "location": "",
@@ -2322,6 +3119,18 @@
     },
     {
       "id": "package/xdg-desktop-portal-gtk",
+      "maintenance": {
+        "repository": "https://github.com/flatpak/xdg-desktop-portal-gtk",
+        "monthlyPrCounts": "0 / 3",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.29166666666666663,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "7 / 16",
+        "yearlyIssuesCounts": "10 / 13",
+        "yearlyHealthScore": 0.858826000191211,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "1.15.3",
       "location": "nixos/modules/desktop.nix, ",
@@ -2347,6 +3156,18 @@
     },
     {
       "id": "package/xdg-desktop-portal-wlr",
+      "maintenance": {
+        "repository": "https://github.com/emersion/xdg-desktop-portal-wlr",
+        "monthlyPrCounts": "2 / 2",
+        "monthlyIssuesCounts": "2 / 1",
+        "monthlyHealthScore": 0.7882639477667388,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "27 / 10",
+        "yearlyIssuesCounts": "24 / 13",
+        "yearlyHealthScore": 1.2132798220153862,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "0.8.2",
       "location": "nixos/modules/desktop.nix, ",
@@ -2372,6 +3193,18 @@
     },
     {
       "id": "package/yazi",
+      "maintenance": {
+        "repository": "https://github.com/sxyazi/yazi",
+        "monthlyPrCounts": "18 / 2",
+        "monthlyIssuesCounts": "34 / 10",
+        "monthlyHealthScore": 1.3689911510129447,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "404 / 10",
+        "yearlyIssuesCounts": "543 / 34",
+        "yearlyHealthScore": 1.7478107459329901,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 1,
       "version": "26.5.6",
       "location": "",
@@ -2632,6 +3465,18 @@
     },
     {
       "id": "package/ShellCheck",
+      "maintenance": {
+        "repository": "https://github.com/koalaman/shellcheck",
+        "monthlyPrCounts": "37 / 9",
+        "monthlyIssuesCounts": "36 / 3",
+        "monthlyHealthScore": 1.4439127879644622,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "99 / 19",
+        "yearlyIssuesCounts": "286 / 66",
+        "yearlyHealthScore": 1.531429349342349,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.11.0",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -2674,6 +3519,18 @@
     },
     {
       "id": "package/actionlint",
+      "maintenance": {
+        "repository": "https://github.com/rhysd/actionlint",
+        "monthlyPrCounts": "1 / 12",
+        "monthlyIssuesCounts": "1 / 5",
+        "monthlyHealthScore": 0.604354328724967,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "53 / 54",
+        "yearlyIssuesCounts": "28 / 51",
+        "yearlyHealthScore": 1.084653006420743,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.7.12",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -2700,6 +3557,18 @@
     },
     {
       "id": "package/anki",
+      "maintenance": {
+        "repository": "https://github.com/ankitects/anki",
+        "monthlyPrCounts": "103 / 35",
+        "monthlyIssuesCounts": "37 / 38",
+        "monthlyHealthScore": 1.329251282336601,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "826 / 136",
+        "yearlyIssuesCounts": "428 / 204",
+        "yearlyHealthScore": 1.5993064891058142,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "25.09.4",
       "location": "home/options/programs/default.nix",
@@ -2751,6 +3620,18 @@
     },
     {
       "id": "package/awww",
+      "maintenance": {
+        "repository": "https://codeberg.org/LGFae/awww",
+        "monthlyPrCounts": "6 / 0",
+        "monthlyIssuesCounts": "2 / 0",
+        "monthlyHealthScore": 1.0219079918034633,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "24 / 3",
+        "yearlyIssuesCounts": "23 / 14",
+        "yearlyHealthScore": 1.2450612213932581,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.12.1",
       "location": "home/modules/gui-clients.nix, home/options/xdg.nix",
@@ -2777,6 +3658,18 @@
     },
     {
       "id": "package/baobab",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "50.0",
       "location": "home/modules/gui-clients.nix, ",
@@ -2802,6 +3695,18 @@
     },
     {
       "id": "package/basedpyright",
+      "maintenance": {
+        "repository": "https://github.com/detachhead/basedpyright",
+        "monthlyPrCounts": "2 / 2",
+        "monthlyIssuesCounts": "3 / 10",
+        "monthlyHealthScore": 0.7606842558824412,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "124 / 7",
+        "yearlyIssuesCounts": "69 / 77",
+        "yearlyHealthScore": 1.4344019683512184,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "1.40.2",
       "location": "home/modules/development.nix",
@@ -2827,6 +3732,18 @@
     },
     {
       "id": "package/bash-interactive",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.3p9",
       "location": "home/modules/home-manager.nix, ",
@@ -2890,6 +3807,18 @@
     },
     {
       "id": "package/blueman",
+      "maintenance": {
+        "repository": "https://github.com/blueman-project/blueman",
+        "monthlyPrCounts": "3 / 4",
+        "monthlyIssuesCounts": "3 / 28",
+        "monthlyHealthScore": 0.7526480513893278,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "46 / 46",
+        "yearlyIssuesCounts": "272 / 48",
+        "yearlyHealthScore": 1.3279790689460884,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.4.6",
       "location": "",
@@ -2906,6 +3835,18 @@
     },
     {
       "id": "package/btop",
+      "maintenance": {
+        "repository": "https://github.com/aristocratos/btop",
+        "monthlyPrCounts": "11 / 16",
+        "monthlyIssuesCounts": "9 / 12",
+        "monthlyHealthScore": 0.9653104398150594,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "236 / 115",
+        "yearlyIssuesCounts": "140 / 130",
+        "yearlyHealthScore": 1.3552607693546366,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.4.7",
       "location": "",
@@ -2938,6 +3879,18 @@
     },
     {
       "id": "package/calibre",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "9.14.0",
       "location": "home/options/programs/default.nix",
@@ -3025,6 +3978,18 @@
     },
     {
       "id": "package/codeql",
+      "maintenance": {
+        "repository": "https://github.com/github/codeql-cli-binaries",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "4 / 0",
+        "yearlyIssuesCounts": "8 / 0",
+        "yearlyHealthScore": 0.9414339781260966,
+        "status": "Assessed; unfree package",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.25.4",
       "location": "home/modules/development.nix, home/options/scripts.nix, ",
@@ -3051,6 +4016,18 @@
     },
     {
       "id": "package/coreutils",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "9.11",
       "location": "home/options/services/rqbit.nix, home/options/services/swayidle.nix",
@@ -3129,6 +4106,18 @@
     },
     {
       "id": "package/curl",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "8.22.0",
       "location": "home/options/xdg.nix, ",
@@ -3170,6 +4159,18 @@
     },
     {
       "id": "package/desktop-file-utils",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.28",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, home/options/xdg.nix, ",
@@ -3198,6 +4199,18 @@
     },
     {
       "id": "package/difftastic",
+      "maintenance": {
+        "repository": "https://github.com/Wilfred/difftastic",
+        "monthlyPrCounts": "3 / 5",
+        "monthlyIssuesCounts": "1 / 3",
+        "monthlyHealthScore": 0.7383577573507786,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "83 / 33",
+        "yearlyIssuesCounts": "56 / 36",
+        "yearlyHealthScore": 1.3286314676973405,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.69.0",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -3288,6 +4301,18 @@
     },
     {
       "id": "package/fcitx5-configtool",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.1.13",
       "location": "home/modules/gui-clients.nix",
@@ -3323,6 +4348,18 @@
     },
     {
       "id": "package/fcitx5-gtk",
+      "maintenance": {
+        "repository": "https://github.com/fcitx/fcitx5-gtk",
+        "monthlyPrCounts": "1 / 1",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": 0.035502900377028024,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "8 / 1",
+        "yearlyIssuesCounts": "3 / 1",
+        "yearlyHealthScore": 0.9319884892041385,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.1.6",
       "location": "nixos/modules/desktop.nix",
@@ -3342,6 +4379,18 @@
     },
     {
       "id": "package/fcitx5-rime",
+      "maintenance": {
+        "repository": "https://github.com/fcitx/fcitx5-rime",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "16 / 3",
+        "yearlyIssuesCounts": "10 / 2",
+        "yearlyHealthScore": 1.1458069703544564,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.1.13",
       "location": "nixos/modules/desktop.nix",
@@ -3377,6 +4426,18 @@
     },
     {
       "id": "package/fd",
+      "maintenance": {
+        "repository": "https://github.com/sharkdp/fd",
+        "monthlyPrCounts": "25 / 11",
+        "monthlyIssuesCounts": "10 / 4",
+        "monthlyHealthScore": 1.222080775922671,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "222 / 50",
+        "yearlyIssuesCounts": "76 / 20",
+        "yearlyHealthScore": 1.5082241399429808,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "10.4.2",
       "location": "",
@@ -3393,6 +4454,18 @@
     },
     {
       "id": "package/file",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.47",
       "location": "home/modules/cli-utilities.nix, ",
@@ -3418,6 +4491,18 @@
     },
     {
       "id": "package/file-roller",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/file-roller",
+        "monthlyPrCounts": "6 / 1",
+        "monthlyIssuesCounts": "4 / 0",
+        "monthlyHealthScore": 1.0683438404981191,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "14 / 1",
+        "yearlyIssuesCounts": "11 / 9",
+        "yearlyHealthScore": 1.113606305695493,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "44.7",
       "location": "home/modules/gui-clients.nix, ",
@@ -3481,6 +4566,18 @@
     },
     {
       "id": "package/fzf",
+      "maintenance": {
+        "repository": "https://github.com/junegunn/fzf",
+        "monthlyPrCounts": "5 / 0",
+        "monthlyIssuesCounts": "12 / 11",
+        "monthlyHealthScore": 1.0764803426546439,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "121 / 5",
+        "yearlyIssuesCounts": "145 / 59",
+        "yearlyHealthScore": 1.5486443305711068,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.72.0",
       "location": "",
@@ -3497,6 +4594,18 @@
     },
     {
       "id": "package/game-devices-udev-rules",
+      "maintenance": {
+        "repository": "https://codeberg.org/fabiscafe/game-devices-udev",
+        "monthlyPrCounts": "1 / 1",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.035502900377028024,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "8 / 1",
+        "yearlyIssuesCounts": "4 / 0",
+        "yearlyHealthScore": 0.9650227888018512,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.0",
       "location": "nixos/options/security.nix",
@@ -3539,6 +4648,18 @@
     },
     {
       "id": "package/gh",
+      "maintenance": {
+        "repository": "https://github.com/cli/cli",
+        "monthlyPrCounts": "88 / 12",
+        "monthlyIssuesCounts": "104 / 46",
+        "monthlyHealthScore": 1.498982537726451,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1164 / 48",
+        "yearlyIssuesCounts": "1103 / 296",
+        "yearlyHealthScore": 1.7366001697901399,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.102.0",
       "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, home/options/programs/git.nix, ",
@@ -3610,6 +4731,18 @@
     },
     {
       "id": "package/gnome-system-monitor",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "50.0",
       "location": "home/modules/gui-clients.nix, ",
@@ -3635,6 +4768,18 @@
     },
     {
       "id": "package/gnome-text-editor",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/gnome-text-editor",
+        "monthlyPrCounts": "10 / 1",
+        "monthlyIssuesCounts": "5 / 2",
+        "monthlyHealthScore": 1.149438714235179,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "27 / 6",
+        "yearlyIssuesCounts": "28 / 16",
+        "yearlyHealthScore": 1.2514636453589048,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "50.1",
       "location": "home/modules/gui-clients.nix, home/options/xdg.nix, ",
@@ -3677,6 +4822,18 @@
     },
     {
       "id": "package/gnused",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "4.10",
       "location": "home/modules/cli-utilities.nix",
@@ -3775,6 +4932,18 @@
     },
     {
       "id": "package/imageflow",
+      "maintenance": {
+        "repository": "https://github.com/imazen/imageflow",
+        "monthlyPrCounts": "8 / 5",
+        "monthlyIssuesCounts": "0 / 2",
+        "monthlyHealthScore": 0.1108611346622511,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "61 / 9",
+        "yearlyIssuesCounts": "15 / 4",
+        "yearlyHealthScore": 1.3436623577202864,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.3.1-rc01",
       "location": "home/modules/cli-utilities.nix, ",
@@ -3800,6 +4969,18 @@
     },
     {
       "id": "package/iproute2",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "7.0.0",
       "location": "home/options/programs/codex.nix, ",
@@ -3879,6 +5060,18 @@
     },
     {
       "id": "package/jq",
+      "maintenance": {
+        "repository": "https://github.com/jqlang/jq",
+        "monthlyPrCounts": "10 / 45",
+        "monthlyIssuesCounts": "3 / 17",
+        "monthlyHealthScore": 0.7476627454063489,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "141 / 88",
+        "yearlyIssuesCounts": "114 / 27",
+        "yearlyHealthScore": 1.3995351046596798,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.8.2",
       "location": "flake.nix",
@@ -3978,6 +5171,18 @@
     },
     {
       "id": "package/libass",
+      "maintenance": {
+        "repository": "https://github.com/libass/libass",
+        "monthlyPrCounts": "7 / 17",
+        "monthlyIssuesCounts": "1 / 1",
+        "monthlyHealthScore": 0.7782166332113477,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "29 / 36",
+        "yearlyIssuesCounts": "10 / 7",
+        "yearlyHealthScore": 1.0301419750539802,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.17.4",
       "location": "home/options/programs/mpv.nix",
@@ -4013,6 +5218,18 @@
     },
     {
       "id": "package/libnotify",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/libnotify",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.06666666666666667,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "6 / 0",
+        "yearlyIssuesCounts": "5 / 3",
+        "yearlyHealthScore": 0.9303236049673317,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.8.8",
       "location": "home/options/xdg.nix",
@@ -4048,6 +5265,18 @@
     },
     {
       "id": "package/libunibreak",
+      "maintenance": {
+        "repository": "https://github.com/adah1972/libunibreak",
+        "monthlyPrCounts": "2 / 0",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.7849165503664802,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "4 / 0",
+        "yearlyIssuesCounts": "3 / 0",
+        "yearlyHealthScore": 0.8397452883316845,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "6.1",
       "location": "home/options/programs/mpv.nix",
@@ -4067,6 +5296,18 @@
     },
     {
       "id": "package/lsof",
+      "maintenance": {
+        "repository": "https://github.com/lsof-org/lsof",
+        "monthlyPrCounts": "39 / 5",
+        "monthlyIssuesCounts": "7 / 1",
+        "monthlyHealthScore": 1.3451908502497933,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "63 / 5",
+        "yearlyIssuesCounts": "26 / 1",
+        "yearlyHealthScore": 1.4563796955173425,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "4.99.6",
       "location": "home/options/programs/codex.nix, ",
@@ -4092,6 +5333,18 @@
     },
     {
       "id": "package/lua",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.2.4",
       "location": "home/modules/development.nix, ",
@@ -4117,6 +5370,18 @@
     },
     {
       "id": "package/lua-language-server",
+      "maintenance": {
+        "repository": "https://github.com/luals/lua-language-server",
+        "monthlyPrCounts": "0 / 10",
+        "monthlyIssuesCounts": "1 / 6",
+        "monthlyHealthScore": 0.02359813847226612,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "52 / 25",
+        "yearlyIssuesCounts": "52 / 77",
+        "yearlyHealthScore": 1.2067755731025627,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "3.18.1",
       "location": "flake.nix, home/modules/development.nix, ",
@@ -4159,6 +5424,18 @@
     },
     {
       "id": "package/macchina",
+      "maintenance": {
+        "repository": "https://github.com/Macchina-CLI/macchina",
+        "monthlyPrCounts": "1 / 2",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.03193147180559946,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "1 / 3",
+        "yearlyIssuesCounts": "6 / 1",
+        "yearlyHealthScore": 0.7437462318432828,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "6.4.0",
       "location": "home/modules/cli-utilities.nix, ",
@@ -4184,6 +5461,18 @@
     },
     {
       "id": "package/make-shell-wrapper-hook",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "26.05pre-git",
       "location": "home/options/programs/codex.nix",
@@ -4257,6 +5546,18 @@
     },
     {
       "id": "package/mpv",
+      "maintenance": {
+        "repository": "https://github.com/mpv-player/mpv",
+        "monthlyPrCounts": "79 / 50",
+        "monthlyIssuesCounts": "43 / 36",
+        "monthlyHealthScore": 1.2656378397640686,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "893 / 127",
+        "yearlyIssuesCounts": "522 / 212",
+        "yearlyHealthScore": 1.629902138584108,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.41.0",
       "location": "home/options/programs/mpv.nix",
@@ -4308,6 +5609,18 @@
     },
     {
       "id": "package/nautilus",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "50.3.1",
       "location": "home/modules/gui-clients.nix, ",
@@ -4349,6 +5662,18 @@
     },
     {
       "id": "package/nh",
+      "maintenance": {
+        "repository": "https://github.com/nix-community/nh",
+        "monthlyPrCounts": "40 / 9",
+        "monthlyIssuesCounts": "24 / 9",
+        "monthlyHealthScore": 1.372860701890306,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "266 / 17",
+        "yearlyIssuesCounts": "122 / 40",
+        "yearlyHealthScore": 1.5922919747029352,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "4.4.2",
       "location": "flake.nix, ",
@@ -4406,6 +5731,18 @@
     },
     {
       "id": "package/nixd",
+      "maintenance": {
+        "repository": "https://github.com/nix-community/nixd",
+        "monthlyPrCounts": "16 / 7",
+        "monthlyIssuesCounts": "4 / 0",
+        "monthlyHealthScore": 1.137820079205289,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "119 / 16",
+        "yearlyIssuesCounts": "37 / 42",
+        "yearlyHealthScore": 1.375082403412898,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.9.1",
       "location": "home/modules/development.nix, ",
@@ -4431,6 +5768,18 @@
     },
     {
       "id": "package/nixfmt",
+      "maintenance": {
+        "repository": "https://github.com/NixOS/nixfmt",
+        "monthlyPrCounts": "9 / 3",
+        "monthlyIssuesCounts": "1 / 1",
+        "monthlyHealthScore": 0.9577304123674069,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "109 / 5",
+        "yearlyIssuesCounts": "27 / 3",
+        "yearlyHealthScore": 1.5050778560159863,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.5.0",
       "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -4602,6 +5951,18 @@
     },
     {
       "id": "package/nmrs-gui",
+      "maintenance": {
+        "repository": "https://github.com/networkmanager-rs/nmrs-gui",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.5.1",
       "location": "home/modules/gui-clients.nix, ",
@@ -4627,6 +5988,18 @@
     },
     {
       "id": "package/nu-lint",
+      "maintenance": {
+        "repository": "https://codeberg.org/wvhulle/nu-lint",
+        "monthlyPrCounts": "11 / 2",
+        "monthlyIssuesCounts": "4 / 0",
+        "monthlyHealthScore": 1.1511804021867664,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "39 / 2",
+        "yearlyIssuesCounts": "39 / 0",
+        "yearlyHealthScore": 1.461634849056237,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.1.2",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -4654,6 +6027,18 @@
     },
     {
       "id": "package/nu_plugin_desktop_notifications",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
@@ -4673,6 +6058,18 @@
     },
     {
       "id": "package/nu_plugin_formats",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
@@ -4692,6 +6089,18 @@
     },
     {
       "id": "package/nu_plugin_hcl",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
@@ -4711,6 +6120,18 @@
     },
     {
       "id": "package/nu_plugin_polars",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
@@ -4730,6 +6151,18 @@
     },
     {
       "id": "package/nu_plugin_query",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
@@ -4749,6 +6182,18 @@
     },
     {
       "id": "package/nu_plugin_semver",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.11.16",
       "location": "home/options/programs/nushell/default.nix",
@@ -4768,6 +6213,18 @@
     },
     {
       "id": "package/nu_plugin_skim",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.27.0",
       "location": "home/options/programs/nushell/default.nix",
@@ -4787,6 +6244,18 @@
     },
     {
       "id": "package/nufmt",
+      "maintenance": {
+        "repository": "https://github.com/nushell/nufmt",
+        "monthlyPrCounts": "7 / 2",
+        "monthlyIssuesCounts": "1 / 2",
+        "monthlyHealthScore": 0.926246189861594,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "67 / 2",
+        "yearlyIssuesCounts": "124 / 6",
+        "yearlyHealthScore": 1.5862979796807144,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.1.6-unstable-2026-11-13",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -4814,6 +6283,18 @@
     },
     {
       "id": "package/nur",
+      "maintenance": {
+        "repository": "https://github.com/nur-taskrunner/nur",
+        "monthlyPrCounts": "1 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "35 / 1",
+        "yearlyIssuesCounts": "8 / 1",
+        "yearlyHealthScore": 1.2763928514624214,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.30.2+0.115.1",
       "location": "flake.nix, home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, ",
@@ -4841,6 +6322,18 @@
     },
     {
       "id": "package/nwg-notifications",
+      "maintenance": {
+        "repository": "https://github.com/jasonherald/nwg-notifications",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.06666666666666667,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "41 / 0",
+        "yearlyIssuesCounts": "50 / 3",
+        "yearlyHealthScore": 1.4905798598397757,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.7.0",
       "location": "home/modules/gui-clients.nix, home/options/services/nwg-notifications.nix, ",
@@ -4867,6 +6360,18 @@
     },
     {
       "id": "package/obs-studio",
+      "maintenance": {
+        "repository": "https://github.com/obsproject/obs-studio",
+        "monthlyPrCounts": "45 / 29",
+        "monthlyIssuesCounts": "57 / 29",
+        "monthlyHealthScore": 1.288389704553786,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "642 / 203",
+        "yearlyIssuesCounts": "461 / 226",
+        "yearlyHealthScore": 1.5317843656682228,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "32.1.2",
       "location": "home/options/programs/default.nix",
@@ -4902,6 +6407,18 @@
     },
     {
       "id": "package/ouch",
+      "maintenance": {
+        "repository": "https://github.com/ouch-org/ouch",
+        "monthlyPrCounts": "5 / 11",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": 0.06553664231132816,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "151 / 37",
+        "yearlyIssuesCounts": "32 / 17",
+        "yearlyHealthScore": 1.3951714769728485,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.8.0",
       "location": "home/modules/cli-utilities.nix, home/options/programs/yazi.nix, ",
@@ -4928,6 +6445,18 @@
     },
     {
       "id": "package/oximedia",
+      "maintenance": {
+        "repository": "https://github.com/cool-japan/oximedia",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 5",
+        "monthlyHealthScore": -0.2,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "11 / 0",
+        "yearlyIssuesCounts": "15 / 7",
+        "yearlyHealthScore": 1.1317846882241498,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.2.1",
       "location": "home/modules/cli-utilities.nix, ",
@@ -4953,6 +6482,18 @@
     },
     {
       "id": "package/oxlint",
+      "maintenance": {
+        "repository": "https://github.com/oxc-project/oxc",
+        "monthlyPrCounts": "1264 / 270",
+        "monthlyIssuesCounts": "269 / 134",
+        "monthlyHealthScore": 1.5827662757773662,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "10560 / 597",
+        "yearlyIssuesCounts": "2238 / 636",
+        "yearlyHealthScore": 1.8100116571421188,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "1.94.0",
       "location": "home/modules/development.nix",
@@ -4978,6 +6519,18 @@
     },
     {
       "id": "package/page",
+      "maintenance": {
+        "repository": "https://github.com/I60R/page",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "1 / 0",
+        "yearlyIssuesCounts": "1 / 0",
+        "yearlyHealthScore": 0.6255664499370882,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "4.6.3",
       "location": "home/modules/cli-utilities.nix, ",
@@ -5003,6 +6556,18 @@
     },
     {
       "id": "package/papers",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/papers",
+        "monthlyPrCounts": "6 / 7",
+        "monthlyIssuesCounts": "6 / 11",
+        "monthlyHealthScore": 0.9063864165436747,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "124 / 24",
+        "yearlyIssuesCounts": "125 / 111",
+        "yearlyHealthScore": 1.4157131587277911,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "50.3",
       "location": "home/modules/gui-clients.nix, ",
@@ -5060,6 +6625,18 @@
     },
     {
       "id": "package/photocraft",
+      "maintenance": {
+        "repository": "https://github.com/storytold/photocraft",
+        "monthlyPrCounts": "2022 / 1251",
+        "monthlyIssuesCounts": "2363 / 3015",
+        "monthlyHealthScore": 1.42942585427021,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "5722 / 1874",
+        "yearlyIssuesCounts": "5152 / 4441",
+        "yearlyHealthScore": 1.5964942330167258,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.23.1",
       "location": "home/modules/gui-clients.nix, ",
@@ -5085,6 +6662,18 @@
     },
     {
       "id": "package/pipewire",
+      "maintenance": {
+        "repository": "https://gitlab.freedesktop.org/pipewire/pipewire",
+        "monthlyPrCounts": "129 / 5",
+        "monthlyIssuesCounts": "32 / 36",
+        "monthlyHealthScore": 1.4481331828705226,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "570 / 36",
+        "yearlyIssuesCounts": "331 / 327",
+        "yearlyHealthScore": 1.5599227736771868,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.6.6",
       "location": "",
@@ -5101,6 +6690,18 @@
     },
     {
       "id": "package/prettier",
+      "maintenance": {
+        "repository": "https://github.com/prettier/prettier",
+        "monthlyPrCounts": "131 / 67",
+        "monthlyIssuesCounts": "36 / 13",
+        "monthlyHealthScore": 1.372561200823743,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1673 / 178",
+        "yearlyIssuesCounts": "424 / 100",
+        "yearlyHealthScore": 1.7007213432796444,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "3.9.10",
       "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix",
@@ -5125,6 +6726,18 @@
     },
     {
       "id": "package/prisma-engines_7",
+      "maintenance": {
+        "repository": "https://github.com/prisma/prisma-engines",
+        "monthlyPrCounts": "1 / 6",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.02359813847226612,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "114 / 56",
+        "yearlyIssuesCounts": "7 / 8",
+        "yearlyHealthScore": 1.1759367946844943,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "7.8.0",
       "location": "home/modules/development.nix, ",
@@ -5150,6 +6763,18 @@
     },
     {
       "id": "package/prisma-language-server",
+      "maintenance": {
+        "repository": "https://github.com/prisma/language-tools",
+        "monthlyPrCounts": "0 / 1",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.16666666666666666,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "45 / 13",
+        "yearlyIssuesCounts": "3 / 9",
+        "yearlyHealthScore": 1.094189407191937,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "31.1.0",
       "location": "home/modules/development.nix, ",
@@ -5175,6 +6800,18 @@
     },
     {
       "id": "package/process-compose",
+      "maintenance": {
+        "repository": "https://github.com/F1bonacc1/process-compose",
+        "monthlyPrCounts": "5 / 9",
+        "monthlyIssuesCounts": "3 / 4",
+        "monthlyHealthScore": 0.8393734081413448,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "74 / 23",
+        "yearlyIssuesCounts": "85 / 16",
+        "yearlyHealthScore": 1.4398711666655033,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.122.0",
       "location": "flake.nix",
@@ -5210,6 +6847,18 @@
     },
     {
       "id": "package/pwvucontrol",
+      "maintenance": {
+        "repository": "https://github.com/saivert/pwvucontrol",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "8 / 0",
+        "yearlyIssuesCounts": "13 / 11",
+        "yearlyHealthScore": 1.0383057270496467,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.5.2",
       "location": "home/modules/gui-clients.nix, ",
@@ -5235,6 +6884,18 @@
     },
     {
       "id": "package/pynvim",
+      "maintenance": {
+        "repository": "https://github.com/neovim/pynvim",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "14 / 0",
+        "yearlyIssuesCounts": "17 / 2",
+        "yearlyHealthScore": 1.2235316998116792,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.6.0",
       "location": "home/modules/development.nix, ",
@@ -5260,6 +6921,18 @@
     },
     {
       "id": "package/rime-data",
+      "maintenance": {
+        "repository": "https://github.com/rime/plum",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "1 / 4",
+        "yearlyIssuesCounts": "2 / 2",
+        "yearlyHealthScore": 0.6399095183330177,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.38.20231116",
       "location": "nixos/modules/desktop.nix",
@@ -5279,6 +6952,18 @@
     },
     {
       "id": "package/rime-zhwiki",
+      "maintenance": {
+        "repository": "https://github.com/felixonmars/fcitx5-pinyin-zhwiki",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.06666666666666667,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "1 / 1",
+        "yearlyIssuesCounts": "0 / 4",
+        "yearlyHealthScore": 0.02359813847226612,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "20250823",
       "location": "nixos/modules/desktop.nix",
@@ -5298,6 +6983,18 @@
     },
     {
       "id": "package/ripgrep",
+      "maintenance": {
+        "repository": "https://github.com/BurntSushi/ripgrep",
+        "monthlyPrCounts": "90 / 6",
+        "monthlyIssuesCounts": "63 / 7",
+        "monthlyHealthScore": 1.5891569122092335,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "228 / 6",
+        "yearlyIssuesCounts": "111 / 12",
+        "yearlyHealthScore": 1.6518719617036126,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "15.1.0",
       "location": "flake.nix, ",
@@ -5323,6 +7020,18 @@
     },
     {
       "id": "package/rsync",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "3.5.0",
       "location": "home/options/programs/codex.nix, ",
@@ -5354,6 +7063,18 @@
     },
     {
       "id": "package/rtkit",
+      "maintenance": {
+        "repository": "https://gitlab.freedesktop.org/pipewire/rtkit",
+        "monthlyPrCounts": "1 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "16 / 1",
+        "yearlyIssuesCounts": "9 / 0",
+        "yearlyHealthScore": 1.1760773419476491,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.14",
       "location": "",
@@ -5370,6 +7091,18 @@
     },
     {
       "id": "package/ruff",
+      "maintenance": {
+        "repository": "https://github.com/astral-sh/ruff",
+        "monthlyPrCounts": "955 / 168",
+        "monthlyIssuesCounts": "78 / 40",
+        "monthlyHealthScore": 1.5549089544305037,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "7384 / 529",
+        "yearlyIssuesCounts": "864 / 370",
+        "yearlyHealthScore": 1.7394664087925782,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "0.17.4",
       "location": "home/modules/development.nix",
@@ -5395,6 +7128,18 @@
     },
     {
       "id": "package/scc",
+      "maintenance": {
+        "repository": "https://github.com/boyter/scc",
+        "monthlyPrCounts": "13 / 1",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 1.0702276459557971,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "142 / 4",
+        "yearlyIssuesCounts": "53 / 4",
+        "yearlyHealthScore": 1.59123677644069,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "3.7.0",
       "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
@@ -5437,6 +7182,18 @@
     },
     {
       "id": "package/selene",
+      "maintenance": {
+        "repository": "https://github.com/kampfkarren/selene",
+        "monthlyPrCounts": "1 / 4",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": 0.026931471805599457,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "7 / 15",
+        "yearlyIssuesCounts": "5 / 15",
+        "yearlyHealthScore": 0.7961351023016229,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.31.0",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -5464,6 +7221,18 @@
     },
     {
       "id": "package/shfmt",
+      "maintenance": {
+        "repository": "https://github.com/mvdan/sh",
+        "monthlyPrCounts": "7 / 0",
+        "monthlyIssuesCounts": "37 / 2",
+        "monthlyHealthScore": 1.3214986058085594,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "91 / 1",
+        "yearlyIssuesCounts": "189 / 5",
+        "yearlyHealthScore": 1.6464764916958576,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "3.13.1",
       "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -5506,6 +7275,18 @@
     },
     {
       "id": "package/starship",
+      "maintenance": {
+        "repository": "https://github.com/starship/starship",
+        "monthlyPrCounts": "43 / 22",
+        "monthlyIssuesCounts": "11 / 8",
+        "monthlyHealthScore": 1.2151285839180699,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "444 / 112",
+        "yearlyIssuesCounts": "126 / 83",
+        "yearlyHealthScore": 1.4806343345874016,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.25.1",
       "location": "home/options/programs/starship.nix, ",
@@ -5531,6 +7312,18 @@
     },
     {
       "id": "package/statix",
+      "maintenance": {
+        "repository": "https://github.com/molybdenumsoftware/statix",
+        "monthlyPrCounts": "40 / 1",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 1.2136759027137776,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "2837 / 10",
+        "yearlyIssuesCounts": "6 / 0",
+        "yearlyHealthScore": 1.5232436387022052,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0-unstable-2026-05-14",
       "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
@@ -5558,6 +7351,18 @@
     },
     {
       "id": "package/strace",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "7.2",
       "location": "home/options/programs/codex.nix, ",
@@ -5589,6 +7394,18 @@
     },
     {
       "id": "package/stylua",
+      "maintenance": {
+        "repository": "https://github.com/johnnymorganz/stylua",
+        "monthlyPrCounts": "1 / 5",
+        "monthlyIssuesCounts": "0 / 5",
+        "monthlyHealthScore": 0.025113289987417638,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "80 / 20",
+        "yearlyIssuesCounts": "30 / 25",
+        "yearlyHealthScore": 1.321492239708897,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2.5.2",
       "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -5616,6 +7433,18 @@
     },
     {
       "id": "package/tailwindcss-language-server",
+      "maintenance": {
+        "repository": "https://github.com/tailwindlabs/tailwindcss-intellisense",
+        "monthlyPrCounts": "1 / 1",
+        "monthlyIssuesCounts": "0 / 3",
+        "monthlyHealthScore": 0.035502900377028024,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "31 / 27",
+        "yearlyIssuesCounts": "32 / 30",
+        "yearlyHealthScore": 1.125209417855805,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.14.29",
       "location": "home/modules/development.nix, ",
@@ -5641,6 +7470,18 @@
     },
     {
       "id": "package/taplo",
+      "maintenance": {
+        "repository": "https://github.com/tamasfe/taplo",
+        "monthlyPrCounts": "0 / 5",
+        "monthlyIssuesCounts": "2 / 1",
+        "monthlyHealthScore": 0.06098612288668111,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "15 / 22",
+        "yearlyIssuesCounts": "13 / 34",
+        "yearlyHealthScore": 0.918676240137065,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.10.0",
       "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
@@ -5726,6 +7567,18 @@
     },
     {
       "id": "package/tree",
+      "maintenance": {
+        "repository": "https://github.com/otakutyrant/tree",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.3.0-unstable-2026-03-14",
       "location": "home/modules/cli-utilities.nix, ",
@@ -5751,6 +7604,18 @@
     },
     {
       "id": "package/tumbler",
+      "maintenance": {
+        "repository": "https://gitlab.xfce.org/xfce/tumbler",
+        "monthlyPrCounts": "2 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.06812898002953825,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "6 / 0",
+        "yearlyIssuesCounts": "8 / 0",
+        "yearlyHealthScore": 1.0050995737961617,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "4.20.1",
       "location": "",
@@ -5767,6 +7632,18 @@
     },
     {
       "id": "package/typescript",
+      "maintenance": {
+        "repository": "https://github.com/microsoft/TypeScript",
+        "monthlyPrCounts": "205 / 115",
+        "monthlyIssuesCounts": "137 / 123",
+        "monthlyHealthScore": 1.3436353500585585,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "1534 / 328",
+        "yearlyIssuesCounts": "1664 / 482",
+        "yearlyHealthScore": 1.6688266960925908,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.9.3",
       "location": "home/modules/development.nix, ",
@@ -5792,6 +7669,18 @@
     },
     {
       "id": "package/typescript-language-server",
+      "maintenance": {
+        "repository": "https://github.com/typescript-language-server/typescript-language-server",
+        "monthlyPrCounts": "21 / 3",
+        "monthlyIssuesCounts": "6 / 0",
+        "monthlyHealthScore": 1.2843140533843636,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "105 / 3",
+        "yearlyIssuesCounts": "22 / 0",
+        "yearlyHealthScore": 1.511511362226691,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "5.3.0",
       "location": "home/modules/development.nix, ",
@@ -5833,6 +7722,18 @@
     },
     {
       "id": "package/vimv",
+      "maintenance": {
+        "repository": "https://github.com/thameera/vimv",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0-unstable-2019-10-31",
       "location": "home/modules/cli-utilities.nix, ",
@@ -5858,6 +7759,18 @@
     },
     {
       "id": "package/vscode-langservers-extracted",
+      "maintenance": {
+        "repository": "https://github.com/VSCodium/vscodium",
+        "monthlyPrCounts": "7 / 6",
+        "monthlyIssuesCounts": "19 / 10",
+        "monthlyHealthScore": 1.0791606368195141,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "234 / 14",
+        "yearlyIssuesCounts": "206 / 102",
+        "yearlyHealthScore": 1.5737474846566057,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.116.02821",
       "location": "home/modules/development.nix, ",
@@ -5883,6 +7796,18 @@
     },
     {
       "id": "package/vulture",
+      "maintenance": {
+        "repository": "https://github.com/jendrikseipp/vulture",
+        "monthlyPrCounts": "2 / 10",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.03451553465138698,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "9 / 27",
+        "yearlyIssuesCounts": "4 / 7",
+        "yearlyHealthScore": 0.7948480915768057,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "2.16",
       "location": "home/modules/development.nix",
@@ -5908,6 +7833,18 @@
     },
     {
       "id": "package/wayshot",
+      "maintenance": {
+        "repository": "https://github.com/waycrate/wayshot",
+        "monthlyPrCounts": "12 / 0",
+        "monthlyIssuesCounts": "2 / 0",
+        "monthlyHealthScore": 1.1367358525476285,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "217 / 3",
+        "yearlyIssuesCounts": "47 / 4",
+        "yearlyHealthScore": 1.613242549935045,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.7.1",
       "location": "home/modules/gui-clients.nix",
@@ -5933,6 +7870,18 @@
     },
     {
       "id": "package/waysip",
+      "maintenance": {
+        "repository": "https://github.com/waycrate/waysip",
+        "monthlyPrCounts": "4 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.10498326801322988,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "49 / 2",
+        "yearlyIssuesCounts": "3 / 0",
+        "yearlyHealthScore": 1.2193614828076886,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.7.0",
       "location": "home/modules/gui-clients.nix, ",
@@ -5958,6 +7907,18 @@
     },
     {
       "id": "package/waytrogen",
+      "maintenance": {
+        "repository": "https://github.com/nikolaizombie1/waytrogen",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "7 / 0",
+        "yearlyIssuesCounts": "9 / 6",
+        "yearlyHealthScore": 0.9994937716396878,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.0.1",
       "location": "home/modules/gui-clients.nix",
@@ -5999,6 +7960,18 @@
     },
     {
       "id": "package/whisper-cpp",
+      "maintenance": {
+        "repository": "https://github.com/ggerganov/whisper.cpp",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.8.4",
       "location": "home/modules/cli-utilities.nix, ",
@@ -6024,6 +7997,18 @@
     },
     {
       "id": "package/wiremix",
+      "maintenance": {
+        "repository": "https://github.com/tsowell/wiremix",
+        "monthlyPrCounts": "4 / 1",
+        "monthlyIssuesCounts": "0 / 2",
+        "monthlyHealthScore": 0.09609437912434102,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "24 / 9",
+        "yearlyIssuesCounts": "11 / 16",
+        "yearlyHealthScore": 1.1000670475909575,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.10.0",
       "location": "home/modules/cli-utilities.nix, ",
@@ -6081,6 +8066,18 @@
     },
     {
       "id": "package/wpsoffice-cn",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "12.1.2.25882",
       "location": "home/modules/gui-clients.nix",
@@ -6132,6 +8129,18 @@
     },
     {
       "id": "package/xdg-user-dirs",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.20",
       "location": "",
@@ -6196,6 +8205,18 @@
     },
     {
       "id": "package/yaml-language-server",
+      "maintenance": {
+        "repository": "https://github.com/redhat-developer/yaml-language-server",
+        "monthlyPrCounts": "6 / 4",
+        "monthlyIssuesCounts": "2 / 6",
+        "monthlyHealthScore": 0.8818880117834831,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "177 / 15",
+        "yearlyIssuesCounts": "72 / 14",
+        "yearlyHealthScore": 1.567005269589156,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.23.0",
       "location": "home/modules/development.nix, ",
@@ -6247,6 +8268,18 @@
     },
     {
       "id": "package/yamllint",
+      "maintenance": {
+        "repository": "https://github.com/adrienverge/yamllint",
+        "monthlyPrCounts": "2 / 13",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": 0.0309861228866811,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "16 / 34",
+        "yearlyIssuesCounts": "4 / 12",
+        "yearlyHealthScore": 0.8387236201088301,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 2,
       "version": "1.38.0",
       "location": "home/modules/development.nix",
@@ -6272,6 +8305,18 @@
     },
     {
       "id": "package/yq-go",
+      "maintenance": {
+        "repository": "https://github.com/mikefarah/yq",
+        "monthlyPrCounts": "32 / 36",
+        "monthlyIssuesCounts": "6 / 13",
+        "monthlyHealthScore": 1.0068271284552377,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "265 / 96",
+        "yearlyIssuesCounts": "86 / 58",
+        "yearlyHealthScore": 1.4087711035845947,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "4.53.2",
       "location": "flake.nix",
@@ -6291,6 +8336,18 @@
     },
     {
       "id": "package/yt-dlp",
+      "maintenance": {
+        "repository": "https://github.com/yt-dlp/yt-dlp",
+        "monthlyPrCounts": "43 / 37",
+        "monthlyIssuesCounts": "84 / 50",
+        "monthlyHealthScore": 1.2476347446170961,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "630 / 328",
+        "yearlyIssuesCounts": "1507 / 508",
+        "yearlyHealthScore": 1.5279648469618685,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "2026.08.19",
       "location": "",
@@ -6307,6 +8364,18 @@
     },
     {
       "id": "package/zeitgeist",
+      "maintenance": {
+        "repository": "https://gitlab.freedesktop.org/zeitgeist/zeitgeist",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "1.0.4",
       "location": "",
@@ -6323,6 +8392,18 @@
     },
     {
       "id": "package/zoxide",
+      "maintenance": {
+        "repository": "https://github.com/ajeetdsouza/zoxide",
+        "monthlyPrCounts": "23 / 13",
+        "monthlyIssuesCounts": "4 / 3",
+        "monthlyHealthScore": 1.0974490723461123,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "107 / 49",
+        "yearlyIssuesCounts": "74 / 20",
+        "yearlyHealthScore": 1.3981760716516445,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 2,
       "version": "0.9.9",
       "location": "",
@@ -6379,6 +8460,18 @@
     },
     {
       "id": "package/adw-gtk3",
+      "maintenance": {
+        "repository": "https://github.com/lassekongo83/adw-gtk3",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "0 / 2",
+        "yearlyIssuesCounts": "15 / 6",
+        "yearlyHealthScore": 0.12450008077078492,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 3,
       "version": "6.5",
       "location": "home/options/gtk.nix",
@@ -6396,6 +8489,18 @@
     },
     {
       "id": "package/adwaita-icon-theme",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/adwaita-icon-theme",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "3 / 1",
+        "monthlyHealthScore": 0.08052961027786558,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "7 / 0",
+        "yearlyIssuesCounts": "9 / 1",
+        "yearlyHealthScore": 1.0354937716396877,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "51.0",
       "location": "nixos/modules/desktop.nix",
@@ -6415,6 +8520,18 @@
     },
     {
       "id": "package/bibata-cursors",
+      "maintenance": {
+        "repository": "https://github.com/ful1e5/Bibata_Cursor",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 1",
+        "monthlyHealthScore": -0.06666666666666667,
+        "monthlyHealthTier": "Pure backlog",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "2 / 4",
+        "yearlyHealthScore": 0.0359861228866811,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "2.0.7",
       "location": "home/configuration.nix, home/options/env.nix",
@@ -6441,6 +8558,18 @@
     },
     {
       "id": "package/blobmoji",
+      "maintenance": {
+        "repository": "https://github.com/DavidBerdik/blobmoji-magisk",
+        "monthlyPrCounts": "1 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.04026480513893279,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "1 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.025113289987417638,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "unstable-2025-09-29",
       "location": "nixos/modules/desktop.nix, ",
@@ -6515,6 +8644,18 @@
     {
       "id": "package/gnome-themes-extra",
       "retired": "2026-12-03",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "No forge URL resolved",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "3.28",
       "location": "nixos/modules/desktop.nix",
@@ -6598,6 +8739,18 @@
     },
     {
       "id": "package/nerd-fonts-symbols-only",
+      "maintenance": {
+        "repository": "https://github.com/ryanoasis/nerd-fonts",
+        "monthlyPrCounts": "0 / 2",
+        "monthlyIssuesCounts": "2 / 4",
+        "monthlyHealthScore": 0.047349759250317466,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "79 / 8",
+        "yearlyIssuesCounts": "82 / 17",
+        "yearlyHealthScore": 1.509414836203242,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "3.5.0",
       "location": "nixos/modules/desktop.nix, ",
@@ -6655,6 +8808,18 @@
     },
     {
       "id": "package/papirus-icon-theme",
+      "maintenance": {
+        "repository": "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme",
+        "monthlyPrCounts": "0 / 12",
+        "monthlyIssuesCounts": "5 / 10",
+        "monthlyHealthScore": 0.06791759469228055,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "31 / 25",
+        "yearlyIssuesCounts": "58 / 114",
+        "yearlyHealthScore": 1.0948135352528154,
+        "status": "Assessed",
+        "asOf": "2026-12-02T18:56:56Z"
+      },
       "priority": 3,
       "version": "20250501",
       "location": "home/options/gtk.nix",
@@ -6672,6 +8837,18 @@
     },
     {
       "id": "package/sarasa-fixed-sc",
+      "maintenance": {
+        "repository": "https://github.com/be5invis/Sarasa-Gothic",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "2 / 2",
+        "monthlyHealthScore": 0.05543056733112555,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "7 / 0",
+        "yearlyIssuesCounts": "21 / 8",
+        "yearlyHealthScore": 1.0866475342315884,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "1.0.37",
       "location": "nixos/modules/desktop.nix, ",
@@ -6697,6 +8874,18 @@
     },
     {
       "id": "package/scowl",
+      "maintenance": {
+        "repository": "https://github.com/en-wl/wordlist",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "1 / 7",
+        "monthlyHealthScore": 0.022316087190214842,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "11 / 3",
+        "yearlyIssuesCounts": "151 / 45",
+        "yearlyHealthScore": 1.2432286934057113,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "2020.12.07",
       "location": "home/modules/cli-utilities.nix, ",
@@ -6760,6 +8949,18 @@
     },
     {
       "id": "package/zhongdou-sans",
+      "maintenance": {
+        "repository": "https://github.com/otakutyrant/Zhongdou-Sans",
+        "monthlyPrCounts": "0 / 0",
+        "monthlyIssuesCounts": "0 / 0",
+        "monthlyHealthScore": 0.0,
+        "monthlyHealthTier": "Idle",
+        "yearlyPrCounts": "0 / 0",
+        "yearlyIssuesCounts": "0 / 0",
+        "yearlyHealthScore": 0.0,
+        "status": "Assessed",
+        "asOf": "2026-11-29T20:08:13Z"
+      },
       "priority": 3,
       "version": "3.001",
       "location": "nixos/modules/desktop.nix, ",

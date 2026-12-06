@@ -66,6 +66,17 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
+    "package": "package/antigravity-ide-fhs",
+    "version": "2.9.0",
+    "declaration": "home/modules/development.nix; flake.nix",
+    "repository": null,
+    "mapping": "unmapped",
+    "homepage": "https://antigravity.google/product/antigravity-ide",
+    "sourceUrl": null,
+    "licenseStatus": "unfree",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/autostart-clash-verge",
     "version": "2.5.2-derived",
     "declaration": "nixos/modules/desktop.nix",
@@ -95,6 +106,17 @@
     "mapping": "unmapped",
     "homepage": "https://apps.gnome.org/Baobab/",
     "sourceUrl": "mirror://gnome/sources/baobab/50/baobab-50.0.tar.xz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
+    "package": "package/basedpyright",
+    "version": "1.40.2",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/detachhead/basedpyright",
+    "mapping": "explicit",
+    "homepage": "https://github.com/detachhead/basedpyright",
+    "sourceUrl": "https://github.com/detachhead/basedpyright/archive/refs/tags/v1.40.2.tar.gz",
     "licenseStatus": "free",
     "licenseSource": "nixpkgs meta.license"
   },
@@ -594,6 +616,17 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
+    "package": "package/herdr",
+    "version": "0.9.5",
+    "declaration": "home/options/programs/herdr.nix",
+    "repository": "https://github.com/herdrdev/herdr",
+    "mapping": "official repository",
+    "homepage": "https://herdr.dev/tui/",
+    "sourceUrl": null,
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/home-manager",
     "version": "0-unstable-2026-04-24",
     "declaration": "home/modules/home-manager.nix, ",
@@ -913,6 +946,17 @@
     "licenseSource": null
   },
   {
+    "package": "package/nodejs",
+    "version": "24.22.3",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/nodejs/node",
+    "mapping": "explicit",
+    "homepage": "https://nodejs.org",
+    "sourceUrl": "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/nu-lint",
     "version": "1.1.2",
     "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
@@ -1131,6 +1175,17 @@
     "sourceUrl": null,
     "licenseStatus": "unknown",
     "licenseSource": null
+  },
+  {
+    "package": "package/oxlint",
+    "version": "1.94.0",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/oxc-project/oxc",
+    "mapping": "explicit",
+    "homepage": "https://github.com/oxc-project/oxc",
+    "sourceUrl": "https://github.com/oxc-project/oxc/archive/refs/tags/oxlint_v1.94.0.tar.gz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
   },
   {
     "package": "package/page",
@@ -1393,6 +1448,17 @@
     "mapping": "homepage",
     "homepage": "https://gitlab.freedesktop.org/pipewire/rtkit",
     "sourceUrl": "https://gitlab.freedesktop.org/api/v4/projects/pipewire%2Frtkit/repository/archive.tar.gz?sha=refs%2Ftags%2Fv0.14",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
+    "package": "package/ruff",
+    "version": "0.17.4",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/astral-sh/ruff",
+    "mapping": "explicit",
+    "homepage": "https://github.com/astral-sh/ruff",
+    "sourceUrl": "https://github.com/astral-sh/ruff/archive/refs/tags/0.17.4.tar.gz",
     "licenseStatus": "free",
     "licenseSource": "nixpkgs meta.license"
   },
@@ -1705,6 +1771,17 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
+    "package": "package/vulture",
+    "version": "2.16",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/jendrikseipp/vulture",
+    "mapping": "explicit",
+    "homepage": "https://github.com/jendrikseipp/vulture",
+    "sourceUrl": "mirror://pypi/v/vulture/vulture-2.16.tar.gz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/wayshot",
     "version": "1.7.1",
     "declaration": "home/modules/gui-clients.nix",
@@ -1866,6 +1943,17 @@
     "mapping": "homepage",
     "homepage": "https://github.com/redhat-developer/yaml-language-server",
     "sourceUrl": "https://github.com/redhat-developer/yaml-language-server/archive/refs/tags/1.23.0.tar.gz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
+    "package": "package/yamllint",
+    "version": "1.38.0",
+    "declaration": "home/modules/development.nix",
+    "repository": "https://github.com/adrienverge/yamllint",
+    "mapping": "explicit",
+    "homepage": "https://github.com/adrienverge/yamllint",
+    "sourceUrl": "https://github.com/adrienverge/yamllint/archive/refs/tags/v1.38.0.tar.gz",
     "licenseStatus": "free",
     "licenseSource": "nixpkgs meta.license"
   },
