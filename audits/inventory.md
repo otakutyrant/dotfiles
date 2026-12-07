@@ -61,9 +61,9 @@ context-only and 22 retired.
 The 2026-12-06 updates add the shared agent-skills option and the Herdr option
 and package. The current counts are 227 eligible, 133 context-only, and 22
 retired after adding the shared network wrapper helper. The Herdr option's scope
-includes the GitHub-installed, commit-pinned continuation plugin and timer, plus
-the temporary pinned Agent Usage fork and its Go build tool. The Kimi option now
-installs Herdr's session-identity hook.
+includes the GitHub-installed, commit-pinned continuation plugin and timer for
+Kimi and OpenCode quota walls, plus the temporary pinned Agent Usage fork and
+its Go build tool. The Kimi option now installs Herdr's session-identity hook.
 
 The Kimi option no longer exports a forced request effort. Kimi's mutable user
 `config.toml` owns the displayed default thinking level, so that local setting
