@@ -1,0 +1,43 @@
+Dependency vulnerability scan
+=============================
+
+Tool:        OSV-Scanner 2.7.0 (osv-scalibr 0.5.3)
+Binary:      /nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner
+Target:      source/nmrs-gui/Cargo.lock (the lockfile used by the audited
+             derivation; 182 packages, 181 crates.io registry crates with
+             checksums plus the root nmrs-gui 1.6.0)
+Ecosystem:   Rust / crates.io
+
+Exact command (working directory: this audit workspace):
+
+  /nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner \
+    scan source \
+    --lockfile source/nmrs-gui/Cargo.lock \
+    --format json \
+    --output-file /tmp/opencode/osv-cargo-lock.json
+
+Database retrieval time: live OSV database at api.osv.dev, queried during the
+scan. No local database was used. Scan window (UTC): 2026-12-07T21:12:43Z to
+2026-12-07T21:12:45Z. A first table-format run at 2026-12-07T21:09:11Z returned
+the same advisory set.
+
+Exit status: 1. OSV-Scanner exits 1 when it completes a scan and finds
+vulnerabilities; the scan itself completed (182 packages parsed and checked,
+no tool error). It is not a failed run.
+
+Coverage: all 182 locked packages were extracted from Cargo.lock and checked
+against the OSV database. No call-graph analysis was requested or performed
+(OSV-Scanner's Rust call analysis runs build scripts, which this audit does not
+permit). This covers known published advisories for the locked dependency set,
+not the nmrs-gui source itself and not exploitability in this application.
+
+Result: 7 packages affected by 8 advisories; 0 Critical, 0 High, 0 Medium,
+0 Low, 8 Unknown (no CVSS or severity is published in the OSV records).
+5 advisories have a fixed version.
+
+Sanitized evidence: 7 packages with 8 advisories; no published severity
+scores, and none assessed as critical in the reviewed application scope.
+Non-critical findings were skipped in aggregate.
+
+No lifecycle scripts were enabled or executed for this scan. The lockfile was
+read as data; no upstream build tooling was run.

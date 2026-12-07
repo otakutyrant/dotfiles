@@ -4474,7 +4474,7 @@ a completed or in-progress audit record.
 
 <a id="opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started"></a>
 
-## 2026-12-08 — `definition/home/pkgs/nmrs.nix` — P2 — OpenCode in progress
+## 2026-12-08 — `definition/home/pkgs/nmrs.nix` — P2 — OpenCode completed
 
 - Identity: `cbe4b08c4ba87eca7416e2d9f24a20b5f19bdb740227eac6bc2eb55af841fa3b`;
   host release `nixos-26.11`; recipe digest
@@ -4492,8 +4492,19 @@ a completed or in-progress audit record.
   selection, permissions, and sandbox boundaries. Upstream is untrusted; control
   files were inspected as data before any sandboxed execution.
 - Workspace: `~/tmp/dotfiles-audits/herdr-nmrs-definition-opencode`, with
-  `assignment.json` preserving the identity key. OpenCode model requested:
+  `assignment.json` preserving the identity key. Actual model:
   `opencode/subq-savant-1.4-free`.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the sandboxed agent's result, preserve sanitized evidence in
-  `audits/`, and update inventory attribution.
+- Status: **completed**, with no critical issue identified in the recorded
+  scope. OSV-Scanner 2.7.0 scanned the exact Cargo lock's 182 packages against
+  the live OSV database on 2026-12-07 at 21:12 UTC. It found eight advisories
+  without published severity scores; none was assessed as critical in the
+  reviewed application scope. Non-critical findings were skipped in aggregate.
+  The scan did not execute Rust call analysis or test runtime D-Bus behavior.
+  The local package label is 1.5.1 while the exact source reports 1.6.0; the
+  revision and artifact hash establish this audit's identity. See the
+  [report](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-report.md),
+  [sanitized scanner evidence](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-scanner.txt),
+  and [result](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-result.json).
+  Next step: close the finished Herdr session and remove only this audit's
+  dedicated workspace after the archive is merged, then assign a different
+  entity in a fresh OpenCode session.

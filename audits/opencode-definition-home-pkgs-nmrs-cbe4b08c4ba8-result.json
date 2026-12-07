@@ -1,0 +1,14 @@
+{
+  "entityId": "definition/home/pkgs/nmrs.nix",
+  "identity": "cbe4b08c4ba87eca7416e2d9f24a20b5f19bdb740227eac6bc2eb55af841fa3b",
+  "status": "completed",
+  "model": "opencode/subq-savant-1.4-free",
+  "scanner": {
+    "tool": "OSV-Scanner 2.7.0 (osv-scalibr 0.5.3)",
+    "command": "/nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner scan source --lockfile source/nmrs-gui/Cargo.lock --format json --output-file /tmp/opencode/osv-cargo-lock.json",
+    "retrievedAt": "2026-12-07T21:12:43Z",
+    "exitStatus": 1,
+    "coverage": "182 packages from the actual Cargo.lock (181 crates.io registry crates plus root nmrs-gui 1.6.0), checked against live OSV data; 8 advisories in 7 packages, all unrated (0 Critical/High/Medium/Low). Exit 1 is OSV's vulnerabilities-found signal after a completed scan, not a failed run."
+  },
+  "summary": "No critical finding. Recipe, selection and installed-artifact hashes match the identity, and the source snapshot is the pinned revision 9ff7f8f3759e876b4488102c192a31886581020f. The GUI is an unprivileged NetworkManager D-Bus frontend with no secret agent, no privileged helper, no unexpected egress or persistence, and careful 0700/0600 handling of imported VPN certificate material. The 1.5.1 recipe label is stale: the source is 39 commits past the v1.6.0 tag and the binary reports 1.6.0; this has no direct security impact but makes version-string-based matching unreliable, so the revision/hash identity is authoritative. Non-critical observations were skipped per policy."
+}

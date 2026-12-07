@@ -3316,7 +3316,19 @@
       "version": "sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6",
       "location": "home/pkgs/nmrs.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-07 / nixos-26.11, sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/subq-savant-1.4-free",
+          "report": "opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-report.md",
+          "identity": "cbe4b08c4ba87eca7416e2d9f24a20b5f19bdb740227eac6bc2eb55af841fa3b",
+          "version": "sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6",
+          "release": "nixos-26.11",
+          "date": "2026-12-07",
+          "result": "completed"
+        }
+      ]
     },
     {
       "id": "definition/home/pkgs/nufmt.nix",
