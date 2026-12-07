@@ -4371,7 +4371,7 @@ a completed or in-progress audit record.
 
 <a id="kimi-package-scowl-d35c489f1121-started"></a>
 
-## 2026-12-07 — `package/scowl` — P3 — Kimi paused
+## 2026-12-07 — `package/scowl` — P3 — Kimi quota paused
 
 - Identity: `d35c489f11211f23491a8f83a067a92ad48ddfd30c7fbbfdd88f095d4830e599`;
   host NixOS release `nixos-26.11`; recorded version `2020.12.07`.
@@ -4383,12 +4383,14 @@ a completed or in-progress audit record.
   sandbox boundaries.
 - Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`.
 - Status: the fresh Kimi session reached its five-hour quota before a model
-  response or scanner run. No coverage is claimed. The user paused the audit
-  loop on 2026-12-07; its Herdr pane was closed so the continuation plugin will
-  not restart it during this pause. Keep the workspace and session history.
-- Next step: only after the user resumes audits, continue this exact entity
-  session and preserve its report and scanner evidence before selecting another
-  entity.
+  response or scanner run. No coverage is claimed. The user resumed the audit
+  loop on 2026-12-07. The same session
+  `session_87b360e9-d3ee-4884-914e-d72da3a26e90` is open in Herdr pane `wW:pE`.
+  Its quota is still at zero; the continuation plugin has armed one fallback
+  attempt for 04:25 local time on 2026-12-08 because the wall gives no exact
+  reset time. Keep the workspace and session history.
+- Next step: continue this exact entity session after the quota reset and
+  preserve its report and scanner evidence before selecting another entity.
 
 <a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
 
