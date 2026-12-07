@@ -4508,3 +4508,29 @@ a completed or in-progress audit record.
   finished Herdr pane `wW:pJ` was closed and only this audit's dedicated
   workspace was removed on 2026-12-08 local time after the archive was merged.
   Next step: assign a different entity in a fresh OpenCode session.
+
+<a id="opencode-definition-home-pkgs-nur-f7da8a7aaa2c-started"></a>
+
+## 2026-12-08 — `definition/home/pkgs/nur.nix` — P2 — OpenCode in progress
+
+- Identity: `f7da8a7aaa2c15161d6c6fa3e8c4f40afb440e0dce9b8a172b15819187548545`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26`.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. Upstream source tag
+  `v0.30.2+0.115.1` is commit `fbef8cee30422e23c4644d427da8b62090f4ae8b`. The
+  exact release archive is pinned by
+  `sha256-z3tGydpAvg5uinfmZYH/fr6uB+nok2ajVK77C/tgDV4=`. Selected Nur version is
+  `0.30.2+0.115.1`, installed output
+  `/nix/store/9r0b17fna55jnmw7vkb4pqi6d1ai40cv-nur-0.30.2+0.115.1`, NAR
+  `sha256-3ySlHa/x4OK20owbr8V+w+3MI3hd4Ul+T5nlvt+lOJo=`.
+- Scope: recipe, release archive, source-to-binary differences, task execution,
+  installation hooks, linkage, selected Home Manager configuration, permissions,
+  egress, and sandbox boundaries. Upstream is untrusted; control files were
+  inspected as data before the sandboxed audit.
+- Workspace: `~/tmp/dotfiles-audits/herdr-nur-definition-opencode`, with
+  `assignment.json` preserving the identity. Requested OpenCode model:
+  `opencode/subq-savant-1.4-free`.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
