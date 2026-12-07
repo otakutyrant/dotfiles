@@ -4401,10 +4401,10 @@ a completed or in-progress audit record.
   independently reproducible inside the worker; source and artifact hashes were
   checked separately. Signature scanning does not establish safety against
   unknown threats.
-- Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`; remove this
-  completed audit's dedicated workspace after its Herdr pane is closed and the
-  durable evidence has been merged. Next step: assign Kimi a different entity in
-  a fresh session when its quota is available.
+- Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`; its Herdr pane
+  was closed and the dedicated workspace was removed on 2026-12-08 local time
+  after the durable evidence was merged. Next step: assign Kimi a different
+  entity in a fresh session when its quota is available.
 
 <a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
 
