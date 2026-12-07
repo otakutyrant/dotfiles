@@ -4504,7 +4504,7 @@ a completed or in-progress audit record.
   revision and artifact hash establish this audit's identity. See the
   [report](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-report.md),
   [sanitized scanner evidence](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-scanner.txt),
-  and [result](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-result.json).
-  Next step: close the finished Herdr session and remove only this audit's
-  dedicated workspace after the archive is merged, then assign a different
-  entity in a fresh OpenCode session.
+  and [result](opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-result.json). The
+  finished Herdr pane `wW:pJ` was closed and only this audit's dedicated
+  workspace was removed on 2026-12-08 local time after the archive was merged.
+  Next step: assign a different entity in a fresh OpenCode session.
