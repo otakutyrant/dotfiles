@@ -149,14 +149,14 @@
     {
       "id": "module/home/options/programs/herdr.nix",
       "priority": 0,
-      "version": "sha256:703696dbcb6d43271ff35370ea76cc9b5d58fde0d6636dfb49751899e7741a41",
+      "version": "sha256:a949f3009e84b56467ae40da29c65bca1e3555fa8cf3f279fc2ab93d4c3297be",
       "location": "home/options/programs/herdr.nix",
       "contexts": "Herdr TUI with an explicit Nushell pane executable, Ctrl+W prefix and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned temporary Agent Usage fork installation and Go build hook, and periodic user timer",
-      "plugin": "otakutyrant/herdr-continuations@3c783c0b0bf063d9c230755464357a87f7332013; version 0.2.0; Python command and manifest",
+      "plugin": "otakutyrant/herdr-continuations@d3f3502f8661e2092496da33ae74132a1c6e9230; version 0.3.0; Python command and manifest",
       "managedPlugin": "otakutyrant/herdr-agent-usage@697a30defac549bc43b9c4d6bfcaabdc2ae5d5e7 (temporary Kimi PR fork; Herdr build hook compiles bin/usagebar)",
       "pluginArtifacts": {
-        "continue.py": "sha256:959508a5ad498b09714c1911dd55e7975548511ee878a7d1cea5bfb468c7d5f4",
-        "herdr-plugin.toml": "sha256:6435e4d78500567850dd7a00178d9c324679e53eb0ab1b5e064e8bcaa7fb5f0a"
+        "continue.py": "sha256:25bbdbb308f08176b92eb7d513d2ff2daabaa66f85f57485e47ae606a4bf6a99",
+        "herdr-plugin.toml": "sha256:a8f7e340210a0a17f0a8f0f715b4103c365122f253169c07cb290497d6850c9c"
       },
       "audit": "— / —; pending"
     },

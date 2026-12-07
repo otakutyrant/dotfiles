@@ -293,9 +293,9 @@ Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 That module installs the user-owned
 [`herdr-continuations`](https://github.com/otakutyrant/herdr-continuations)
 plugin at a pinned commit. A Herdr status event arms one continuation when a
-Codex, Grok Build, or Kimi Code pane shows a usage-limit message. The timer
-delivers it after the stated reset time, or once after five hours when no reset
-time is available. It does not retry a delivered continuation.
+Codex, Grok Build, Kimi Code, or OpenCode pane shows a usage-limit message. The
+timer delivers it after the stated reset time, or once after five hours when no
+reset time is available. It does not retry a delivered continuation.
 
 The module also installs the temporary Kimi-capable Agent Usage plugin from the
 user-owned fork at a pinned PR commit. Its install hook builds the patched Go
