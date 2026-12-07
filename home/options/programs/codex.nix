@@ -22,7 +22,8 @@ let
   );
   # Intentionally use unstable for bleeding-edge Codex releases and features.
   # Keep Codex's mutable config.toml under Codex's control while applying
-  # repository-owned CLI defaults to every invocation.
+  # repository-owned CLI defaults to every invocation. Route eligible prompts
+  # to automatic review within the workspace-write sandbox.
   codexWithFasterScrolling = pkgs.symlinkJoin {
     name = "codex-with-faster-scrolling";
     # Home Manager uses the package version to distinguish modern TOML Codex
@@ -38,6 +39,9 @@ let
     # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
     postBuild = ''
       wrapProgram $out/bin/codex \
+        --add-flags "--config approval_policy=on-request" \
+        --add-flags "--config sandbox_mode=workspace-write" \
+        --add-flags "--config approvals_reviewer=auto_review" \
         --add-flags "--config tui.mouse_scroll_speed=3.0" \
         --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\",\"${config.home.homeDirectory}/Projects\"]'"
     '';

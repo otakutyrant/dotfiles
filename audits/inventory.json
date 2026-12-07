@@ -135,9 +135,9 @@
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:a57fe20139d128057dc1dbd89dc02695c37042fd352b7703f763ad7e646330df",
+      "version": "sha256:df1846e45168980427c9de0a1ff5b762489883c8d400df6818b4a33cd001d3e8",
       "location": "home/options/programs/codex.nix",
-      "contexts": "Codex package wrapper and explicit sandbox writable roots for ~/tmp and ~/Projects",
+      "contexts": "Codex package wrapper, automatic approval review defaults, and explicit sandbox writable roots for ~/tmp and ~/Projects",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
@@ -547,12 +547,12 @@
       "priority": 0,
       "version": "0.173.0",
       "location": "home/options/programs/codex.nix",
-      "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex; grants workspace-write access to ~/tmp and ~/Projects",
+      "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex; selects on-request approval, workspace-write, automatic review, and writable roots ~/tmp and ~/Projects",
       "audit": "— / —; pending re-audit after wrapper writable-root change; prior 2026-12-03 / nixos-26.11, 0.173.0 partial (wrapper), shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; prior same-identity review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
       "variants": [
         {
           "name": "codex-with-faster-scrolling",
-          "path": "/nix/store/g0kqgvsvf0gq4yd2l04pw5w7wlpkhjl1-codex-with-faster-scrolling",
+          "path": "/nix/store/mac46dm5xybxzhnmch1i4l971w99h4p9-codex-with-faster-scrolling",
           "version": "0.173.0",
           "scope": "Home Manager programs.codex.package wrapper around base unstable.codex"
         }
