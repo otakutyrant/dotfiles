@@ -1,0 +1,104 @@
+Scanner evidence — package/zhongdou-sans 3.001
+Entity identity: 41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c
+Host release: nixos-26.11 (stable nixpkgs locked revision
+  8ffbc60b79e394393670d18a3c9a6b3d72aac6eb per assignment.json)
+Audit date: 2026-12-07 (UTC)
+Workspace: /home/otakutyrant/tmp/dotfiles-audits/herdr-zhongdou-sans-opencode-41f51d612f1c
+
+Two real scanner runs were made. No scanner supports the TTF as a
+vulnerability-database input; ClamAV covers the binary artifact with malware
+signatures and OSV-Scanner covers the project's Python dependency lock.
+
+==========================================================================
+1. ClamAV 1.5.5 — malware scan of the actual installed artifact
+==========================================================================
+
+Tool: /nix/store/5h5p9qfcd7dbv4vwk2ch5ilf98zzczi6-clamav-1.5.5/bin/clamscan
+Version: ClamAV 1.5.5
+Database retrieval: freshclam 1.5.5, 2026-12-07T20:49:27Z, from
+  database.clamav.net; verified CVD signatures ("Verification OK")
+  main.cvd     v63      built 2025-12-16 23:18 UTC, 3,287,027 signatures
+  daily.cvd    v28204   built 2026-12-07 06:25 UTC, 355,834 signatures
+  bytecode.cvd v339     built 2025-09-11, 80 signatures
+
+Exact command:
+  clamscan --database=work/clamdb --recursive --infected --no-summary \
+    /nix/store/7yk4z44hwhv7437fd5rrianqglmn3nnp-zhongdou-sans-3.001 \
+    source/zhongdou-sans/fonts
+
+Exit status: 0
+Coverage: the assigned installed artifact
+  /nix/store/7yk4z44hwhv7437fd5rrianqglmn3nnp-zhongdou-sans-3.001
+  (sha256 of the single installed file ZhongdouSansVF.ttf
+  93345abb7a522a1b4beae2ee3c2ee64f9a356df2518f6257aee13bfc4bf7318b)
+  plus all 31 binary font files in the locked source's fonts/ tree.
+  Total: 9 directories, 32 files, 1.45 MiB, 3,628,215 known-virus
+  signatures; 0 infected. Run 2026-12-07T20:49:48Z to 20:49:52Z.
+
+Sanitized evidence (final summary):
+  Known viruses: 3628215
+  Engine version: 1.5.5
+  Scanned directories: 9
+  Scanned files: 32
+  Infected files: 0
+  Data scanned: 1.45 MiB
+  Time: 3.660 sec
+  exit=0
+
+==========================================================================
+2. OSV-Scanner 2.7.0 — dependency-lock vulnerability scan
+==========================================================================
+
+Tool: /nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner
+Version: osv-scanner 2.7.0 (osv-scalibr 0.5.3)
+Database: live OSV API at https://api.osv.dev; queried during the run
+  2026-12-07T20:46:40Z to 2026-12-07T20:46:41Z. No local database archive
+  was used, so the retrieval time is the query time rather than a CVD date.
+
+Exact command:
+  osv-scanner scan source --lockfile source/zhongdou-sans/uv.lock \
+    --format json --output-file work/osv-uv.json
+
+Exit status: 1 (advisories found; a successful scan, not a tool failure)
+Coverage: source/zhongdou-sans/uv.lock only, 28 resolved packages. This is the
+  project's own networked dependency-audit input (`nur vulnerabilities` runs
+  the same lockfile scan in the upstream nurfile). It does not cover the TTF
+  artifact or the Nix build closure.
+
+Findings:
+  brotli 1.2.0
+    GHSA-9v8h-qqgm-4m35 / PYSEC-2026-4322
+    "Out-of-bounds write in the Brotli decoder (Node2Shell)"
+    GitHub severity: CRITICAL; CVSS 3.1
+      AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H (9.8)
+    CVSS 4.0 AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+    Affected range introduced 1.0.3, fixed in 1.2.1.
+  Non-critical findings were skipped in aggregate.
+
+Applicability notes for the brotli advisory (not scanner output):
+  - The assigned artifact is a data-only TrueType font; it contains no code,
+    no Brotli library, and has no runtime closure beyond itself.
+  - The assigned store path's derivation
+    /nix/store/90ijh6iinsxb57j3j9vf51q2bq34f1l5-zhongdou-sans-3.001.drv
+    resolves nativeBuildInputs
+    /nix/store/8g32q72ilas2x12dzjqb8cwpiwq5aiqv-python3.13-fonttools-4.61.1,
+    whose derivation
+    /nix/store/2q08bhz3qmsz9619381x1228qgyrl25k-python3.13-fonttools-4.61.1.drv
+    lists /nix/store/ms3dym67hp77hzjgvbmpvpvq33n7c0k8-python3.13-brotli-1.2.0
+    in the build-time closure. The vulnerability is therefore present in the
+    package's build tooling closure, although not in the shipped artifact.
+  - The package's build/install-check code paths load and save only TTF
+    data (tools/build_font.py, tools/check_release.py); no WOFF/WOFF2 or
+    brotli.decompress call exists, and the build sandbox has no network.
+    No attacker-controlled Brotli decode path was identified for this
+    package. The advisory remains unresolved until the pin is updated.
+
+Sanitized OSV JSON summary:
+  source: .../source/zhongdou-sans/uv.lock, packages: 28
+  packages with advisories: 2
+    brotli 1.2.0  -> PYSEC-2026-4322, GHSA-9v8h-qqgm-4m35
+    one non-critical package finding skipped
+
+Raw evidence retained in this workspace:
+  work/osv-uv.json, work/osv-uv.err, work/osv-start.txt, work/osv-end.txt,
+  work/clamscan-fonts.log, work/clamdb/

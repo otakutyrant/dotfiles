@@ -4408,7 +4408,7 @@ a completed or in-progress audit record.
 
 <a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
 
-## 2026-12-07 — `package/zhongdou-sans` — P3 — OpenCode quota paused
+## 2026-12-07 — `package/zhongdou-sans` — P3 — OpenCode partial
 
 - Identity: `41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c`;
   host NixOS release `nixos-26.11`; recorded version `3.001`.
@@ -4420,16 +4420,29 @@ a completed or in-progress audit record.
   `sha256-od1o5m+p3isfqqiOz/9yNmUE3uuo+ogIWSIYmKFJJLQ=`.
 - Scope: exact locked font source, installed artifact, recipe and hooks,
   dependencies, font contents, local selection and configuration, permissions,
-  and sandbox boundaries. Model: `opencode/deepseek-v4.1-flash-free`.
+  and sandbox boundaries. Actual model: `opencode/subq-savant-1.4-free`. The
+  initially assigned `opencode/deepseek-v4.1-flash-free` hit its daily
+  free-message limit before the review; the same session continued with SubQ.
 - Workspace: `~/tmp/dotfiles-audits/herdr-zhongdou-sans-opencode-41f51d612f1c`.
   The source and identity key are preserved in `assignment.json` there. OpenCode
   session `ses_daeeb57f9ffeOEw0JD7sboyt3e` remains open in Herdr pane `wW:pG`.
-- Status: the free-message quota interrupted the audit before a report or
-  scanner result was written. The live wall says it resets at 00:18 on
-  2026-12-08; the Herdr continuation plugin is armed for 00:19. No coverage is
-  claimed. Next step: resume this same session after the reset, preserve its
-  report, scanner output, and result in `audits/`, then finalize this entry and
-  the inventory report attribution.
+- Status: **partial**. The installed font is hash-verified and byte-identical to
+  a rebuild from the locked source. ClamAV 1.5.5 scanned the installed artifact
+  and 31 source fonts with zero detections. OSV-Scanner 2.7.0 scanned the
+  28-package `uv.lock` and found a critical-rated Brotli 1.2.0 decoder advisory,
+  `GHSA-9v8h-qqgm-4m35` / `PYSEC-2026-4322` (CVSS 9.8), fixed in 1.2.1. Brotli
+  1.2.0 is also in the Nix FontTools build closure. A crafted Brotli stream is
+  the exploit prerequisite; no decode path for such input was identified in this
+  font build, and Brotli is absent from the shipped TTF. No critical behavior
+  was confirmed. Non-critical findings were skipped in aggregate. See the
+  [report](opencode-package-zhongdou-sans-3.001-41f51d612f1c-report.md),
+  [scanner evidence](opencode-package-zhongdou-sans-3.001-41f51d612f1c-scanner.txt),
+  and [result](opencode-package-zhongdou-sans-3.001-41f51d612f1c-result.json).
+  The scan covered malware signatures in the font and advisories in the Python
+  lock, not font-parser vulnerabilities or the complete Nix closure. Update
+  Brotli in the development lock and Nix build closure to 1.2.1 or later, then
+  re-scan this identity. Retain the dedicated workspace and raw scanner output
+  while this finding is unresolved; the queue is paused for user direction.
 
 <a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
 
