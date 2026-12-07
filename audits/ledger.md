@@ -4371,7 +4371,7 @@ a completed or in-progress audit record.
 
 <a id="kimi-package-scowl-d35c489f1121-started"></a>
 
-## 2026-12-07 — `package/scowl` — P3 — Kimi quota paused
+## 2026-12-07 — `package/scowl` — P3 — Kimi completed
 
 - Identity: `d35c489f11211f23491a8f83a067a92ad48ddfd30c7fbbfdd88f095d4830e599`;
   host NixOS release `nixos-26.11`; recorded version `2020.12.07`.
@@ -4381,16 +4381,30 @@ a completed or in-progress audit record.
 - Scope: the current package artifact, upstream source, Nix recipe and
   dependencies, installed wordlist contents, data access, hooks, privileges, and
   sandbox boundaries.
-- Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`.
-- Status: the fresh Kimi session reached its five-hour quota before a model
-  response or scanner run. No coverage is claimed. The user resumed the audit
-  loop on 2026-12-07. The same session
-  `session_87b360e9-d3ee-4884-914e-d72da3a26e90` is open in Herdr pane `wW:pE`.
-  Its quota is still at zero; the continuation plugin has armed one fallback
-  attempt for 04:25 local time on 2026-12-08 because the wall gives no exact
-  reset time. Keep the workspace and session history.
-- Next step: continue this exact entity session after the quota reset and
-  preserve its report and scanner evidence before selecting another entity.
+- Kimi session `session_87b360e9-d3ee-4884-914e-d72da3a26e90` resumed after the
+  five-hour quota wall and completed on 2026-12-07 UTC (2026-12-08 local).
+  Model: K2.8 Preview, thinking high.
+- Provenance: upstream `rel-2020.12.07` at commit
+  `5ef55f9c42730ebe4394a78b77855468a6f15dd2` matched the pinned source hash. The
+  installed artifact's verified NAR hash is
+  `sha256-fNgVyk/uK+L9XAA14XxvwuIMfkHjN6WSOmQ1SvOxBRQ=`. It contains data files
+  and one relative symlink, with no executable or privileged entrypoint.
+- External scanner: ClamAV 1.5.5, database retrieved `2026-12-07T20:29:14Z`,
+  scanned all 646 installed artifact files, exit 0, zero detections. The exact
+  command and sanitized output are in
+  [scanner evidence](kimi-package-scowl-2020.12.07-d35c489f1121-scanner.txt).
+- Result: no critical finding within the recorded scope; non-critical findings
+  were skipped. The
+  [Kimi report](kimi-package-scowl-2020.12.07-d35c489f1121-report.md) and
+  [result](kimi-package-scowl-2020.12.07-d35c489f1121-result.json) are preserved
+  in `audits/`. The assignment digest is a monitor-provided identity and was not
+  independently reproducible inside the worker; source and artifact hashes were
+  checked separately. Signature scanning does not establish safety against
+  unknown threats.
+- Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`; remove this
+  completed audit's dedicated workspace after its Herdr pane is closed and the
+  durable evidence has been merged. Next step: assign Kimi a different entity in
+  a fresh session when its quota is available.
 
 <a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
 

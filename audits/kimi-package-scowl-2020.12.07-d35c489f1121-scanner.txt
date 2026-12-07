@@ -1,0 +1,58 @@
+# Scanner evidence — package/scowl 2020.12.07
+
+## Tool
+
+- Tool: ClamAV clamscan
+- Engine version: 1.5.5 (from nixpkgs flake registry, clamav-1.5.5)
+- Scanner provisioning: `nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#clamav -c ...`
+- Virus databases (via freshclam 1.5.5):
+  - main.cvd version 63 — 3,287,027 signatures
+  - daily.cvd version 28204 — 355,834 signatures
+  - bytecode.cvd version 339 — 80 signatures
+  - Total known viruses at scan time: 3,628,215
+- Database retrieval time: 2026-12-07T20:29:14Z (freshclam run start, all three databases updated and test-passed in that run)
+
+## Exact commands
+
+DB update:
+
+    freshclam --config-file=$PWD/freshclam.conf --foreground
+    # config: DatabaseMirror database.clamav.net, DatabaseDirectory <workspace>/work/clamdb
+
+Scan (target: the installed artifact selected by home/modules/cli-utilities.nix):
+
+    clamscan -r --database=<workspace>/work/clamdb --infected --suppress-ok-results \
+      /nix/store/wn70r44nlaiav8z2biq820qh8ffnarm4-scowl-2020.12.07
+
+## Exit status
+
+- clamscan exit status: 0
+- freshclam exit status: 0
+
+## Coverage
+
+- Target: full installed store artifact `/nix/store/wn70r44nlaiav8z2biq820qh8ffnarm4-scowl-2020.12.07`
+  (all 646 files: share/dict wordlists, share/scowl final lists, share/hunspell
+  dictionaries, lib/aspell data, myspell symlink target share/hunspell).
+- Scanned directories: 9; scanned files: 646; data read: 139.05 MiB.
+- This is a scan of the actual installed artifact against current commercial/open
+  ClamAV signature databases. scowl ships no dependency manifest (it is a
+  wordlist data package with no runtime dependency closure), so manifest-based
+  scanners (OSV-Scanner, pnpm audit) have no supported dependency input; the
+  artifact scan is the applicable coverage and is non-empty.
+
+## Sanitized evidence (scan summary)
+
+    ----------- SCAN SUMMARY -----------
+    Known viruses: 3628215
+    Engine version: 1.5.5
+    Scanned directories: 9
+    Scanned files: 646
+    Infected files: 0
+    Data scanned: 199.04 MiB
+    Data read: 139.05 MiB (ratio 1.43:1)
+    Time: 9.133 sec (0 m 9 s)
+    Start Date: 2026:12:07 20:29:39
+    End Date:   2026:12:07 20:29:48
+
+Result: 0 infected files of 646 scanned; exit status 0.
