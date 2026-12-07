@@ -4392,7 +4392,7 @@ a completed or in-progress audit record.
 
 <a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
 
-## 2026-12-07 — `package/zhongdou-sans` — P3 — OpenCode in progress
+## 2026-12-07 — `package/zhongdou-sans` — P3 — OpenCode quota paused
 
 - Identity: `41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c`;
   host NixOS release `nixos-26.11`; recorded version `3.001`.
@@ -4406,8 +4406,11 @@ a completed or in-progress audit record.
   dependencies, font contents, local selection and configuration, permissions,
   and sandbox boundaries. Model: `opencode/deepseek-v4.1-flash-free`.
 - Workspace: `~/tmp/dotfiles-audits/herdr-zhongdou-sans-opencode-41f51d612f1c`.
-  The source and identity key are preserved in `assignment.json` there.
-- Status: in progress; no audit coverage is claimed until the report and
-  applicable scanner evidence have been reviewed. Next step: preserve the
-  worker's report, scanner output, and result in `audits/`, then finalize this
-  entry and the inventory report attribution.
+  The source and identity key are preserved in `assignment.json` there. OpenCode
+  session `ses_daeeb57f9ffeOEw0JD7sboyt3e` remains open in Herdr pane `wW:pG`.
+- Status: the free-message quota interrupted the audit before a report or
+  scanner result was written. The live wall says it resets at 00:18 on
+  2026-12-08; the Herdr continuation plugin is armed for 00:19. No coverage is
+  claimed. Next step: resume this same session after the reset, preserve its
+  report, scanner output, and result in `audits/`, then finalize this entry and
+  the inventory report attribution.
