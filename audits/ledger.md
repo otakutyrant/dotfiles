@@ -4471,3 +4471,29 @@ a completed or in-progress audit record.
   is claimed. Next step: continue this same session, preserve its report,
   scanner output, and result in `audits/`, then finalize this entry and
   inventory attribution.
+
+<a id="opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started"></a>
+
+## 2026-12-08 — `definition/home/pkgs/nmrs.nix` — P2 — OpenCode in progress
+
+- Identity: `cbe4b08c4ba87eca7416e2d9f24a20b5f19bdb740227eac6bc2eb55af841fa3b`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6`.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. Upstream source is
+  `networkmanager-rs/nmrs-gui` revision
+  `9ff7f8f3759e876b4488102c192a31886581020f`, fixed hash
+  `sha256-sA4D98pVdwu7vjxj4UOWBrT1GzMVxJc4ckoojmpIdaw=`. Selected package is
+  `nmrs-gui` 1.5.1, output
+  `/nix/store/njzmmpnviq9286fzkvvf7xh0g64jj52z-nmrs-gui-1.5.1`, NAR hash
+  `sha256-d6V0KBXmFM5GQ7J8oPJpeY0ABF9e3juIT4BfpRgA7xo=`.
+- Scope: local recipe, exact upstream source, Cargo lock and build script,
+  installed artifact, NetworkManager/D-Bus and credential behavior, local
+  selection, permissions, and sandbox boundaries. Upstream is untrusted; control
+  files were inspected as data before any sandboxed execution.
+- Workspace: `~/tmp/dotfiles-audits/herdr-nmrs-definition-opencode`, with
+  `assignment.json` preserving the identity key. OpenCode model requested:
+  `opencode/subq-savant-1.4-free`.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the sandboxed agent's result, preserve sanitized evidence in
+  `audits/`, and update inventory attribution.
