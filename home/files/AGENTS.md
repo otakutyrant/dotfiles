@@ -83,10 +83,11 @@ separate recursive and force flags, or any other spelling that combines force
 with recursive removal. Inspect the exact targets first; do not add force to
 suppress a missing-path or permission error.
 
-Never delete remote repositories or published packages, versions, or release
-artifacts. This includes unpublishing, yanking, registry deletion, and
-equivalent API, SDK, script, plugin, and web operations. Local dependency
-removal such as `pnpm remove` is allowed within the task's scope.
+Request approval before deleting a remote repository through any interface.
+Never delete published packages, versions, or release artifacts. This includes
+unpublishing, yanking, registry deletion, and equivalent API, SDK, script,
+plugin, and web operations. Local dependency removal such as `pnpm remove` is
+allowed within the task's scope.
 
 Never force an operation that overwrites existing files or discards data. Avoid
 forced copy/move/link operations, destructive synchronization, hard resets,
@@ -99,26 +100,25 @@ conflict resolution; preserve unrelated changes and inspect destination paths.
 Branch replacement is permitted when required by the authorized task. Inspect
 the old and new tips and preserve unrelated work before replacing a local branch
 with `git branch -f`, `git switch -C`, or `git checkout -B`. For a remote
-branch, inspect its current tip and use an explicit lease:
+branch, inspect its current tip and prefer an explicit lease:
 `git push --force-with-lease=refs/heads/<branch>:<expected-commit> <remote> HEAD:refs/heads/<branch>`.
 Respect push approval requirements. If the lease fails, inspect the new remote
 history before deciding how to proceed; never retry with an unchecked force.
 
-Never use plain `git push --force`, `-f`, a `+` refspec, `--mirror`, or
-`gh repo sync --force`. Do not combine a lease with those overrides or replace
-tags under the branch exception.
+Request approval before a forced push, including `git push --force`, `-f`, a `+`
+refspec, `--mirror`, or `gh repo sync --force`. Do not combine a lease with
+those overrides or replace tags under the branch exception.
 
 ## Apply the policy across command spellings and tools.
 
 Codex prefix rules cover conventional argument prefixes, not arbitrary flag
 positions or every equivalent operation. Follow these instructions regardless of
-flag order, combined flags, executable paths, aliases, wrappers, or tool. Never
-bypass a forbidden rule with another interface or by disabling approvals.
+flag order, combined flags, executable paths, aliases, wrappers, or tool. Do not
+bypass a required prompt with another interface or by disabling approvals.
 
 Codex command rules are managed by dotfiles. Persist command policy changes in
-`home/options/programs/codex-rules.nix` and safety prohibitions in
-`home/files/codex/safety.rules`, then activate Home Manager. The installed
-`tools.rules` and `safety.rules` files are immutable Nix sources.
+`home/options/programs/codex-rules.nix`, then activate Home Manager. The
+installed `tools.rules` and `safety.rules` files are immutable Nix sources.
 
 # Prefer noninteractive command workflows.
 

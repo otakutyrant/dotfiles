@@ -95,7 +95,7 @@ in
       default = [ ];
       description = ''
         Package groups expected in the Home Manager profile together with the
-        Codex command rules that authorize their intended operations. Evaluation
+        Codex command rules associated with those packages. Evaluation
         fails when a referenced package is absent from home.packages.
       '';
     };
@@ -112,12 +112,13 @@ in
 
   config = {
     # Codex 0.163.0 skips symlinked .rules files. Copy the declarative sources
-    # after Home Manager removes the former managed links; leave default.rules
-    # under Codex's control and preserve changed copies before refreshing them.
+    # after Home Manager removes the former managed links. Archive superseded
+    # rules outside the active directory before installing the current policy.
     # no-bash-allow: Home Manager activation requires its shell DAG interface.
     home.activation.copyCodexRules = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
       run ${pkgs.nushell}/bin/nu --no-config-file ${../../files/libexec/copy_codex_rules.nu} \
         ${lib.escapeShellArg "${config.xdg.configHome}/codex/rules"} \
+        ${lib.escapeShellArg "${config.xdg.stateHome}/codex/rule-backups"} \
         ${toolsRulesSource} ${../../files/codex/safety.rules}
     '';
 
@@ -129,35 +130,11 @@ in
             (noNetwork pkgs.actionlint)
             (noNetwork pkgs.difftastic)
           ];
-          rules = [
-            {
-              pattern = [
-                [
-                  "shellcheck"
-                  "difft"
-                ]
-              ];
-              justification = "Read-only source analysis and reporting";
-              match = [
-                "shellcheck script.nu"
-              ];
-            }
-            {
-              pattern = [ "actionlint" ];
-              justification = "Review workflow linting that can select external executables through tool options";
-              match = [ "actionlint .github/workflows/check.yml" ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ (noNetwork pkgs.shfmt) ];
-          rules = [
-            {
-              pattern = [ "shfmt" ];
-              justification = "Allow shell diagnostics and in-place source formatting";
-              match = [ "shfmt -w script.sh" ];
-            }
-          ];
+          rules = [ ];
         }
         {
           # These tools also remain in the flake development shell so repository
@@ -170,347 +147,39 @@ in
             (noNetwork pkgs.selene)
             (noNetwork pkgs.nu-lint)
           ];
-          rules = [
-            {
-              pattern = [
-                [
-                  "deadnix"
-                  "nufmt"
-                  "statix"
-                ]
-              ];
-              justification = "Allow language diagnostics, automatic fixes, and in-place source formatting";
-              match = [
-                "deadnix --edit flake.nix"
-                "nufmt tasks.nu"
-                "statix fix ."
-              ];
-            }
-            {
-              pattern = [ "desktop-file-validate" ];
-              justification = "Validate desktop entries without modifying them";
-            }
-            {
-              pattern = [
-                [
-                  "selene"
-                  "nu-lint"
-                ]
-              ];
-              justification = "Read-only source linting";
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ config.programs.git.package ];
-          rules = [
-            {
-              pattern = [
-                "git"
-                "status"
-              ];
-              justification = "Report worktree state";
-            }
-            {
-              pattern = [
-                "git"
-                "diff"
-              ];
-              # Trailing flags can re-enable external drivers or choose output
-              # files, so a supposedly safe leading flag cannot narrow this.
-              justification = "Review diff options that can write output files or execute external diff and text-conversion drivers";
-              match = [
-                "git diff"
-                "git diff --output=changes.patch"
-                "git diff --ext-diff"
-              ];
-            }
-            {
-              pattern = [
-                "git"
-                "add"
-              ];
-              justification = "Review staged paths; force-add can include ignored secrets and broad pathspecs can include unrelated work";
-              match = [ "git add home/options/programs/codex-rules.nix" ];
-            }
-            {
-              pattern = [
-                "git"
-                "commit"
-              ];
-              justification = "Review commit scope, history amendments, hook execution, and verification bypass options";
-              match = [ "git commit -m 'feat(codex): manage command rules'" ];
-            }
-            {
-              pattern = [
-                "git"
-                [
-                  "clone"
-                  "pull"
-                ]
-              ];
-              justification = "Review remote helpers, configuration, hooks, destination paths, and history integration before fetching repository content";
-              match = [
-                "git clone https://example.invalid/repo.git"
-                "git pull --rebase origin topic"
-              ];
-            }
-            {
-              pattern = [
-                "git"
-                "reset"
-              ];
-              justification = "Reset can rewrite the index, worktree, or branch history";
-              match = [ "git reset --soft HEAD~1" ];
-            }
-            {
-              pattern = [
-                "git"
-                "push"
-              ];
-              justification = "Pushing changes shared remote state";
-              match = [ "git push origin main" ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.local.nur ];
-          rules = [
-            {
-              pattern = [
-                "nur"
-              ];
-              # All Nur tasks are intentionally approved, including new tasks
-              # and deployment tasks. This does not establish repository trust
-              # or authorize NixOS deployment; those instructions still apply.
-              justification = "Allow every Nur command and task; execute repository tasks only with the required trust or outer sandbox";
-              match = [
-                "nur --list"
-                "nur check"
-                "nur panoptor list"
-                "nur switch-nixos"
-              ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.herdr ];
-          rules = [
-            {
-              pattern = [
-                "herdr"
-                "plugin"
-                "list"
-              ];
-              justification = "Read installed Herdr plugin registrations";
-              match = [
-                "herdr plugin list"
-                "herdr plugin list --json"
-              ];
-              notMatch = [ "herdr plugin link /tmp/plugin" ];
-            }
-            {
-              pattern = [
-                "herdr"
-                "plugin"
-                "action"
-                "list"
-              ];
-              justification = "Read declared Herdr plugin actions without invoking them";
-              match = [ "herdr plugin action list --plugin otakutyrant.continuations" ];
-              notMatch = [ "herdr plugin action invoke otakutyrant.continuations.fire" ];
-            }
-            {
-              pattern = [
-                "herdr"
-                "agent"
-                "list"
-              ];
-              justification = "Read Herdr agent metadata without reading terminal output or sending input";
-              match = [ "herdr agent list" ];
-              notMatch = [ "herdr agent prompt w1:p1 continue" ];
-            }
-            {
-              pattern = [
-                "herdr"
-                "status"
-                "server"
-              ];
-              justification = "Read local Herdr server liveness and socket metadata";
-              match = [ "herdr status server --json" ];
-              notMatch = [ "herdr server stop" ];
-            }
-            {
-              pattern = [
-                "herdr"
-                "server"
-                "reload-config"
-              ];
-              justification = "Reload local Herdr configuration without stopping panes";
-              match = [ "herdr server reload-config" ];
-              notMatch = [ "herdr server stop" ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.gh ];
-          rules = [
-            {
-              pattern = [
-                "gh"
-                "auth"
-                "status"
-              ];
-              justification = "Review authentication status options because --show-token and -t can disclose credentials";
-              match = [
-                "gh auth status"
-                "gh auth status --show-token"
-              ];
-            }
-            {
-              pattern = [
-                "gh"
-                "issue"
-                "list"
-              ];
-              justification = "List GitHub issues without changing them";
-              match = [ "gh issue list" ];
-            }
-            {
-              pattern = [
-                "gh"
-                "issue"
-                "view"
-              ];
-              justification = "Inspect GitHub issues without changing them";
-            }
-            {
-              pattern = [
-                "gh"
-                "run"
-                [
-                  "list"
-                  "view"
-                  "watch"
-                ]
-              ];
-              justification = "Observe GitHub Actions runs without changing them";
-            }
-            {
-              pattern = [
-                "gh"
-                "pr"
-                "create"
-              ];
-              decision = "prompt";
-              justification = "Review PR creation, remote writes, and hook or browser options";
-              match = [ "gh pr create --title change --body details" ];
-            }
-            {
-              pattern = [
-                "gh"
-                "pr"
-                [
-                  "checks"
-                  "list"
-                  "status"
-                  "view"
-                ]
-              ];
-              justification = "Inspect pull requests without changing them";
-            }
-            {
-              pattern = [
-                "gh"
-                "repo"
-                "fork"
-              ];
-              justification = "Review remote fork creation, optional cloning, and local remote changes";
-              match = [ "gh repo fork owner/repo --clone" ];
-            }
-            {
-              pattern = [
-                "gh"
-                "repo"
-                "list"
-              ];
-              justification = "List repositories visible to the authenticated GitHub account";
-            }
-            {
-              pattern = [
-                "gh"
-                "repo"
-                "view"
-              ];
-              justification = "Read repository metadata without changing GitHub state";
-              match = [ "gh repo view otakutyrant/herdr-continuations --json url,visibility" ];
-              notMatch = [ "gh repo create otakutyrant/herdr-continuations --public" ];
-            }
-            {
-              pattern = [
-                "gh"
-                "search"
-                "prs"
-              ];
-              justification = "Search GitHub pull requests without changing remote state";
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ (noNetwork pkgs.scc) ];
-          rules = [
-            {
-              pattern = [ "scc" ];
-              justification = "Read-only source analysis and reporting";
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.postgresql ];
-          rules = [
-            {
-              pattern = [ "pg_isready" ];
-              justification = "Read-only service-readiness query";
-              match = [ "pg_isready --timeout=2" ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.pnpm_10 ];
-          rules = [
-            {
-              pattern = [
-                "pnpm"
-                [
-                  "list"
-                  "why"
-                  "view"
-                ]
-              ];
-              justification = "Inspect installed or registry package metadata";
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [ pkgs.rustup ];
-          rules = [
-            {
-              pattern = [ "rustfmt" ];
-              justification = "Allow Rust source formatting";
-              match = [ "rustfmt src/main.rs" ];
-            }
-            {
-              pattern = [
-                "cargo"
-                "fmt"
-              ];
-              justification = "Allow Cargo formatting, which may rewrite Rust source files";
-              match = [
-                "cargo fmt"
-                "cargo fmt --all"
-              ];
-            }
-          ];
+          rules = [ ];
         }
         {
           packages = [
@@ -519,37 +188,7 @@ in
             pkgs.prettier
             (noNetwork pkgs.taplo)
           ];
-          rules = [
-            {
-              pattern = [
-                [
-                  "stylua"
-                  "nixfmt"
-                  "prettier"
-                ]
-              ];
-              justification = "Allow language diagnostics, automatic fixes, and in-place source formatting";
-              match = [
-                "stylua ."
-                "nixfmt flake.nix"
-                "prettier --write ."
-              ];
-            }
-            {
-              pattern = [
-                "taplo"
-                [
-                  "format"
-                  "lint"
-                ]
-              ];
-              justification = "Format and validate TOML files without approving unrelated Taplo subcommands";
-              match = [
-                "taplo format pyproject.toml"
-                "taplo lint pyproject.toml"
-              ];
-            }
-          ];
+          rules = [ ];
         }
       ];
 
@@ -558,146 +197,32 @@ in
       # separate saved-approval file so every command has one declarative owner.
       systemRules = [
         {
-          # Panel inspection and control subcommands are intentionally allowed.
-          pattern = [ "ironbar" ];
-          justification = "Inspect and control Ironbar through its command interface";
-          match = [
-            "ironbar --version"
-            "ironbar ping"
-          ];
-        }
-        {
-          pattern = [ "readlink" ];
-          justification = "Inspect symbolic links and resolve filesystem paths";
-          match = [ "readlink -f /run/current-system/sw/bin/ironbar" ];
-        }
-        {
-          # Generic launcher invocation is intentionally allowed, including
-          # state-mount options; repository trust requirements still apply.
-          pattern = [ "sandbox" ];
-          justification = "Allow the trusted generic sandbox launcher and its command arguments";
-          match = [ "sandbox --no-nix-daemon nu" ];
-        }
-        {
-          # Desktop-handler dispatch is intentionally allowed for every target.
-          pattern = [ "xdg-open" ];
-          justification = "Open files and URLs through the configured desktop handlers";
-          match = [ "xdg-open https://example.com" ];
-        }
-        {
-          # The full reload prefix is intentionally allowed, including trailing
-          # arguments that Swaymsg joins into its IPC message.
           pattern = [
-            "swaymsg"
-            "reload"
-          ];
-          justification = "Reload Sway configuration through its IPC interface";
-          match = [ "swaymsg reload" ];
-          notMatch = [ "swaymsg exit" ];
-        }
-        {
-          # The trusted launcher supplies containment independently of Codex
-          # approvals; the worker must still follow repository trust rules.
-          pattern = [ "codex-sandbox" ];
-          justification = "Run the trusted outer sandbox; repository trust and containment requirements still apply";
-        }
-        {
-          pattern = [ "grok-sandbox" ];
-          justification = "Run Grok Build through the trusted outer sandbox";
-        }
-        {
-          pattern = [
-            "nh"
-            "home"
-            "switch"
-          ];
-          justification = "Review the selected Home Manager configuration and activation scripts before running them with user privileges";
-          match = [
-            "nh home switch"
-            "nh home switch --file other.nix"
-          ];
-        }
-        {
-          pattern = [
-            "nix"
-            "build"
-          ];
-          justification = "Review build targets and options; --no-link suppresses a result symlink but does not restrict evaluation or builds";
-          match = [ "nix build --no-link .#checks.x86_64-linux.default" ];
-        }
-        {
-          # Eval can write files with --write-to, commit lock-file changes with
-          # --commit-lock-file, or rewrite store paths with --repair. Prompt for
-          # the whole subcommand because these options can follow other flags.
-          pattern = [
-            "nix"
-            "eval"
+            "gh"
+            "repo"
+            "delete"
           ];
           decision = "prompt";
-          justification = "Review eval expressions and options that can write files, commit lock files, or repair store paths";
-          match = [ "nix eval --json .#homeConfigurations.otakutyrant.config.gtk.theme.name" ];
-          notMatch = [ "nix build .#homeConfigurations.otakutyrant.activationPackage" ];
-        }
-        {
-          # Leading flags cannot restrict trailing commands or shell hooks.
-          pattern = [
-            "nix"
-            "develop"
-          ];
-          justification = "Review development-shell hooks and arbitrary commands selected with -c before host execution";
-          match = [
-            "nix develop --no-update-lock-file -c nur check"
-            "nix develop -c bash"
-          ];
+          justification = "Confirm remote repository deletion";
+          match = [ "gh repo delete owner/repo --yes" ];
+          notMatch = [ "gh repo view owner/repo" ];
         }
         {
           pattern = [
-            "nix"
-            "flake"
+            "git"
+            "push"
             [
-              "check"
-              "metadata"
+              "--force"
+              "-f"
             ]
           ];
-          justification = "Review the selected flake and options before evaluation, builds, downloads, or lock-file changes";
+          decision = "prompt";
+          justification = "Confirm force push";
           match = [
-            "nix flake check"
-            "nix flake metadata"
+            "git push --force origin main"
+            "git push -f origin feature"
           ];
-        }
-        {
-          pattern = [
-            [
-              "nixos-version"
-              "nix-info"
-            ]
-          ];
-          justification = "Read-only system version query";
-          match = [ "nixos-version" ];
-        }
-        {
-          pattern = [
-            "npm"
-            "view"
-          ];
-          justification = "Read package registry metadata without installing packages or running lifecycle scripts";
-        }
-        {
-          # Every subcommand under this prefix is intentionally allowed,
-          # including service lifecycle and persistence changes.
-          pattern = [
-            "systemctl"
-            "--user"
-          ];
-          justification = "Inspect and manage user services with systemctl --user";
-          match = [
-            "systemctl --user show"
-            "systemctl --user show panoptor.service"
-            "systemctl --user is-active ironbar.service"
-            "systemctl --user restart ironbar.service"
-            "systemctl --user enable ironbar.service"
-          ];
-          notMatch = [ "systemctl --system restart ironbar.service" ];
+          notMatch = [ "git push origin main" ];
         }
       ];
     };

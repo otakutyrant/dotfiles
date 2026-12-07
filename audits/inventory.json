@@ -117,9 +117,9 @@
     {
       "id": "module/home/options/programs/codex-rules.nix",
       "priority": 0,
-      "version": "sha256:ab7dbd46d2d898753f0f59acf347bc4f8f5d211ff15ad1d6065af787ed90a37c",
+      "version": "sha256:a646cfe6fb753baaf0a0f1c2a02d62d935079d5edd14ac1284d017329c589cd2",
       "location": "home/options/programs/codex-rules.nix",
-      "contexts": "Codex command policy; managed package checks follow network-isolated local tools; narrow Herdr inspection and reload allowances, GitHub repository view, and prompt for PR creation",
+      "contexts": "Codex command prompts for repository deletion and conventional force push; managed package declarations remain checked against home.packages",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
@@ -9025,7 +9025,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "851fd21bb802ddbb47b219668d8c1b8ca14d2e7200b31745195f2c1395d73aaf"
+      "sha256": "5948224f211300d9235ff2c3186cef57f018688102ff93a160315f8196d1375e"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9085,7 +9085,7 @@
     },
     {
       "path": "home/files/codex/safety.rules",
-      "sha256": "6563aca7a01f6be983dbb91518441ecd7917d4704bb8d339cdbf76c8573df16a"
+      "sha256": "2cd73906a6d916cb8241ce2573d040d33235401960803e56469b9285d43e48e7"
     },
     {
       "path": "home/files/config/autostart/gnome-text-editor-scratchpad.desktop",
@@ -9209,7 +9209,7 @@
     },
     {
       "path": "home/files/libexec/copy_codex_rules.nu",
-      "sha256": "06db8adb3b5e646175e093d0fce1a3184179d4a11a10e8950b8c64d2d1acedac"
+      "sha256": "e25e7519457d84cface63653bbc9093d4bdd969e806d587e8655a199f3d7b763"
     },
     {
       "path": "home/files/libexec/gpu_status.nu",
