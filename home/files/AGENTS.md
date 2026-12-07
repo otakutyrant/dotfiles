@@ -113,14 +113,9 @@ those overrides or replace tags under the branch exception.
 
 ## Apply the policy across command spellings and tools.
 
-Codex prefix rules cover conventional argument prefixes, not arbitrary flag
-positions or every equivalent operation. Follow these instructions regardless of
-flag order, combined flags, executable paths, aliases, wrappers, or tool. Do not
-bypass a required prompt with another interface or by disabling approvals.
-
-Codex command rules are managed by dotfiles. Persist command policy changes in
-`home/options/programs/codex-rules.nix`, then activate Home Manager. The
-installed `tools.rules` and `safety.rules` files are immutable Nix sources.
+Follow these instructions regardless of flag order, combined flags, executable
+paths, aliases, wrappers, or tool. Do not bypass a required prompt with another
+interface or by disabling approvals.
 
 # Prefer noninteractive command workflows.
 

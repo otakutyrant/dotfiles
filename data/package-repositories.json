@@ -2,7 +2,7 @@
   {
     "package": "package/ShellCheck",
     "version": "0.11.0",
-    "declaration": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "home/options/programs/codex.nix, ",
     "repository": "https://github.com/koalaman/shellcheck",
     "mapping": "explicit",
     "homepage": null,
@@ -24,7 +24,7 @@
   {
     "package": "package/actionlint",
     "version": "1.7.12",
-    "declaration": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "home/options/programs/codex.nix, ",
     "repository": "https://github.com/rhysd/actionlint",
     "mapping": "source URL",
     "homepage": "https://rhysd.github.io/actionlint/",
@@ -321,7 +321,7 @@
   {
     "package": "package/deadnix",
     "version": "1.3.2",
-    "declaration": "flake.nix; home/options/programs/codex-rules.nix; home/options/programs/codex.nix",
+    "declaration": "flake.nix; home/options/programs/codex.nix",
     "repository": "https://github.com/astro/deadnix",
     "mapping": "homepage",
     "homepage": "https://github.com/astro/deadnix",
@@ -332,7 +332,7 @@
   {
     "package": "package/desktop-file-utils",
     "version": "0.28",
-    "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, home/options/xdg.nix, ",
+    "declaration": "flake.nix, home/options/programs/codex.nix, home/options/xdg.nix, ",
     "repository": null,
     "mapping": "unmapped",
     "homepage": "https://www.freedesktop.org/wiki/Software/desktop-file-utils",
@@ -343,7 +343,7 @@
   {
     "package": "package/difftastic",
     "version": "0.69.0",
-    "declaration": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "home/options/programs/codex.nix, ",
     "repository": "https://github.com/Wilfred/difftastic",
     "mapping": "homepage",
     "homepage": "https://github.com/Wilfred/difftastic",
@@ -486,7 +486,7 @@
   {
     "package": "package/gh",
     "version": "2.102.0",
-    "declaration": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, home/options/programs/git.nix, ",
+    "declaration": "home/modules/cli-utilities.nix, home/options/programs/git.nix, ",
     "repository": "https://github.com/cli/cli",
     "mapping": "source URL",
     "homepage": "https://cli.github.com/",
@@ -926,7 +926,7 @@
   {
     "package": "package/nixfmt",
     "version": "1.5.0",
-    "declaration": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "flake.nix, home/modules/development.nix, ",
     "repository": "https://github.com/NixOS/nixfmt",
     "mapping": "homepage",
     "homepage": "https://github.com/NixOS/nixfmt",
@@ -959,7 +959,7 @@
   {
     "package": "package/nu-lint",
     "version": "1.1.2",
-    "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "flake.nix, home/options/programs/codex.nix, ",
     "repository": "https://codeberg.org/wvhulle/nu-lint",
     "mapping": "homepage",
     "homepage": "https://codeberg.org/wvhulle/nu-lint",
@@ -1047,7 +1047,7 @@
   {
     "package": "package/nufmt",
     "version": "0.1.6-unstable-2026-11-13",
-    "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "flake.nix, home/options/programs/codex.nix, ",
     "repository": "https://github.com/nushell/nufmt",
     "mapping": "homepage",
     "homepage": "https://github.com/nushell/nufmt",
@@ -1058,7 +1058,7 @@
   {
     "package": "package/nur",
     "version": "0.30.2+0.115.1",
-    "declaration": "flake.nix, home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "flake.nix, home/modules/cli-utilities.nix, ",
     "repository": "https://github.com/nur-taskrunner/nur",
     "mapping": "explicit",
     "homepage": null,
@@ -1245,7 +1245,7 @@
   {
     "package": "package/pnpm",
     "version": "10.34.5",
-    "declaration": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "home/modules/development.nix, ",
     "repository": "https://github.com/pnpm/pnpm",
     "mapping": "explicit",
     "homepage": "https://pnpm.io/",
@@ -1267,7 +1267,7 @@
   {
     "package": "package/postgresql",
     "version": "17.11",
-    "declaration": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "home/modules/development.nix, ",
     "repository": "https://github.com/postgres/postgres",
     "mapping": "source URL",
     "homepage": "https://www.postgresql.org",
@@ -1278,7 +1278,7 @@
   {
     "package": "package/prettier",
     "version": "3.8.3",
-    "declaration": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix",
+    "declaration": "flake.nix, home/modules/development.nix",
     "repository": "https://github.com/prettier/prettier",
     "mapping": "source URL",
     "homepage": "https://prettier.io/",
@@ -1465,7 +1465,7 @@
   {
     "package": "package/rustup",
     "version": "1.29.0",
-    "declaration": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "home/modules/development.nix, ",
     "repository": "https://github.com/rust-lang/rustup",
     "mapping": "source URL",
     "homepage": "https://www.rustup.rs/",
@@ -1487,7 +1487,7 @@
   {
     "package": "package/scc",
     "version": "3.7.0",
-    "declaration": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
+    "declaration": "home/modules/cli-utilities.nix",
     "repository": "https://github.com/boyter/scc",
     "mapping": "explicit",
     "homepage": "https://github.com/boyter/scc",
@@ -1509,7 +1509,7 @@
   {
     "package": "package/selene",
     "version": "0.31.0",
-    "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "flake.nix, home/options/programs/codex.nix, ",
     "repository": "https://github.com/kampfkarren/selene",
     "mapping": "homepage",
     "homepage": "https://github.com/kampfkarren/selene",
@@ -1520,7 +1520,7 @@
   {
     "package": "package/shfmt",
     "version": "3.13.1",
-    "declaration": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "home/options/programs/codex.nix, ",
     "repository": "https://github.com/mvdan/sh",
     "mapping": "homepage",
     "homepage": "https://github.com/mvdan/sh",
@@ -1542,7 +1542,7 @@
   {
     "package": "package/statix",
     "version": "0-unstable-2026-05-14",
-    "declaration": "flake.nix, home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+    "declaration": "flake.nix, home/options/programs/codex.nix, ",
     "repository": "https://github.com/molybdenumsoftware/statix",
     "mapping": "homepage",
     "homepage": "https://github.com/molybdenumsoftware/statix",
@@ -1575,7 +1575,7 @@
   {
     "package": "package/stylua",
     "version": "2.5.2",
-    "declaration": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "flake.nix, home/modules/development.nix, ",
     "repository": "https://github.com/johnnymorganz/stylua",
     "mapping": "homepage",
     "homepage": "https://github.com/johnnymorganz/stylua",
@@ -1652,7 +1652,7 @@
   {
     "package": "package/taplo",
     "version": "0.10.0",
-    "declaration": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+    "declaration": "flake.nix, home/modules/development.nix, ",
     "repository": "https://github.com/tamasfe/taplo",
     "mapping": "source URL",
     "homepage": "https://taplo.tamasfe.dev",

@@ -19,12 +19,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 16,
-      "options": 46,
+      "options": 45,
       "declaredPackages": 169
     },
-    "currentEligibleCount": 231,
+    "currentEligibleCount": 230,
     "currentContextOnlyCount": 131,
-    "retiredCount": 25
+    "retiredCount": 26
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -130,14 +130,14 @@
       "version": "sha256:a646cfe6fb753baaf0a0f1c2a02d62d935079d5edd14ac1284d017329c589cd2",
       "location": "home/options/programs/codex-rules.nix",
       "contexts": "Codex command prompts for repository deletion and conventional force push; managed package declarations remain checked against home.packages",
-      "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
+      "audit": "— / —; retired 2026-12-08; prior 2026-11-14 / sha256:81438139c2823ac0fc3ba196bd564a599608fc5f49f223f115837d3f185f4b82; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodex-rulesnix"
     },
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:df1846e45168980427c9de0a1ff5b762489883c8d400df6818b4a33cd001d3e8",
+      "version": "sha256:aa16e542e8ef21df1a43136d169f23336ea1083685b9e9e19292f7e0ab1e229b",
       "location": "home/options/programs/codex.nix",
-      "contexts": "Codex package wrapper, automatic approval review defaults, and explicit sandbox writable roots for ~/tmp and ~/Projects",
+      "contexts": "Codex package wrapper, automatic approval review defaults, explicit sandbox writable roots for ~/tmp and ~/Projects, and retirement of former managed rule files",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
@@ -574,7 +574,7 @@
       },
       "priority": 0,
       "version": "1.3.2",
-      "location": "flake.nix; home/options/programs/codex-rules.nix; home/modules/development.nix",
+      "location": "flake.nix; home/modules/development.nix",
       "contexts": "development shell tool and network-isolated Home Manager Nix linter",
       "audit": "— / —; pending re-audit; prior 2026-11-17 / 1.3.2; completed; ledger.md#2026-11-17--packagedeadnix",
       "variants": [
@@ -585,7 +585,6 @@
           "scope": "development shell and original package",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         },
@@ -2417,7 +2416,7 @@
       },
       "priority": 1,
       "version": "10.34.7",
-      "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: pnpm_10, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2433,8 +2432,7 @@
           "version": "10.34.7",
           "scope": "declaration: pnpm_10",
           "declarations": [
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2455,7 +2453,7 @@
       },
       "priority": 1,
       "version": "17.11",
-      "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: postgresql, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2471,8 +2469,7 @@
           "version": "17.11",
           "scope": "declaration: postgresql",
           "declarations": [
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -2672,7 +2669,7 @@
       },
       "priority": 1,
       "version": "1.29.0",
-      "location": "home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: rustup, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -2688,8 +2685,7 @@
           "version": "1.29.0",
           "scope": "declaration: rustup",
           "declarations": [
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -3566,7 +3562,7 @@
       },
       "priority": 2,
       "version": "0.11.0",
-      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: shellcheck, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -3582,7 +3578,6 @@
           "version": "0.11.0",
           "scope": "declaration: shellcheck",
           "declarations": [
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -3620,7 +3615,7 @@
       },
       "priority": 2,
       "version": "1.7.12",
-      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: actionlint, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -3636,7 +3631,6 @@
           "version": "1.7.12",
           "scope": "declaration: actionlint",
           "declarations": [
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -4260,7 +4254,7 @@
       },
       "priority": 2,
       "version": "0.28",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, home/options/xdg.nix, ",
+      "location": "flake.nix, home/modules/development.nix, home/options/xdg.nix, ",
       "contexts": "declaration: desktop-file-utils, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -4277,7 +4271,6 @@
           "scope": "declaration: desktop-file-utils",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix",
             "home/options/xdg.nix"
           ]
@@ -4300,7 +4293,7 @@
       },
       "priority": 2,
       "version": "0.72.0",
-      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: difftastic, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -4316,7 +4309,6 @@
           "version": "0.69.0",
           "scope": "declaration: difftastic",
           "declarations": [
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -4750,7 +4742,7 @@
       },
       "priority": 2,
       "version": "2.102.0",
-      "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, home/options/programs/git.nix, ",
+      "location": "home/modules/cli-utilities.nix, home/options/programs/git.nix, ",
       "contexts": "declaration: gh, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -4767,7 +4759,6 @@
           "scope": "declaration: gh",
           "declarations": [
             "home/modules/cli-utilities.nix",
-            "home/options/programs/codex-rules.nix",
             "home/options/programs/git.nix"
           ]
         }
@@ -5870,7 +5861,7 @@
       },
       "priority": 2,
       "version": "1.5.0",
-      "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: nixfmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -5887,8 +5878,7 @@
           "scope": "declaration: nixfmt",
           "declarations": [
             "flake.nix",
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -6090,7 +6080,7 @@
       },
       "priority": 2,
       "version": "1.9.2",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: nu-lint, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -6107,7 +6097,6 @@
           "scope": "declaration: nu-lint",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -6346,7 +6335,7 @@
       },
       "priority": 2,
       "version": "0.1.6-unstable-2026-11-13",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: nufmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -6363,7 +6352,6 @@
           "scope": "declaration: nufmt",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -6385,7 +6373,7 @@
       },
       "priority": 2,
       "version": "0.30.2+0.115.1",
-      "location": "flake.nix, home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
+      "location": "flake.nix, home/modules/cli-utilities.nix",
       "contexts": "declaration: local.nur, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -6402,8 +6390,7 @@
           "scope": "declaration: local.nur",
           "declarations": [
             "flake.nix",
-            "home/modules/cli-utilities.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/cli-utilities.nix"
           ]
         }
       ]
@@ -6792,7 +6779,7 @@
       },
       "priority": 2,
       "version": "3.9.10",
-      "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix",
+      "location": "flake.nix, home/modules/development.nix",
       "contexts": "declaration: prettier, development shell and home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -6808,7 +6795,7 @@
           "path": "/nix/store/q9yh9b0pyknkkjpy6yrra4rg55sx90sp-prettier-3.9.10",
           "version": "3.9.10",
           "scope": "home",
-          "declarations": ["home/modules/development.nix", "home/options/programs/codex-rules.nix"]
+          "declarations": ["home/modules/development.nix"]
         }
       ]
     },
@@ -7230,8 +7217,8 @@
       },
       "priority": 2,
       "version": "4.1.0",
-      "location": "home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
-      "contexts": "declaration: scc, home and Codex rules",
+      "location": "home/modules/cli-utilities.nix",
+      "contexts": "declaration: scc, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
@@ -7239,7 +7226,7 @@
           "path": "/nix/store/i29ak5ckxfvj6dnpn1lvy6cng1yyffyd-scc-without-network",
           "version": "3.7.0",
           "scope": "home",
-          "declarations": ["home/modules/cli-utilities.nix", "home/options/programs/codex-rules.nix"]
+          "declarations": ["home/modules/cli-utilities.nix"]
         }
       ]
     },
@@ -7284,7 +7271,7 @@
       },
       "priority": 2,
       "version": "0.32.0",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: selene, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -7301,7 +7288,6 @@
           "scope": "declaration: selene",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -7323,7 +7309,7 @@
       },
       "priority": 2,
       "version": "3.14.1",
-      "location": "home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "home/modules/development.nix, ",
       "contexts": "declaration: shfmt, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -7339,7 +7325,6 @@
           "version": "3.13.1",
           "scope": "declaration: shfmt",
           "declarations": [
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -7414,7 +7399,7 @@
       },
       "priority": 2,
       "version": "0.6.0-unstable-2026-11-20",
-      "location": "flake.nix, home/options/programs/codex-rules.nix, home/modules/development.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: statix, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -7431,7 +7416,6 @@
           "scope": "declaration: statix",
           "declarations": [
             "flake.nix",
-            "home/options/programs/codex-rules.nix",
             "home/modules/development.nix"
           ]
         }
@@ -7496,7 +7480,7 @@
       },
       "priority": 2,
       "version": "2.5.2",
-      "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: stylua, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -7513,8 +7497,7 @@
           "scope": "declaration: stylua",
           "declarations": [
             "flake.nix",
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -7572,7 +7555,7 @@
       },
       "priority": 2,
       "version": "0.10.0",
-      "location": "flake.nix, home/modules/development.nix, home/options/programs/codex-rules.nix, ",
+      "location": "flake.nix, home/modules/development.nix, ",
       "contexts": "declaration: taplo, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -7589,8 +7572,7 @@
           "scope": "declaration: taplo",
           "declarations": [
             "flake.nix",
-            "home/modules/development.nix",
-            "home/options/programs/codex-rules.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -9113,7 +9095,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "5948224f211300d9235ff2c3186cef57f018688102ff93a160315f8196d1375e"
+      "sha256": "90c6894d6ce5e4f5ca125af7d7adebaeb8484310bf3676bfb06246954849f8a3"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9170,10 +9152,6 @@
     {
       "path": "home/files/bin/sandbox",
       "sha256": "b3b64c180e6b766fdda762eaa9e5ade077431cb5c3e214bba35a070f1f1f5e86"
-    },
-    {
-      "path": "home/files/codex/safety.rules",
-      "sha256": "2cd73906a6d916cb8241ce2573d040d33235401960803e56469b9285d43e48e7"
     },
     {
       "path": "home/files/config/autostart/gnome-text-editor-scratchpad.desktop",
@@ -9296,10 +9274,6 @@
       "sha256": "938c3ae9dd3f84fb5a0b7eee3efdbf6398337b32196f942a881dfbc12e3121a0"
     },
     {
-      "path": "home/files/libexec/copy_codex_rules.nu",
-      "sha256": "e25e7519457d84cface63653bbc9093d4bdd969e806d587e8655a199f3d7b763"
-    },
-    {
       "path": "home/files/libexec/gpu_status.nu",
       "sha256": "0559674ddc3a1d2d4e81abe74e15c51aea2eae94a2b578728b99dd874e8fe92c"
     },
@@ -9314,6 +9288,10 @@
     {
       "path": "home/files/libexec/rqbit_magnet_handler.nu",
       "sha256": "f7696462b5e125138aa5967b1487608cefd898f99be9f8debdbeb64974bbc0c6"
+    },
+    {
+      "path": "home/files/libexec/retire_codex_rules.nu",
+      "sha256": "2a944722b6f29aa51c0b0b88af1ddbcf6a1a83ed050eea585f49fa73ff69869d"
     },
     {
       "path": "home/files/libexec/screenshot_delay.nu",
@@ -9365,6 +9343,19 @@
     }
   ],
   "retiredOwnedArtifacts": [
+    {
+      "path": "home/files/codex/safety.rules",
+      "sha256": "2cd73906a6d916cb8241ce2573d040d33235401960803e56469b9285d43e48e7",
+      "retired": "2026-12-08",
+      "reason": "Codex now routes eligible approval requests through automatic review."
+    },
+    {
+      "path": "home/files/libexec/copy_codex_rules.nu",
+      "sha256": "e25e7519457d84cface63653bbc9093d4bdd969e806d587e8655a199f3d7b763",
+      "retired": "2026-12-08",
+      "successor": "home/files/libexec/retire_codex_rules.nu",
+      "reason": "The replacement archives the two former managed rules without recreating them."
+    },
     {
       "path": "home/files/config/autostart/waytrogen-restore.desktop",
       "sha256": "6d754745d86f205e6160bed1e571e59edbd7b82a9662994b66cf7877e6d3ec21",
