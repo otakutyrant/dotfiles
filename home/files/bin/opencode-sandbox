@@ -1,0 +1,45 @@
+#!/usr/bin/env nu
+
+const launcher = path self sandbox
+
+def launch [args: list<string>, no_nix_daemon: bool] {
+    let xdg_root = $env.OPENCODE_SANDBOX_HOME? | default (
+        $env.XDG_DATA_HOME? | default ($env.HOME | path join ".local/share") | path join "opencode-sandbox"
+    )
+    if not ($xdg_root | path exists) {
+        mkdir $xdg_root
+    }
+
+    mut launcher_args = ["--xdg-root" $xdg_root]
+    if $no_nix_daemon {
+        $launcher_args = $launcher_args | append "--no-nix-daemon"
+    }
+
+    # The outer Bubblewrap launcher owns isolation. Auto-approve OpenCode's
+    # inner permission prompts because repository and filesystem access are
+    # already constrained by the sandbox boundary.
+    ^$launcher ...$launcher_args opencode --auto ...$args
+}
+
+# Run OpenCode with its own XDG state inside the common untrusted-repository
+# sandbox.
+def --wrapped main [
+    # Run without access to the host's multi-user Nix daemon.
+    --no-nix-daemon
+    # Arguments and flags passed unchanged to OpenCode.
+    ...args: string
+] {
+    launch $args $no_nix_daemon
+}
+
+# Run one non-interactive OpenCode task inside the sandbox and then exit.
+def --wrapped "main exec" [
+    # Run without access to the host's multi-user Nix daemon.
+    --no-nix-daemon
+    # Task for the sandboxed OpenCode worker to complete.
+    prompt: string
+    # Additional arguments and flags passed to `opencode run`.
+    ...args: string
+] {
+    launch (["run" $prompt] | append $args) $no_nix_daemon
+}
