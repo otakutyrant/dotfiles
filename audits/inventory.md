@@ -74,9 +74,8 @@ pre-push hook that rejects deletion and non-fast-forward updates of `main` and
 `master`. Standalone Home Manager does not install this system guard; NixOS
 activation is required for the hook and its system Git setting to take effect.
 
-Codex's command policy now permits narrow Herdr inspection commands, and its
-package wrapper grants workspace-write access to `~/Projects`. The wrapper's
-changed sandbox scope is pending review under its new identity.
+Codex's package wrapper grants workspace-write access to `~/Projects`. The
+wrapper's changed sandbox scope is pending review under its new identity.
 
 The Home Manager Tree selection now uses the reusable `lib/no-network.nix`
 Bubblewrap wrapper with a private network namespace. The underlying `local.tree`
@@ -127,6 +126,12 @@ The audio option no longer enables PipeWire's deprecated global JACK library
 path. No repository-managed JACK client currently requires the `pw-jack`
 wrapper; the audio option's content identity is updated without changing queue
 counts.
+
+The Codex command-rules option and its two managed rule files were retired on
+2026-12-08. Codex now uses automatic approval review by default. The former
+installed rule files are archived during Home Manager activation, and the option
+remains in the inventory as retired audit history. Current counts are 230
+eligible, 131 context only, and 26 retired.
 
 ## Release and package-set identity
 

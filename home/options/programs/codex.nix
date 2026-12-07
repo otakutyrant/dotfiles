@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -48,13 +49,21 @@ let
   };
 in
 {
-  # Codex reads this context as its global behavior prompt. Command policy is
-  # owned by the recursively imported codex-rules.nix sibling module.
+  # Codex reads this context as its global behavior prompt.
   programs.codex = {
     enable = true;
     package = codexWithFasterScrolling;
     context = builtins.readFile ../../files/AGENTS.md;
   };
+
+  # The former rule files were copied into Codex's mutable config directory.
+  # Archive only those two files after the rules module has been retired.
+  # no-bash-allow: Home Manager activation requires its shell DAG interface.
+  home.activation.retireCodexRules = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run ${pkgs.nushell}/bin/nu --no-config-file ${../../files/libexec/retire_codex_rules.nu} \
+      ${lib.escapeShellArg "${config.xdg.configHome}/codex/rules"} \
+      ${lib.escapeShellArg "${config.xdg.stateHome}/codex/rule-backups"}
+  '';
 
   # Keep project routing below ~/Projects instead of loading it in every Codex
   # session through the global context. Replace the pre-existing unmanaged file

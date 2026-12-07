@@ -293,9 +293,8 @@ for Antigravity App, CLI, and IDE extensions, with the standalone IDE omitted.
 Support for external skill directories in the standalone IDE is unverified.
 
 Global instructions and workspace routing are maintained under `home/files`.
-[Command policy](home/options/programs/codex-rules.nix) declares tool rules and
-checks that referenced packages are installed. Codex, Kimi, and Grok Build have
-trusted sandbox launchers for working with untrusted repositories.
+Codex, Kimi, and Grok Build have trusted sandbox launchers for working with
+untrusted repositories.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 That module installs the user-owned
