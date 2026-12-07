@@ -4430,3 +4430,29 @@ a completed or in-progress audit record.
   claimed. Next step: resume this same session after the reset, preserve its
   report, scanner output, and result in `audits/`, then finalize this entry and
   the inventory report attribution.
+
+<a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
+
+## 2026-12-08 — `definition/home/pkgs/imageflow.nix` — P2 — Kimi quota paused
+
+- Identity: `1781f1ac09c680c8f4cbc29ab6b2b9134ae2932ebbfa4077843efd1b7a859b85`;
+  host NixOS release `nixos-26.11`; recipe digest
+  `sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8`.
+- Supplying package set: local derivation through stable `final.callPackage`,
+  stable nixpkgs locked at `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. The
+  selected Imageflow package is version `2.3.1-rc01`, with source hash
+  `sha256-iCkQxslgLkI2Xc8cLEEstdDO1HA7+GEhfl7yQqYVu7M=` and installed artifact
+  NAR hash `sha256-GZVl1EoEh6JjJ0IwdAyNVe5S2M2hHa5t0pldJpwKJPo=`.
+- Scope: local recipe, upstream release archive and executable, build/install
+  hooks, runtime libraries, image processing behavior, selection and daemon
+  context, data access, egress, privileges, and sandbox boundaries.
+- Workspace:
+  `~/tmp/dotfiles-audits/herdr-imageflow-definition-kimi-1781f1ac09c6`; the
+  exact identity key and source snapshot are in `assignment.json` there.
+- Status: the fresh Kimi session `session_2742ae60-8504-4f0c-a33a-c82160db6bde`
+  in Herdr pane `wW:pH` reached its five-hour quota before a model response or
+  scanner run. The installed continuation plugin is armed for one fallback
+  attempt at 09:39 local time because the wall gives no exact reset. No coverage
+  is claimed. Next step: continue this same session, preserve its report,
+  scanner output, and result in `audits/`, then finalize this entry and
+  inventory attribution.
