@@ -1,0 +1,14 @@
+{
+  "entityId": "package/zhongdou-sans",
+  "identity": "41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c",
+  "status": "partial",
+  "model": "opencode/subq-savant-1.4-free",
+  "scanner": {
+    "tool": "ClamAV 1.5.5 (artifact) and OSV-Scanner 2.7.0 (dependency lock)",
+    "command": "clamscan --database=work/clamdb --recursive --infected --no-summary /nix/store/7yk4z44hwhv7437fd5rrianqglmn3nnp-zhongdou-sans-3.001 source/zhongdou-sans/fonts ; osv-scanner scan source --lockfile source/zhongdou-sans/uv.lock --format json --output-file work/osv-uv.json",
+    "retrievedAt": "2026-12-07T20:49:27Z (ClamAV databases); 2026-12-07T20:46:41Z (OSV query)",
+    "exitStatus": "0 (ClamAV); 1 (OSV-Scanner, advisories found)",
+    "coverage": "ClamAV: assigned installed artifact plus 31 source font files, 32 files, 3,628,215 signatures, 0 infected. OSV-Scanner: uv.lock only (28 packages); brotli 1.2.0 GHSA-9v8h-qqgm-4m35/PYSEC-2026-4322 CRITICAL (fixed 1.2.1). Non-critical findings skipped in aggregate. No scanner supports the TTF itself for vulnerability coverage."
+  },
+  "summary": "Installed artifact is hash-verified (NAR sha256-od1o5m+p3isfqqiOz/9yNmUE3uuo+ogIWSIYmKFJJLQ=), byte-identical to a rebuild from the locked source revision 2e4366aa131c5d6aaf0d62c0075ab3070b6fa054, and ClamAV-clean. The GitHub v3.001 release tarball also matches package.nix's fetchFromGitHub pin. Nix recipe, NixOS font selection and font contents are data-only with no egress, credentials, persistence, privilege or sandbox escape; the artifact is an outline-only TTF with no code. No critical behavior was confirmed. Status is partial because OSV-Scanner reports a critical-rated Brotli 1.2.0 decoder advisory in the uv.lock and FontTools build closure; it is not shipped in the font and no reachable decode path was identified. Next step: update Brotli to 1.2.1 or later and re-scan. Non-critical findings were skipped in aggregate."
+}

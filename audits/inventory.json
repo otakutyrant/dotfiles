@@ -9072,7 +9072,19 @@
       "version": "3.001",
       "location": "nixos/modules/desktop.nix, ",
       "contexts": "declaration: local.zhongdou-sans, system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-07 / nixos-26.11, 3.001; partial by OpenCode; ledger.md#opencode-package-zhongdou-sans-41f51d612f1c-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/subq-savant-1.4-free",
+          "report": "opencode-package-zhongdou-sans-3.001-41f51d612f1c-report.md",
+          "identity": "41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c",
+          "version": "3.001",
+          "release": "nixos-26.11",
+          "date": "2026-12-07",
+          "result": "partial"
+        }
+      ],
       "variants": [
         {
           "name": "zhongdou-sans",
