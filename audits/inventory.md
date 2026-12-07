@@ -97,6 +97,11 @@ inspect and kill host processes. Current counts are 228 eligible, 133 context
 only, and 22 retired. System session roots, authentication and network services,
 and data-only packages do not use the executable Bubblewrap helper.
 
+The audio option no longer enables PipeWire's deprecated global JACK library
+path. No repository-managed JACK client currently requires the `pw-jack`
+wrapper; the audio option's content identity is updated without changing queue
+counts.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable

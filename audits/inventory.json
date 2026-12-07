@@ -1493,7 +1493,7 @@
     {
       "id": "module/nixos/options/audio.nix",
       "priority": 1,
-      "version": "sha256:52d929e22fe4e5b6b49d42c2ffa5d79e49b7aac51105de54c3220f19426b1913",
+      "version": "sha256:97dc6c034a05aa6c8d5ecb690cc994f1ff68d42714d62b81f9d7ca4a43b84f79",
       "location": "nixos/options/audio.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
