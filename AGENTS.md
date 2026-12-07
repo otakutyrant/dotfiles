@@ -301,14 +301,14 @@ one-entity audit selection under the priority rule below.
    entity declared by this trusted dotfiles repository. Choose an explicitly
    free OpenCode model and record its exact model ID. Consult existing quota and
    status information without spending a model call on a probe. If quota is
-   unavailable or exhausted, preserve the session. The installed Herdr
-   continuation integration currently recognizes Kimi but not OpenCode; use it
-   for Kimi and resume OpenCode only after a known reset. An unknown reset
-   remains paused. Do not substitute an agent or start a new session for that
-   entity. The other primary agent may continue on a different entity. Codex is
-   an optional supplemental reviewer only when the user requests it. Run it
-   through `codex-sandbox exec "<independent audit prompt>" -m gpt-6.2-sol` from
-   a separate workspace. Give it a fresh session and the same exact
+   unavailable or exhausted, preserve the session and let the installed Herdr
+   continuation integration resume either agent after its known reset. An
+   unknown reset remains paused. Do not substitute an agent or start a new
+   session for that entity. The other primary agent may continue on a different
+   entity. Codex is an optional supplemental reviewer only when the user
+   requests it. Run it through
+   `codex-sandbox exec "<independent audit prompt>" -m gpt-6.2-sol` from a
+   separate workspace. Give it a fresh session and the same exact
    source/artifact identity, packaging, configuration inputs, and neutral audit
    scope. Do not disclose either worker's existence, prompts, progress,
    findings, reports, or scanner outputs to the other or steer one toward the
