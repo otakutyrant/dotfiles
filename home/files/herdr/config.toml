@@ -1,5 +1,10 @@
 onboarding = false
 
+[terminal]
+# Herdr uses the server's inherited SHELL for new panes; that value can be Bash
+# even though the account's interactive shell is Nushell.
+default_shell = "@nushell@"
+
 [keys]
 prefix = "ctrl+w"
 

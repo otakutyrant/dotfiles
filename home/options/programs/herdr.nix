@@ -13,7 +13,9 @@ let
   pluginRegistry = "${config.xdg.configHome}/herdr/plugins.json";
   herdrConfig = "${config.xdg.configHome}/herdr/config.toml";
   usagebarConfig = "${config.xdg.configHome}/herdr/plugins/config/usagebar/config.toml";
-  herdrConfigSource = ../../files/herdr/config.toml;
+  herdrConfigSource = pkgs.replaceVars ../../files/herdr/config.toml {
+    nushell = "${pkgs.nushell}/bin/nu";
+  };
   usagebarConfigSource = pkgs.replaceVars ../../files/herdr/usagebar-config.toml {
     codexHome = config.home.sessionVariables.CODEX_HOME;
   };
