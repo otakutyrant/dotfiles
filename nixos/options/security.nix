@@ -1,6 +1,14 @@
 { pkgs, ... }:
 
 {
+  # Install the hook and its system-wide Git setting together. Both /etc files
+  # are root-owned, so an ordinary user cannot edit the shared guard in place.
+  environment.etc."git-hooks/pre-push" = {
+    source = ../files/git-hooks/pre-push;
+    mode = "0755";
+  };
+  environment.etc."gitconfig".source = ../files/gitconfig;
+
   # Keep sudo password-protected and provide polkit for graphical elevation.
   security.sudo.wheelNeedsPassword = true;
   security.polkit.enable = true;

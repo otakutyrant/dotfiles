@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-06",
+  "reconciled": "2026-12-07",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -251,9 +251,9 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:135111078b9c47ff8e688d4de05f15043342c9052179d06e9cf4364f28e1dc03",
+      "version": "sha256:53d405743b97da5ad5f32f1c20e2a7d1f0036750bfe32c2aebc83b6324a8eb5f",
       "location": "nixos/options/security.nix",
-      "contexts": "local module/helper",
+      "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
     },
     {
@@ -9262,6 +9262,14 @@
     {
       "path": "home/options/programs/nushell/extra-env.nu",
       "sha256": "21457b870bb323d825fcc307e4d8e93324c3eeab89baf97844251f35ec8a412c"
+    },
+    {
+      "path": "nixos/files/git-hooks/pre-push",
+      "sha256": "e1adf2ef51871ba457bc5b5c31d0ff0cec8c3b7113a9b6eb325e603629c42e16"
+    },
+    {
+      "path": "nixos/files/gitconfig",
+      "sha256": "e061b5622b3d2db26067455766214ff02d2ef0e00b839536a8983e6863fa4c2d"
     },
     {
       "path": "nixos/files/nvidia/50-limit-free-buffer-pool-in-wayland-compositors.json",

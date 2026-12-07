@@ -23,7 +23,7 @@ def lua-files [] {
 
 def nu-files [] {
     let scripts = (checked-files ""
-        | where {|path| $path | str starts-with "home/files/bin/" }
+        | where {|path| ($path | str starts-with "home/files/bin/") or ($path | str starts-with "nixos/files/git-hooks/") }
         | where {|path| (open --raw $path | lines | first | default "") =~ '^#!.*\bnu(?:\s|$)' })
     checked-files ".nu"
     | append $scripts

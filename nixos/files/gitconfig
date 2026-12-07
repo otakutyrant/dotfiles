@@ -1,0 +1,2 @@
+[core]
+	hooksPath = /etc/git-hooks

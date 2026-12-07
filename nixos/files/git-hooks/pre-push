@@ -1,0 +1,37 @@
+#!/run/current-system/sw/bin/nu
+
+# Guard main and master even in repositories without server-side rulesets.
+# This is a local tripwire: Git can skip hooks with --no-verify or a config override.
+for update in (/run/current-system/sw/bin/cat | lines) {
+    let fields = $update | split row ' '
+    if ($fields | length) != 4 {
+        print --stderr 'pre-push: cannot parse ref update; refusing push'
+        exit 1
+    }
+
+    let local_oid = $fields | get --optional 1
+    let remote_ref = $fields | get --optional 2
+    let remote_oid = $fields | get --optional 3
+    if $remote_ref not-in ['refs/heads/main' 'refs/heads/master'] {
+        continue
+    }
+    let branch = $remote_ref | str replace 'refs/heads/' ''
+
+    if $local_oid =~ '^0+$' {
+        print --stderr $"pre-push: deleting ($branch) is blocked"
+        exit 1
+    }
+    if $remote_oid =~ '^0+$' {
+        continue
+    }
+
+    # An unavailable remote commit is treated as unsafe rather than guessed to
+    # be an ancestor; the hook never fetches or executes remote repository code.
+    # Keep Git external even if an interactive Nushell config defines a git alias.
+    # nu-lint-ignore: remove_hat_not_builtin
+    let ancestry = (^git merge-base --is-ancestor $remote_oid $local_oid | complete)
+    if $ancestry.exit_code != 0 {
+        print --stderr $"pre-push: non-fast-forward update to ($branch) is blocked"
+        exit 1
+    }
+}

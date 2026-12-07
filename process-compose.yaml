@@ -71,6 +71,7 @@ processes:
           exclude: [".direnv/**"]
         # The default recursive excludes prune directories named bin.
         - path: home/files/bin
+        - path: nixos/files/git-hooks
 
   nushell_typecheck:
     command: nur typecheck-nushell
@@ -84,6 +85,7 @@ processes:
           include: ["*.nu", "*.nix", "flake.lock", "nurfile"]
           exclude: [".direnv/**"]
         - path: home/files/bin
+        - path: nixos/files/git-hooks
 
   repository_checks:
     command: nur verify
@@ -98,3 +100,4 @@ processes:
             ["*.nix", "*.nu", "*.lua", "*.yaml", "*.yml", "*.toml", "*.json", "*.desktop", "*.md", "*.html", "nurfile"]
           exclude: [".direnv/**"]
         - path: home/files/bin
+        - path: nixos/files/git-hooks

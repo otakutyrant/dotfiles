@@ -63,6 +63,11 @@ retired after adding the shared network wrapper helper. The Herdr option's scope
 continuation plugin and timer, plus the temporary pinned Agent Usage fork and
 its Go build tool. The Kimi option now installs Herdr's session-identity hook.
 
+The NixOS security option now owns a system Git configuration and root-owned
+pre-push hook that rejects deletion and non-fast-forward updates of `main` and
+`master`. Standalone Home Manager does not install this system guard; NixOS
+activation is required for the hook and its system Git setting to take effect.
+
 Codex's command policy now permits narrow Herdr inspection commands, and its
 package wrapper grants workspace-write access to `~/Projects`. The wrapper's
 changed sandbox scope is pending review under its new identity.
