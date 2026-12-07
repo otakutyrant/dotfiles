@@ -105,10 +105,11 @@ and data-only packages do not use the executable Bubblewrap helper.
 
 The former Nur audit queue and its Home Manager timer were retired on
 2026-12-07. Its one option and its Diffutils and util-linux selections remain in
-the JSON as retired history. Codex now monitors one sandboxed Kimi session at a
-time in Herdr, first visiting entities with no audit by any agent from P3 to P0,
-then current identities without completed Kimi coverage. Each entity gets its
-own workspace and session.
+the JSON as retired history. Codex now monitors one sandboxed Kimi session and
+one sandboxed OpenCode session concurrently in Herdr, each auditing a different
+entity. The queue first visits entities with no audit by any agent from P3 to
+P0, then current identities without completed primary coverage. Each entity gets
+its own workspace and session.
 
 The first Herdr Kimi review completed for the recorded Papirus 20250501
 artifact. Reconciliation against the locked stable nixpkgs revision found that
@@ -174,13 +175,14 @@ completion requirements.
 
 Audit report attribution belongs in each entity's optional `reports` list in
 `inventory.json`. Each entry names the agent and model, report link, audited
-identity, date, and result. Keep separate entries for independent Kimi Code CLI
-and Codex reviews of the same entity; neither agent's report becomes evidence
-for the other's review. Existing audit links without a `reports` list are
-historical Codex reviews, as confirmed by the user. Preserve their original
-ledger and report links when adding a Kimi entry to an existing entity. The
-rendered recorded status describes the linked audit; a completed Codex status
-does not remove that entity from the Kimi queue.
+identity, date, and result. Record Kimi Code CLI and OpenCode as distinct
+primary agents. Keep separate entries for any independent Codex review of an
+entity; one worker's report never becomes evidence for another's review.
+Existing audit links without a `reports` list are historical Codex reviews, as
+confirmed by the user. Preserve their original ledger and report links when
+adding a primary-agent entry to an existing entity. The rendered recorded status
+describes the linked audit; a completed Codex status does not remove that entity
+from the primary queue.
 
 ## View the inventory
 
