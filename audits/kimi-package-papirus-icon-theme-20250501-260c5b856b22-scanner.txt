@@ -1,0 +1,46 @@
+Scanner evidence — package/papirus-icon-theme 20250501
+Entity identity: 260c5b856b22a55929fedfd4bd25cfabf393818d808b7712320d01336e8a8bf1
+Audit date: 2026-12-07 (UTC)
+
+Primary scanner (counts as completed coverage)
+- Tool/version: ClamAV clamscan, engine 1.5.5 (from nixpkgs unstable channel binary cache)
+- Exact command:
+  nix shell nixpkgs#clamav -c clamscan --database=$PWD/upstream/clamdb -r \
+    /nix/store/ljp572c0l1f51rf00mbwzh1wfgxchi0a-papirus-icon-theme-20250501
+- Database retrieval: freshclam --config-file=upstream/freshclam.conf
+  (DatabaseMirror database.clamav.net), run 2026-12-07T10:46Z.
+  Databases: main.cvd version 63 (3,287,027 signatures), daily.cvd version
+  28204, bytecode.cvd version 339. 3,628,215 known viruses at scan time.
+- Coverage: the actual installed store output (the artifact selected by the
+  audited declaration): all 50,873 regular files under
+  /nix/store/ljp572c0l1f51rf00mbwzh1wfgxchi0a-papirus-icon-theme-20250501
+  (50,866 SVG icons, 3 icon-theme.cache files, 3 index.theme files,
+  nix-support metadata) plus symlink inventory; 119 directories,
+  230.72 MiB data scanned. Full per-file log: upstream/clamscan.log.
+- Scan window: 2026-12-07T10:49:11Z – 10:51:02Z.
+- Exit status: 0 (no infections, no errors).
+- Sanitized evidence (SCAN SUMMARY):
+    Known viruses: 3628215
+    Engine version: 1.5.5
+    Scanned directories: 119
+    Scanned files: 50873
+    Infected files: 0
+    Data scanned: 230.72 MiB
+    Time: 110.166 sec
+- Result: 0 detections across the complete artifact.
+
+Secondary scanner (recorded for completeness; NOT counted as coverage)
+- Tool: OSV-Scanner (from nixpkgs binary cache; binary reports "commit: n/a,
+  built at: n/a").
+- Exact command: nix shell nixpkgs#osv-scanner -c osv-scanner scan source upstream/src
+- Exit/output: "No package sources found" — the upstream source tree and the
+  Nix artifact contain no dependency manifests or lockfiles, so the dependency
+  vulnerability scan input is empty. Per policy this does not count as scanner
+  coverage; ClamAV above is the completed coverage.
+
+Additional manual content checks (evidence, not a scanner)
+- grep sweep of all 50,866 SVGs in the upstream tag tree for active content
+  (<script, javascript:, <foreignObject, DOCTYPE, SYSTEM/ENTITY): 0 matches.
+- Store output inspection: 0 executable files, 0 setuid/setgid, 0 broken
+  symlinks, 0 symlinks escaping the Nix store; only 3 absolute symlinks
+  (breeze, breeze-dark, hicolor) pointing to declared propagated build inputs.

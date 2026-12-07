@@ -420,6 +420,8 @@ export def "nur check" [] {
     nur verify
 }
 
+const INVENTORY_REPORT_BASE = "file://" + (path self | path dirname) + "/audits/"
+
 # Generate a self-contained browser view from the current JSON snapshot.
 # Use --no-open when saving a page for review or automation.
 export def "nur inventory" [--output: path, --no-open] {
@@ -446,7 +448,8 @@ export def "nur inventory" [--output: path, --no-open] {
     if not ($template | str contains $marker) {
         error make {msg: "Inventory page template has no data marker."}
     }
-    let page = $template | str replace $marker ($inventory | encode base64)
+    let data = $parsed | upsert reportBase $INVENTORY_REPORT_BASE | to json --raw
+    let page = $template | str replace $marker ($data | encode base64)
     let destination = if $output == null {
         (^mktemp --directory | str trim | path join inventory.html)
     } else {

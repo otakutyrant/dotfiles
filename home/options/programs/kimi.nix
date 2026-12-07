@@ -18,7 +18,6 @@
 
   home.sessionVariables = {
     KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
-    KIMI_MODEL_THINKING_EFFORT = "high";
   };
   home.packages = [ pkgs.local.kimi-code ];
 

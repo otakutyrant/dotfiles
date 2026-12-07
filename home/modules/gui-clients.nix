@@ -74,6 +74,7 @@ in
     (noNetwork pkgs.photocraft) # Rust image editor with layered PSD support.
     pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
     pkgs.local.nmrs # GTK4 NetworkManager frontend.
+    pkgs.local.omasend # Trial LocalSend-compatible client; launch it only while LocalSend is stopped.
     pkgs.qbittorrent # Bittorrent client.
 
     # Wayland

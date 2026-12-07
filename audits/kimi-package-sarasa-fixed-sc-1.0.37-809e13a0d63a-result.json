@@ -1,0 +1,14 @@
+{
+  "entityId": "package/sarasa-fixed-sc",
+  "identity": "809e13a0d63ae4ad415e40da00c395be6b93c072546b452bbb7f42df5cd5be83",
+  "status": "completed",
+  "model": "Kimi Code CLI",
+  "scanner": {
+    "tool": "ClamAV 1.5.5 (main.cvd v63, daily.cvd v28204 built 2026-12-07 06:25 UTC, bytecode.cvd v339)",
+    "command": "clamscan --database=$PWD/clamdb --recursive --infected evidence/ /nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37",
+    "retrievedAt": "2026-12-07T14:42:00Z",
+    "exitStatus": 0,
+    "coverage": "Upstream release archive SarasaFixedSC-TTF-1.0.37.7z (sha256 960e5955...4a46), all 10 extracted TTF faces, and the NixOS-installed store font; 12 files, 579.90 MiB, 0 infected"
+  },
+  "summary": "No critical finding within recorded scope. Downloaded artifact matches the recipe-pinned hash and GitHub's published per-asset digest; installed store font is byte-identical to the upstream SarasaFixedSC-Regular.ttf. Packaging (stdenvNoCC, p7zip only, single-file install, no hooks) and NixOS font selection are data-only and least-privilege; no egress, credentials, persistence, or privilege escalation. ClamAV scan of the actual artifact returned 0 detections. Non-critical findings skipped."
+}

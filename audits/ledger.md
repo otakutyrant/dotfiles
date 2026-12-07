@@ -12,13 +12,17 @@ to process every pending inventory row. Historical entries and their stated next
 steps remain intact as records, even when those entities are no longer eligible
 for the active standalone queue.
 
+Kimi coverage is tracked independently of historical Codex coverage. An entity
+with only a completed Codex report remains in the Kimi queue when its current
+identity is eligible. Reuse requires the same agent, full identity, and scope.
+
 ## Status and evidence rules
 
 - Pending: inventoried, with no coverage of the current identity.
-- In progress: explicitly authorized audit running in `codex-sandbox` under
-  `~/tmp`, with a bounded independent `kimi-sandbox` audit when quota is
-  available. Workers may run concurrently on the same entity in separate
-  workspaces; record authorization scope and each worker command.
+- In progress: explicitly authorized Kimi Code audit running in `kimi-sandbox`
+  under `~/tmp`. A requested supplemental Codex audit runs in `codex-sandbox`
+  from a separate workspace. Workers may run concurrently on the same entity;
+  record authorization scope, agent, model, and each worker command.
 - Completed: manual review and an appropriate external scanner finished, with no
   critical issue identified within the documented scope.
 - Partial: reusable evidence exists, but scope, version, or required scanning
@@ -61,13 +65,13 @@ upgraded by this rule. For an older completed entry lacking an explicit release
 line, use its recorded repository commit or lock evidence to establish that line
 before reuse, while preserving the original audit scope.
 
-Record Kimi quota availability evidence, its independent scope and result, or
-the reason it was skipped. Give Kimi a fresh session and matching source inputs
-without disclosing the Codex audit or exposing its prompts, progress, findings,
-reports, or scanner outputs. Preserve each worker's evidence separately and
-reconcile conclusions after both independent reviews finish. Report critical
-findings immediately. Missing Kimi quota alone does not make a Codex audit
-incomplete.
+Record Kimi quota availability evidence, its scope and result, or why the
+required review was blocked. Codex is supplemental only when requested. Give
+each worker a fresh session and matching source inputs without disclosing the
+other worker's existence or outputs. Preserve each worker's evidence separately
+and reconcile conclusions after both independent reviews finish. Report critical
+findings immediately. A supplemental Codex review does not replace required Kimi
+coverage.
 
 ## Fresh audit baseline
 
@@ -4272,3 +4276,116 @@ a completed or in-progress audit record.
 - Aggregate non-critical findings skipped:
 - Status, limitations, and next step:
 - Workspace cleanup outcome/date, or retention reason:
+
+<a id="kimi-package-papirus-icon-theme-260c5b856b22-started"></a>
+
+## 2026-12-07 — `package/papirus-icon-theme` — P3 — Kimi blocked before review
+
+- Identity: 260c5b856b22a55929fedfd4bd25cfabf393818d808b7712320d01336e8a8bf1;
+  nixos-26.11; 20250501.
+- Supplying package set and revision: see inventory;
+  {"setOn":"2026-12-01","hostNixOSRelease":"nixos-26.11","coverageStatus":"Prior
+  nixos-26.05 results are historical; entities keyed to that release are pending
+  re-audit under
+  nixos-26.11.","packageSets":{"stable":{"input":"nixpkgs","ref":"nixos-26.11","lockedRev":"8ffbc60b79e394393670d18a3c9a6b3d72aac6eb","narHash":"sha256-gxzydX7Fzv05DYABur5VB/qZtNrj6lEris2qdD2IuaE="},"unstable":{"input":"nixpkgs-unstable","ref":"nixos-unstable","lockedRev":"e713fda5ec9fad59317d86214b1ee646a11896ea","narHash":"sha256-OKvZpNQnLc24N/vuklyiHDYmFT4ZQRb5b3Rovh1/Hkg="}},"selectedLocalPackageDefinitions":{"stableCallPackageCount":14,"unstableCallPackageIds":["definition/home/pkgs/cindy.nix","definition/home/pkgs/kimi-code.nix"],"externalFlakeSelections":["local.zhongdou-sans:
+  input zhongdou-sans, whose nixpkgs follows
+  stable"],"upstreamUnstableAliases":[],"dormantLocalRecipes":["definition/home/pkgs/zhongdou-sans.nix"]},"coverageKey":"Host
+  NixOS release, entity version and relevant source/artifact hashes, local
+  recipe or option and owned-artifact digests, patches, dependencies, enabled
+  configuration, and actual supplying package set(s). Locked revisions are
+  provenance; a revision change alone does not invalidate unchanged entity
+  inputs. No calendar-only re-audit or retroactive change to historical
+  coverage."}.
+- Scope: the declared entity, its owned artifacts, selected configuration,
+  dependencies, provenance, and sandbox boundaries.
+- Workspace:
+  `/home/otakutyrant/tmp/dotfiles-audits/package_papirus-icon-theme-260c5b856b22`.
+  The journal under XDG state tracks the exact Kimi session and quota pause.
+- Outcome: the systemd-launched Kimi session failed before its first model
+  response because its OAuth request could not resolve `auth.kimi.com`
+  (`EAI_AGAIN`). No scanner ran and no coverage was established. The session
+  `session_e8122245-7f7d-45c2-a50c-5b04f30002e6` and its workspace are retained
+  as blocked evidence.
+- Next step: start a fresh Herdr-monitored Kimi session for this entity and
+  record its independent report and scanner evidence.
+
+<a id="kimi-package-papirus-icon-theme-20250501-herdr"></a>
+
+## 2026-12-07 — `package/papirus-icon-theme` — P3 — Kimi completed for 20250501
+
+- Agent and model: Kimi Code CLI, K2.8 Preview (thinking high), in a dedicated
+  Herdr pane and trusted `kimi-sandbox` workspace.
+- Identity: `260c5b856b22a55929fedfd4bd25cfabf393818d808b7712320d01336e8a8bf1`;
+  NixOS release `nixos-26.11`; stable nixpkgs lock
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; artifact version `20250501`.
+- Scope: the recorded installed Papirus icon artifact, upstream tag and source
+  hash, its Nix recipe, owning GTK selection, active SVG content, symlinks,
+  hooks, dependencies, permissions, and sandbox boundary.
+- Scanner: ClamAV 1.5.5 with databases retrieved 2026-12-07T10:46Z; recursive
+  scan of 50,873 files in the recorded store output; exit 0 and no detections.
+  The OSV-Scanner input was empty and was not counted as coverage.
+- Result: no critical finding within this scope. Non-critical findings were
+  skipped.
+  [Kimi report](kimi-package-papirus-icon-theme-20250501-260c5b856b22-report.md),
+  [scanner evidence](kimi-package-papirus-icon-theme-20250501-260c5b856b22-scanner.txt),
+  and
+  [result](kimi-package-papirus-icon-theme-20250501-260c5b856b22-result.json)
+  are preserved. The full 14 MiB per-file scanner log remains in
+  `~/tmp/dotfiles-audits/herdr-papirus-icon-theme-260c5b856b22/upstream/clamscan.log`;
+  retain that workspace until its evidence is no longer needed.
+- Limitation and next step: the pinned nixpkgs revision now selects version
+  `20260801`, verified independently by Nix evaluation. The 20250501 review is
+  historical coverage only. The inventory now records 20260801 as pending; use a
+  fresh Kimi session to audit that current identity.
+
+<a id="kimi-package-sarasa-fixed-sc-809e13a0d63a"></a>
+
+## 2026-12-07 — `package/sarasa-fixed-sc` — P3 — Kimi completed
+
+- Identity: `809e13a0d63ae4ad415e40da00c395be6b93c072546b452bbb7f42df5cd5be83`;
+  host NixOS release `nixos-26.11`; version `1.0.37`.
+- Supplying package set: stable nixpkgs at locked revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`, via local
+  `final.callPackage ./home/pkgs/sarasa-fixed-sc.nix { }` in the flake overlay.
+- Scope: the selected font artifact, local recipe, upstream release and archive,
+  `nixos/modules/desktop.nix` selection, and relevant dependencies and
+  privileges. The earlier Codex recipe review remains independent evidence.
+- Agent and model: Kimi Code CLI, K2.8 Preview (thinking high), in a dedicated
+  Herdr pane and trusted sandbox workspace.
+- Scanner: ClamAV 1.5.5 with databases retrieved 2026-12-07T14:42Z; the upstream
+  archive, 10 extracted fonts, and installed artifact were scanned; 12 files,
+  exit 0, no detections.
+- Result: no critical finding within the recorded scope. Non-critical findings
+  were skipped. The 5-hour quota error appeared after Kimi wrote all three final
+  files.
+  [Kimi report](kimi-package-sarasa-fixed-sc-1.0.37-809e13a0d63a-report.md),
+  [scanner evidence](kimi-package-sarasa-fixed-sc-1.0.37-809e13a0d63a-scanner.txt),
+  and [result](kimi-package-sarasa-fixed-sc-1.0.37-809e13a0d63a-result.json) are
+  preserved in `audits/`.
+- Limitation: the prebuilt upstream font archive was matched to the pinned hash
+  and published asset digest but not rebuilt from source. Scanner coverage is
+  known signatures, not proof against all font parser vulnerabilities.
+- Workspace: `~/tmp/dotfiles-audits/herdr-sarasa-fixed-sc-809e13a0d63a`; retain
+  until its raw evidence is no longer needed. Next step: move to the next
+  eligible P3 entity in a fresh Kimi session.
+
+<a id="kimi-package-scowl-d35c489f1121-started"></a>
+
+## 2026-12-07 — `package/scowl` — P3 — Kimi paused
+
+- Identity: `d35c489f11211f23491a8f83a067a92ad48ddfd30c7fbbfdd88f095d4830e599`;
+  host NixOS release `nixos-26.11`; recorded version `2020.12.07`.
+- Supplying package set: stable nixpkgs at locked revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; selected by
+  `home/modules/cli-utilities.nix`.
+- Scope: the current package artifact, upstream source, Nix recipe and
+  dependencies, installed wordlist contents, data access, hooks, privileges, and
+  sandbox boundaries.
+- Workspace: `~/tmp/dotfiles-audits/herdr-scowl-d35c489f1121`.
+- Status: the fresh Kimi session reached its five-hour quota before a model
+  response or scanner run. No coverage is claimed. The user paused the audit
+  loop on 2026-12-07; its Herdr pane was closed so the continuation plugin will
+  not restart it during this pause. Keep the workspace and session history.
+- Next step: only after the user resumes audits, continue this exact entity
+  session and preserve its report and scanner evidence before selecting another
+  entity.

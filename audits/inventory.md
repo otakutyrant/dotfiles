@@ -30,8 +30,9 @@ individually audited.
 
 The standing audit request, narrowed on 2026-11-26, covers currently declared
 packages and repository-owned options. The JSON remains the complete inventory
-and preserves all earlier audit statuses. An entity marked `pending` is eligible
-for the active queue only when it meets one of these rules:
+and preserves all earlier audit statuses. A current entity is eligible for the
+Kimi queue when it lacks a completed Kimi report for its exact current identity
+and meets one of these scope rules, regardless of historical Codex status:
 
 - A current `definition/home/pkgs/` package definition. The dormant
   `definition/home/pkgs/zhongdou-sans.nix` recipe is context only.
@@ -59,9 +60,14 @@ context-only and 22 retired.
 
 The 2026-12-06 updates add the shared agent-skills option and the Herdr option
 and package. The current counts are 227 eligible, 133 context-only, and 22
-retired after adding the shared network wrapper helper. The Herdr option's scope includes the GitHub-installed, commit-pinned
-continuation plugin and timer, plus the temporary pinned Agent Usage fork and
-its Go build tool. The Kimi option now installs Herdr's session-identity hook.
+retired after adding the shared network wrapper helper. The Herdr option's scope
+includes the GitHub-installed, commit-pinned continuation plugin and timer, plus
+the temporary pinned Agent Usage fork and its Go build tool. The Kimi option now
+installs Herdr's session-identity hook.
+
+The Kimi option no longer exports a forced request effort. Kimi's mutable user
+`config.toml` owns the displayed default thinking level, so that local setting
+is not a repository-managed artifact in the option's audit identity.
 
 The NixOS security option now owns a system Git configuration and root-owned
 pre-push hook that rejects deletion and non-fast-forward updates of `main` and
@@ -97,6 +103,25 @@ inspect and kill host processes. Current counts are 228 eligible, 133 context
 only, and 22 retired. System session roots, authentication and network services,
 and data-only packages do not use the executable Bubblewrap helper.
 
+The former Nur audit queue and its Home Manager timer were retired on
+2026-12-07. Its one option and its Diffutils and util-linux selections remain in
+the JSON as retired history. Codex now monitors one sandboxed Kimi session at a
+time in Herdr, first visiting entities with no audit by any agent from P3 to P0,
+then current identities without completed Kimi coverage. Each entity gets its
+own workspace and session.
+
+The first Herdr Kimi review completed for the recorded Papirus 20250501
+artifact. Reconciliation against the locked stable nixpkgs revision found that
+the current declaration selects 20260801. The 20250501 report remains linked as
+historical evidence; 20260801 is pending its own audit.
+
+The Omasend GUI trial adds one declared network client and two local package
+definitions: Omasend and its pinned Native Shell build tool. The current counts
+are 231 eligible, 131 context only, and 25 retired. The 2026-12-03 Codex report
+covers the older `6063a12` source only; the patched `8a40955` package is pending
+its own audit. The local package patch suppresses Omasend's release polling and
+update UI; Home Manager owns upgrades of this immutable-store build.
+
 The audio option no longer enables PipeWire's deprecated global JACK library
 path. No repository-managed JACK client currently requires the `pw-jack`
 wrapper; the audio option's content identity is updated without changing queue
@@ -119,7 +144,7 @@ entity inputs require re-audit. Time elapsed by itself does not; this avoids a
 calendar-driven repeat within a release. Historical reports retain their
 original, narrower identity claims.
 
-The 12 currently selected local recipes called with `final.callPackage` use the
+The 14 currently selected local recipes called with `final.callPackage` use the
 stable package set. Cindy and Kimi Code use `unstablePackages.callPackage`. The
 local Kimi Code recipe pins upstream CLI 2.9.0 at
 `914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58`; earlier 2.8.1 reviews remain
@@ -147,13 +172,23 @@ Each JSON entity records audit date, audited identity, and coverage status. A
 dash means no audit is recorded. See [ledger.md](ledger.md) for the evidence and
 completion requirements.
 
+Audit report attribution belongs in each entity's optional `reports` list in
+`inventory.json`. Each entry names the agent and model, report link, audited
+identity, date, and result. Keep separate entries for independent Kimi Code CLI
+and Codex reviews of the same entity; neither agent's report becomes evidence
+for the other's review. Existing audit links without a `reports` list are
+historical Codex reviews, as confirmed by the user. Preserve their original
+ledger and report links when adding a Kimi entry to an existing entity. The
+rendered recorded status describes the linked audit; a completed Codex status
+does not remove that entity from the Kimi queue.
+
 ## View the inventory
 
 Run `nur inventory` to generate and open an offline web page from
-[inventory.json](inventory.json). Its searchable table combines audit and
-maintenance information for each entity. Select a column heading to sort it, or
-an entity ID to expand its full details inside the table. Maintenance sorts by
-monthly health score. Use `nur inventory --no-open` to generate it without
-opening a browser, or `nur inventory --output <path>` to choose a new HTML file.
-The JSON file is the sole row-level source; this document records scope and
-interpretation.
+[inventory.json](inventory.json). Its searchable table combines audit status,
+attributed report links, and maintenance information for each entity. Select a
+column heading to sort it, or an entity ID to expand its full details inside the
+table. Maintenance sorts by monthly health score. Use `nur inventory --no-open`
+to generate it without opening a browser, or `nur inventory --output <path>` to
+choose a new HTML file. The JSON file is the sole row-level source; this
+document records scope and interpretation.

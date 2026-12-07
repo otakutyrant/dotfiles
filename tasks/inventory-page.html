@@ -428,6 +428,11 @@
         if (/^pending/i.test(current)) return "Pending";
         return current || "Unknown";
       };
+      const reportsOf = (entity) =>
+        entity.reports ||
+        [...new Set(entity.audit.match(/ledger\.md#[a-z0-9-]+/gi) || [])].map(
+          (path) => ({ agent: "Codex", path }),
+        );
       const score = (value) => (value == null ? "—" : Number(value).toFixed(4));
       const shortVersion = (value) =>
         value?.startsWith("sha256:") ? value.slice(0, 19) + "…" : value || "—";
@@ -450,8 +455,16 @@
         },
         {
           key: "audit",
-          label: "Audit status",
+          label: "Recorded status",
           value: statusOf,
+        },
+        {
+          key: "reports",
+          label: "Reports",
+          value: (entity) =>
+            reportsOf(entity)
+              .map((report) => report.agent)
+              .join(", "),
         },
         {
           key: "maintenance",
@@ -531,8 +544,37 @@
         addDetail(list, "Version / digest", entity.version);
         addDetail(list, "Declaration", entity.location);
         addDetail(list, "Context", entity.contexts);
-        addDetail(list, "Audit status", statusOf(entity));
+        addDetail(list, "Recorded status", statusOf(entity));
         addDetail(list, "Audit record", entity.audit);
+        const reports = reportsOf(entity);
+        if (reports.length) {
+          const field = document.createElement("div");
+          field.className = "field";
+          const label = document.createElement("dt");
+          label.textContent = "Reports";
+          const value = document.createElement("dd");
+          for (const report of reports) {
+            const item = document.createElement("div");
+            const link = document.createElement("a");
+            if (
+              /^[a-z0-9][a-z0-9._-]*\.md(?:#[a-z0-9-]+)?$/i.test(report.path)
+            ) {
+              link.href = new URL(report.path, inventory.reportBase).href;
+            }
+            link.textContent = [
+              report.agent,
+              report.model,
+              report.date,
+              report.result,
+            ]
+              .filter(Boolean)
+              .join(" · ");
+            item.append(link);
+            value.append(item);
+          }
+          field.append(label, value);
+          list.append(field);
+        }
         if (entity.maintenance) {
           const data = entity.maintenance;
           addDetail(list, "Repository", data.repository);
@@ -566,6 +608,7 @@
               "location",
               "contexts",
               "audit",
+              "reports",
               "maintenance",
             ].includes(key)
           )
@@ -614,6 +657,9 @@
               entity.location,
               entity.contexts,
               entity.audit,
+              reportsOf(entity)
+                .map((report) => report.agent)
+                .join(" "),
               entity.maintenance?.repository,
               entity.maintenance?.status,
               entity.maintenance?.monthlyHealthTier,
@@ -680,6 +726,12 @@
           cell(row, entity.location || entity.contexts || "—", "muted");
           const auditStatus = statusOf(entity);
           cell(row, tag(auditStatus, auditStatus.toLowerCase().split(" ")[0]));
+          cell(
+            row,
+            [...new Set(reportsOf(entity).map((report) => report.agent))].join(
+              ", ",
+            ) || "—",
+          );
           cell(row, maintenanceSummary(entity.maintenance));
           body.append(row);
           if (entity.id === state.selected) body.append(detailRow(entity));

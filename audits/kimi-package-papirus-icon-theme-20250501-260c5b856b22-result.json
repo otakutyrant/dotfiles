@@ -1,0 +1,14 @@
+{
+  "entityId": "package/papirus-icon-theme",
+  "identity": "260c5b856b22a55929fedfd4bd25cfabf393818d808b7712320d01336e8a8bf1",
+  "status": "completed",
+  "model": "Kimi Code CLI",
+  "scanner": {
+    "tool": "ClamAV clamscan 1.5.5 (nixpkgs binary cache); databases main.cvd v63, daily.cvd v28204, bytecode.cvd v339",
+    "command": "nix shell nixpkgs#clamav -c clamscan --database=$PWD/upstream/clamdb -r /nix/store/ljp572c0l1f51rf00mbwzh1wfgxchi0a-papirus-icon-theme-20250501",
+    "retrievedAt": "2026-12-07T10:46Z",
+    "exitStatus": 0,
+    "coverage": "Full recursive malware scan of the actual installed artifact: 50,873 files (50,866 SVGs, caches, index.theme, metadata) in 119 directories, 230.72 MiB scanned against 3,628,215 known-virus signatures; 0 infections. OSV-Scanner dependency scan recorded as empty input (no manifests in a data-only package) and not counted as coverage."
+  },
+  "summary": "No critical finding. Provenance verified end-to-end: upstream tag 20250501 (commit 8632438) tarball independently downloaded and its unpacked NAR hash sha256-KbUjHmNzaj7XKj+MOsPM6zh2JI+HfwuXvItUVAZAClk= matches the nixpkgs pin and the built source derivation; installed output is byte-identical to the tag contents except recipe-generated icon caches and LICENSE/AUTHORS copies. Recipe and owning gtk.nix option are data-only: no executables, hooks, patches, network egress, credentials, persistence, or privilege paths; 50,395 symlinks all resolve inside the store to declared propagated inputs. Non-critical findings skipped. Limit: the inventory identity formula is tooling-internal and was not recomputed; and under the current nixos-26.11 lock the declared package now resolves to 20260801 (hash verified against lock and upstream), which invalidates this 20250501 coverage — next step is inventory reconciliation and a fresh audit of the 20260801 identity."
+}

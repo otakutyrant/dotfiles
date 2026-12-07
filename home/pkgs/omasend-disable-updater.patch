@@ -1,0 +1,65 @@
+diff --git a/App.tsx b/App.tsx
+--- a/App.tsx
++++ b/App.tsx
+@@ -11,4 +11,4 @@ import { preview } from "./src/preview";
+ import { Emblem } from "./src/Emblem";
+ import { Nearby } from "./src/Nearby";
+-import { AppMenu, Surfaces, UpdateStatus, applySavedTheme, surfaceOpen } from "./src/Settings";
++import { AppMenu, Surfaces, applySavedTheme, surfaceOpen } from "./src/Settings";
+ import { Omasend, state, t } from "./src/state";
+@@ -47,7 +47,6 @@ function StatusBar() {
+   return (
+     <View testID="status-bar" class="h-7 px-4 shrink-0 flex-row items-center gap-3 border-t border-border">
+       <Text class="flex-1 text-[11px] text-muted-foreground truncate">{state().identity?.alias ?? HOSTNAME}</Text>
+-      <UpdateStatus />
+       <Text class="text-[11px] text-muted-foreground">{t(status())}</Text>
+     </View>
+   );
+diff --git a/ext/omasend/src/api.rs b/ext/omasend/src/api.rs
+--- a/ext/omasend/src/api.rs
++++ b/ext/omasend/src/api.rs
+@@ -104,7 +104,7 @@ fn session() -> Session {
+             let (_, session) = create_root(|| {
+                 let session = Session::persistent();
+                 session.start();
+-                session.start_services();
++                // Nix-managed builds receive updates through Home Manager.
+                 session
+             });
+             session
+diff --git a/src/Settings.tsx b/src/Settings.tsx
+--- a/src/Settings.tsx
++++ b/src/Settings.tsx
+@@ -84,11 +84,6 @@ export function AppMenu() {
+         <MenuItem label="简体中文" checked={state().language === "zh-CN"} onSelect={() => Omasend.setLanguage("zh-CN")} />
+       </Submenu>
+       <MenuSeparator />
+-      <MenuItem
+-        label={t("action.check_update")}
+-        disabled={state().updateBusy}
+-        onSelect={() => Omasend.checkUpdates()}
+-      />
+       <MenuItem label={t("action.about")} onSelect={() => surface.set("about")} />
+       {LINKS.map(([label, url]) => (
+         <MenuItem label={label} onSelect={() => Omasend.openUrl(url)} />
+@@ -102,20 +97,6 @@ export function AppMenu() {
+   );
+ }
+
+-/** The update status in the title bar: a button when there is something to install or restart into. */
+-export function UpdateStatus() {
+-  const label = () => state().update;
+-  return (
+-    <If when={label()}>
+-      {state().updateActionable ? (
+-        <Button testID="update" label={label()} size="small" variant="ghost" onPress={() => Omasend.activateUpdate()} />
+-      ) : (
+-        <Text class="text-[11px] text-muted-foreground">{label()}</Text>
+-      )}
+-    </If>
+-  );
+-}
+-
+ function close(event: { open: boolean }) {
+   if (!event.open) surface.set(null);
+ }

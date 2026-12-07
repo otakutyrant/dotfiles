@@ -1,0 +1,35 @@
+Scanner evidence — package/sarasa-fixed-sc 1.0.37
+Entity identity: 809e13a0d63ae4ad415e40da00c395be6b93c072546b452bbb7f42df5cd5be83
+Host release: nixos-26.11 (nixpkgs locked rev 8ffbc60b79e394393670d18a3c9a6b3d72aac6eb)
+Date: 2026-12-07 (UTC)
+
+Tool: ClamAV
+Version: ClamAV 1.5.5 (/nix/store/5h5p9qfcd7dbv4vwk2ch5ilf98zzczi6-clamav-1.5.5/bin/clamscan)
+Database: freshclam 1.5.5, retrieved 2026-12-07 14:42 UTC from database.clamav.net
+  main.cvd   version 63     build 2025-12-16 23:18 UTC, 3,287,027 signatures
+  daily.cvd  version 28204  build 2026-12-07 06:25 UTC, 355,834 signatures
+  bytecode.cvd version 339
+Command:
+  clamscan --database=$PWD/clamdb --recursive --infected \
+    evidence/ /nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37
+Exit status: 0
+Coverage: the actual upstream release archive (SarasaFixedSC-TTF-1.0.37.7z,
+sha256 960e59559189e437ef15a869aff6e4a0596b35c9bea1893523fa1370af7b4a46),
+all 10 extracted TTF faces, and the font actually installed by the NixOS
+module (/nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37/
+share/fonts/truetype/SarasaFixedSC-Regular.ttf). 12 files, 579.90 MiB scanned.
+
+Sanitized evidence (final summary lines):
+  Scanned directories: 5
+  Scanned files: 12
+  Infected files: 0
+  Data scanned: 579.90 MiB
+  Time: 14.231 sec
+  Start Date: 2026:12:07 14:43:25
+  End Date:   2026:12:07 14:43:39
+  exit=0
+
+Notes: OSV-Scanner was considered and rejected as the primary scanner — the
+entity is a font asset with no dependency lock or package manifest, so OSV
+has no supported input. ClamAV provides actual malware-signature coverage of
+the binary artifact. Non-critical findings: none surfaced by the scan.

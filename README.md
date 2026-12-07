@@ -73,6 +73,14 @@ The desktop brings together:
 - PipeWire with graphical and terminal mixers, plus fcitx5/Rime for Chinese
   input through the native Wayland frontend.
 
+Omasend is installed as a trial LocalSend-compatible client. LocalSend remains
+the background receiver. Both use port 53317, so stop the `localsend` user unit
+before opening Omasend, and start it again after the trial. Omasend has no
+hidden/tray start option in this pinned revision, so it does not replace the
+background service yet. The Nix package disables Omasend's release checks and
+in-app installer; update it by changing the pinned package revision and
+switching Home Manager.
+
 Sarasa Fixed SC supplies the text face, Zhongdou Sans contributes CJK
 punctuation, and Blobmoji supplies color emoji.
 

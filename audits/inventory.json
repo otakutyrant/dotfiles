@@ -4,6 +4,8 @@
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
     "scopeSetOn": "2026-11-26",
+    "primaryAgent": "Kimi Code CLI",
+    "supplementalAgent": "Codex",
     "basis": "Current locally declared packages and repository-owned home/options and nixos/options files; existing audit results retained for all entities.",
     "include": [
       {
@@ -16,13 +18,13 @@
     ],
     "excludeRetired": true,
     "currentEligibleByType": {
-      "definitions": 14,
+      "definitions": 16,
       "options": 46,
-      "declaredPackages": 168
+      "declaredPackages": 169
     },
-    "currentEligibleCount": 228,
-    "currentContextOnlyCount": 133,
-    "retiredCount": 22
+    "currentEligibleCount": 231,
+    "currentContextOnlyCount": 131,
+    "retiredCount": 25
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -44,7 +46,7 @@
       }
     },
     "selectedLocalPackageDefinitions": {
-      "stableCallPackageCount": 12,
+      "stableCallPackageCount": 14,
       "unstableCallPackageIds": ["definition/home/pkgs/cindy.nix", "definition/home/pkgs/kimi-code.nix"],
       "externalFlakeSelections": ["local.zhongdou-sans: input zhongdou-sans, whose nixpkgs follows stable"],
       "upstreamUnstableAliases": [],
@@ -107,6 +109,14 @@
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab; completed; ledger.md#2026-11-13--modulehomeconfigurationnix"
     },
     {
+      "id": "module/home/options/programs/audit-queue.nix",
+      "priority": 0,
+      "version": "sha256:a9025befb7f9948aa78dabb49c58a1ab8bc22aeb9afa8a919f1d18c333faa13b",
+      "location": "home/options/programs/audit-queue.nix",
+      "contexts": "retired user systemd timer and service for the former sequential Kimi audit Nur task; replaced by a Herdr monitored workflow",
+      "audit": "— / —; retired 2026-12-07"
+    },
+    {
       "id": "module/home/options/programs/agent-skills.nix",
       "priority": 0,
       "version": "sha256:1dc3dfd5dc589570ecb4d9541d7a75fdbf638e083c7f4adbcf6ab92ffe7196b0",
@@ -163,9 +173,9 @@
     {
       "id": "module/home/options/programs/kimi.nix",
       "priority": 0,
-      "version": "sha256:b09144cbe3a11ff7d44ed2e2aeb7c559d37117fa1ff6725208396e99d87a3cb4",
+      "version": "sha256:7cc3e8cb35e4e9af8af997ddeb9ed325546254b0f8505aa828d5e5aaef459621",
       "location": "home/options/programs/kimi.nix",
-      "contexts": "Kimi Code package, XDG configuration and state, high default thinking effort, shared AGENTS.md, and Herdr Kimi integration hook",
+      "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, and Herdr Kimi integration hook; the mutable user config owns the default thinking effort",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
     },
     {
@@ -1217,6 +1227,22 @@
     "audit": "2026-11-18 / sha256:62854de183e38ba23c783470a6b3a4b96f19543f91240982fdb2f5b57d6ced63; critical-found, partial dependency coverage; ledger.md#2026-11-18--definitionhomepkgsnutstorenix-resumed; prior blocked record ledger.md#2026-11-18--definitionhomepkgsnutstorenix"
     },
     {
+      "id": "definition/home/pkgs/omasend-nsh.nix",
+      "priority": 1,
+      "version": "sha256:6eb24ddaec5ee168d663bc629fc37775451688ee16434b4e5d445edaadcf1014",
+      "location": "home/pkgs/omasend-nsh.nix",
+      "contexts": "local build-tool derivation for Omasend; pinned longbridge/nsh source 7d701ea67e3d523094f681d453b73b5f7d87a5c8",
+      "audit": "\u2014 / \u2014; pending"
+    },
+    {
+      "id": "definition/home/pkgs/omasend.nix",
+      "priority": 1,
+      "version": "sha256:46cf431c9ed15f5c4785436903314db2244e9158681980f2b1e647587fe31ad8",
+      "location": "home/pkgs/omasend.nix",
+      "contexts": "local network GUI derivation; selection recorded in package/omasend; pins source 8a40955fc3dec47d0ec215c4ecd7e2344b1b0fcc; disables updater with home/pkgs/omasend-disable-updater.patch sha256:a3abf6ebaabbe16a32aa0617afe16efc640df219099f9d898e579d8f1c188c9f",
+      "audit": "\u2014 / \u2014; pending"
+    },
+    {
       "id": "definition/home/pkgs/wdotool.nix",
       "priority": 1,
       "version": "sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6",
@@ -1357,7 +1383,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:95022133afabd21572636593d1d0d1ba6c3ac3551b34ed00cfdc98aaaf3473f2",
+      "version": "sha256:bec6d9abb48051a76e326def61d80ec8534c43cdef80a0caed759f161b808233",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces",
       "audit": "\u2014 / \u2014; pending"
@@ -2310,6 +2336,36 @@
           "scope": "declaration: NixOS default stable NVIDIA package",
           "declarations": [
             "nixos/options/nvidia.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/omasend",
+      "priority": 1,
+      "version": "0.5.0-unstable-2026-12-07",
+      "location": "home/modules/gui-clients.nix; home/pkgs/omasend.nix",
+      "contexts": "declaration: local.omasend, Home Manager GUI trial; upstream source 8a40955fc3dec47d0ec215c4ecd7e2344b1b0fcc packaged with stable nixpkgs and local updater-disable patch; upstream maintenance assessment pending",
+      "audit": "\u2014 / \u2014; pending current revision",
+      "reports": [
+        {
+          "agent": "Codex",
+          "model": "gpt-6-sol with independent gpt-6-astra review",
+          "path": "omasend-2026-12-03-6063a12.md",
+          "identity": "6063a12b1260a6909804941bb8dfbd5a0bfcb29d",
+          "date": "2026-12-03",
+          "result": "partial; prior source revision"
+        }
+      ],
+      "variants": [
+        {
+          "name": "omasend",
+          "path": "/nix/store/mr407q4bbgv59jf4mk59nymcnkssg64v-omasend-0.5.0-unstable-2026-12-07",
+          "version": "0.5.0-unstable-2026-12-07",
+          "scope": "declaration: local.omasend",
+          "declarations": [
+            "home/modules/gui-clients.nix",
+            "home/pkgs/omasend.nix"
           ]
         }
       ]
@@ -3343,7 +3399,7 @@
     {
       "id": "module/home/options/env.nix",
       "priority": 2,
-      "version": "sha256:4e51cfdc5ce328d8d23809284effe82b868179c1f7c208893f688106705fee63",
+      "version": "sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending"
@@ -4271,14 +4327,15 @@
       "priority": 2,
       "version": "3.12",
       "location": "",
-      "contexts": "system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "contexts": "retired audit queue inventory patch comparison",
+      "audit": "\u2014 / \u2014; retired 2026-12-07",
       "variants": [
         {
           "name": "diffutils",
           "path": "/nix/store/aqq53g5lgr9n9hxzmbblpfzds5z067ca-diffutils-3.12",
           "version": "3.12",
-          "scope": "system/fonts"
+          "scope": "historical audit queue selection",
+          "declarations": []
         }
       ]
     },
@@ -6328,19 +6385,19 @@
       },
       "priority": 2,
       "version": "0.30.2+0.115.1",
-      "location": "flake.nix, home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix, ",
+      "location": "flake.nix, home/modules/cli-utilities.nix, home/options/programs/codex-rules.nix",
       "contexts": "declaration: local.nur, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
           "name": "nur",
-          "path": "/nix/store/c3bxf1l6z5i4n9xng1l3bvnx0m15wq8c-nur-0.30.2+0.115.1",
+          "path": "/nix/store/9r0b17fna55jnmw7vkb4pqi6d1ai40cv-nur-0.30.2+0.115.1",
           "version": "0.30.2+0.115.1",
           "scope": "home"
         },
         {
           "name": "nur",
-          "path": "/nix/store/c3bxf1l6z5i4n9xng1l3bvnx0m15wq8c-nur-0.30.2+0.115.1",
+          "path": "/nix/store/9r0b17fna55jnmw7vkb4pqi6d1ai40cv-nur-0.30.2+0.115.1",
           "version": "0.30.2+0.115.1",
           "scope": "declaration: local.nur",
           "declarations": [
@@ -7740,14 +7797,15 @@
       "priority": 2,
       "version": "2.42.3",
       "location": "",
-      "contexts": "system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "contexts": "retired audit queue process lock selection",
+      "audit": "\u2014 / \u2014; retired 2026-12-07",
       "variants": [
         {
           "name": "util-linux",
           "path": "/nix/store/0bmapmnznzaxgx76jhzbznhlwq738g03-util-linux-2.42.3-bin",
           "version": "2.42.3",
-          "scope": "system/fonts"
+          "scope": "historical audit queue selection",
+          "declarations": []
         }
       ]
     },
@@ -8852,15 +8910,27 @@
         "asOf": "2026-12-02T18:56:56Z"
       },
       "priority": 3,
-      "version": "20250501",
+      "version": "20260801",
       "location": "home/options/gtk.nix",
       "contexts": "declaration: Papirus-Light icon theme, home",
-      "audit": "— / —; pending",
+      "audit": "— / —; pending re-audit for 20260801; prior 2026-12-07 / nixos-26.11, 20250501 completed by Kimi; ledger.md#kimi-package-papirus-icon-theme-20250501-herdr",
+      "reports": [
+        {
+          "agent": "Kimi Code CLI",
+          "model": "K2.8 Preview (thinking high)",
+          "report": "kimi-package-papirus-icon-theme-20250501-260c5b856b22-report.md",
+          "identity": "260c5b856b22a55929fedfd4bd25cfabf393818d808b7712320d01336e8a8bf1",
+          "version": "20250501",
+          "release": "nixos-26.11",
+          "date": "2026-12-07",
+          "result": "completed"
+        }
+      ],
       "variants": [
         {
           "name": "papirus-icon-theme",
-          "path": "/nix/store/ljp572c0l1f51rf00mbwzh1wfgxchi0a-papirus-icon-theme-20250501",
-          "version": "20250501",
+          "path": "/nix/store/l49vlyfa47c0dvbwc5g0b208k56p6kik-papirus-icon-theme-20260801",
+          "version": "20260801",
           "scope": "home",
           "declarations": ["home/options/gtk.nix"]
         }
@@ -8884,7 +8954,19 @@
       "version": "1.0.37",
       "location": "nixos/modules/desktop.nix, ",
       "contexts": "declaration: local.sarasa-fixed-sc, system/fonts",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-07 / nixos-26.11, 1.0.37; completed by Kimi; ledger.md#kimi-package-sarasa-fixed-sc-809e13a0d63a",
+      "reports": [
+        {
+          "agent": "Kimi Code CLI",
+          "model": "K2.8 Preview (thinking high)",
+          "report": "kimi-package-sarasa-fixed-sc-1.0.37-809e13a0d63a-report.md",
+          "identity": "809e13a0d63ae4ad415e40da00c395be6b93c072546b452bbb7f42df5cd5be83",
+          "version": "1.0.37",
+          "release": "nixos-26.11",
+          "date": "2026-12-07",
+          "result": "completed"
+        }
+      ],
       "variants": [
         {
           "name": "sarasa-fixed-sc",
@@ -9063,7 +9145,7 @@
     },
     {
       "path": "home/files/bin/kimi-sandbox",
-      "sha256": "c3e149c10d3dc22db6fe19a88712d8263cba592db30bdeb2f518d380ecda0c5b"
+      "sha256": "8e10c56fec0c57a971f518e1d34d5c56f2f2610b97dd8f6d9c153c69e98ff6cc"
     },
     {
       "path": "home/files/bin/l",

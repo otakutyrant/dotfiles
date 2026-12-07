@@ -55,6 +55,10 @@
           # unstable package set as the application derivation.
           kimi-code = unstablePackages.callPackage ./home/pkgs/kimi-code.nix { };
           nmrs = final.callPackage ./home/pkgs/nmrs.nix { };
+          omasend-nsh = final.callPackage ./home/pkgs/omasend-nsh.nix { };
+          omasend = final.callPackage ./home/pkgs/omasend.nix {
+            nshCli = final.local.omasend-nsh;
+          };
           nur = final.callPackage ./home/pkgs/nur.nix { };
           nutstore = final.callPackage ./home/pkgs/nutstore.nix { };
           oximedia = final.callPackage ./home/pkgs/oximedia.nix { };
@@ -86,36 +90,42 @@
       };
     in
     {
-      # Validate the same rendered scripts Home Manager installs. This output
-      # builds templates only; it does not activate or execute session code.
-      packages.${system}.workflow-templates =
-        let
-          homeConfig = inputs.self.homeConfigurations.${username}.config;
-          extraEnvText = homeConfig.programs.nushell.extraEnv;
-          # builtins.match drops the store-path context, which let linkFarm
-          # create a dangling symlink instead of realizing this template.
-          extraEnv = inputs.nixpkgs.lib.addContextFrom extraEnvText (
-            builtins.elemAt (builtins.match "source-env (.*)" extraEnvText) 0
-          );
-        in
-        developmentPackages.linkFarm "dotfiles-workflow-templates" [
-          {
-            name = "extra-env.nu";
-            path = extraEnv;
-          }
-          {
-            name = "codeql.nu";
-            path = homeConfig.home.file.".local/bin/codeql".source;
-          }
-          {
-            name = "nvidia-settings.nu";
-            path = homeConfig.home.file.".local/bin/nvidia-settings".source;
-          }
-          {
-            name = "rqbit-magnet-handler.nu";
-            path = homeConfig.home.file.".local/libexec/rqbit-magnet-handler".source;
-          }
-        ];
+      # Expose the trial package for a focused build before Home Manager activation.
+      packages.${system} = {
+        omasend = developmentPackages.local.omasend;
+        omasend-nsh = developmentPackages.local.omasend-nsh;
+
+        # Validate the same rendered scripts Home Manager installs. This output
+        # builds templates only; it does not activate or execute session code.
+        workflow-templates =
+          let
+            homeConfig = inputs.self.homeConfigurations.${username}.config;
+            extraEnvText = homeConfig.programs.nushell.extraEnv;
+            # builtins.match drops the store-path context, which let linkFarm
+            # create a dangling symlink instead of realizing this template.
+            extraEnv = inputs.nixpkgs.lib.addContextFrom extraEnvText (
+              builtins.elemAt (builtins.match "source-env (.*)" extraEnvText) 0
+            );
+          in
+          developmentPackages.linkFarm "dotfiles-workflow-templates" [
+            {
+              name = "extra-env.nu";
+              path = extraEnv;
+            }
+            {
+              name = "codeql.nu";
+              path = homeConfig.home.file.".local/bin/codeql".source;
+            }
+            {
+              name = "nvidia-settings.nu";
+              path = homeConfig.home.file.".local/bin/nvidia-settings".source;
+            }
+            {
+              name = "rqbit-magnet-handler.nu";
+              path = homeConfig.home.file.".local/libexec/rqbit-magnet-handler".source;
+            }
+          ];
+      };
 
       devShells.${system}.default = developmentPackages.mkShell {
         packages = with developmentPackages; [

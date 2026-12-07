@@ -13,9 +13,13 @@ def launch [args: list<string>, no_nix_daemon: bool] {
         $launcher_args = $launcher_args | append "--no-nix-daemon"
     }
 
-    # Sandboxed Kimi sessions are unattended by default, so let Kimi decide
-    # and act without pausing for approval prompts.
-    ^$launcher ...$launcher_args kimi --auto ...$args
+    # Kimi's prompt mode is already noninteractive and rejects --auto. Keep
+    # --auto for interactive sessions, which otherwise ask for approvals.
+    if "--prompt" in $args {
+        ^$launcher ...$launcher_args kimi ...$args
+    } else {
+        ^$launcher ...$launcher_args kimi --auto ...$args
+    }
 }
 
 # Run Kimi Code with its own state and the shared global agent instructions.
