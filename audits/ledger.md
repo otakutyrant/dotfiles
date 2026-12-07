@@ -4442,7 +4442,9 @@ a completed or in-progress audit record.
   lock, not font-parser vulnerabilities or the complete Nix closure. Update
   Brotli in the development lock and Nix build closure to 1.2.1 or later, then
   re-scan this identity. Retain the dedicated workspace and raw scanner output
-  while this finding is unresolved; the queue is paused for user direction.
+  while this finding is unresolved. The user directed on 2026-11-12 that the
+  queue continue after recorded critical findings, so the next distinct entity
+  may proceed.
 
 <a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
 
