@@ -4389,3 +4389,28 @@ a completed or in-progress audit record.
 - Next step: only after the user resumes audits, continue this exact entity
   session and preserve its report and scanner evidence before selecting another
   entity.
+
+<a id="opencode-package-zhongdou-sans-41f51d612f1c-started"></a>
+
+## 2026-12-07 — `package/zhongdou-sans` — P3 — OpenCode quota paused
+
+- Identity: `41f51d612f1cc280b0f1f9bf552d71596aa3acb3f28583460046714b7c98d52c`;
+  host NixOS release `nixos-26.11`; recorded version `3.001`.
+- Supplying package set: external `zhongdou-sans` flake at locked revision
+  `2e4366aa131c5d6aaf0d62c0075ab3070b6fa054`, following stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`.
+- Installed artifact:
+  `/nix/store/7yk4z44hwhv7437fd5rrianqglmn3nnp-zhongdou-sans-3.001`; NAR hash
+  `sha256-od1o5m+p3isfqqiOz/9yNmUE3uuo+ogIWSIYmKFJJLQ=`.
+- Scope: exact locked font source, installed artifact, recipe and hooks,
+  dependencies, font contents, local selection and configuration, permissions,
+  and sandbox boundaries. Model: `opencode/deepseek-v4.1-flash-free`.
+- Workspace: `~/tmp/dotfiles-audits/herdr-zhongdou-sans-opencode-41f51d612f1c`.
+  The source and identity key are preserved in `assignment.json` there. OpenCode
+  session `ses_daeeb57f9ffeOEw0JD7sboyt3e` remains open in Herdr pane `wW:pG`.
+- Status: the free-message quota interrupted the audit before a report or
+  scanner result was written. The live wall says it resets at 00:18 on
+  2026-12-08; the Herdr continuation plugin is armed for 00:19. No coverage is
+  claimed. Next step: resume this same session after the reset, preserve its
+  report, scanner output, and result in `audits/`, then finalize this entry and
+  the inventory report attribution.
