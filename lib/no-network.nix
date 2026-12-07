@@ -11,6 +11,14 @@
   The filesystem remains available so the package retains its ordinary local
   file behavior. This blocks direct network sockets, but host Unix sockets may
   still provide access to network-capable services.
+
+  Bubblewrap creates a user namespace for an unprivileged caller, applies
+  no_new_privs, and marks bind mounts nosuid. A helper that relies on setuid or
+  file capabilities therefore cannot gain its host privileges. Do not wrap
+  programs whose core operation needs such a helper, including Linux-PAM clients
+  such as screen lockers that call `/run/wrappers/bin/unix_chkpwd` to read
+  `/etc/shadow`, and tools that escalate through `pkexec`, `sudo`, `fusermount`,
+  or `newuidmap`.
 */
 package:
 

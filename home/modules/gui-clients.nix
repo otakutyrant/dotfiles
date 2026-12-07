@@ -79,7 +79,8 @@ in
     # Wayland
     pkgs.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
     pkgs.swayidle # Idle timeout manager used by the Home Manager service.
-    (noNetwork pkgs.swaylock) # Screen locker invoked by Sway key bindings and idle timeouts.
+    # Keep swaylock outside noNetwork: pam_unix needs setuid unix_chkpwd.
+    pkgs.swaylock # Screen locker invoked by Sway key bindings and idle timeouts.
     (noNetwork wayshot)
     # Rust selector used for click-to-monitor and drag-to-region screenshots.
     (noNetwork pkgs.local.waysip)

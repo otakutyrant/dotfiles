@@ -1,8 +1,5 @@
 { pkgs, ... }:
 
-let
-  noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
-in
 {
   services.swayidle = {
     enable = true;
@@ -16,7 +13,9 @@ in
     timeouts = [
       {
         timeout = 600;
-        command = "${noNetwork pkgs.swaylock}/bin/swaylock -f";
+        # Do not wrap with noNetwork: pam_unix needs setuid unix_chkpwd, which
+        # Bubblewrap disables in its user namespace and nosuid mounts.
+        command = "${pkgs.swaylock}/bin/swaylock -f";
       }
       {
         timeout = 601;

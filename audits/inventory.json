@@ -195,7 +195,7 @@
     {
       "id": "module/lib/no-network.nix",
       "priority": 0,
-      "version": "sha256:f1796f0fd27a9effe94c93d19839242e8532e14af040b5830b701c22d1d08616",
+      "version": "sha256:f67d981d89483ce1e6e481c926246c479fdbe9ffdb397ecc7683bb5295976931",
       "location": "lib/no-network.nix",
       "contexts": "local helper; Bubblewrap network namespace boundary for selected command packages, including store-absolute desktop launches",
       "audit": "— / —; pending"
@@ -1357,7 +1357,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:1de0bf6d798fb9d4c83b61a54c9704569caf6dabc325059dd07f0a06a663f917",
+      "version": "sha256:95022133afabd21572636593d1d0d1ba6c3ac3551b34ed00cfdc98aaaf3473f2",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces",
       "audit": "\u2014 / \u2014; pending"
@@ -1469,9 +1469,9 @@
     {
       "id": "module/home/options/services/swayidle.nix",
       "priority": 1,
-      "version": "sha256:61d2eb58d66295facd218375a338cac1d71484aa9b52946e23049ee0f5778ef7",
+      "version": "sha256:624d3c150f8acd78d2299a356683d7519ebdc7d4ca153bdc2f2243e260077591",
       "location": "home/options/services/swayidle.nix",
-      "contexts": "Swayidle invokes network-isolated Swaylock for idle locking",
+      "contexts": "Swayidle invokes unwrapped Swaylock for idle locking so pam_unix can use setuid unix_chkpwd",
       "audit": "\u2014 / \u2014; pending"
     },
     {
@@ -2787,14 +2787,8 @@
       "variants": [
         {
           "name": "swaylock",
-          "path": "/nix/store/xq1rb6a8qhmjcqdkjqrf4aly124dimqk-swaylock-without-network",
-          "version": "1.8.5",
-          "scope": "home"
-        },
-        {
-          "name": "swaylock",
           "path": "/nix/store/5cmxgky8sz3wp6lk9vsina6wgcqaffps-swaylock-1.8.6",
-          "version": "1.8.5",
+          "version": "1.8.6",
           "scope": "declaration: swaylock",
           "declarations": [
             "home/modules/gui-clients.nix",

@@ -202,7 +202,12 @@ The NixOS earlyoom service uses systemd `PrivateNetwork` in
 [its system option](nixos/options/system.nix), preserving the root service's
 process access without using a package wrapper. NixOS session roots,
 authentication and network services, and data-only packages are not selected for
-the helper.
+the helper. Do not wrap programs whose core operation needs a privileged helper:
+Bubblewrap's user namespace, `no_new_privs`, and `nosuid` bind mounts stop
+setuid and file-capability helpers from gaining their host privileges. That
+includes Linux-PAM clients such as `swaylock`, whose `pam_unix` stack calls the
+setuid `/run/wrappers/bin/unix_chkpwd` helper to read `/etc/shadow`, and tools
+that escalate through `pkexec`, `sudo`, `fusermount`, or `newuidmap`.
 
 ### XDG discipline
 
