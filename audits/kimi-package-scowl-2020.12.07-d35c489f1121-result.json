@@ -1,0 +1,14 @@
+{
+  "entityId": "package/scowl",
+  "identity": "d35c489f11211f23491a8f83a067a92ad48ddfd30c7fbbfdd88f095d4830e599",
+  "status": "completed",
+  "model": "Kimi Code CLI",
+  "scanner": {
+    "tool": "ClamAV clamscan 1.5.5 (main.cvd 63, daily.cvd 28204, bytecode.cvd 339; 3,628,215 signatures)",
+    "command": "clamscan -r --database=<workspace>/work/clamdb --infected --suppress-ok-results /nix/store/wn70r44nlaiav8z2biq820qh8ffnarm4-scowl-2020.12.07",
+    "retrievedAt": "2026-12-07T20:29:14Z",
+    "exitStatus": 0,
+    "coverage": "Full scan of the installed store artifact (646 files, 139.05 MiB read): share/dict wordlists, share/scowl finals, share/hunspell dictionaries, lib/aspell data. 0 infected files. No dependency manifest exists for this data-only package, so manifest-based scanners have no supported input."
+  },
+  "summary": "package/scowl 2020.12.07 on nixos-26.11, supplied by stable nixpkgs 8ffbc60b79e394393670d18a3c9a6b3d72aac6eb via home/modules/cli-utilities.nix:51. Upstream tag rel-2020.12.07 (commit 5ef55f9c42730ebe4394a78b77855468a6f15dd2) unpacks exactly to the recipe's pinned fixed-output hash 27ad638699d9717327a06952b920ab2836679f2a774a78ebf9f5294d5297eb88; installed artifact NAR sha256 7cd815ca4fee2be2fd5c0035e17c6fc2e20c7e41e337a5923a64354af3b10514. Recipe hooks are minimal (g++->c++ substitution, in-sandbox aspell/hunspell data build, mk-list wordlist generation); upstream build scripts reviewed as data are benign; artifact is pure data (no executables, no setuid, one relative symlink), with no credentials, egress, persistence, or privilege surface. ClamAV scan of all 646 artifact files: 0 detections. No critical finding within scope. The assignment identity digest could not be reproduced from workspace-computable hashes (recorded in report.md as a limit, not a conflict). Non-critical findings skipped per protocol. Next step: Codex integrates this completed coverage into the durable inventory and ledger; re-audit only on version, source-hash, recipe, or configuration change."
+}

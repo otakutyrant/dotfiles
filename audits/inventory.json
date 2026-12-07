@@ -9003,7 +9003,19 @@
       "version": "2020.12.07",
       "location": "home/modules/cli-utilities.nix, ",
       "contexts": "declaration: scowl, home",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "2026-12-07 / nixos-26.11, 2020.12.07; completed by Kimi; ledger.md#kimi-package-scowl-d35c489f1121-started",
+      "reports": [
+        {
+          "agent": "Kimi Code CLI",
+          "model": "K2.8 Preview (thinking high)",
+          "report": "kimi-package-scowl-2020.12.07-d35c489f1121-report.md",
+          "identity": "d35c489f11211f23491a8f83a067a92ad48ddfd30c7fbbfdd88f095d4830e599",
+          "version": "2020.12.07",
+          "release": "nixos-26.11",
+          "date": "2026-12-07",
+          "result": "completed"
+        }
+      ],
       "variants": [
         {
           "name": "scowl",
