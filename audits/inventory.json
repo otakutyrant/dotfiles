@@ -275,7 +275,7 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:bf5f32d636c37a092c5405b5da52aadf3a53317bb698f0764412e1dad2e0087b",
+      "version": "sha256:cd9ddc30c5e32982ac294183cdc72aaee35f358436e4818c30112c6011937a6a",
       "location": "nixos/options/security.nix",
       "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
