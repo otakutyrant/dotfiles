@@ -5179,7 +5179,7 @@
       },
       "priority": 2,
       "version": "1.8.2",
-      "location": "flake.nix",
+      "location": "flake.nix; home/modules/cli-utilities.nix",
       "contexts": "declaration: jq",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
@@ -5189,7 +5189,8 @@
           "version": "1.8.2",
           "scope": "declaration: jq",
           "declarations": [
-            "flake.nix"
+            "flake.nix",
+            "home/modules/cli-utilities.nix"
           ]
         }
       ]
