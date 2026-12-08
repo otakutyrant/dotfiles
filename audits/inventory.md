@@ -121,6 +121,11 @@ On 2026-12-08, the OpenCode option was added to install the shared global
 `AGENTS.md` at its XDG configuration path. The queue now has 226 eligible
 entities and 31 retired rows.
 
+The shared global `AGENTS.md` now detects Herdr-managed panes through Herdr's
+native `HERDR_ENV=1` marker and directs first-time agent interaction to
+`herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
+remain pending re-audit for the changed shared instructions.
+
 The first Herdr Kimi review completed for the recorded Papirus 20250501
 artifact. Reconciliation against the locked stable nixpkgs revision found that
 the current declaration selects 20260801. The 20250501 report remains linked as
