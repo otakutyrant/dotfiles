@@ -140,6 +140,12 @@ installed rule files are archived during Home Manager activation, and the option
 remains in the inventory as retired audit history. Current counts are 230
 eligible, 131 context only, and 26 retired.
 
+The NixOS boot option now installs a `win11` launcher that arms systemd-boot's
+one-shot entry for the auto-detected Windows Boot Manager. The launcher writes
+neither the firmware boot order nor `BootNext`, and the option's changed module
+identity is pending re-audit. Queue counts are unchanged at 230 eligible, 131
+context only, and 26 retired.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
