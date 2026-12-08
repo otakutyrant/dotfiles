@@ -173,7 +173,7 @@
     {
       "id": "module/home/options/programs/kimi.nix",
       "priority": 0,
-      "version": "sha256:9f56b9a8fdcfe44b9e71757e970576158691b7c7bc86ca33372406cd02951d99",
+      "version": "sha256:f9a29989357cde9c9881e86044ae491189577481aafeaf61610bbe8f8d97f29c",
       "location": "home/options/programs/kimi.nix",
       "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, Herdr Kimi integration hook, and polkit-confirmed unsandboxed launch; the mutable user config owns the default thinking effort",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
