@@ -143,8 +143,8 @@ eligible, 131 context only, and 26 retired.
 The NixOS boot option now installs a `win11` launcher that arms systemd-boot's
 one-shot entry for the auto-detected Windows Boot Manager. The launcher writes
 neither the firmware boot order nor `BootNext`, and the option's changed module
-identity is pending re-audit. Queue counts are unchanged at 230 eligible, 131
-context only, and 26 retired.
+identity is pending re-audit. No entity is added, so the queue counts are
+unchanged.
 
 ## Release and package-set identity
 
