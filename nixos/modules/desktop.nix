@@ -186,6 +186,13 @@
 
   # Desktop infrastructure shared by graphical applications in the Sway
   # session. These are system D-Bus or hardware-facing services.
+  # Sway has no credential store of its own, so graphical applications reach
+  # the Secret Service through GNOME Keyring. The module adds pam_gnome_keyring
+  # to the `login` PAM service, and greetd defines its PAM service in terms of
+  # `login`, so the account password unlocks a keyring that shares it. It also
+  # installs the D-Bus-activated daemon and the GCR prompter, so an existing
+  # keyring with a different password still gets its unlock dialog.
+  services.gnome.gnome-keyring.enable = true;
   services.libinput.enable = true;
   services.gvfs.enable = true;
   # UDisks2 lets file managers such as Nautilus mount and eject drives.

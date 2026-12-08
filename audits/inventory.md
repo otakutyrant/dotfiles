@@ -121,6 +121,13 @@ On 2026-12-08, the OpenCode option was added to install the shared global
 `AGENTS.md` at its XDG configuration path. The queue now has 226 eligible
 entities and 31 retired rows.
 
+On 2026-12-08, the desktop module re-declared GNOME Keyring for the Sway
+session. `services.gnome.gnome-keyring` now supplies the Secret Service, and
+greetd's `login`-based PAM rules unlock the account keyring at login. The GCR
+and GNOME Keyring package rows left retirement and are pending re-audit under
+nixos-26.11; the former keyring option row and its file remain retired. The
+queue now has 228 eligible entities and 29 retired rows.
+
 The shared global `AGENTS.md` now detects Herdr-managed panes through Herdr's
 native `HERDR_ENV=1` marker and directs first-time agent interaction to
 `herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
