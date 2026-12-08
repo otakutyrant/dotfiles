@@ -245,10 +245,16 @@
     {
       "id": "module/nixos/options/boot.nix",
       "priority": 0,
-      "version": "sha256:87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6",
+      "version": "sha256:bbda4eadf11c803b3b28dd85b6501fb06b96995165bbe420372bbd8253a69f5d",
       "location": "nixos/options/boot.nix",
-      "contexts": "local module/helper",
-      "audit": "2026-11-26 / sha256:87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6; completed for static and evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsbootnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsbootnix"
+      "contexts": "local module/helper; win11 one-shot chainload launcher for the auto-detected Windows Boot Manager",
+      "audit": "— / —; pending re-audit for sha256:bbda4eadf11c803b3b28dd85b6501fb06b96995165bbe420372bbd8253a69f5d; prior 2026-11-26 / sha256:87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6; completed for static and evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsbootnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsbootnix",
+      "sources": [
+        {
+          "path": "nixos/files/boot/win11.nu",
+          "sha256": "3a7589a4d94f365a7bef2bf24ada16335febc5ee5bc60bd35f0e407a5a9caea6"
+        }
+      ]
     },
     {
       "id": "module/nixos/options/networking.nix",
@@ -9360,6 +9366,10 @@
     {
       "path": "home/options/programs/nushell/extra-env.nu",
       "sha256": "21457b870bb323d825fcc307e4d8e93324c3eeab89baf97844251f35ec8a412c"
+    },
+    {
+      "path": "nixos/files/boot/win11.nu",
+      "sha256": "3a7589a4d94f365a7bef2bf24ada16335febc5ee5bc60bd35f0e407a5a9caea6"
     },
     {
       "path": "nixos/files/git-hooks/pre-push",
