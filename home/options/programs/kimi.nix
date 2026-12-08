@@ -20,6 +20,14 @@
     KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
   };
   home.packages = [ pkgs.local.kimi-code ];
+  home.file.".local/bin/kimi" = {
+    source = pkgs.replaceVars ../../files/libexec/confirm-agent.nu {
+      pkcheck = lib.getExe' pkgs.polkit "pkcheck";
+      action = "org.otakutyrant.agent-launch.kimi";
+      executable = lib.getExe pkgs.local.kimi-code;
+    };
+    executable = true;
+  };
 
   # Herdr's hook reports the exact Kimi session ID used by Agent Usage.
   # no-bash-allow: Home Manager activation runs Herdr's integration installer through its required shell interface.

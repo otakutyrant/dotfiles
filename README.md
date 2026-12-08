@@ -287,6 +287,12 @@ Codex, Kimi Code, Grok Build, and OpenCode install the shared `AGENTS.md` at
 their XDG configuration paths. All four have trusted sandbox launchers for
 working with untrusted repositories.
 
+The ordinary `kimi`, `grok`, and `opencode` commands authenticate the current
+user through polkit before starting outside a sandbox. The agents keep the
+user's UID; authentication grants no additional file or system access. Their
+`*-sandbox` launchers call the packaged binaries directly and need no
+confirmation.
+
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 That module installs the user-owned
 [`herdr-continuations`](https://github.com/otakutyrant/herdr-continuations)

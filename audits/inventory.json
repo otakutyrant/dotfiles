@@ -151,9 +151,9 @@
     {
       "id": "module/home/options/programs/grok.nix",
       "priority": 0,
-      "version": "sha256:e646e6b785e0c1b3153e0c4001eec3aae623689c12cc6c6c1bb2c0b1af25bd4a",
+      "version": "sha256:4dad258f5e16b7870d33f831ddb52d27fc9179d0852d6cee43213f806e732ecc",
       "location": "home/options/programs/grok.nix",
-      "contexts": "local module/helper; Grok Build package, credentials, and sandbox state",
+      "contexts": "local module/helper; Grok Build package, credentials, sandbox state, and polkit-confirmed unsandboxed launch",
       "audit": "— / —; pending"
     },
     {
@@ -173,17 +173,17 @@
     {
       "id": "module/home/options/programs/kimi.nix",
       "priority": 0,
-      "version": "sha256:7cc3e8cb35e4e9af8af997ddeb9ed325546254b0f8505aa828d5e5aaef459621",
+      "version": "sha256:9f56b9a8fdcfe44b9e71757e970576158691b7c7bc86ca33372406cd02951d99",
       "location": "home/options/programs/kimi.nix",
-      "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, and Herdr Kimi integration hook; the mutable user config owns the default thinking effort",
+      "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, Herdr Kimi integration hook, and polkit-confirmed unsandboxed launch; the mutable user config owns the default thinking effort",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
     },
     {
       "id": "module/home/options/programs/opencode.nix",
       "priority": 0,
-      "version": "sha256:5fb2743ad350a9afa7ecea215d23d12192a1a2167becaf06b7390a98321c70df",
+      "version": "sha256:fc2f763dd917ae14c3ce08656f719bc27b49cc5a70c8534a7c3baebd25492f3e",
       "location": "home/options/programs/opencode.nix",
-      "contexts": "OpenCode XDG global instruction installation from the shared AGENTS.md",
+      "contexts": "OpenCode XDG global instruction installation from the shared AGENTS.md and polkit-confirmed unsandboxed launch",
       "audit": "— / —; pending"
     },
     {
@@ -275,9 +275,9 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:53d405743b97da5ad5f32f1c20e2a7d1f0036750bfe32c2aebc83b6324a8eb5f",
+      "version": "sha256:bf5f32d636c37a092c5405b5da52aadf3a53317bb698f0764412e1dad2e0087b",
       "location": "nixos/options/security.nix",
-      "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master",
+      "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
     },
     {

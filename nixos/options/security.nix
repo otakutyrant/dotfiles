@@ -12,6 +12,10 @@
   # Keep sudo password-protected and provide polkit for graphical elevation.
   security.sudo.wheelNeedsPassword = true;
   security.polkit.enable = true;
+  # These actions authenticate the caller only; the coding agents never run
+  # through pkexec or gain another UID. No retained authorization is requested.
+  environment.etc."polkit-1/actions/org.otakutyrant.agent-launch.policy".source =
+    ../files/polkit-1/actions/org.otakutyrant.agent-launch.policy;
   # Swaylock and greetd both use Linux-PAM for authentication.
   security.pam.services.swaylock = { };
 
