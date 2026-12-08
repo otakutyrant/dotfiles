@@ -192,7 +192,7 @@
       "version": "sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005",
       "location": "home/options/scripts.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
+      "audit": "— / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; pending re-audit (home/files/bin/sandbox changed); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
     },
     {
       "id": "module/home/options/services/gnome-keyring.nix",
@@ -9190,7 +9190,7 @@
     },
     {
       "path": "home/files/bin/sandbox",
-      "sha256": "b3b64c180e6b766fdda762eaa9e5ade077431cb5c3e214bba35a070f1f1f5e86"
+      "sha256": "9e2082b9dc5d32c5b8a5fd0cf5415d9fdade375177073f4b133f1f8ecc173339"
     },
     {
       "path": "home/files/config/autostart/gnome-text-editor-scratchpad.desktop",
