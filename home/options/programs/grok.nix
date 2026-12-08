@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # xAI's stable channel has 1.0.98, while the pinned nixpkgs-unstable recipe
@@ -20,4 +25,12 @@ in
 
   # Keep the coding agent on the pinned unstable package set.
   home.packages = [ grokBuild ];
+  home.file.".local/bin/grok" = {
+    source = pkgs.replaceVars ../../files/libexec/confirm-agent.nu {
+      pkcheck = lib.getExe' pkgs.polkit "pkcheck";
+      action = "org.otakutyrant.agent-launch.grok";
+      executable = lib.getExe grokBuild;
+    };
+    executable = true;
+  };
 }
