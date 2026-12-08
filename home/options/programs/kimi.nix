@@ -30,8 +30,12 @@
   };
 
   # Herdr's hook reports the exact Kimi session ID used by Agent Usage.
+  # Herdr probes `kimi --version` during installation, so resolve that probe
+  # to the packaged binary without opening an authentication prompt.
   # no-bash-allow: Home Manager activation runs Herdr's integration installer through its required shell interface.
   home.activation.installHerdrKimiIntegration = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    KIMI_CODE_HOME=${lib.escapeShellArg "${config.xdg.configHome}/kimi-code"} ${lib.getExe pkgs.herdr} integration install kimi
+    PATH=${
+      lib.makeBinPath [ pkgs.local.kimi-code ]
+    }:$PATH KIMI_CODE_HOME=${lib.escapeShellArg "${config.xdg.configHome}/kimi-code"} ${lib.getExe pkgs.herdr} integration install kimi
   '';
 }
