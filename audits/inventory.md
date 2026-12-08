@@ -110,6 +110,13 @@ entity. The queue first visits entities with no audit by any agent from P3 to
 P0, then current identities without completed primary coverage. Each entity gets
 its own workspace and session.
 
+On 2026-12-08, Cindy was removed from the Home Manager package list and local
+overlay. Its recipe, legacy skill discovery link, and Cindy-specific GNOME
+Keyring setup were removed. The Cindy package and definition, keyring option,
+and selected GCR and GNOME Keyring package rows remain retired in JSON with
+their audit history. The queue now has 225 eligible entities and 31 retired
+rows.
+
 The first Herdr Kimi review completed for the recorded Papirus 20250501
 artifact. Reconciliation against the locked stable nixpkgs revision found that
 the current declaration selects 20260801. The 20250501 report remains linked as

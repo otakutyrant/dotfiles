@@ -4534,3 +4534,13 @@ a completed or in-progress audit record.
 - Status: in progress; no scanner coverage or finding is claimed yet. Next step:
   collect the agent's result, preserve sanitized evidence in `audits/`, and
   update inventory attribution.
+
+## 2026-12-08 — Cindy declaration retired
+
+Cindy 0.1.153 was removed from the Home Manager package list and local overlay.
+The local package recipe, Cindy's legacy skill-discovery link, and the
+Cindy-specific GNOME Keyring option were removed. The selected GCR and GNOME
+Keyring packages were retired with that option. Their inventory rows preserve
+the original versions, identities, audit results, and evidence links. No new
+security audit was performed for this removal. Existing Cindy user profiles and
+audit reports remain untouched.

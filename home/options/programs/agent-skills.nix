@@ -30,6 +30,4 @@ in
     // discoveryLinks "grok/skills"
     // discoveryLinks "opencode/skills";
 
-  # Cindy's cross-engine host catalog still searches this legacy path.
-  home.file = discoveryLinks ".agents/skills";
 }

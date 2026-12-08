@@ -220,17 +220,6 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
-    "package": "package/cindy",
-    "version": "0.1.153",
-    "declaration": "home/modules/development.nix; home/pkgs/cindy.nix",
-    "repository": "https://github.com/makecindy/cindy",
-    "mapping": "explicit",
-    "homepage": null,
-    "sourceUrl": "https://github.com/makecindy/cindy/releases/download/v0.1.153/cindy-0.1.153-linux-x64-global.deb",
-    "licenseStatus": "unknown",
-    "licenseSource": null
-  },
-  {
     "package": "package/clash-verge-rev",
     "version": "2.5.2",
     "declaration": "nixos/modules/desktop.nix",
@@ -473,17 +462,6 @@
     "licenseSource": null
   },
   {
-    "package": "package/gcr",
-    "version": "3.41.2",
-    "declaration": "home/options/services/gnome-keyring.nix",
-    "repository": "https://gitlab.gnome.org/GNOME/gcr",
-    "mapping": "homepage",
-    "homepage": "https://gitlab.gnome.org/GNOME/gcr",
-    "sourceUrl": "mirror://gnome/sources/gcr/3.41/gcr-3.41.2.tar.xz",
-    "licenseStatus": "free",
-    "licenseSource": "nixpkgs meta.license"
-  },
-  {
     "package": "package/gh",
     "version": "2.102.0",
     "declaration": "home/modules/cli-utilities.nix, home/options/programs/git.nix, ",
@@ -526,17 +504,6 @@
     "sourceUrl": null,
     "licenseStatus": "unknown",
     "licenseSource": null
-  },
-  {
-    "package": "package/gnome-keyring",
-    "version": "50.0",
-    "declaration": "home/options/services/gnome-keyring.nix",
-    "repository": "https://gitlab.gnome.org/GNOME/gnome-keyring",
-    "mapping": "homepage",
-    "homepage": "https://gitlab.gnome.org/GNOME/gnome-keyring",
-    "sourceUrl": "mirror://gnome/sources/gnome-keyring/50/gnome-keyring-50.0.tar.xz",
-    "licenseStatus": "free",
-    "licenseSource": "nixpkgs meta.license"
   },
   {
     "package": "package/gnome-system-monitor",

@@ -47,9 +47,6 @@
 
         local = {
           blobmoji = final.callPackage ./home/pkgs/blobmoji.nix { };
-          # Cindy is a prebuilt Electron app; build its wrapper and native
-          # library closure from the pinned unstable package set.
-          cindy = unstablePackages.callPackage ./home/pkgs/cindy.nix { };
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
           # Keep Kimi's Node.js and pnpm build inputs on the same pinned
           # unstable package set as the application derivation.
