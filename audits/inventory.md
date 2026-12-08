@@ -114,8 +114,17 @@ On 2026-12-08, Cindy was removed from the Home Manager package list and local
 overlay. Its recipe, legacy skill discovery link, and Cindy-specific GNOME
 Keyring setup were removed. The Cindy package and definition, keyring option,
 and selected GCR and GNOME Keyring package rows remain retired in JSON with
-their audit history. The queue now has 225 eligible entities and 31 retired
+their audit history. The queue then had 225 eligible entities and 31 retired
 rows.
+
+On 2026-12-08, the OpenCode option was added to install the shared global
+`AGENTS.md` at its XDG configuration path. The queue now has 226 eligible
+entities and 31 retired rows.
+
+The shared global `AGENTS.md` now detects Herdr-managed panes through Herdr's
+native `HERDR_ENV=1` marker and directs first-time agent interaction to
+`herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
+remain pending re-audit for the changed shared instructions.
 
 The first Herdr Kimi review completed for the recorded Papirus 20250501
 artifact. Reconciliation against the locked stable nixpkgs revision found that

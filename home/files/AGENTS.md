@@ -78,6 +78,15 @@ sandbox is the enforcement boundary: it limits the worker to the current
 repository, the selected agent state, and the explicitly exposed system
 resources. Do not use Codex `--sandbox` options to redefine that boundary.
 
+# Detect Herdr-managed sessions.
+
+Herdr exports `HERDR_ENV=1` into every managed pane. Immediately after launch,
+check that variable. When it is `1`, the agent is running inside Herdr; on the
+first prompt that involves interacting with another agent, read Herdr's agent
+skill with `herdr --skill` before using Herdr to inspect or control that agent.
+When `HERDR_ENV` is absent or not `1`, do not inspect or control a Herdr
+session.
+
 # Preserve data when deleting or replacing content.
 
 Use `rm -r -- <path>` for recursive removal. Never use `rm -rf`, `rm -fr`,
