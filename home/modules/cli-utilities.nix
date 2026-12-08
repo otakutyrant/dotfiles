@@ -17,6 +17,7 @@ in
     config.programs.ssh.package # SSH client and related secure-shell utilities.
 
     (noNetwork pkgs.file) # Yazi uses this command to detect file types and MIME types.
+    (noNetwork pkgs.jq) # JSON processor for repository scripts and interactive queries.
 
     config.programs.direnv.package # Per-directory environment loader.
 
