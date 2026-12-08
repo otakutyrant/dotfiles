@@ -20,11 +20,11 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 45,
-      "declaredPackages": 166
+      "declaredPackages": 168
     },
-    "currentEligibleCount": 226,
+    "currentEligibleCount": 228,
     "currentContextOnlyCount": 131,
-    "retiredCount": 31
+    "retiredCount": 29
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -701,17 +701,17 @@
       },
       "priority": 0,
       "version": "3.41.2",
-      "location": "home/options/services/gnome-keyring.nix",
-      "contexts": "D-Bus keyring password prompt",
-      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05, 3.41.2 sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=; completed for selected prompt scope; ledger.md#2026-11-29--packagegcr-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegcr-continuation; retired 2026-12-08 (Cindy removed from dotfiles)",
+      "location": "nixos/modules/desktop.nix",
+      "contexts": "D-Bus prompter for keyring unlock dialogs selected by services.gnome.gnome-keyring",
+      "audit": "— / —; pending re-audit for nixos-26.11; prior 2026-11-29 / nixos-26.05, 3.41.2 sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=; completed for selected prompt scope; ledger.md#2026-11-29--packagegcr-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegcr-continuation; retired 2026-12-08, then re-declared the same day by services.gnome.gnome-keyring",
       "variants": [
         {
           "name": "gcr",
           "path": "/nix/store/flhnq9nifdxp2jf12572hrzc3b6hwvnv-gcr-3.41.2",
           "version": "3.41.2",
-          "scope": "service dependency",
+          "scope": "services.dbus.packages prompter for Secret Service unlock dialogs",
           "declarations": [
-            "home/options/services/gnome-keyring.nix"
+            "nixos/modules/desktop.nix"
           ]
         }
       ]
@@ -732,17 +732,17 @@
       },
       "priority": 0,
       "version": "50.0",
-      "location": "home/options/services/gnome-keyring.nix",
-      "contexts": "user Secret Service; useWrappedDaemon=false; secrets component only",
-      "audit": "2026-11-29 / nixos-26.05, 50.0 sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=; completed for selected secrets daemon; ledger.md#2026-11-29--packagegnome-keyring-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegnome-keyring-continuation; retired 2026-12-08 (Cindy removed from dotfiles)",
+      "location": "nixos/modules/desktop.nix",
+      "contexts": "NixOS services.gnome.gnome-keyring: Secret Service daemon, pam_gnome_keyring login unlock, capability wrapper",
+      "audit": "— / —; pending re-audit for nixos-26.11; prior 2026-11-29 / nixos-26.05, 50.0 sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=; completed for selected secrets daemon; ledger.md#2026-11-29--packagegnome-keyring-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegnome-keyring-continuation; retired 2026-12-08, then re-declared the same day by services.gnome.gnome-keyring",
       "variants": [
         {
           "name": "gnome-keyring",
-          "path": "/nix/store/jfgn992hs3kp1bpfxv0hys4l3zff2i0a-gnome-keyring-50.0",
+          "path": "/nix/store/ii0yyvmzq1s5gcrzcjxhmm968wfk62l2-gnome-keyring-50.0",
           "version": "50.0",
-          "scope": "service dependency",
+          "scope": "Secret Service daemon, PAM login unlock, and capability wrapper selected by services.gnome.gnome-keyring",
           "declarations": [
-            "home/options/services/gnome-keyring.nix"
+            "nixos/modules/desktop.nix"
           ]
         }
       ]
@@ -3533,7 +3533,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:520d7fea3e55f5732bc81a594bdad55030749b42f49b66206ceed3c57912cfe6",
+      "version": "sha256:6bd81e6fa0d59886ea12dd14086e90cb6b52d7db9574a8b9cf64d382a1c49542",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "\u2014 / \u2014; pending",

@@ -4544,3 +4544,13 @@ Keyring packages were retired with that option. Their inventory rows preserve
 the original versions, identities, audit results, and evidence links. No new
 security audit was performed for this removal. Existing Cindy user profiles and
 audit reports remain untouched.
+
+## 2026-12-08 — GNOME Keyring re-declared for the desktop session
+
+`nixos/modules/desktop.nix` now enables `services.gnome.gnome-keyring`, giving
+the Sway session a D-Bus Secret Service and adding `pam_gnome_keyring` to the
+`login` PAM rules that greetd reuses. The GCR and GNOME Keyring package rows
+left retirement and are pending re-audit under nixos-26.11 with the selected
+50.0 and 3.41.2 outputs. The retired `home/options/services/gnome-keyring.nix`
+row, its evidence links, and the earlier audit results remain unchanged. No
+security audit was performed for this declaration change.
