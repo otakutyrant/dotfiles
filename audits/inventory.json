@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-07",
+  "reconciled": "2026-12-08",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -18,13 +18,13 @@
     ],
     "excludeRetired": true,
     "currentEligibleByType": {
-      "definitions": 16,
-      "options": 45,
-      "declaredPackages": 169
+      "definitions": 15,
+      "options": 44,
+      "declaredPackages": 166
     },
-    "currentEligibleCount": 230,
+    "currentEligibleCount": 225,
     "currentContextOnlyCount": 131,
-    "retiredCount": 26
+    "retiredCount": 31
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -47,7 +47,7 @@
     },
     "selectedLocalPackageDefinitions": {
       "stableCallPackageCount": 14,
-      "unstableCallPackageIds": ["definition/home/pkgs/cindy.nix", "definition/home/pkgs/kimi-code.nix"],
+      "unstableCallPackageIds": ["definition/home/pkgs/kimi-code.nix"],
       "externalFlakeSelections": ["local.zhongdou-sans: input zhongdou-sans, whose nixpkgs follows stable"],
       "upstreamUnstableAliases": [],
       "dormantLocalRecipes": ["definition/home/pkgs/zhongdou-sans.nix"]
@@ -74,7 +74,7 @@
       "version": "sha256:fba57aedbc6a6f796692b61f9c21ee6883e1590af3c31ed7864401386b855d1f",
       "location": "home/pkgs/cindy.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "— / —; pending re-audit; prior 2026-11-12 / sha256:1ec7006d8952f786fa6990e417059caee484ddd5f5db3a13a85464c0fc1fdd5d; completed; ledger.md#2026-11-12--definitionhomepkgscindynix"
+      "audit": "— / —; pending re-audit; prior 2026-11-12 / sha256:1ec7006d8952f786fa6990e417059caee484ddd5f5db3a13a85464c0fc1fdd5d; completed; ledger.md#2026-11-12--definitionhomepkgscindynix; retired 2026-12-08 (Cindy removed from dotfiles)"
     },
     {
       "id": "definition/home/pkgs/kimi-code.nix",
@@ -95,7 +95,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:82be38ed4d6e2310f6fe68650c05e9b1b1614eb95641a6d870732875c5f1ffb7",
+      "version": "sha256:315903f9361baab9023186c3dc41500b8324e569e77a89433a97f1b57b794058",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -119,7 +119,7 @@
     {
       "id": "module/home/options/programs/agent-skills.nix",
       "priority": 0,
-      "version": "sha256:1dc3dfd5dc589570ecb4d9541d7a75fdbf638e083c7f4adbcf6ab92ffe7196b0",
+      "version": "sha256:3de12c2e999a2d2e6681b7161550f30977f2b037dcaac99b71248027c1895bed",
       "location": "home/options/programs/agent-skills.nix",
       "contexts": "shared coding-agent skill installation and discovery links",
       "audit": "— / —; pending"
@@ -192,7 +192,7 @@
       "version": "sha256:5b056aea7d8b5a39719e0a56389d512ad48d5c535f64b324e97642cdcdc23b6d",
       "location": "home/options/services/gnome-keyring.nix",
       "contexts": "local module/helper; encrypted Secret Service and unlock prompt",
-      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05 / sha256:6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5 / GNOME Keyring 50.0 sha256-zwQ08TuMxdQNJwvaWZQGqzhr+FHSXOciHZZNLeZV+zc= / GCR 3.41.2 sha256-F9NkZTRn1C1NahFB6/DTL9RNRjdkdFrO9plNmK2ie6I=; completed for selected secrets and prompter scope; ledger.md#2026-11-29--modulehomeoptionsservicesgnome-keyringnix-current-output; prior partial ledger.md#2026-11-29--modulehomeoptionsservicesgnome-keyringnix-continuation retained"
+      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05 / sha256:6a93fcaf6379464b0ab2d1e1ddb27fd747503950c906028c91f82c7e9e5ae5b5 / GNOME Keyring 50.0 sha256-zwQ08TuMxdQNJwvaWZQGqzhr+FHSXOciHZZNLeZV+zc= / GCR 3.41.2 sha256-F9NkZTRn1C1NahFB6/DTL9RNRjdkdFrO9plNmK2ie6I=; completed for selected secrets and prompter scope; ledger.md#2026-11-29--modulehomeoptionsservicesgnome-keyringnix-current-output; prior partial ledger.md#2026-11-29--modulehomeoptionsservicesgnome-keyringnix-continuation retained; retired 2026-12-08 (Cindy removed from dotfiles)"
     },
     {
       "id": "module/lib/import-modules.nix",
@@ -454,10 +454,10 @@
       "priority": 0,
       "version": "0.1.153",
       "location": "home/modules/development.nix; home/pkgs/cindy.nix",
-      "contexts": "declared local.cindy international edition in Home Manager; recipe called with pinned nixpkgs-unstable",
+      "contexts": "declared local.cindy international edition in Home Manager; recipe called with pinned nixpkgs-unstable; retired with Cindy removal",
       "sourceUrl": "https://github.com/makecindy/cindy/releases/download/v0.1.153/cindy-0.1.153-linux-x64-global.deb",
       "sourceSha256": "7b9e867639b76ce353ca0a9a2067389e8919c089f6f1cb4ce8d99e1b1466422f",
-      "audit": "2026-12-03 / nixos-26.11, 0.1.153; partial; ledger.md#2026-12-03--packagecindy-01153-continuation; prior same-identity review ledger.md#2026-12-02--packagecindy-unstable-package-set; prior 2026-11-29 / nixos-26.05, 0.1.121 partial; ledger.md#2026-11-29--packagecindy-continuation",
+      "audit": "2026-12-03 / nixos-26.11, 0.1.153; partial; ledger.md#2026-12-03--packagecindy-01153-continuation; prior same-identity review ledger.md#2026-12-02--packagecindy-unstable-package-set; prior 2026-11-29 / nixos-26.05, 0.1.121 partial; ledger.md#2026-11-29--packagecindy-continuation; retired 2026-12-08 (Cindy removed from dotfiles)",
       "variants": [
         {
           "name": "cindy",
@@ -689,7 +689,7 @@
       "version": "3.41.2",
       "location": "home/options/services/gnome-keyring.nix",
       "contexts": "D-Bus keyring password prompt",
-      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05, 3.41.2 sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=; completed for selected prompt scope; ledger.md#2026-11-29--packagegcr-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegcr-continuation",
+      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05, 3.41.2 sha256-+2h4DOug2A14XGoLVqZ6it9Kgn3A2icqoJPHqHa9TfU=; completed for selected prompt scope; ledger.md#2026-11-29--packagegcr-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegcr-continuation; retired 2026-12-08 (Cindy removed from dotfiles)",
       "variants": [
         {
           "name": "gcr",
@@ -720,7 +720,7 @@
       "version": "50.0",
       "location": "home/options/services/gnome-keyring.nix",
       "contexts": "user Secret Service; useWrappedDaemon=false; secrets component only",
-      "audit": "2026-11-29 / nixos-26.05, 50.0 sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=; completed for selected secrets daemon; ledger.md#2026-11-29--packagegnome-keyring-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegnome-keyring-continuation",
+      "audit": "2026-11-29 / nixos-26.05, 50.0 sha256-raMzMLYGBOqbq74L28bCEyUW1iqR0ukVs7NI/K9ZYgI=; completed for selected secrets daemon; ledger.md#2026-11-29--packagegnome-keyring-continuation; prior 2026-11-27 partial ledger.md#2026-11-27--packagegnome-keyring-continuation; retired 2026-12-08 (Cindy removed from dotfiles)",
       "variants": [
         {
           "name": "gnome-keyring",
@@ -1166,7 +1166,7 @@
       },
       "priority": 0,
       "version": "262.2",
-      "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix; home/options/services/gnome-keyring.nix",
+      "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix",
       "contexts": "NixOS system and user service manager; directly referenced Home Manager systemctl/systemd-run/busctl commands",
       "audit": "2026-12-03 / nixos-26.11, 262.2; completed for sampled Manager authorization, live units, and current closure; ledger.md#2026-12-03--packagesystemd-2622-on-nixos-2611; prior 2026-11-29 / 260.5 + current user environment; partial, live units unavailable; ledger.md#2026-11-29--packagesystemd-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesystemd",
       "variants": [
@@ -1374,10 +1374,10 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:b4902d4dadae4092d90ef3196e3055ab642708618f3c659cd4626e6ecfc00c30",
+      "version": "sha256:c5f58cf8a9cc56b738e6a085f273f827657915c4fcc700e7bb795fa35fd96e6e",
       "location": "home/modules/development.nix",
       "contexts": "local module/helper; selected local static analysis and language server commands use private network namespaces; schema-downloading servers retain network access",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "— / —; pending"
     },
     {
       "id": "module/home/modules/gui-clients.nix",
