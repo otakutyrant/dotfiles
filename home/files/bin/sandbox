@@ -193,13 +193,26 @@ def --wrapped main [
     }
 
     let host_config_home = $env.XDG_CONFIG_HOME? | default ($host_home | path join ".config")
-    let opencode_host_skills = $host_config_home | path join "opencode/skills"
-    if ($xdg_root != null) and ($opencode_host_skills | path exists) {
+    let opencode_host_config = $host_config_home | path join "opencode"
+    if ($xdg_root != null) and ($opencode_host_config | path exists) {
         let target_opencode = $xdg_config_home | path join "opencode"
-        let target = $target_opencode | path join "skills"
         mkdir $target_opencode
-        mkdir $target
-        $arguments = $arguments | append ["--ro-bind" $opencode_host_skills $target]
+
+        # OpenCode reads global instructions from its XDG configuration
+        # directory. Expose only the shared instruction file and skill links,
+        # not the rest of the host OpenCode configuration.
+        let host_instructions = $opencode_host_config | path join "AGENTS.md"
+        if ($host_instructions | path exists) {
+            let target = $target_opencode | path join "AGENTS.md"
+            $arguments = $arguments | append ["--ro-bind" $host_instructions $target]
+        }
+
+        let host_skills = $opencode_host_config | path join "skills"
+        if ($host_skills | path exists) {
+            let target = $target_opencode | path join "skills"
+            mkdir $target
+            $arguments = $arguments | append ["--ro-bind" $host_skills $target]
+        }
     }
 
     # Do not inherit secrets or ambient authority through environment variables.

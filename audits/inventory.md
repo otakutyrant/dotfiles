@@ -126,6 +126,11 @@ native `HERDR_ENV=1` marker and directs first-time agent interaction to
 `herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
 remain pending re-audit for the changed shared instructions.
 
+The OpenCode sandbox now exposes the installed global `AGENTS.md` read-only
+inside its private XDG configuration root, alongside the existing skills bind.
+The `module/home/options/scripts.nix` row is pending re-audit for the changed
+launcher artifact.
+
 The first Herdr Kimi review completed for the recorded Papirus 20250501
 artifact. Reconciliation against the locked stable nixpkgs revision found that
 the current declaration selects 20260801. The 20250501 report remains linked as
