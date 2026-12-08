@@ -19,10 +19,10 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 44,
+      "options": 45,
       "declaredPackages": 166
     },
-    "currentEligibleCount": 225,
+    "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
     "retiredCount": 31
   },
@@ -177,6 +177,14 @@
       "location": "home/options/programs/kimi.nix",
       "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, and Herdr Kimi integration hook; the mutable user config owns the default thinking effort",
       "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
+    },
+    {
+      "id": "module/home/options/programs/opencode.nix",
+      "priority": 0,
+      "version": "sha256:5fb2743ad350a9afa7ecea215d23d12192a1a2167becaf06b7390a98321c70df",
+      "location": "home/options/programs/opencode.nix",
+      "contexts": "OpenCode XDG global instruction installation from the shared AGENTS.md",
+      "audit": "— / —; pending"
     },
     {
       "id": "module/home/options/scripts.nix",
