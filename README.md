@@ -293,7 +293,9 @@ That module installs the user-owned
 plugin at a pinned commit. A Herdr status event arms one continuation when a
 Codex, Grok Build, Kimi Code, or OpenCode pane shows a usage-limit message. The
 timer delivers it after the stated reset time, or once after five hours when no
-reset time is available. It does not retry a delivered continuation.
+reset time is available. It does not retry a delivered continuation. A wall that
+becomes due while another session is selected in that pane waits until its own
+session is selected again, and is discarded after two days.
 
 The module also installs the temporary Kimi-capable Agent Usage plugin from the
 user-owned fork at a pinned PR commit. Its install hook builds the patched Go

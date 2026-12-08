@@ -7,7 +7,7 @@
 
 let
   herdr = "${pkgs.herdr}/bin/herdr";
-  continuationsRevision = "2e88f07c5240ca28334b626d896045a65360a5f4";
+  continuationsRevision = "ca4b17ba0d557caff438471081175e6ea5a54526";
   # Temporary until senna-lang/herdr-agent-usage merges the Kimi support PR.
   usagebarRevision = "697a30defac549bc43b9c4d6bfcaabdc2ae5d5e7";
   pluginRegistry = "${config.xdg.configHome}/herdr/plugins.json";
