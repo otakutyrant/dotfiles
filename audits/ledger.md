@@ -4448,8 +4448,6 @@ a completed or in-progress audit record.
 
 <a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
 
-<a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
-
 ## 2026-12-09 — `definition/home/pkgs/imageflow.nix` — P2 — Kimi completed
 
 - Identity: `1781f1ac09c680c8f4cbc29ab6b2b9134ae2932ebbfa4077843efd1b7a859b85`;
