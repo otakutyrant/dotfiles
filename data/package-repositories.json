@@ -1442,7 +1442,7 @@
   },
   {
     "package": "package/sarasa-fixed-sc",
-    "version": "1.0.37",
+    "version": "1.0.43",
     "declaration": "nixos/modules/desktop.nix, ",
     "repository": "https://github.com/be5invis/Sarasa-Gothic",
     "mapping": "explicit",

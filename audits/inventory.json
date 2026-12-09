@@ -8543,10 +8543,10 @@
     {
       "id": "definition/home/pkgs/sarasa-fixed-sc.nix",
       "priority": 3,
-      "version": "sha256:15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f",
+      "version": "sha256:3ac47e396ca065217ba1502687ed8bddfd86db1e90cade1bff8ba792421d1d56",
       "location": "home/pkgs/sarasa-fixed-sc.nix",
-      "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-03 / nixos-26.11, sha256:15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f; completed for local recipe and installed font structure; ledger.md#2026-12-03--definitionhomepkgssarasa-fixed-scnix-p3"
+      "contexts": "local derivation; extracts Sarasa Fixed SC regular face from stable nixpkgs sarasa-gothic 1.0.43; helper home/pkgs/sarasa-fixed-sc-extract.py sha256:8edb2e49570b915cc74dcddde8de91e9f26d396bc0fd2d45892274571eda1755; selection recorded in package rows",
+      "audit": "— / —; pending re-audit for sha256:3ac47e396ca0 (nixpkgs sarasa-gothic extraction); prior 2026-12-03 / nixos-26.11, sha256:15f80513f064; completed for local recipe and installed font structure; ledger.md#2026-12-03--definitionhomepkgssarasa-fixed-scnix-p3"
     },
     {
       "id": "definition/home/pkgs/zhongdou-sans.nix",
@@ -8960,10 +8960,10 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 3,
-      "version": "1.0.37",
+      "version": "1.0.43",
       "location": "nixos/modules/desktop.nix, ",
       "contexts": "declaration: local.sarasa-fixed-sc, system/fonts",
-      "audit": "2026-12-07 / nixos-26.11, 1.0.37; completed by Kimi; ledger.md#kimi-package-sarasa-fixed-sc-809e13a0d63a",
+      "audit": "— / —; pending re-audit for nixos-26.11, 1.0.43 from stable nixpkgs sarasa-gothic; prior 2026-12-07 / nixos-26.11, 1.0.37; completed by Kimi; ledger.md#kimi-package-sarasa-fixed-sc-809e13a0d63a",
       "reports": [
         {
           "agent": "Kimi Code CLI",
@@ -8979,14 +8979,14 @@
       "variants": [
         {
           "name": "sarasa-fixed-sc",
-          "path": "/nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37",
-          "version": "1.0.37",
+          "path": "/nix/store/921xg4ii7mgz7q8crmzbbhb9d80dbb85-sarasa-fixed-sc-1.0.43",
+          "version": "1.0.43",
           "scope": "system/fonts"
         },
         {
           "name": "sarasa-fixed-sc",
-          "path": "/nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37",
-          "version": "1.0.37",
+          "path": "/nix/store/921xg4ii7mgz7q8crmzbbhb9d80dbb85-sarasa-fixed-sc-1.0.43",
+          "version": "1.0.43",
           "scope": "declaration: local.sarasa-fixed-sc",
           "declarations": [
             "nixos/modules/desktop.nix"

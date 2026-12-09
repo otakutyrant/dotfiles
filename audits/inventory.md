@@ -167,6 +167,14 @@ neither the firmware boot order nor `BootNext`, and the option's changed module
 identity is pending re-audit. No entity is added, so the queue counts are
 unchanged.
 
+The local Sarasa Fixed SC derivation now extracts the regular Simplified-Chinese
+face from stable nixpkgs' `sarasa-gothic` 1.0.43 TTC build with the checked-in
+`home/pkgs/sarasa-fixed-sc-extract.py` helper. The font data no longer comes
+from a separately pinned archive, and the installed closure contains only the
+extracted face. The definition and package rows are pending re-audit under the
+new identities; the earlier 1.0.37 reports remain historical. No entity is added
+or retired, so the queue counts are unchanged.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
