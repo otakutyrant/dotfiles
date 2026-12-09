@@ -19,10 +19,10 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 45,
+      "options": 46,
       "declaredPackages": 169
     },
-    "currentEligibleCount": 229,
+    "currentEligibleCount": 230,
     "currentContextOnlyCount": 131,
     "retiredCount": 29
   },
@@ -259,10 +259,10 @@
     {
       "id": "module/nixos/options/networking.nix",
       "priority": 0,
-      "version": "sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d",
+      "version": "sha256:efe1c32d3b372e371525815bb383716dc5bc7beea76724874dbd402bef8f80f2",
       "location": "nixos/options/networking.nix",
-      "contexts": "local module/helper",
-      "audit": "2026-12-03 / nixos-26.11, sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, generated firewall verified, live rules unverified; ledger.md#2026-12-03--modulenixosoptionsnetworkingnix-on-nixos-2611; prior 26.05 partial with high finding and remediation ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
+      "contexts": "NixOS networking and Wi-Fi-only firewall allowances for SSH and LocalSend",
+      "audit": "— / —; pending re-audit (Wi-Fi SSH allowance added); prior 2026-12-03 / nixos-26.11, sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, generated firewall verified, live rules unverified; ledger.md#2026-12-03--modulenixosoptionsnetworkingnix-on-nixos-2611; prior 26.05 partial with high finding and remediation ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
     },
     {
       "id": "module/nixos/options/nix.nix",
@@ -279,6 +279,14 @@
       "location": "nixos/options/security.nix",
       "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
+    },
+    {
+      "id": "module/nixos/options/ssh.nix",
+      "priority": 0,
+      "version": "sha256:bb66abb5f2533c75f96e76c9757a2392886bbea94da10785f13761ee56332afc",
+      "location": "nixos/options/ssh.nix",
+      "contexts": "NixOS OpenSSH server for the owner only; public-key authentication, no root login, and Wi-Fi-scoped firewall opening",
+      "audit": "— / —; pending"
     },
     {
       "id": "module/nixos/options/users.nix",
@@ -1027,9 +1035,9 @@
       },
       "priority": 0,
       "version": "10.6p2",
-      "location": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix",
-      "contexts": "Home Manager SSH client and user ssh-agent; no dotfiles sshd service declaration",
-      "audit": "2026-12-03 / nixos-26.11, 10.6p2; partial, current client static review and limited C scan; ledger.md#2026-12-03--packageopenssh-106p2-on-nixos-2611; prior 2026-11-27 / 10.5p1; partial, prior high finding retained; ledger.md#2026-11-27--packageopenssh-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopenssh",
+      "location": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix; nixos/options/ssh.nix",
+      "contexts": "Home Manager SSH client and user ssh-agent; NixOS sshd restricted to the owner with public-key authentication and Wi-Fi-scoped firewall exposure",
+      "audit": "— / —; pending re-audit (NixOS sshd service now enabled); prior 2026-12-03 / nixos-26.11, 10.6p2; partial, current client static review and limited C scan; ledger.md#2026-12-03--packageopenssh-106p2-on-nixos-2611; prior 2026-11-27 / 10.5p1; partial, prior high finding retained; ledger.md#2026-11-27--packageopenssh-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopenssh",
       "variants": [
         {
           "name": "openssh",
@@ -1050,6 +1058,15 @@
           "scope": "declaration: openssh",
           "declarations": [
             "home/options/programs/ssh.nix"
+          ]
+        },
+        {
+          "name": "openssh",
+          "path": "/nix/store/r8ifq0dl070z8namhk6mirxschy9lc8a-openssh-10.6p2",
+          "version": "10.6p2",
+          "scope": "NixOS sshd service",
+          "declarations": [
+            "nixos/options/ssh.nix"
           ]
         }
       ]

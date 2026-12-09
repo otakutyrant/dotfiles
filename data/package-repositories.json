@@ -1112,8 +1112,8 @@
   },
   {
     "package": "package/openssh",
-    "version": "10.5p1",
-    "declaration": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix",
+    "version": "10.6p2",
+    "declaration": "home/options/programs/ssh.nix; home/modules/cli-utilities.nix; nixos/options/ssh.nix",
     "repository": null,
     "mapping": "unmapped",
     "homepage": "https://www.openssh.com/",
