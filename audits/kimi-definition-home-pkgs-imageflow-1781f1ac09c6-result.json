@@ -1,0 +1,14 @@
+{
+  "entityId": "definition/home/pkgs/imageflow.nix",
+  "identity": "1781f1ac09c680c8f4cbc29ab6b2b9134ae2932ebbfa4077843efd1b7a859b85",
+  "status": "completed",
+  "model": "Kimi Code CLI (exact model ID not exposed by the runtime)",
+  "scanner": {
+    "tool": "osv-scanner 2.7.0 (osv-scalibr 0.5.3)",
+    "command": "nix shell nixpkgs#osv-scanner --command osv-scanner scan source --format json --output-file osv_cargolock.json --lockfile=upstream/repo/Cargo.lock .",
+    "retrievedAt": "2026-12-08T01:44:48Z",
+    "exitStatus": 1,
+    "coverage": "OSV.dev queried live; 374 locked Rust crates from Cargo.lock at tag v2.3.1-rc01 (commit 0635e3863f950fa58c227eaec1d4b957e0f42fdc), the exact source of the audited artifact sha256-iCkQxslgLkI2Xc8cLEEstdDO1HA7+GEhfl7yQqYVu7M=. 17 packages matched 46 advisory entries (44 unique IDs); all severe advisories assessed unreachable or non-critical for this entity's local-only, no-network configuration. Artifact-direct scan of the stripped ELF unsupported (exit 128, no package sources), recorded as missing coverage, not claimed. Sanitized evidence: osv_cargolock.json; details in scanner.txt."
+  },
+  "summary": "Imageflow 2.3.1-rc01 (identity 1781f1ac09c6..., nixos-26.11): recipe digest, store NAR hash sha256-GZVl1EoEh6JjJ0IwdAyNVe5S2M2hHa5t0pldJpwKJPo=, and upstream tarball fixed-output hash all verified; tag commit 0635e386 matches tarball suffix and embedded CI metadata. Store binaries differ from upstream only by autoPatchelf (interp + RUNPATH; .text/.rodata/.data byte-identical; split-DWARF .dwp stubbed, no runtime effect). Control files clean; no build hooks execute on the host. Binary needs only glibc/libgcc at runtime; URL inputs refused; strace shows zero socket syscalls and no subprocess exec during v1/build; daemon-equivalent resize flow verified functional. No malicious behavior, no critical vulnerability (zlib CVE-2026-85091, zip extraction, and rustls advisories unreachable in this configuration), no critical least-privilege violation. Non-critical findings skipped per policy (aggregate in scanner.txt). Limitations: no upstream SLSA attestation; ELF artifact not scanner-supported (Cargo.lock scan is the applicable coverage). Next step: none required; re-audit on recipe/artifact/context change. Report: report.md; scanner evidence: scanner.txt."
+}

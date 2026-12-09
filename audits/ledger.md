@@ -4448,7 +4448,9 @@ a completed or in-progress audit record.
 
 <a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
 
-## 2026-12-08 — `definition/home/pkgs/imageflow.nix` — P2 — Kimi quota paused
+<a id="kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started"></a>
+
+## 2026-12-09 — `definition/home/pkgs/imageflow.nix` — P2 — Kimi completed
 
 - Identity: `1781f1ac09c680c8f4cbc29ab6b2b9134ae2932ebbfa4077843efd1b7a859b85`;
   host NixOS release `nixos-26.11`; recipe digest
@@ -4463,14 +4465,40 @@ a completed or in-progress audit record.
   context, data access, egress, privileges, and sandbox boundaries.
 - Workspace:
   `~/tmp/dotfiles-audits/herdr-imageflow-definition-kimi-1781f1ac09c6`; the
-  exact identity key and source snapshot are in `assignment.json` there.
-- Status: the fresh Kimi session `session_2742ae60-8504-4f0c-a33a-c82160db6bde`
-  in Herdr pane `wW:pH` reached its five-hour quota before a model response or
-  scanner run. The installed continuation plugin is armed for one fallback
-  attempt at 09:39 local time because the wall gives no exact reset. No coverage
-  is claimed. Next step: continue this same session, preserve its report,
-  scanner output, and result in `audits/`, then finalize this entry and
-  inventory attribution.
+  exact identity key and source snapshot are in `assignment.json` there. The
+  preserved session `session_2742ae60-8504-4f0c-a33a-c82160db6bde` was resumed
+  in the same Herdr pane after reboot and completed in about two minutes.
+- Status: **completed**, with no critical issue identified in the recorded
+  scope. The recipe digest, store NAR hash, and upstream tarball fixed-output
+  hash all re-verified against the recorded identity. The store binaries differ
+  from the upstream release only by `autoPatchelf` interpreter/RUNPATH changes;
+  `.text`, `.rodata`, and `.data` are byte-identical, and the split-DWARF `.dwp`
+  is a stub with no runtime effect. URL inputs are refused, a real `v1/build`
+  run produced zero socket syscalls and no subprocess `exec`, and the
+  daemon-equivalent resize flow is functional.
+- Critical advisory assessment. `zip` 8.4.0 extraction advisories
+  (RUSTSEC-2026-0367/0368/0369/0429/0545/0546/0547/0548, including CVSS 9.1
+  RUSTSEC-2026-0369 and CVSS 9.4 RUSTSEC-2026-0548) are not reachable: the tool
+  uses only `zip::ZipWriter` and contains no `ZipArchive` or `extract` call, so
+  no extraction API exists on any code path. The zlib `gz_vacate` overflow
+  (CVE-2026-85091) is not reachable because the `gz*` file API is never used.
+  rustls/URL advisories are not reachable because URL inputs are rejected and
+  the `ureq` fetcher is limited to the opt-in `self-test` subcommand. No
+  critical finding was identified; non-critical findings were skipped in
+  aggregate.
+- Scanner coverage: osv-scanner 2.7.0 (osv-scalibr 0.5.3) scanned the exact
+  upstream `Cargo.lock` at tag `v2.3.1-rc01` (commit
+  `0635e3863f950fa58c227eaec1d4b957e0f42fdc`), 374 crates, against live
+  OSV.dev/deps.dev on 2026-12-08T01:44:48Z, exit status 1 for advisory matches.
+  The artifact-direct scan of the stripped ELF was unsupported and is recorded
+  as missing coverage, not claimed. Sanitized evidence is preserved.
+- See the [report](kimi-definition-home-pkgs-imageflow-1781f1ac09c6-report.md),
+  [sanitized scanner evidence](kimi-definition-home-pkgs-imageflow-1781f1ac09c6-scanner.txt),
+  and [result](kimi-definition-home-pkgs-imageflow-1781f1ac09c6-result.json).
+- The finished Herdr pane `wW:pH` was closed and only this audit's dedicated
+  workspace was removed on 2026-12-09 local time after the archive merged. One
+  optional non-critical hardening note about wrapper selection is recorded only
+  in the aggregate skip. Next step: assign the next unreserved entity.
 
 <a id="opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started"></a>
 

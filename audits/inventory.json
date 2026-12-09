@@ -3322,7 +3322,19 @@
       "version": "sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8",
       "location": "home/pkgs/imageflow.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-09 / nixos-26.11, sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8; completed by Kimi Code CLI; ledger.md#kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started",
+      "reports": [
+        {
+          "agent": "Kimi Code CLI",
+          "model": "K2.8 Preview (thinking high; exact runtime ID not exposed)",
+          "report": "kimi-definition-home-pkgs-imageflow-1781f1ac09c6-report.md",
+          "identity": "1781f1ac09c680c8f4cbc29ab6b2b9134ae2932ebbfa4077843efd1b7a859b85",
+          "version": "sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8",
+          "release": "nixos-26.11",
+          "date": "2026-12-09",
+          "result": "completed"
+        }
+      ]
     },
     {
       "id": "definition/home/pkgs/nmrs.nix",
