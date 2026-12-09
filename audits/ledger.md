@@ -4714,7 +4714,9 @@ recipe change.
   [sanitized scanner evidence](opencode-definition-home-pkgs-nwg-notifications-f790c449f478-scanner.txt),
   and
   [result](opencode-definition-home-pkgs-nwg-notifications-f790c449f478-result.json).
-  Next step: user direction on remediation and whether the audit queue resumes.
+- User direction, 2026-12-09: record the critical result and continue the queue
+  with the next entity without waiting for a remediation decision. The finding
+  is recorded; remediation is a separate follow-up.
 
 <a id="kimi-definition-home-pkgs-oximedia-38a281baa969-started"></a>
 
@@ -4753,3 +4755,35 @@ recipe change.
   preserved; Kimi is paused until the weekly window resets or the user supplies
   a different free-model direction. The OpenCode worker continues on other
   entities meanwhile.
+
+<a id="opencode-definition-home-pkgs-tree-272a828e34f7-started"></a>
+
+## 2026-12-09 — `definition/home/pkgs/tree.nix` — P2 — OpenCode in progress
+
+- Identity: `272a828e34f77d58399282d923464a5125f9cc2484fb3aa8cce4c4cec7bd784d`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:77f47c111be809467e0423bfed78738de23675725232d5ddecaa313c9868ffc9`.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. The selected `tree`
+  1.3.0-unstable-2026-03-14 source is `otakutyrant/tree` revision
+  `0707bdfb050471a198886751e6c540556ac66c0e`, installed at
+  `/nix/store/5sv7ijmbai7zy4wf5bz5gmrl6yfas55z-tree-1.3.0-unstable-2026-03-14`,
+  NAR `sha256-tv2EXBaG6QS0EyUGUrh4mER5RaVOWMd6HkTlXjKahd4=`. Source hash
+  `sha256-MiHZJeiAZnr7ybk7fvMzOHF6IVHnX4jkH+ru/ENoXws=`, `cargoHash`
+  `sha256-p20ej7ohJSv28+FDrRPhdLQFCuovKOC2+XHEdHbWSt4=`. The selected profile
+  command is the `lib/no-network.nix` wrapper
+  `/nix/store/4n56dpxhcf78cl3qc41vyr955fzmw2gg-tree-without-network`, NAR
+  `sha256-m7CT5KEezyHkPNBTGlFSvI0JLyd21JibHQRw07vIj88=`. Selection
+  `home/modules/cli-utilities.nix` digest
+  `sha256:d6c900363eb3a0ce8e9d516d6419f68dcd44e694caa87ea2f0d87076a2e1bd9c`.
+- Scope: recipe, `otakutyrant/tree` revision and its Cargo dependency lock, the
+  Rust build, CLI parsing, filesystem access, the `lib/no-network.nix` wrapper,
+  egress, persistence, privileges, and sandbox boundaries. The upstream owner is
+  the user, but the code is audited independently and inspected as data.
+- Workspace:
+  `~/tmp/dotfiles-audits/herdr-tree-definition-opencode-272a828e34f7`, with
+  `assignment.json` preserving the identity. Primary agent: OpenCode
+  `opencode/deepseek-v4.1-flash-free` on a fresh session.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
