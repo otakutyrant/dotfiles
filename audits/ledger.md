@@ -4638,6 +4638,8 @@ recipe change.
 
 <a id="opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started"></a>
 
+<a id="opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started"></a>
+
 ## 2026-12-09 — `definition/home/pkgs/nwg-notifications.nix` — P2 — OpenCode critical-found
 
 - Identity: `f790c449f478ab6755080deb9e1618f19e7b06513d03c6cc41cef0ee64f9b5b8`;
