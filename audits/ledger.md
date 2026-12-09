@@ -4638,7 +4638,7 @@ recipe change.
 
 <a id="opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started"></a>
 
-## 2026-12-09 — `definition/home/pkgs/nwg-notifications.nix` — P2 — OpenCode in progress
+## 2026-12-09 — `definition/home/pkgs/nwg-notifications.nix` — P2 — OpenCode critical-found
 
 - Identity: `f790c449f478ab6755080deb9e1618f19e7b06513d03c6cc41cef0ee64f9b5b8`;
   host release `nixos-26.11`; recipe digest
@@ -4660,11 +4660,61 @@ recipe change.
   control files were inspected as data before the sandboxed audit.
 - Workspace:
   `~/tmp/dotfiles-audits/herdr-nwg-notifications-definition-opencode-f790c449f478`,
-  with `assignment.json` preserving the identity. Requested OpenCode model:
+  with `assignment.json` preserving the identity. Auditing model:
   `opencode/deepseek-v4.1-flash-free`.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the agent's result, preserve sanitized evidence in `audits/`, and
-  update inventory attribution.
+- Status: **critical-found**. The user must be notified and the queue is paused
+  pending direction; this workspace is retained.
+- Critical finding: a session-bus client can execute an arbitrary command as the
+  user when the user clicks a notification popup. `app_name` arrives from the
+  `Notify` call at `src/dbus.rs:509`, and the `desktop-entry` hint at
+  `src/dbus.rs:525`; both are stored unvalidated at `src/dbus.rs:526-539`. The
+  popup click handler at `src/ui/popup.rs:94-117` passes them to `focus_app`
+  (`popup.rs:337`). If no live client matches, `popup.rs:367-371` resolves
+  `desktop_entry.unwrap_or(app_name)` through `get_exec` and falls back to the
+  raw string, then `nwg-common` `launch.rs:158-172` calls `compositor.exec`. The
+  Sway backend builds `exec {sanitized}` at `compositor/sway/mod.rs:121-123`;
+  `sanitize_exec_command` (`compositor/mod.rs:139-142`) removes only `;`,
+  backtick, `$`, `|`, `&`, and newlines, so a value such as `sh -c 'id'`
+  survives. Sway 1.12 implements `exec` with `execlp("sh", "sh", "-c", cmd)`, so
+  the payload is shell-evaluated.
+- Prerequisites: any client permitted to use the session bus can send the
+  notification; DND is off or the urgency is critical so a popup appears; the
+  popup is not superseded by `max_popups`; the user clicks the popup body rather
+  than an action button; no live compositor client matches the chosen candidate.
+  The service is started with `--wm sway`
+  (`home/options/services/nwg-notifications.nix:17`), so this backend is active.
+- Impact: arbitrary user-level code execution after one click, outside the
+  daemon's `bwrap --unshare-net` wrapper because Sway performs the spawn. The
+  visible label can remain benign because `app_name` is shown but the
+  `desktop-entry` candidate is not; the raw fallback does not require a real
+  desktop file.
+- Recommended action: patch `focus_app` so it never treats notification
+  `app_name` or `desktop-entry` as a command; accept only a validated desktop ID
+  resolved inside the fixed application directories, reject absolute paths, path
+  separators, and `..`, and remove the raw fallback. Report the same issue to
+  upstream `nwg-common`, and treat clicks on untrusted notifications as command
+  execution until a fix is deployed. Disabling the user service is a stopgap.
+- Scanner coverage: OSV-Scanner 2.7.0 (osv-scalibr 0.5.3) scanned the exact
+  crates.io 0.7.0 `Cargo.lock` (151 packages) with a live OSV/deps.dev lookup
+  starting 2026-12-09T00:22:45Z, exit status 1 for advisory matches. It found
+  `RUSTSEC-2026-0486` in rustix 1.1.4 and `RUSTSEC-2026-0649/0650/0659` in
+  serde_json 1.0.151; those were assessed non-critical and skipped in aggregate.
+  No call-graph or runtime analysis was performed. Sanitized evidence is
+  preserved.
+- Integration note: the OpenCode `write` tool marked its calls completed but did
+  not create files in the workspace, and the sandbox session directory was
+  `/home/otakutyrant` rather than the workspace. The report, sanitized scanner
+  evidence, and result were recovered verbatim from the session database and
+  copied into the workspace before archiving; the raw scanner JSON and source
+  work tree existed only in the sandbox's private tmpfs. The finding was
+  independently re-derived from the crates.io source, `nwg-common` 0.7.0, and
+  Sway 1.12 before acceptance.
+- See the
+  [report](opencode-definition-home-pkgs-nwg-notifications-f790c449f478-report.md),
+  [sanitized scanner evidence](opencode-definition-home-pkgs-nwg-notifications-f790c449f478-scanner.txt),
+  and
+  [result](opencode-definition-home-pkgs-nwg-notifications-f790c449f478-result.json).
+  Next step: user direction on remediation and whether the audit queue resumes.
 
 <a id="kimi-definition-home-pkgs-oximedia-38a281baa969-started"></a>
 

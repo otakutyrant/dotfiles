@@ -3391,7 +3391,19 @@
       "version": "sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4",
       "location": "home/pkgs/nwg-notifications.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-09 / nixos-26.11, sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4; critical-found; ledger.md#opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "report": "opencode-definition-home-pkgs-nwg-notifications-f790c449f478-report.md",
+          "identity": "f790c449f478ab6755080deb9e1618f19e7b06513d03c6cc41cef0ee64f9b5b8",
+          "version": "sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4",
+          "release": "nixos-26.11",
+          "date": "2026-12-09",
+          "result": "critical-found"
+        }
+      ]
     },
     {
       "id": "definition/home/pkgs/oximedia.nix",
