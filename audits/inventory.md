@@ -139,6 +139,12 @@ existing Herdr TUI server. The package row is pending audit; this declaration
 change did not authorize an audit. The current queue has 229 eligible entities,
 131 context-only entities, and 29 retired rows.
 
+The NixOS SSH option now enables key-only OpenSSH for the owner. Its port is
+exposed only on the Wi-Fi interface for the Herdr iOS connection. The new SSH
+option and the changed networking and OpenSSH package identities are pending
+audit; their prior partial reports remain in the inventory. The queue now has
+230 eligible entities, 131 context-only entities, and 29 retired rows.
+
 The OpenCode sandbox now exposes the installed global `AGENTS.md` read-only
 inside its private XDG configuration root, alongside the existing skills bind.
 The `module/home/options/scripts.nix` row is pending re-audit for the changed

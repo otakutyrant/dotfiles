@@ -16,10 +16,13 @@
       # router-provided resolver, so NetworkManager must not replace this list.
       dns = "none";
     };
-    # LocalSend only needs its discovery and transfer port on the Wi-Fi LAN;
-    # keep it closed on Docker, Clash's TUN interface, and any future links.
+    # SSH and LocalSend need their ports only on the Wi-Fi LAN; keep them closed
+    # on Docker, Clash's TUN interface, and any future links.
     firewall.interfaces.wlp7s0 = {
-      allowedTCPPorts = [ 53317 ];
+      allowedTCPPorts = [
+        22
+        53317
+      ];
       allowedUDPPorts = [ 53317 ];
     };
     nameservers = [

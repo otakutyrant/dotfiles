@@ -298,7 +298,9 @@ Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.
 Herdr TUI and Core keep separate sessions: to reach an existing TUI pane from
 the phone, connect the app to this host over SSH, open a Core terminal, and run
-`herdr` there. It also installs the user-owned
+`herdr` there. The [NixOS SSH module](nixos/options/ssh.nix) accepts the owner's
+public key on the Wi-Fi LAN and keeps password and root logins disabled. The
+Herdr module also installs the user-owned
 [`herdr-continuations`](https://github.com/otakutyrant/herdr-continuations)
 plugin at a pinned commit. A Herdr status event arms one continuation when a
 Codex, Grok Build, Kimi Code, or OpenCode pane shows a usage-limit message. The
