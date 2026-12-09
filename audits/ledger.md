@@ -4511,7 +4511,7 @@ a completed or in-progress audit record.
 
 <a id="opencode-definition-home-pkgs-nur-f7da8a7aaa2c-started"></a>
 
-## 2026-12-08 — `definition/home/pkgs/nur.nix` — P2 — OpenCode in progress
+## 2026-12-08 — `definition/home/pkgs/nur.nix` — P2 — OpenCode completed
 
 - Identity: `f7da8a7aaa2c15161d6c6fa3e8c4f40afb440e0dce9b8a172b15819187548545`;
   host release `nixos-26.11`; recipe digest
@@ -4529,11 +4529,47 @@ a completed or in-progress audit record.
   egress, and sandbox boundaries. Upstream is untrusted; control files were
   inspected as data before the sandboxed audit.
 - Workspace: `~/tmp/dotfiles-audits/herdr-nur-definition-opencode`, with
-  `assignment.json` preserving the identity. Requested OpenCode model:
+  `assignment.json` preserving the identity. Actual OpenCode model:
   `opencode/subq-savant-1.4-free`.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the agent's result, preserve sanitized evidence in `audits/`, and
-  update inventory attribution.
+- Status: **completed**, with no critical issue identified in the recorded
+  scope. Before acceptance the supervisor re-derived the downloaded release
+  archive SHA-256
+  `cf7b46c9da40be0e6e8a77e66581ff7ebeae07e9e89366a354aefb0bfb600d5e` (equal to
+  the pinned value), the store NAR hash, and the upstream tag/commit. The
+  archive's `nur` and the store artifact have a byte-identical `.text` section
+  (SHA-256 `2a3e21cd3cc7cd408618ad97652c3d6baf6d462e3b942e2b3765cfe91c630a35`),
+  so the only ELF difference is the expected `autoPatchelf` interpreter/RUNPATH
+  rewrite. The current `home/pkgs/nur.nix` digest still equals the audited
+  recipe. Later master edits changed the flake and selection files only by
+  unrelated entries (the `jq` selection and Cindy removal); `flake.nix` still
+  defines `local.nur` and `home/modules/cli-utilities.nix` still installs
+  `pkgs.local.nur`, so this entity's relevant inputs are unchanged.
+- Critical advisory assessment. `zip` 8.6.0 enters only through `calamine`'s
+  spreadsheet read path. RUSTSEC-2026-0548 / GHSA-m665-v7pm-7grj (CVSS 9.4,
+  `zip` <= 9.0.4, fixed 9.0.5) requires `ZipStreamReader::extract` to write
+  attacker-chosen local-header names. The artifact contains zero
+  `ZipStreamReader` occurrences and no zip write/stream symbols or strings, so
+  the streaming extractor is not compiled. RUSTSEC-2026-0369 (CVSS 9.1, `zip` <
+  9.0.0, fixed 9.0.0) requires `ZipStreamReader::extract()` or
+  `ZipArchive::extract()` to apply Unix permissions through symlinks. The
+  artifact links only `zip::read::ZipArchive` and contains no `zip::*::extract`
+  symbol or zip extraction/write code, so no extraction API is reachable. Both
+  advisories require a crafted ZIP together with a reachable extraction call;
+  neither prerequisite holds in Nur, and neither is a critical finding in this
+  artifact. Remaining `zip` and other matches are read-path DoS/integrity
+  advisories and were skipped in aggregate as non-critical.
+- Scanner coverage: OSV-Scanner 2.7.1 (osv-scalibr 0.5.3) scanned the exact
+  upstream `Cargo.lock` (722 crates, a superset of the 231 identities embedded
+  in the release binary) against the live OSV API at
+  2026-12-07T21:28:43Z-21:28:46Z, exit status 1 for advisory matches. The scan
+  does not inspect the binary image or vendored C code. Sanitized evidence is
+  preserved; the raw JSON result was retained only for the audit's duration.
+- See the [report](opencode-definition-home-pkgs-nur-f7da8a7aaa2c-report.md),
+  [sanitized scanner evidence](opencode-definition-home-pkgs-nur-f7da8a7aaa2c-scanner.txt),
+  and [result](opencode-definition-home-pkgs-nur-f7da8a7aaa2c-result.json).
+- The finished Herdr pane `wW:pK` was closed and only this audit's dedicated
+  workspace was removed on 2026-12-09 local time after the archive merged. Next
+  step: assign the next unreserved entity in a fresh OpenCode session.
 
 ## 2026-12-08 — Cindy declaration retired
 

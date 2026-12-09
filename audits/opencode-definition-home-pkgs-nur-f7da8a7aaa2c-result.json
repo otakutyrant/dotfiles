@@ -1,0 +1,14 @@
+{
+  "entityId": "definition/home/pkgs/nur.nix",
+  "identity": "f7da8a7aaa2c15161d6c6fa3e8c4f40afb440e0dce9b8a172b15819187548545",
+  "status": "completed",
+  "model": "opencode/subq-savant-1.4-free",
+  "scanner": {
+    "tool": "OSV-Scanner 2.7.1 (osv-scalibr 0.5.3)",
+    "command": "./osv-scanner scan source --lockfile lockfiles/Cargo.lock --format json --output-file osv-results.json",
+    "retrievedAt": "2026-12-07T21:28:43Z",
+    "exitStatus": 1,
+    "coverage": "Cargo.lock: 722 crates.io packages (all targets/features/dev deps), a superset of the 231 crates embedded in the x86_64-linux release binary; binary image and vendored C code not covered"
+  },
+  "summary": "No critical issue identified. The recipe hash, pinned release-archive hash (sha256-z3tGydpAvg5uinfmZYH/fr6uB+nok2ajVK77C/tgDV4=), archive contents, store NAR hash and the artifact's byte-identical .text (autoPatchelf-only ELF change) were verified. Nur is a Nushell task runner that executes user-authored tasks by design, with no daemon, persistence, self-update or privilege escalation. OSV-Scanner matched 46 advisories in the lockfile closure; all were non-critical for this artifact (the sole upstream-CRITICAL zip advisory targets ZipStreamReader::extract, which is not compiled into the binary) and were skipped per protocol."
+}

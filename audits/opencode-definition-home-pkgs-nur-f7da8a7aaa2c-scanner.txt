@@ -1,0 +1,67 @@
+# External scanner evidence
+
+Tool:            OSV-Scanner 2.7.1 (osv-scalibr 0.5.3)
+Tool commit:     02f96a40691c2d155fdda799af436e111231e365 (built 2026-11-09)
+Tool provenance: official linux_amd64 release binary from
+                 https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+                 sha256 fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8,
+                 verified against the release's osv-scanner_SHA256SUMS.
+Command:         ./osv-scanner scan source --lockfile lockfiles/Cargo.lock --format json --output-file osv-results.json
+Working dir:     <workspace>/work
+Input:           source/nur/Cargo.lock from upstream tag v0.30.2+0.115.1,
+                 commit fbef8cee30422e23c4644d427da8b62090f4ae8b
+                 sha256 1ce7a9e48517f5c8947c858155eaa146ac34a63cb2dea90f80c2e338758d57a9
+Database:        OSV online API (https://api.osv.dev), queried live by the scanner;
+                 no local database snapshot was used.
+Retrieval time:  2026-12-07T21:28:43Z (scan start) .. 2026-12-07T21:28:46Z (scan end), UTC
+Exit status:     1 (advisories found; the scan itself completed and produced JSON results)
+Coverage:        722 crates.io packages resolved by Cargo.lock (all targets, features and
+                 dev-dependencies). The x86_64-linux release binary embeds 231 of those
+                 crate identities (checked against its symbols/strings), so this is a
+                 superset of the shipped Linux artifact. The scanner did not inspect the
+                 binary itself, vendored C sources, or Nushell's embedded std scripts.
+
+## Sanitized evidence
+
+Result summary: 46 advisory matches across 19 crates. One match is rated CRITICAL by the
+advisory database; the rest are HIGH/MODERATE/LOW or unmaintained/informational.
+
+Matches by package (advisory IDs):
+  bincode 1.3.3            RUSTSEC-2025-0141
+  calamine 0.36.1         RUSTSEC-2026-0436, RUSTSEC-2026-0628
+  chrono 0.4.45           RUSTSEC-2026-0543
+  chrono-tz 0.10.4        RUSTSEC-2026-0555
+  cookie 0.18.2           GHSA-8wcq-xq25-7fhm, RUSTSEC-2026-0594
+  humantime 2.4.0         RUSTSEC-2026-0542
+  libz-sys 1.1.29         RUSTSEC-2026-0418, RUSTSEC-2026-0544
+  proc-macro-error2 2.0.1 RUSTSEC-2026-0173
+  quinn-proto 0.11.17     RUSTSEC-2026-0338, -0340, -0343, -0523, -0524
+  quinn-udp 0.5.15        RUSTSEC-2026-0538
+  rustix 1.1.4            RUSTSEC-2026-0486
+  rustls 0.23.43          GHSA-2mjx-qc3c-rqvc, GHSA-c8m5-c952-6cm4,
+                          GHSA-h2v8-394m-p7vv, GHSA-w44r-93j7-qv28,
+                          RUSTSEC-2026-0285, -0346, -0348, -0349
+  rustls-webpki 0.103.15  RUSTSEC-2026-0382
+  serde_json 1.0.151      RUSTSEC-2026-0649, RUSTSEC-2026-0650
+  tokio 1.53.1           RUSTSEC-2026-0386
+  url 2.5.8              RUSTSEC-2026-0592
+  webpki-root-certs 1.0.9 RUSTSEC-2026-0383
+  webpki-roots 1.0.9      RUSTSEC-2026-0381
+  zip 8.6.0              GHSA-8hxf-qr8p-62x4, GHSA-9hj8-73fh-9963,
+                          GHSA-hjqx-j4rw-g7xv, GHSA-m665-v7pm-7grj,
+                          GHSA-q7v9-x93c-xqv3, RUSTSEC-2026-0367, -0368,
+                          -0369, -0429, -0545, -0546, -0547, -0548
+
+Upstream-CRITICAL match disposition:
+  GHSA-m665-v7pm-7grj / RUSTSEC-2026-0548 / CVE-2026-115905 (zip <= 9.0.4, fixed 9.0.5)
+  describes a parser differential exploited through ZipStreamReader::extract.
+  In the release artifact there are 0 occurrences of ZipStreamReader,
+  shallow_copy_file, ZipWriter, write.rs or read/stream (strings and symbols);
+  only zip read/ZipArchive, zipcrypto, datetime and types modules are linked.
+  The vulnerable streaming-extraction API is therefore not present in Nur.
+  Remaining zip matches concern the read-only ZipArchive path (DoS/integrity) or
+  extraction APIs that are not compiled in. None was assessed as a critical issue
+  in this artifact.
+
+Raw scan output was retained at work/osv-results.json for the duration of the audit.
+Non-critical findings were skipped per the audit protocol; no remediation was attempted.

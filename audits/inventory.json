@@ -3359,7 +3359,19 @@
       "version": "sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26",
       "location": "home/pkgs/nur.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-08 / nixos-26.11, sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nur-f7da8a7aaa2c-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/subq-savant-1.4-free",
+          "report": "opencode-definition-home-pkgs-nur-f7da8a7aaa2c-report.md",
+          "identity": "f7da8a7aaa2c15161d6c6fa3e8c4f40afb440e0dce9b8a172b15819187548545",
+          "version": "sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26",
+          "release": "nixos-26.11",
+          "date": "2026-12-08",
+          "result": "completed"
+        }
+      ]
     },
     {
       "id": "definition/home/pkgs/nwg-notifications.nix",
