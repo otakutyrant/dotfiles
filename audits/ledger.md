@@ -4648,3 +4648,32 @@ security audit was performed for this declaration change.
 - Status: in progress; no scanner coverage or finding is claimed yet. Next step:
   collect the agent's result, preserve sanitized evidence in `audits/`, and
   update inventory attribution.
+
+<a id="kimi-definition-home-pkgs-oximedia-38a281baa969-started"></a>
+
+## 2026-12-09 — `definition/home/pkgs/oximedia.nix` — P2 — Kimi in progress
+
+- Identity: `38a281baa9699a4d7cb5cfad4a2523f4f35e6722f64f158e51d1b24e28d6641b`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:e0e700e8b51a2138a548f6bac25cc21a8ce0c078b655b64e6aaa620d5e43bf87`.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. The selected `oximedia-cli` 0.2.1
+  crate builds `oximedia` 0.2.1, installed at
+  `/nix/store/7dvwdc8plzmb32v63q4kw54jyn7d3bmr-oximedia-0.2.1`, NAR
+  `sha256-HY3pKx8Yb3BGFefY/65xAPzYUgbdnM9JhY7aZCs9saM=`. Crate source hash
+  `sha256-D+GGhPKwu3ih6EsWiCEPzO03Dxabo0LTD6SbLn6sPVk=`, `cargoHash`
+  `sha256-75J2ochVJdirDUcpmNUxV0oX9vaJUhyXCCP8Lm/gqZ4=`. Selection
+  `home/modules/cli-utilities.nix` digest
+  `sha256:d6c900363eb3a0ce8e9d516d6419f68dcd44e694caa87ea2f0d87076a2e1bd9c`.
+- Scope: recipe, crates.io `oximedia-cli` source and dependency lock,
+  build/install flags, Rust dependencies, multimedia demux/parse behavior, CLI
+  data access, egress, persistence, privileges, and sandbox boundaries. Upstream
+  `cool-japan/oximedia` is untrusted; its control files are inspected as data
+  before any source tooling runs.
+- Workspace:
+  `~/tmp/dotfiles-audits/herdr-oximedia-definition-kimi-38a281baa969`, with
+  `assignment.json` preserving the identity. Primary agent: Kimi Code CLI on a
+  fresh session.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
