@@ -4675,3 +4675,12 @@ security audit was performed for this declaration change.
 - Status: in progress; no scanner coverage or finding is claimed yet. Next step:
   collect the agent's result, preserve sanitized evidence in `audits/`, and
   update inventory attribution.
+- Quota note, 2026-12-09: the fresh Kimi session verified the NAR hash, fetched
+  the crate, and stopped at about 08:24 local with
+  `You've reached your weekly (7-day) usage limit` and no reset instant. The
+  installed continuation plugin's Kimi wall pattern accepts an
+  `N-hour usage limit` but not this `weekly (7-day) usage limit` wording, so it
+  did not arm a continuation. The session and workspace remain open and
+  preserved; Kimi is paused until the weekly window resets or the user supplies
+  a different free-model direction. The OpenCode worker continues on other
+  entities meanwhile.
