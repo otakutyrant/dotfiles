@@ -4617,6 +4617,25 @@ left retirement and are pending re-audit under nixos-26.11 with the selected
 row, its evidence links, and the earlier audit results remain unchanged. No
 security audit was performed for this declaration change.
 
+## 2026-12-08 — `definition/home/pkgs/sarasa-fixed-sc.nix` and `package/sarasa-fixed-sc` superseded
+
+The local Sarasa Fixed SC derivation no longer pins a separate upstream font
+archive. It now extracts the Sarasa Fixed SC regular face from stable nixpkgs'
+`sarasa-gothic` 1.0.43 TTC build using the checked-in
+`home/pkgs/sarasa-fixed-sc-extract.py` helper. The definition digest
+`3ac47e396ca065217ba1502687ed8bddfd86db1e90cade1bff8ba792421d1d56` supersedes
+`15f80513f064a192695af29377ff0dd74e4126b4b3156796934ef5f0e7b6817f`, and the
+helper digest is
+`8edb2e49570b915cc74dcddde8de91e9f26d396bc0fd2d45892274571eda1755`. The package
+version moves from 1.0.37 to 1.0.43 and the store path from
+`/nix/store/21wjlr4dac7216zx62yk1f91cz9hap9r-sarasa-fixed-sc-1.0.37` to
+`/nix/store/921xg4ii7mgz7q8crmzbbhb9d80dbb85-sarasa-fixed-sc-1.0.43`.
+
+Both inventory rows are pending re-audit for the new identity. The 2026-12-03
+Codex definition review and the 2026-12-07 Kimi 1.0.37 package review remain
+historical evidence and are preserved. No security audit was performed for this
+recipe change.
+
 <a id="opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started"></a>
 
 ## 2026-12-09 — `definition/home/pkgs/nwg-notifications.nix` — P2 — OpenCode in progress

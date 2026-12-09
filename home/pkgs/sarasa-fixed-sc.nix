@@ -1,44 +1,35 @@
 {
-  lib,
   stdenvNoCC,
-  fetchurl,
-  p7zip,
+  python3,
+  sarasa-gothic,
 }:
 
-# I do not intend to publish this profile-specific package to nixpkgs.
-# Nixpkgs' sarasa-gothic package installs every family, language, and weight.
-# This package keeps only the regular hinted Simplified-Chinese Sarasa Fixed
-# face used by this profile, avoiding separate weight/style family entries in
-# font pickers and making the installed font closure substantially smaller.
-stdenvNoCC.mkDerivation (finalAttrs: {
+# Nixpkgs' sarasa-gothic package ships TTC collections that bundle every
+# family, language, and weight. Extract only the Simplified-Chinese Fixed
+# regular face used by this profile so font pickers show one family and the
+# installed closure stays small, while the font data still comes from nixpkgs.
+let
+  python = python3.withPackages (ps: [ ps.fonttools ]);
+in
+stdenvNoCC.mkDerivation {
   pname = "sarasa-fixed-sc";
-  version = "1.0.37";
+  inherit (sarasa-gothic) version;
 
-  src = fetchurl {
-    url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/SarasaFixedSC-TTF-${finalAttrs.version}.7z";
-    hash = "sha256-lg5ZVZGJ5DfvFahpr/bkoFlrNcm+oYk1I/oTcK97SkY=";
-  };
+  nativeBuildInputs = [ python ];
 
-  nativeBuildInputs = [ p7zip ];
-
-  # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
-  unpackPhase = ''
-    runHook preUnpack
-    7z x $src
-    runHook postUnpack
-  '';
+  dontUnpack = true;
 
   # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
   installPhase = ''
     runHook preInstall
-    install -Dm444 SarasaFixedSC-Regular.ttf "$out/share/fonts/truetype/SarasaFixedSC-Regular.ttf"
+    mkdir -p "$out/share/fonts/truetype"
+    python ${./sarasa-fixed-sc-extract.py} \
+      "${sarasa-gothic}/share/fonts/truetype/Sarasa-Regular.ttc" \
+      "$out/share/fonts/truetype"
     runHook postInstall
   '';
 
-  meta = {
-    description = "Sarasa Fixed Simplified Chinese font family";
-    homepage = "https://github.com/be5invis/Sarasa-Gothic";
-    license = lib.licenses.ofl;
-    platforms = lib.platforms.all;
+  meta = sarasa-gothic.meta // {
+    description = "Sarasa Fixed SC regular face extracted from nixpkgs sarasa-gothic";
   };
-})
+}

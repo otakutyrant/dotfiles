@@ -81,8 +81,9 @@ background service yet. The Nix package disables Omasend's release checks and
 in-app installer; update it by changing the pinned package revision and
 switching Home Manager.
 
-Sarasa Fixed SC supplies the text face, Zhongdou Sans contributes CJK
-punctuation, and Blobmoji supplies color emoji.
+Sarasa Fixed SC, extracted from nixpkgs' Sarasa Gothic build, supplies the text
+face; Zhongdou Sans contributes CJK punctuation, and Blobmoji supplies color
+emoji.
 
 GNOME Text Editor serves prose editing, while Neovim handles code. Neovim
 delegates formatting to external tools that use project-local configuration

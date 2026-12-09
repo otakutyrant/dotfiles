@@ -91,7 +91,7 @@
     # Zhongdou contributes only CJK punctuation; Sarasa remains the text face.
     # Font preference is controlled by the fontconfig rules below.
     local.zhongdou-sans
-    # This local package supplies only the Sarasa Fixed SC faces used here.
+    # Extract only the Sarasa Fixed SC regular face from nixpkgs' sarasa-gothic.
     local.sarasa-fixed-sc
     # Sarasa does not contain color emoji, so use Blobmoji as the fallback.
     local.blobmoji
