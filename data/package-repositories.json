@@ -594,6 +594,17 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
+    "package": "package/herdr-core",
+    "version": "0.1.20",
+    "declaration": "home/options/programs/herdr.nix",
+    "repository": "https://github.com/herdrdev/herdr-core",
+    "mapping": "official repository",
+    "homepage": "https://herdr.dev/core/",
+    "sourceUrl": null,
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/home-manager",
     "version": "0-unstable-2026-04-24",
     "declaration": "home/modules/home-manager.nix, ",
