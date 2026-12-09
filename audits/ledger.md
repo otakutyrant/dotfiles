@@ -4590,3 +4590,33 @@ left retirement and are pending re-audit under nixos-26.11 with the selected
 50.0 and 3.41.2 outputs. The retired `home/options/services/gnome-keyring.nix`
 row, its evidence links, and the earlier audit results remain unchanged. No
 security audit was performed for this declaration change.
+
+<a id="opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started"></a>
+
+## 2026-12-09 — `definition/home/pkgs/nwg-notifications.nix` — P2 — OpenCode in progress
+
+- Identity: `f790c449f478ab6755080deb9e1618f19e7b06513d03c6cc41cef0ee64f9b5b8`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4`,
+  patch digest
+  `sha256:2f92ccec85af28c9275a2fbb151cb720167b3d002e98157b3c2943396ffe5518`.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. Selected `nwg-notifications`
+  0.7.0, installed output
+  `/nix/store/9y3m4hn83qlcnbb3gw35qp7dq9v6nfpm-nwg-notifications-0.7.0`, NAR
+  `sha256-vhc8LxDLWpPL+eW0zNn6a675KBXk1AWPu4AG8W1j/tU=`. The selected profile
+  command is the `lib/no-network.nix` wrapper
+  `/nix/store/5vm0kfvmqx6pvq91hbk7jj8ilw015b0v-nwg-notifications-without-network`,
+  NAR `sha256-DSeD8GAlU3tfZDN6yre8AJ/83KBDxFXRXCjuuUhChjs=`.
+- Scope: recipe, popup patch, crates.io 0.7.0 source and cargo lock,
+  build/install hooks, GTK4 and gtk4-layer-shell linkage, the network-isolated
+  wrapper and systemd user service, notification data access, egress,
+  persistence, privileges, and sandbox boundaries. Upstream is untrusted;
+  control files were inspected as data before the sandboxed audit.
+- Workspace:
+  `~/tmp/dotfiles-audits/herdr-nwg-notifications-definition-opencode-f790c449f478`,
+  with `assignment.json` preserving the identity. Requested OpenCode model:
+  `opencode/deepseek-v4.1-flash-free`.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
