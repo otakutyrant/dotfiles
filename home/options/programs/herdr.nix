@@ -23,6 +23,8 @@ in
 {
   home.packages = [
     pkgs.herdr
+    # The iOS companion app connects to this separate SSH-backed terminal runtime.
+    pkgs.herdr-core
     pkgs.python3
   ];
 

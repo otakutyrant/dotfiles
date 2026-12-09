@@ -295,7 +295,10 @@ user's UID; authentication grants no additional file or system access. Their
 confirmation.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
-That module installs the user-owned
+The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.
+Herdr TUI and Core keep separate sessions: to reach an existing TUI pane from
+the phone, connect the app to this host over SSH, open a Core terminal, and run
+`herdr` there. It also installs the user-owned
 [`herdr-continuations`](https://github.com/otakutyrant/herdr-continuations)
 plugin at a pinned commit. A Herdr status event arms one continuation when a
 Codex, Grok Build, Kimi Code, or OpenCode pane shows a usage-limit message. The

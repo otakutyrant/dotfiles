@@ -133,6 +133,12 @@ native `HERDR_ENV=1` marker and directs first-time agent interaction to
 `herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
 remain pending re-audit for the changed shared instructions.
 
+On 2026-12-10, the Herdr Home Manager module added stable nixpkgs `herdr-core`
+for the iOS companion app. Its SSH-backed terminal runtime is separate from the
+existing Herdr TUI server. The package row is pending audit; this declaration
+change did not authorize an audit. The current queue has 229 eligible entities,
+131 context-only entities, and 29 retired rows.
+
 The OpenCode sandbox now exposes the installed global `AGENTS.md` read-only
 inside its private XDG configuration root, alongside the existing skills bind.
 The `module/home/options/scripts.nix` row is pending re-audit for the changed
