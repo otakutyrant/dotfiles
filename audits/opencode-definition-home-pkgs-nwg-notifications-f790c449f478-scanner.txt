@@ -1,0 +1,76 @@
+Scanner evidence
+================
+
+Tool: OSV-Scanner 2.7.0 (osv-scalibr 0.5.3)
+Binary: /nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner
+Version command output:
+  osv-scanner version: 2.7.0
+  osv-scalibr version: 0.5.3
+  commit: n/a
+  built at: n/a
+
+Retrieved at: 2026-12-09T00:22:45Z (scan start)
+Scan finished: 2026-12-09T00:22:51Z
+
+Workspace:
+  WS=/home/otakutyrant/tmp/dotfiles-audits/herdr-nwg-notifications-definition-opencode-f790c449f478
+
+Exact command:
+  /nix/store/qq14wa9w06fk7i408z289h1jxlasngqz-osv-scanner-2.7.0/bin/osv-scanner \
+    scan source \
+    --lockfile "$WS/work/src/nwg-notifications-0.7.0/Cargo.lock" \
+    --format json \
+    --output-file "$WS/work/osv/osv.json"
+
+Exit status: 1
+  OSV-Scanner exits 1 when the scan completed and at least one vulnerability
+  was reported. This is not a scanner failure; stderr shows a completed
+  filesystem walk and a package count.
+
+Coverage:
+  - Input: the exact Cargo.lock shipped in the crates.io nwg-notifications
+    0.7.0 archive (tarball sha256
+    d815fe8dd0aa65c6a6113702349bf5470f11f2462713b2edaa434252a3a1603f).
+  - 151 Rust packages resolved from that lockfile.
+  - 1 source result group, 1 lockfile parsed, 151 packages extracted.
+  - Known-vulnerability matching against the OSV database via the default
+    deps.dev data source.
+  - No Rust call-graph/reachability analysis: `--call-analysis=rust` was not
+    used because it executes build scripts.
+  - No runtime/dynamic testing.
+  - Scope is the dependency lock represented by Cargo.lock, not a dynamic
+    analysis of the built artifact's code paths.
+
+Sanitized scan output (workspace path reduced to $WS):
+  Starting filesystem walk for root: /
+  Scanned $WS/work/src/nwg-notifications-0.7.0/Cargo.lock file and found 151 packages
+  End status: 0 dirs visited, 1 inodes visited, 1 Extract calls,
+    1.914897ms elapsed, 1.914967ms wall time
+
+Findings reported (2 packages, 5 advisories):
+  rustix 1.1.4
+    RUSTSEC-2026-0486 / GHSA-jh2m-fhpj-3vr7
+      xattr functions mark unwritten bytes as initialized when given a
+      zero-length buffer.
+  serde_json 1.0.151
+    RUSTSEC-2026-0649
+      Deserializing RawValue from Map skips JSON validation.
+    RUSTSEC-2026-0650
+      Parsing Value from untrusted input can overflow stack.
+    RUSTSEC-2026-0659
+      Deserialization of bool in a map key can produce a non-UTF-8 error
+      message.
+
+Context note (not a scanner result): rustix enters through tempfile; the
+advisory concerns xattr size-query behavior, while this daemon's tempfile use
+is for atomic config writes, not xattr. The serde_json advisories require
+attacker-controlled JSON or RawValue/bool-map-key deserialization; the daemon
+parses its own config/history/status JSON and Hyprland IPC replies. These were
+assessed as non-critical for this configuration and are recorded here only as
+scanner coverage, not as report findings.
+
+Raw artifacts retained in the workspace:
+  $WS/work/osv/osv.json
+  $WS/work/osv/osv.stdout
+  $WS/work/osv/osv.stderr
+  $WS/work/osv/exit.txt
