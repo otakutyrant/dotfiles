@@ -187,6 +187,13 @@ extracted face. The definition and package rows are pending re-audit under the
 new identities; the earlier 1.0.37 reports remain historical. No entity is added
 or retired, so the queue counts are unchanged.
 
+On 2026-12-10, Pi Coding Agent 1.6.1 was declared from the pinned unstable
+package set. Its module keeps the mutable agent directory in XDG configuration,
+deploys the shared `AGENTS.md`, and extends the shared skill discovery links to
+Pi's agent directory. The module and package rows are pending audit; this
+declaration change did not authorize an audit. The queue now has 232 eligible
+entities, 131 context-only entities, and 29 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
