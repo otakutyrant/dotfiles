@@ -4811,3 +4811,44 @@ recipe change.
   [sanitized scanner evidence](opencode-definition-home-pkgs-tree-272a828e34f7-scanner.txt),
   and [result](opencode-definition-home-pkgs-tree-272a828e34f7-result.json).
   Next step: assign the next eligible entity; no remediation is required.
+
+<a id="opencode-definition-home-pkgs-waysip-35a9ddc66915-started"></a>
+
+## 2026-12-10 — `definition/home/pkgs/waysip.nix` — P2 — OpenCode in progress
+
+- Identity: `35a9ddc66915593d4835d48042335e0baa6f2d3e34b8aaded1957e9789686f02`;
+  host release `nixos-26.11`; recipe digest
+  `sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf`. The
+  identity is the SHA-256 of the canonical key set recorded below. It supersedes
+  the earlier provisional per-entity hash, which was not reproducible without an
+  unrealized cargo vendor output.
+- Supplying package set: local `final.callPackage` from stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`. The selected `waysip` 0.7.0 source
+  is `waycrate/waysip` revision `b234585439de04d762ad93018088629f91bdb665`,
+  installed at `/nix/store/m8dm1hqxxpzi81p9m8sppcr70dipd2xa-waysip-0.7.0`, NAR
+  `sha256-DqG+xJTO9J7bxsID3/YjgWBOYBRejNLnuo8MPrDw7Yg=`. Source hash
+  `sha256-kd3jovJXmRlz70LPlskS7nVo8TO+5UAVfTPEoPKXzYc=`, in-tree `Cargo.lock`
+  digest
+  `sha256:62012c786c8ab6c4a3cbfe3572b91005c0d2f337ea36e697bfb9a9ee0aa506b4`. The
+  selected profile command is the `lib/no-network.nix` wrapper
+  `/nix/store/6mmza9r8hbq0k0wxq8s9v61ps4synxdf-waysip-without-network`, NAR
+  `sha256-xJAWgrG5B0T1DxGm+vpjAXucAcOFMfEWDd4t1MO2hgI=`. Selection
+  `home/modules/gui-clients.nix` digest
+  `sha256:bec6d9abb48051a76e326def61d80ec8534c43cdef80a0caed759f161b808233`.
+- Identity key: `release`, `entityId`, `recipeSha256`, `sourceHash`,
+  `cargoLockSha256`, `selectedPackageVersion`, `selectedPackageArtifact`,
+  `artifactNarHash`, `wrappedSelectionArtifact`, `wrappedSelectionNarHash`, and
+  `selectionSha256`, serialized as sorted-key compact JSON.
+- Scope: recipe, `waycrate/waysip` 0.7.0 revision and its Cargo dependency lock,
+  the Rust build, Wayland protocol handling and area/output selection,
+  screenshot data handling, the `lib/no-network.nix` wrapper, the
+  `screenshot_delay.nu` consumer, egress, persistence, privileges, and sandbox
+  boundaries. Upstream is untrusted; its control files are inspected as data
+  before any source tooling runs.
+- Workspace:
+  `~/tmp/dotfiles-audits/herdr-waysip-definition-opencode-35a9ddc66915`, with
+  `assignment.json` preserving the identity. Primary agent: OpenCode
+  `opencode/deepseek-v4.1-flash-free` on a fresh session.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
