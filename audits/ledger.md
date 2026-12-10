@@ -4814,7 +4814,7 @@ recipe change.
 
 <a id="opencode-definition-home-pkgs-waysip-35a9ddc66915-started"></a>
 
-## 2026-12-10 — `definition/home/pkgs/waysip.nix` — P2 — OpenCode in progress
+## 2026-12-10 — `definition/home/pkgs/waysip.nix` — P2 — OpenCode completed
 
 - Identity: `35a9ddc66915593d4835d48042335e0baa6f2d3e34b8aaded1957e9789686f02`;
   host release `nixos-26.11`; recipe digest
@@ -4849,6 +4849,26 @@ recipe change.
   `~/tmp/dotfiles-audits/herdr-waysip-definition-opencode-35a9ddc66915`, with
   `assignment.json` preserving the identity. Primary agent: OpenCode
   `opencode/deepseek-v4.1-flash-free` on a fresh session.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the agent's result, preserve sanitized evidence in `audits/`, and
-  update inventory attribution.
+- Status: **completed**, no critical finding in the recorded scope. The worker
+  rechecked the recipe and selection digests, source NAR, `Cargo.lock` digest,
+  installed artifact NAR, and wrapped NAR; the monitor independently rechecked
+  the source NAR and both artifact hashes. Provenance closed end-to-end: the
+  derivation's store source is byte-identical to the audited revision and to the
+  published crates.io 0.7.0 `waysip`/`libwaysip` sources. The binary is
+  unprivileged, has no network code, no credential access, and does not compile
+  the `freeze`/`libwayshot` screen-capture path; geometry is exchanged as text
+  with `screenshot_delay.nu` and `wayshot`. One `unsafe` mmap over a length-set
+  anonymous shm file was assessed sound. Non-critical observations were skipped
+  in aggregate.
+- Scanner coverage: OSV-Scanner 2.7.1 (osv-scalibr 0.5.3) scanned all 114
+  lockfile packages against the live OSV.dev API at 2026-12-10T01:00:16Z, exit
+  status 1 for one advisory: `RUSTSEC-2026-0486` on `rustix` 1.1.4
+  (informational "unsound" xattr zero-length buffer). `nm`/`strings` show no
+  xattr entry points in the shipped ELF, and the source contains no xattr calls,
+  so it was assessed non-critical and skipped. Sanitized scanner text and raw
+  JSON are preserved.
+- See the [report](opencode-definition-home-pkgs-waysip-35a9ddc66915-report.md),
+  [sanitized scanner evidence](opencode-definition-home-pkgs-waysip-35a9ddc66915-scanner.txt),
+  [raw scanner JSON](opencode-definition-home-pkgs-waysip-35a9ddc66915-scanner-osv.json),
+  and [result](opencode-definition-home-pkgs-waysip-35a9ddc66915-result.json).
+  Next step: assign the next eligible entity; no remediation is required.
