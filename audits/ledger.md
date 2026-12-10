@@ -4909,3 +4909,77 @@ recipe change.
 - Status: in progress; no scanner coverage or finding is claimed yet. Next step:
   collect the agent's result, preserve sanitized evidence in `audits/`, and
   update inventory attribution.
+
+<a id="opencode-package-pi-coding-agent-1-6-1-0sJNgCA6"></a>
+
+## 2026-12-10 — `package/pi-coding-agent` — P0 — OpenCode completed
+
+- Entity and declaration: `package/pi-coding-agent`, selected by
+  `module/home/options/programs/pi.nix` through `pkgs.unstable.pi-coding-agent`.
+- Authorization and scope: the user requested an audit of the source of the
+  just-declared Pi Coding Agent. The audit covers the declared package, its
+  nixpkgs recipe, upstream v1.6.1 source and dependency lock, installed
+  artifact, trust and execution boundaries, credential handling, network egress,
+  and install/build hooks. The separate option module remains pending.
+- Priority and exposure rationale: P0, a coding agent that reads and writes
+  workspace files and executes arbitrary commands with the user's permissions.
+- Host release and package sets: `nixos-26.11`; `nixpkgs-unstable` locked at
+  `e713fda5ec9fad59317d86214b1ee646a11896ea`. The local lock digest is
+  `00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d`.
+- Identity: version `1.6.1`; upstream `earendil-works/pi` tag `v1.6.1`, source
+  `sha256-0sJNgCA6p1ZwsxI3tumtPu2LEqECt1Hqv1jQ+ASe2EY=`; `npmDepsHash`
+  `sha256-WLez4/tAmJIQysd/0J6qHm64vo6zCgaaubrtcoVXBsk=`; model-catalog tarball
+  `sha256-GSxAe9acBjWMaFGapikK3INisTK+6RF0gMdgRFbVBzs=`; recipe
+  `sha256:ef4ffe9cb94693d2dc965bc1cf5c569cc798852e3cd8def9caca937135eb43aa`;
+  artifact `/nix/store/i4hn62n2fr1nr2nzncx3njnfcwkjgpnp-pi-coding-agent-1.6.1`,
+  NAR `sha256-aXJ8DA4miAJTEn0g3SrSlp6ZQbjF0UpJONDU7E7OQDc=`. Selecting-option
+  digests: `pi.nix`
+  `sha256:38b0f5f85861383ea570077f77e4accc743040da4ec3203b35f1dc81c6c9ff5d`,
+  `agent-skills.nix`
+  `sha256:98997f6ec100df1a8a4b2502e526a5ddfff5dd52bdb3a7aab07edc40c7093713`.
+- Agent and model: OpenCode primary review in the existing trusted
+  `opencode-sandbox` session, model `opencode/deepseek-v4.1-flash-free`. No
+  nested launcher was started: the session is already inside the bubblewrap
+  boundary (tmpfs root, read-only `/nix/store`, repository bind mount), and the
+  upstream source was read only from the immutable store path.
+- Scope and method: static review of the recipe, `package.json`, lockfile,
+  `.npmrc`, `.husky`, `.github` workflows, `.pi` resources, `SECURITY.md`,
+  `docs/security.md`, project-trust and trust-store code, extension loader,
+  skill/prompt discovery, package manager, auth storage, telemetry, version
+  check, model catalog, tools manager, and agent directory resolution. Upstream
+  control files were inspected as data; no upstream executable, build script,
+  install hook, or test was run.
+- Scanner: OSV-Scanner 2.3.3 (osv-scalibr 0.5.3), live OSV database queried
+  2026-12-10T08:40:24Z–08:40:30Z UTC. Command:
+  `osv-scanner scan source --lockfile=/nix/store/yhc91k8nms1sbz1g9r0psn462lyqybhc-source/package-lock.json --format=json --output=…/osv-package-lock.json --verbosity=warn`.
+  It parsed 463 locked packages and filtered 18 local workspace packages; exit 1
+  is the vulnerabilities-found signal after a completed scan. Coverage is the
+  full lockfile, a superset of the 115 top-level production entries in the
+  installed artifact. No call-graph or runtime analysis.
+- Critical-severity advisory: `cross-spawn` 7.0.6 carries GHSA-ghv9-86vm-4v8m /
+  CVE-2026-137199 (critical) plus two high advisories, all Windows-only
+  `cmd.exe` batch-file command/argument injection; fixed in 7.1.1. On Linux,
+  cross-spawn delegates to `child_process.spawn`, and the CLI only reaches it
+  with commands and arguments from the user's own configuration, so the advisory
+  is not exploitable on this declared Linux package. It is recorded rather than
+  treated as a critical finding for the host.
+- Result: **completed**, with no critical finding applicable to the declared
+  Linux host. Recipe, source, dependency pins, and artifact match the audited
+  identity; dependency lifecycle scripts are disabled during the Nix build; the
+  wrapper supplies `fd`/`rg`, disables install telemetry and version checks, and
+  project resources require an interactive trust decision
+  (`defaultProjectTrust: "ask"`; noninteractive deny). Credentials use `0600`
+  files in a `0700` directory. Non-critical `minimatch` and `ws` advisories and
+  the remaining least-privilege observations were skipped in aggregate per
+  policy.
+- Limitations and next step: static review only; no execution of upstream code,
+  no call-graph analysis, and no runtime exploitability testing. The audited
+  identity is invalidated by any version, source-hash, lock, recipe, or relevant
+  configuration change; move `cross-spawn` to 7.1.1 or later when upstream or
+  nixpkgs provides it and re-audit that changed identity.
+- Evidence: [report](opencode-package-pi-coding-agent-1.6.1-0sJNgCA6-report.md),
+  [sanitized scanner evidence](opencode-package-pi-coding-agent-1.6.1-0sJNgCA6-scanner.txt),
+  [result](opencode-package-pi-coding-agent-1.6.1-0sJNgCA6-result.json).
+- Workspace cleanup: the dedicated `~/tmp/pi-coding-agent-1.6.1-audit` workspace
+  and its downloaded copy are removed after preserving the report and evidence;
+  the source stays in the immutable Nix store.
