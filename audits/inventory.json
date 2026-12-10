@@ -1085,7 +1085,19 @@
       "version": "1.6.1",
       "location": "home/options/programs/pi.nix",
       "contexts": "declaration: unstable.pi-coding-agent; XDG agent directory and shared global instructions",
-      "audit": "— / —; pending",
+      "audit": "2026-12-10 / nixos-26.11, 1.6.1 completed by OpenCode; ledger.md#opencode-package-pi-coding-agent-1-6-1-0sJNgCA6",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "report": "opencode-package-pi-coding-agent-1.6.1-0sJNgCA6-report.md",
+          "identity": "1.6.1; src sha256-0sJNgCA6p1ZwsxI3tumtPu2LEqECt1Hqv1jQ+ASe2EY=; artifact sha256-aXJ8DA4miAJTEn0g3SrSlp6ZQbjF0UpJONDU7E7OQDc=",
+          "version": "1.6.1",
+          "release": "nixos-26.11",
+          "date": "2026-12-10",
+          "result": "completed"
+        }
+      ],
       "variants": [
         {
           "name": "pi-coding-agent",

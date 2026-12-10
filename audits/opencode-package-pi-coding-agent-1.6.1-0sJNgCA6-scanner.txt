@@ -1,0 +1,57 @@
+Dependency vulnerability scan
+=============================
+
+Tool:        OSV-Scanner 2.3.3 (osv-scalibr 0.5.3)
+Binary:      /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner
+Target:      package-lock.json of earendil-works/pi v1.6.1
+             (/nix/store/yhc91k8nms1sbz1g9r0psn462lyqybhc-source/package-lock.json),
+             the lockfile used by the audited nixpkgs recipe.
+Ecosystem:   npm (workspaces)
+
+Exact command:
+
+  /nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner \
+    scan source \
+    --lockfile=/nix/store/yhc91k8nms1sbz1g9r0psn462lyqybhc-source/package-lock.json \
+    --format=json \
+    --output=/home/otakutyrant/tmp/pi-coding-agent-1.6.1-audit/osv-package-lock.json \
+    --verbosity=warn
+
+Database:    live OSV database at api.osv.dev, queried during the scan.
+Scan time:   2026-12-10T08:40:24Z to 2026-12-10T08:40:30Z (UTC).
+
+Coverage:    463 packages extracted from package-lock.json; 18 local/unscannable
+             workspace packages filtered by the scanner. The lockfile is a
+             superset of the 115 top-level production entries in the installed
+             artifact, so the shipped npm closure is covered. No call-graph
+             analysis was requested or performed.
+
+Exit status: 1. OSV-Scanner exits 1 after a completed scan that finds
+             vulnerabilities; the scan parsed and checked the lockfile and the
+             tool did not fail. Parsed/elapsed summary reported:
+             "found 463 packages", "End status: 0".
+
+Result:      7 advisories in 3 packages.
+
+  cross-spawn 7.0.6
+    GHSA-ghv9-86vm-4v8m / CVE-2026-137199  CRITICAL (fixed 7.1.0)
+    GHSA-m6qr-m48x-3xhh  / CVE-2026-137198  HIGH     (fixed 7.1.0)
+    GHSA-w3gc-668g-rf8f  / CVE-2026-137197  HIGH     (fixed 7.1.1)
+  minimatch 11.0.3
+    GHSA-c859-jr93-m5j4  / CVE-2026-140006  MODERATE (fixed 11.0.8)
+    GHSA-cf2h-pxjq-68xw  / CVE-2026-140008  HIGH     (fixed 11.0.7)
+    GHSA-hqmv-qgp3-jx75  / CVE-2026-140007  MODERATE (fixed 11.0.8)
+  ws 8.21.0
+    GHSA-37g9-w4hg-h9qr  / CVE-2026-140009  HIGH     (fixed 8.23.0)
+
+The three affected versions were confirmed present in the installed artifact:
+  /nix/store/i4hn62n2fr1nr2nzncx3njnfcwkjgpnp-pi-coding-agent-1.6.1/lib/node_modules/pi-monorepo/node_modules/{cross-spawn,minimatch,ws}
+
+Sanitized assessment:
+  All three cross-spawn advisories are Windows-only `cmd.exe` batch-file
+  command/argument injection issues. On Linux, cross-spawn delegates to
+  `child_process.spawn`, so the vulnerable escaping is not reached. The declared
+  entity is a Linux NixOS package. The minimatch and ws advisories were assessed
+  as non-critical for this scope (local ignore-pattern matching and WebSocket
+  transports for user-configured servers or MCP). Non-critical findings were
+  skipped in aggregate per policy.

@@ -1,0 +1,20 @@
+{
+  "entityId": "package/pi-coding-agent",
+  "identity": "1.6.1; earendil-works/pi v1.6.1; src sha256-0sJNgCA6p1ZwsxI3tumtPu2LEqECt1Hqv1jQ+ASe2EY=; artifact sha256-aXJ8DA4miAJTEn0g3SrSlp6ZQbjF0UpJONDU7E7OQDc=",
+  "release": "nixos-26.11",
+  "packageSets": {
+    "unstable": "nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea"
+  },
+  "status": "completed",
+  "agent": "OpenCode",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "date": "2026-12-10",
+  "scanner": {
+    "tool": "OSV-Scanner 2.3.3 (osv-scalibr 0.5.3)",
+    "command": "/nix/store/bplkg3hyn8mqyxrv3p1wxp0737nd76yb-osv-scanner-2.3.3/bin/osv-scanner scan source --lockfile=/nix/store/yhc91k8nms1sbz1g9r0psn462lyqybhc-source/package-lock.json --format=json --output=/home/otakutyrant/tmp/pi-coding-agent-1.6.1-audit/osv-package-lock.json --verbosity=warn",
+    "retrievedAt": "2026-12-10T08:40:24Z",
+    "exitStatus": 1,
+    "coverage": "463 packages from the reviewed v1.6.1 package-lock.json, 18 local workspace packages filtered; the lockfile is a superset of the 115 top-level production entries in the installed artifact. 7 advisories in 3 packages. Exit 1 is OSV's vulnerabilities-found signal after a completed scan, not a failed run."
+  },
+  "summary": "No critical finding applies to the declared Linux host. The nixpkgs recipe, upstream v1.6.1 source, npm lock, and installed artifact match the recorded identity; the build disables dependency lifecycle scripts and needs no build-time network. Tool execution is intentionally unsandboxed, project resources require an interactive project-trust decision (default ask; noninteractive deny), credentials use 0600/0700, and the Nix wrapper disables install telemetry and version checks. cross-spawn 7.0.6 carries a CRITICAL-severity advisory, but all three of its advisories are Windows-only cmd.exe batch-file argument-injection issues and Linux cross-spawn delegates to child_process.spawn; this is not exploitable on the declared NixOS package. minimatch and ws advisories were assessed as non-critical and skipped in aggregate. Limitations: no call-graph analysis, no execution of upstream code, static review only."
+}
