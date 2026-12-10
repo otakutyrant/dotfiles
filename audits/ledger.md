@@ -4755,6 +4755,11 @@ recipe change.
   preserved; Kimi is paused until the weekly window resets or the user supplies
   a different free-model direction. The OpenCode worker continues on other
   entities meanwhile.
+- Quota note, 2026-12-10: one resume attempt was made in the preserved Kimi
+  session at about 09:12 CST after more than 24 hours. It immediately returned
+  `You've reached your weekly (7-day) usage limit` with no stated reset instant,
+  so the session and workspace remain preserved and Kimi stays paused. No
+  further retries were made; the OpenCode worker continues alone meanwhile.
 
 <a id="opencode-definition-home-pkgs-tree-272a828e34f7-started"></a>
 
