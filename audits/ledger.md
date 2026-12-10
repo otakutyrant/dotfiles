@@ -4872,3 +4872,35 @@ recipe change.
   [raw scanner JSON](opencode-definition-home-pkgs-waysip-35a9ddc66915-scanner-osv.json),
   and [result](opencode-definition-home-pkgs-waysip-35a9ddc66915-result.json).
   Next step: assign the next eligible entity; no remediation is required.
+
+<a id="opencode-module-home-options-env-eb613ee82cbf-started"></a>
+
+## 2026-12-10 — `module/home/options/env.nix` — P2 — OpenCode in progress
+
+- Identity: `eb613ee82cbff9867095de3100f8d1202c860f830ab4e2fb156f6753b43d92c1`;
+  host release `nixos-26.11`; option digest
+  `sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871`. The
+  identity is the SHA-256 of the canonical key set recorded below.
+- Owned artifacts: `lib/session-environment.nix`
+  `sha256:f3893e1548ef08dee689a4284226d4bc61f31ed3a052bfae09ef9f434d203a9a`,
+  `lib/render-template.nix`
+  `sha256:c520c3348da2e16c507d246cc43799668e1cc16a25b962490bf344bc1dbbf53f`,
+  `home/files/session/profile`
+  `sha256:176d2259b1096d378fcb4ba03d2070527dc4a0c80a10051f70ad8cd5e17d46cd`, and
+  `home/files/libexec/start-desktop-session.sh`
+  `sha256:17c7d4a78ab0d632c0b1d66d4047576366663142c54c53671706a9360a881078`.
+- Supplying package set: stable nixpkgs revision
+  `8ffbc60b79e394393670d18a3c9a6b3d72aac6eb`; selected `kitty` 0.51.1, `dbus`
+  1.16.4, and `systemd` 262.2.
+- Identity key: `release`, `entityId`, `optionSha256`, `ownedArtifacts`,
+  `selectedPackageVersions`, serialized as sorted-key compact JSON.
+- Scope: the option, its rendered `environment.d/90-desktop-path.conf`,
+  `session/environment.sh`, `.profile`, and desktop-session launcher; the
+  exported environment allowlist and PATH composition; shell quoting, file
+  creation, credential leakage, session ordering, and privilege boundaries.
+- Workspace: `~/tmp/dotfiles-audits/herdr-env-option-opencode-eb613ee82cbf`,
+  with `assignment.json` preserving the identity. Primary agent: OpenCode
+  `opencode/deepseek-v4.1-flash-free` on a fresh session.
+- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
+  collect the agent's result, preserve sanitized evidence in `audits/`, and
+  update inventory attribution.
