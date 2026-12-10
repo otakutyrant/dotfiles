@@ -1,0 +1,14 @@
+{
+  "entityId": "definition/home/pkgs/tree.nix",
+  "identity": "272a828e34f77d58399282d923464a5125f9cc2484fb3aa8cce4c4cec7bd784d",
+  "status": "completed",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "scanner": {
+    "tool": "OSV-Scanner 2.7.1",
+    "command": "./osv-scanner --lockfile=upstream/tree-src/Cargo.lock --format=markdown",
+    "retrievedAt": "2026-12-09T10:03:19Z",
+    "exitStatus": 1,
+    "coverage": "tree rev 0707bdfb050471a198886751e6c540556ac66c0e Cargo.lock: 90 crates.io packages (runtime and dev); 4 packages / 6 advisories, 0 Critical/High/Medium/Low, 6 Unknown; rustix dev-only, serde_json advisories not reachable in CLI"
+  },
+  "summary": "No critical finding. Recipe, selection digest, fetchFromGitHub source hash, cargoHash (rebuilt vendor-staging FOD), installed artifact NAR hash, and wrapped NAR hash all verified exactly. Source review found a local read-only directory lister with no process execution, egress, persistence, or privilege escalation; the no-network wrapper's --unshare-net boundary was confirmed by test. Scanner ran and reported only non-critical/unmaintained or non-reachable advisories."
+}

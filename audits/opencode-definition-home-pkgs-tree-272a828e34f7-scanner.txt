@@ -1,0 +1,72 @@
+External security scanner evidence
+==================================
+
+Tool:      OSV-Scanner 2.7.1 (osv-scalibr 0.5.3, commit 02f96a40691c2d155fdda799af436e111231e365)
+Source:    https://github.com/google/osv-scanner/releases/download/v2.7.1/osv-scanner_linux_amd64
+Binary SHA-256: fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+Database:  OSV.dev API, queried online at run time (no local DB snapshot)
+Run time:  2026-12-09T10:03:19Z .. 2026-12-09T10:03:21Z (UTC)
+Command:   ./osv-scanner --lockfile=upstream/tree-src/Cargo.lock --format=markdown
+Exit status: 1 (vulnerabilities found; 0 = clean, 1 = findings, other = error)
+Coverage:  upstream tree rev 0707bdfb050471a198886751e6c540556ac66c0e Cargo.lock,
+           90 packages, ecosystem crates.io, both runtime and dev dependencies.
+
+A confirmation run with the same input and `--format=json` was also executed:
+Command:   ./osv-scanner --lockfile=upstream/tree-src/Cargo.lock --format=json --output=osv-result.json
+Run:       2026-12-09T09:59:09Z
+Exit:      1
+Results are consistent with the markdown run.
+
+Summary (from scanner stdout):
+  Total 4 packages affected by 6 known vulnerabilities
+  (0 Critical, 0 High, 0 Medium, 0 Low, 6 Unknown) from 1 ecosystem.
+  4 vulnerabilities can be fixed.
+
+Advisories (scanner output):
+  RUSTSEC-2021-0139  crates.io ansi_term 0.12.1   (unmaintained)             fixed: --
+  RUSTSEC-2026-0441  crates.io pin-utils  0.1.0   (unmaintained)             fixed: --
+  RUSTSEC-2026-0486  crates.io rustix     1.0.7   (xattr zero-length buffer) fixed: 1.1.6
+  RUSTSEC-2026-0649  crates.io serde_json 1.0.143 (RawValue map validation)  fixed: 1.0.157
+  RUSTSEC-2026-0650  crates.io serde_json 1.0.143 (Value parse stack overflow)fixed: 1.0.157
+  RUSTSEC-2026-0659  crates.io serde_json 1.0.143 (bool map key error message) fixed: 1.0.156
+
+Reachability notes recorded with the evidence (not a scanner claim):
+  - `rustix` enters only through the dev-dependency `tempfile`; no `rustix` strings
+    are present in the installed release binary.
+  - `serde_json` 1.0.143 is linked in the binary but only parses the compile-time
+    constant `DEFAULT_ICON_THEME` into a typed `IconTheme`. The CLI has no path that
+    deserializes `Value`/`RawValue` or untrusted JSON.
+  - `ansi_term` and `pin-utils` are "unmaintained" informational notices, not
+    memory-safety advisories.
+  No advisory is Critical/High/Medium/Low by the scanner's severity mapping and none
+  is reachable from the installed CLI in a security-relevant way.
+
+Sanitized raw output (markdown run, stdout):
+------------------------------------------------------------------
+Total 4 packages affected by 6 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 6 Unknown) from 1 ecosystem.
+4 vulnerabilities can be fixed.
+
+| OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://osv.dev/RUSTSEC-2021-0139 |  | crates.io | ansi_term | 0.12.1 | -- | upstream/tree-src/Cargo.lock |
+| https://osv.dev/RUSTSEC-2026-0441 |  | crates.io | pin-utils | 0.1.0 | -- | upstream/tree-src/Cargo.lock |
+| https://osv.dev/RUSTSEC-2026-0486 |  | crates.io | rustix | 1.0.7 | 1.1.6 | upstream/tree-src/Cargo.lock |
+| https://osv.dev/RUSTSEC-2026-0649 |  | crates.io | serde_json | 1.0.143 | 1.0.157 | upstream/tree-src/Cargo.lock |
+| https://osv.dev/RUSTSEC-2026-0650 |  | crates.io | serde_json | 1.0.143 | 1.0.157 | upstream/tree-src/Cargo.lock |
+| https://osv.dev/RUSTSEC-2026-0659 |  | crates.io | serde_json | 1.0.143 | 1.0.156 | upstream/tree-src/Cargo.lock |
+------------------------------------------------------------------
+
+Scanner stderr (markdown run):
+  Starting filesystem walk for root: /
+  Scanned .../upstream/tree-src/Cargo.lock file and found 90 packages
+  End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 594.318µs elapsed
+
+Evidence artifacts and digests (in this workspace):
+  osv-scanner                                   (tool binary)
+  osv-markdown.txt   sha256 50c30f41b84870023106d1b1dc75d2c3233f9968be6ef456c72197dc67812526
+  osv-result.json    sha256 62a213b662e9f8073d15a492e25d7a7b143cd871353a11affd66702ae024d735
+  osv-stderr.txt / osv-stderr2.txt  (scanner walk logs, no host secrets)
+
+Coverage limits: a vulnerability advisory present for a crate is reported even when
+the vulnerable code path is not reachable from this CLI; the reachability notes above
+are manual analysis. OSV does not cover the Rust standard library or Nix build inputs.
