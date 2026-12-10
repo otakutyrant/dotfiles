@@ -4758,7 +4758,7 @@ recipe change.
 
 <a id="opencode-definition-home-pkgs-tree-272a828e34f7-started"></a>
 
-## 2026-12-09 — `definition/home/pkgs/tree.nix` — P2 — OpenCode in progress
+## 2026-12-09 — `definition/home/pkgs/tree.nix` — P2 — OpenCode completed
 
 - Identity: `272a828e34f77d58399282d923464a5125f9cc2484fb3aa8cce4c4cec7bd784d`;
   host release `nixos-26.11`; recipe digest
@@ -4784,6 +4784,30 @@ recipe change.
   `~/tmp/dotfiles-audits/herdr-tree-definition-opencode-272a828e34f7`, with
   `assignment.json` preserving the identity. Primary agent: OpenCode
   `opencode/deepseek-v4.1-flash-free` on a fresh session.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the agent's result, preserve sanitized evidence in `audits/`, and
-  update inventory attribution.
+- Status: **completed**, no critical finding in the recorded scope. The worker
+  independently verified the recipe and selection digests, the source FOD
+  (`sha256-MiHZJeiA…/ENoXws=`), the `cargoHash` vendor FOD
+  (`sha256-p20ej7oh…WSt4=`), the installed artifact NAR
+  (`sha256-tv2EXBaG…Kahd4=`), and the wrapped NAR (`sha256-m7CT5KEe…vIj88=`);
+  the monitor rechecked both NAR hashes and the `otakutyrant/tree` revision as
+  data. Source review found a local read-only directory lister with no process
+  execution, network egress, persistence, or privilege escalation, and the
+  wrapper's `--unshare-net` boundary was tested. Non-critical observations were
+  skipped in aggregate per policy.
+- Scanner coverage: OSV-Scanner 2.7.1 (osv-scalibr 0.5.3) scanned the revision's
+  `Cargo.lock` (90 crates, crates.io, runtime and dev) with a live OSV.dev
+  lookup at 2026-12-09T10:03:19Z, exit status 1 for six advisories across four
+  packages: `RUSTSEC-2021-0139` (ansi_term, unmaintained), `RUSTSEC-2026-0441`
+  (pin-utils, unmaintained), `RUSTSEC-2026-0486` (rustix, dev-only via
+  `tempfile`), and `RUSTSEC-2026-0649/0650/0659` (serde_json, only an embedded
+  constant is parsed). None is reachable in a security-relevant way and all were
+  assessed non-critical. Sanitized evidence is preserved.
+- Integration note: the shared OpenCode background server stayed in the first
+  worker's sandbox mount namespace, so the initial fresh pane could not see the
+  new workspace. The pane was relaunched with `--standalone` so its server runs
+  inside the same sandbox; deliverables then appeared at the expected host
+  paths.
+- See the [report](opencode-definition-home-pkgs-tree-272a828e34f7-report.md),
+  [sanitized scanner evidence](opencode-definition-home-pkgs-tree-272a828e34f7-scanner.txt),
+  and [result](opencode-definition-home-pkgs-tree-272a828e34f7-result.json).
+  Next step: assign the next eligible entity; no remediation is required.
