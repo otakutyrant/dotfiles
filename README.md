@@ -276,7 +276,8 @@ collection, live in `$XDG_DATA_HOME/agents/skills`. Every declared agent must
 load shared skills from that directory through native settings or discovery
 links that point into the XDG data tree. The
 [shared skills module](home/options/programs/agent-skills.nix) owns installation
-and the discovery links for Codex, Kimi Code, Grok Build, and OpenCode.
+and the discovery links for Codex, Kimi Code, Grok Build, OpenCode, and Pi
+Coding Agent.
 
 Antigravity IDE remains an exception. Its documented global skill directory is
 `~/.gemini/config/skills`. Google's custom discovery manifest documents support
@@ -284,9 +285,9 @@ for Antigravity App, CLI, and IDE extensions, with the standalone IDE omitted.
 Support for external skill directories in the standalone IDE is unverified.
 
 Global instructions and workspace routing are maintained under `home/files`.
-Codex, Kimi Code, Grok Build, and OpenCode install the shared `AGENTS.md` at
-their XDG configuration paths. All four have trusted sandbox launchers for
-working with untrusted repositories.
+Codex, Kimi Code, Grok Build, OpenCode, and Pi Coding Agent install the shared
+`AGENTS.md` at their XDG configuration paths. Codex, Kimi Code, Grok Build, and
+OpenCode have trusted sandbox launchers for working with untrusted repositories.
 
 The ordinary `kimi`, `grok`, and `opencode` commands authenticate the current
 user through polkit before starting outside a sandbox. The agents keep the

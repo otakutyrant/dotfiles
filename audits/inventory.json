@@ -19,10 +19,10 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 46,
-      "declaredPackages": 169
+      "options": 47,
+      "declaredPackages": 170
     },
-    "currentEligibleCount": 230,
+    "currentEligibleCount": 232,
     "currentContextOnlyCount": 131,
     "retiredCount": 29
   },
@@ -119,9 +119,9 @@
     {
       "id": "module/home/options/programs/agent-skills.nix",
       "priority": 0,
-      "version": "sha256:3de12c2e999a2d2e6681b7161550f30977f2b037dcaac99b71248027c1895bed",
+      "version": "sha256:98997f6ec100df1a8a4b2502e526a5ddfff5dd52bdb3a7aab07edc40c7093713",
       "location": "home/options/programs/agent-skills.nix",
-      "contexts": "shared coding-agent skill installation and discovery links",
+      "contexts": "shared coding-agent skill installation and discovery links, including Pi Coding Agent",
       "audit": "— / —; pending"
     },
     {
@@ -184,6 +184,14 @@
       "version": "sha256:fc2f763dd917ae14c3ce08656f719bc27b49cc5a70c8534a7c3baebd25492f3e",
       "location": "home/options/programs/opencode.nix",
       "contexts": "OpenCode XDG global instruction installation from the shared AGENTS.md and polkit-confirmed unsandboxed launch",
+      "audit": "— / —; pending"
+    },
+    {
+      "id": "module/home/options/programs/pi.nix",
+      "priority": 0,
+      "version": "sha256:38b0f5f85861383ea570077f77e4accc743040da4ec3203b35f1dc81c6c9ff5d",
+      "location": "home/options/programs/pi.nix",
+      "contexts": "Pi Coding Agent XDG agent directory selection and shared global instruction installation",
       "audit": "— / —; pending"
     },
     {
@@ -1067,6 +1075,31 @@
           "scope": "NixOS sshd service",
           "declarations": [
             "nixos/options/ssh.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/pi-coding-agent",
+      "priority": 0,
+      "version": "1.6.1",
+      "location": "home/options/programs/pi.nix",
+      "contexts": "declaration: unstable.pi-coding-agent; XDG agent directory and shared global instructions",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "pi-coding-agent",
+          "path": "/nix/store/i4hn62n2fr1nr2nzncx3njnfcwkjgpnp-pi-coding-agent-1.6.1",
+          "version": "1.6.1",
+          "scope": "home"
+        },
+        {
+          "name": "pi-coding-agent",
+          "path": "/nix/store/i4hn62n2fr1nr2nzncx3njnfcwkjgpnp-pi-coding-agent-1.6.1",
+          "version": "1.6.1",
+          "scope": "declaration: unstable.pi-coding-agent",
+          "declarations": [
+            "home/options/programs/pi.nix"
           ]
         }
       ]

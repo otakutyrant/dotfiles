@@ -28,6 +28,7 @@ in
     discoveryLinks "codex/skills"
     // discoveryLinks "kimi-code/skills"
     // discoveryLinks "grok/skills"
-    // discoveryLinks "opencode/skills";
+    // discoveryLinks "opencode/skills"
+    // discoveryLinks "pi/agent/skills";
 
 }
