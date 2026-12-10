@@ -1,0 +1,101 @@
+External security scanner record
+================================
+
+Entity          : definition/home/pkgs/waysip.nix
+Identity        : 35a9ddc66915593d4835d48042335e0baa6f2d3e34b8aaded1957e9789686f02
+Release         : nixos-26.11
+Audit agent     : OpenCode, model opencode/deepseek-v4.1-flash-free
+Scan date (UTC) : 2026-12-10
+Workspace       : /home/otakutyrant/tmp/dotfiles-audits/herdr-waysip-definition-opencode-35a9ddc66915
+
+Tool
+----
+Name            : OSV-Scanner (google/osv-scanner), v2.7.1
+Arch/OS         : linux_amd64
+Binary          : tools/osv-scanner_linux_amd64
+Binary SHA-256  : fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8
+                  (verified against the release SHA256SUMS asset for v2.7.1:
+                   "osv-scanner_linux_amd64: OK")
+Built-at        : 2026-11-09T03:39:40Z
+Commit          : 02f96a40691c2d155fdda799af436e111231e365
+Scalibr version : 0.5.3
+Vulnerability DB: live OSV.dev API (HTTPS api.osv.dev), no local offline DB used
+Advisory source : https://github.com/rustsec/advisory-db (OSV mirror)
+
+Exact command
+-------------
+cd /home/otakutyrant/tmp/dotfiles-audits/herdr-waysip-definition-opencode-35a9ddc66915
+./tools/osv-scanner_linux_amd64 scan source --lockfile work/waysip/Cargo.lock \
+    --format json --output-file scanner-osv.json
+
+(The positional first argument is the "scan source" subcommand. The tool printed
+a cosmetic warning that the name "source" also matches the "./source" directory
+in this workspace; the run used the subcommand and scanned only the given
+--lockfile path, as the log line confirms.)
+
+Database retrieval time
+-----------------------
+Run start (UTC) : 2026-12-10T01:00:16Z
+Run end (UTC)   : 2026-12-10T01:00:17Z
+The live OSV.dev API was queried during this window; no cached/offline database
+was used, so retrieval time equals the run window.
+
+Exit status
+-----------
+1  (OSV-Scanner exit code 1 = one or more known vulnerabilities reported.
+    Exit code 0 would mean no advisories were reported.)
+
+Coverage
+--------
+Input            : Cargo.lock of the audited source tree at
+                   waycrate/waysip revision b234585439de04d762ad93018088629f91bdb665
+                   (Cargo.lock SHA-256
+                   62012c786c8ab6c4a3cbfe3572b91005c0d2f337ea36e697bfb9a9ee0aa506b4,
+                   matches identityKey.cargoLockSha256)
+Ecosystem        : crates.io (all 112 dependency entries in the lock use
+                   registry+https://github.com/rust-lang/crates.io-index;
+                   total packages parsed by the scanner: 114, including the two
+                   workspace members)
+Output log       : "Scanned .../work/waysip/Cargo.lock file and found 114 packages"
+Report artifact  : scanner-osv.json (full JSON), summarized below
+
+Coverage limits
+---------------
+- The lock set is a superset of the compiled crates: optional/`freeze`-only
+  dependencies (libwayshot, image) and dev-dependencies are in the lock but are
+  not built into the audited artifact. A hit on an unbuilt crate can therefore be
+  a false positive for this artifact, and a hit on a built crate cannot be
+  excluded by the lock scan alone (reachability was checked by hand, see below).
+- Advisory matching is version-based; it does not prove runtime reachability.
+- No binary/SBOM scan of the installed ELF was performed; the task explicitly
+  permits scanning the crate dependency lock instead.
+
+Sanitized evidence
+------------------
+Parsed packages : 114
+Advisory rows   : 1
+
+  package  : crates.io/rustix@1.1.4  (purl pkg:cargo/rustix@1.1.4)
+  advisory : RUSTSEC-2026-0486 (alias GHSA-jh2m-fhpj-3vr7)
+  fix      : 1.1.6
+  category : informational = "unsound" (no CVSS assigned, max_severity empty)
+  summary  : "xattr functions mark unwritten bytes as initialized when given a
+              zero-length buffer"
+  affected : rustix::fs::{getxattr, lgetxattr, fgetxattr, listxattr, llistxattr,
+              flistxattr} only
+
+Reachability check performed against the audited artifact (sanitized):
+  $ nm /nix/store/m8dm1hqxxpzi81p9m8sppcr70dipd2xa-waysip-0.7.0/bin/waysip | grep -i xattr
+  (no output)
+  $ strings -a .../bin/waysip | grep -aoE '\b(l|f|)(get|list|set|remove)xattr\b'
+  (no output)
+  The vulnerable xattr entry points are not linked into the shipped binary, and
+  the audited source contains no xattr or extended-attribute calls.
+
+Non-critical finding disposition
+--------------------------------
+This is a non-critical finding under the audit policy and is skipped without
+expansion or remediation, consistent with the instruction to record only an
+aggregate statement. It is retained here solely as sanitized scanner evidence.
+
+Raw JSON evidence retained at: scanner-osv.json

@@ -3490,7 +3490,19 @@
       "version": "sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf",
       "location": "home/pkgs/waysip.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-10 / nixos-26.11, sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf; completed; ledger.md#opencode-definition-home-pkgs-waysip-35a9ddc66915-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "report": "opencode-definition-home-pkgs-waysip-35a9ddc66915-report.md",
+          "identity": "35a9ddc66915593d4835d48042335e0baa6f2d3e34b8aaded1957e9789686f02",
+          "version": "sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf",
+          "release": "nixos-26.11",
+          "date": "2026-12-10",
+          "result": "completed"
+        }
+      ]
     },
     {
       "id": "module/home/modules/cli-utilities.nix",

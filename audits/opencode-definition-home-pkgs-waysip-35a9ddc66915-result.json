@@ -1,0 +1,14 @@
+{
+  "entityId": "definition/home/pkgs/waysip.nix",
+  "identity": "35a9ddc66915593d4835d48042335e0baa6f2d3e34b8aaded1957e9789686f02",
+  "status": "completed",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "scanner": {
+    "tool": "OSV-Scanner v2.7.1 (google/osv-scanner, linux_amd64, scalibr 0.5.3)",
+    "command": "./tools/osv-scanner_linux_amd64 scan source --lockfile work/waysip/Cargo.lock --format json --output-file scanner-osv.json",
+    "retrievedAt": "2026-12-10T01:00:16Z",
+    "exitStatus": 1,
+    "coverage": "crates.io: all 114 packages in the audited waysip 0.7.0 Cargo.lock (rev b234585439de04d762ad93018088629f91bdb665, lock SHA-256 62012c786c8ab6c4a3cbfe3572b91005c0d2f337ea36e697bfb9a9ee0aa506b4) matched against the live OSV.dev advisory database; advisory rows: 1, verified not linked into the shipped ELF; lock set is a superset of the compiled crates (freeze-only and dev deps unbuilt)"
+  },
+  "summary": "Completed audit of the local waysip 0.7.0 recipe and its no-network selection. Recipe, selection, source tree, Cargo.lock, installed artifact NAR (sha256-DqG+xJTO9J7bxsID3/YjgWBOYBRejNLnuo8MPrDw7Yg=) and wrapped NAR (sha256-xJAWgrG5B0T1DxGm+vpjAXucAcOFMfEWDd4t1MO2hgI=) all match the assigned identity; the artifact was proven built from the reviewed tree via the derivation's store src (identical tree, matching hash) and the published crates.io 0.7.0 src is identical. No network code, no credential or screen-pixel access (freeze/libwayshot not compiled), no persistence, no setuid/capabilities, one sound unsafe mmap; consumption is geometry text only, sent to wayshot under bwrap --unshare-net. No critical finding; one non-critical scanner advisory (unused transitive code path, not linked) was skipped per policy. Limitations: binary not executed (no compositor in sandbox) and lockfile rather than binary SBOM scanned."
+}
