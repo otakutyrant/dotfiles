@@ -1,35 +1,36 @@
 {
+  lib,
   stdenvNoCC,
-  python3,
-  sarasa-gothic,
+  fetchurl,
+  p7zip,
 }:
 
-# Nixpkgs' sarasa-gothic package ships TTC collections that bundle every
-# family, language, and weight. Extract only the Simplified-Chinese Fixed
-# regular face used by this profile so font pickers show one family and the
-# installed closure stays small, while the font data still comes from nixpkgs.
-let
-  python = python3.withPackages (ps: [ ps.fonttools ]);
-in
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sarasa-fixed-sc";
-  inherit (sarasa-gothic) version;
+  version = "1.0.44";
 
-  nativeBuildInputs = [ python ];
+  src = fetchurl {
+    url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/SarasaFixedSC-TTF-${finalAttrs.version}.7z";
+    hash = "sha256-SiHaD4dh8IleKEqzrZpikRaJLgnHGRQBCMnUt4le4nc=";
+  };
+
+  nativeBuildInputs = [ p7zip ];
 
   dontUnpack = true;
 
+  # This packages upstream's dedicated archive directly; it is not a nixpkgs workaround.
   # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
   installPhase = ''
     runHook preInstall
     mkdir -p "$out/share/fonts/truetype"
-    python ${./sarasa-fixed-sc-extract.py} \
-      "${sarasa-gothic}/share/fonts/truetype/Sarasa-Regular.ttc" \
-      "$out/share/fonts/truetype"
+    7z x "$src" -o"$out/share/fonts/truetype" -y
     runHook postInstall
   '';
 
-  meta = sarasa-gothic.meta // {
-    description = "Sarasa Fixed SC regular face extracted from nixpkgs sarasa-gothic";
+  meta = {
+    description = "Sarasa Fixed SC font family";
+    homepage = "https://github.com/be5invis/Sarasa-Gothic";
+    license = lib.licenses.ofl;
+    platforms = lib.platforms.all;
   };
-}
+})
