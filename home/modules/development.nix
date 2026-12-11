@@ -54,8 +54,7 @@ in
     ## TypeScript
     (noNetwork pkgs.typescript) # TypeScript compiler and type checker.
     pkgs.nodejs # JavaScript runtime for TypeScript tooling.
-    # Stay on pnpm 10 for Kimi Code compatibility while receiving security fixes.
-    pkgs.pnpm_10 # NPM package manager.
+    pkgs.pnpm # NPM package manager.
     (noNetwork pkgs.oxlint) # JavaScript and TypeScript linter; also serves Neovim diagnostics.
     pkgs.prettier # Shared formatter for TypeScript, JavaScript, and web formats.
     # Project Vitest versions run through pnpm.
