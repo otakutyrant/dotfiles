@@ -113,9 +113,6 @@ during that scan; check each destination before filing.
   pin are absent from the current declarations. Keep their audit history in the
   inventory; no upstream submission is needed for a workaround that is no longer
   selected.
-- `home/options/programs/grok.nix` no longer overrides `grok-build`. It selects
-  the locked `nixpkgs-unstable` package, currently 1.0.92. The 1.0.98 binary pin
-  is retired; its audit history stays in the inventory.
 
 ## Suggested first batch
 
@@ -128,7 +125,7 @@ during that scan; check each destination before filing.
 4. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
    packaging.
 5. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
-   libunibreak. Grok Build now follows the locked `nixpkgs-unstable` package.
+   libunibreak.
 6. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
    honor the account shell, and honor `CODEX_HOME`.
 7. **Sway text-input-v3** — investigate first. If Sway still lacks it, this is
