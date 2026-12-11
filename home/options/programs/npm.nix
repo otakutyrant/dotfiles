@@ -12,7 +12,4 @@
     };
   };
 
-  # Home Manager's XDG npm path currently retains the leading slash after
-  # removing $HOME, producing a harmless but untidy double slash.
-  home.sessionVariables.NPM_CONFIG_USERCONFIG = lib.mkForce "${config.xdg.configHome}/npm/npmrc";
 }
