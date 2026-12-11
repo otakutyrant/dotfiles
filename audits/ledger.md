@@ -4760,6 +4760,11 @@ recipe change.
   `You've reached your weekly (7-day) usage limit` with no stated reset instant,
   so the session and workspace remain preserved and Kimi stays paused. No
   further retries were made; the OpenCode worker continues alone meanwhile.
+- Dropped, 2026-12-11: the user paused all audits and directed that the
+  uncompleted oximedia attempt be dropped. The Kimi session and dedicated
+  workspace were closed and their temporary data removed. No coverage is
+  claimed; the inventory row remains pending, and the historical quota notes
+  above are retained.
 
 <a id="opencode-definition-home-pkgs-tree-272a828e34f7-started"></a>
 
@@ -4880,7 +4885,7 @@ recipe change.
 
 <a id="opencode-module-home-options-env-eb613ee82cbf-started"></a>
 
-## 2026-12-10 — `module/home/options/env.nix` — P2 — OpenCode in progress
+## 2026-12-10 — `module/home/options/env.nix` — P2 — OpenCode completed
 
 - Identity: `eb613ee82cbff9867095de3100f8d1202c860f830ab4e2fb156f6753b43d92c1`;
   host release `nixos-26.11`; option digest
@@ -4906,9 +4911,33 @@ recipe change.
 - Workspace: `~/tmp/dotfiles-audits/herdr-env-option-opencode-eb613ee82cbf`,
   with `assignment.json` preserving the identity. Primary agent: OpenCode
   `opencode/deepseek-v4.1-flash-free` on a fresh session.
-- Status: in progress; no scanner coverage or finding is claimed yet. Next step:
-  collect the agent's result, preserve sanitized evidence in `audits/`, and
-  update inventory attribution.
+- Status: **completed**, no critical finding in the recorded scope. The worker
+  confirmed all five owned-artifact digests; evaluated the real Home Manager
+  configuration with a stub only for the unrelated `zhongdou-sans` input; and
+  inspected the rendered `environment.sh`, `environment.d/90-desktop-path.conf`,
+  `.profile`, desktop-session launcher, and state sentinels. The exported
+  `systemd.user.sessionVariables` allowlist contains only public XDG paths,
+  cursor settings, editor/pager values, and per-tool state/cache directories —
+  no credentials, tokens, proxies, or shell hooks. Hostile-value fixtures
+  containing quotes, substitutions, newlines, and `;` round-tripped without
+  execution under `/bin/sh`. The `DOTFILES_DESKTOP_ENV_LOADED` guard keeps PATH
+  idempotent, and the launcher uses absolute store paths with a static escaped
+  argument list. No `eval`, temporary files, or privilege crossing was found.
+  Non-critical observations were skipped in aggregate.
+- Scanner coverage: vulnix 1.12.5 from the pinned nixpkgs revision scanned the
+  runtime closures of `kitty` 0.51.1 (147 paths), `dbus` 1.16.4 (30 paths), and
+  `systemd` 262.2 (69 paths) against NVD CVE 2.0 yearly feeds 2021–2026. Feeds
+  were downloaded and SHA-256 verified against the official `.meta` files, then
+  served on a local read-only mirror after the default NVD endpoint timed out.
+  Exit status 2 means advisories were reported. Eight derivations were flagged;
+  the only CVSS ≥ 9.0 matches were adjudicated as vendor-blind false positives
+  (KiTTY-for-Windows) or not applicable (brotli, zlib), and no applicable
+  critical vulnerability was identified.
+- See the [report](opencode-module-home-options-env-eb613ee82cbf-report.md),
+  [sanitized scanner evidence](opencode-module-home-options-env-eb613ee82cbf-scanner.txt),
+  [raw vulnix JSON](opencode-module-home-options-env-eb613ee82cbf-scanner-vulnix.json),
+  and [result](opencode-module-home-options-env-eb613ee82cbf-result.json). Next
+  step: none; the queue was paused by user direction on 2026-12-11.
 
 <a id="opencode-package-pi-coding-agent-1-6-1-0sJNgCA6"></a>
 
@@ -4983,3 +5012,16 @@ recipe change.
 - Workspace cleanup: the dedicated `~/tmp/pi-coding-agent-1.6.1-audit` workspace
   and its downloaded copy are removed after preserving the report and evidence;
   the source stays in the immutable Nix store.
+
+<a id="2026-12-11-audit-queue-paused"></a>
+
+## 2026-12-11 — Audit queue paused by user
+
+- The user paused security audits to remove workarounds from the dotfiles
+  repository. No entity is reserved or in progress.
+- Completed and historical results were preserved and committed. The uncompleted
+  `definition/home/pkgs/oximedia.nix` Kimi attempt was dropped at the user's
+  direction; its inventory row remains pending with no coverage claimed.
+- Resume only on a new explicit user request. At that point, re-reconcile the
+  inventory against the changed dotfiles and re-key affected identity inputs
+  before selecting an entity.

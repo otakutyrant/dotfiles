@@ -1,0 +1,184 @@
+[
+ {
+  "name": "brotli-1.2.1",
+  "pname": "brotli",
+  "version": "1.2.1",
+  "derivation": "/nix/store/qb739clhpaxf9b1nnc1sgl4a5cp9acp1-brotli-1.2.1.drv",
+  "affected_by": [
+   "CVE-2026-111497"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-111497": 9.8
+  },
+  "description": {
+   "CVE-2026-111497": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\n\n\n\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1."
+  }
+ },
+ {
+  "name": "gcc-16.2.0",
+  "pname": "gcc",
+  "version": "16.2.0",
+  "derivation": "/nix/store/pwn7qrxpmd7y91k04c5ppf0d5d1dxg7q-gcc-16.2.0.drv",
+  "affected_by": [
+   "CVE-2023-4039"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-4039": 4.8
+  },
+  "description": {
+   "CVE-2023-4039": "**DISPUTED**A failure in the -fstack-protector feature in GCC-based toolchains \nthat target AArch64 allows an attacker to exploit an existing buffer \noverflow in dynamically-sized local variables in your application \nwithout this being detected. This stack-protector failure only applies \nto C99-style dynamically-sized local variables or those created using \nalloca(). The stack-protector operates as intended for statically-sized \nlocal variables.\n\nThe default behavior when the stack-protector \ndetects an overflow is to terminate your application, resulting in \ncontrolled loss of availability. An attacker who can exploit a buffer \noverflow without triggering the stack-protector might be able to change \nprogram flow control to cause an uncontrolled loss of availability or to\n go further and affect confidentiality or integrity. NOTE: The GCC project argues that this is a missed hardening bug and not a vulnerability by itself."
+  }
+ },
+ {
+  "name": "glibc-2.44-57",
+  "pname": "glibc",
+  "version": "2.44-57",
+  "derivation": "/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv",
+  "affected_by": [
+   "CVE-2026-5435",
+   "CVE-2026-6238"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-6238": 6.5,
+   "CVE-2026-5435": 7.3
+  },
+  "description": {
+   "CVE-2026-6238": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.0.1 to version 2.43 fail to validate the RDATA content against the RDATA length in a DNS response when processing A6, CERT, LOC, TKEY or TSIG records, which may allow an attacker to craft a DNS response, causing a target application to crash or read uninitialized memory.\n\nThese functions are for application debugging only and hence not in the path of code executed by the DNS resolver.  Further, they have been deprecated since version 2.34 and should not be used by any new applications.  Applications should consider porting away from these interfaces since they may be removed in future versions.",
+   "CVE-2026-5435": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records."
+  }
+ },
+ {
+  "name": "kitty-0.51.1",
+  "pname": "kitty",
+  "version": "0.51.1",
+  "derivation": "/nix/store/zz8jjp9b435s1ibisg6yqp19db08zqkq-kitty-0.51.1.drv",
+  "affected_by": [
+   "CVE-2023-48795",
+   "CVE-2024-23749",
+   "CVE-2024-25003",
+   "CVE-2024-25004"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2024-25004": 7.8,
+   "CVE-2024-23749": 7.8,
+   "CVE-2023-48795": 5.9,
+   "CVE-2024-25003": 7.8
+  },
+  "description": {
+   "CVE-2024-25004": "KiTTY versions 0.76.1.13 and before is vulnerable to a stack-based buffer overflow via the username, occurs due to insufficient bounds checking and input sanitization (at line 2600). This allows an attacker to overwrite adjacent memory, which leads to arbitrary code execution.",
+   "CVE-2024-23749": "KiTTY versions 0.76.1.13 and before is vulnerable to command injection via the filename variable, occurs due to insufficient input sanitization and validation, failure to escape special characters, and insecure system calls (at lines 2369-2390). This allows an attacker to add inputs inside the filename variable, leading to arbitrary code execution.",
+   "CVE-2023-48795": "The SSH transport protocol with certain OpenSSH extensions, found in OpenSSH before 9.6 and other products, allows remote attackers to bypass integrity checks such that some packets are omitted (from the extension negotiation message), and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack. This occurs because the SSH Binary Packet Protocol (BPP), implemented by these extensions, mishandles the handshake phase and mishandles use of sequence numbers. For example, there is an effective attack against SSH's use of ChaCha20-Poly1305 (and CBC with Encrypt-then-MAC). The bypass occurs in chacha20-poly1305@openssh.com and (if CBC is used) the -etm@openssh.com MAC algorithms. This also affects Maverick Synergy Java SSH API before 3.1.0-SNAPSHOT, Dropbear through 2022.83, Ssh before 5.1.1 in Erlang/OTP, PuTTY before 0.80, AsyncSSH before 2.14.2, golang.org/x/crypto before 0.17.0, libssh before 0.10.6, libssh2 through 1.11.0, Thorn Tech SFTP Gateway before 3.4.6, Tera Term before 5.1, Paramiko before 3.4.0, jsch before 0.2.15, SFTPGo before 2.5.6, Netgate pfSense Plus through 23.09.1, Netgate pfSense CE through 2.7.2, HPN-SSH through 18.2.0, ProFTPD before 1.3.8b (and before 1.3.9rc2), ORYX CycloneSSH before 2.3.4, NetSarang XShell 7 before Build 0144, CrushFTP before 10.6.0, ConnectBot SSH library before 2.2.22, Apache MINA sshd through 2.11.0, sshj through 0.37.0, TinySSH through 20230101, trilead-ssh2 6401, LANCOM LCOS and LANconfig, FileZilla before 3.66.4, Nova before 11.8, PKIX-SSH before 14.4, SecureCRT before 9.4.3, Transmit5 before 5.10.4, Win32-OpenSSH before 9.5.0.0p1-Beta, WinSCP before 6.2.2, Bitvise SSH Server before 9.32, Bitvise SSH Client before 9.33, KiTTY through 0.76.1.13, the net-ssh gem 7.2.0 for Ruby, the mscdex ssh2 module before 1.15.0 for Node.js, the thrussh library before 0.35.1 for Rust, and the Russh crate before 0.40.2 for Rust.",
+   "CVE-2024-25003": "KiTTY versions 0.76.1.13 and before is vulnerable to a stack-based buffer overflow via the hostname, occurs due to insufficient bounds checking and input sanitization. This allows an attacker to overwrite adjacent memory, which leads to arbitrary code execution."
+  }
+ },
+ {
+  "name": "libsndfile-1.2.2",
+  "pname": "libsndfile",
+  "version": "1.2.2",
+  "derivation": "/nix/store/mqavknk1045br04icqc6shgna71anaf9-libsndfile-1.2.2.drv",
+  "affected_by": [
+   "CVE-2024-50612",
+   "CVE-2024-50613",
+   "CVE-2025-52194",
+   "CVE-2025-56226",
+   "CVE-2026-37555"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-37555": 7.5,
+   "CVE-2024-50612": 5.5,
+   "CVE-2024-50613": 6.5,
+   "CVE-2025-52194": 7.5,
+   "CVE-2025-56226": 5.3
+  },
+  "description": {
+   "CVE-2026-37555": "An issue was discovered in libsndfile 1.2.2 IMA ADPCM codec. The AIFF code path (line 241) was fixed with (sf_count_t) cast, but the WAV code path (line 235) and close path (line 167) were not. When samplesperblock (int) * blocks (int) exceeds INT_MAX, the 32-bit multiplication overflows before being assigned to sf.frames (sf_count_t/int64). With samplesperblock=50000 and blocks=50000, the product 2500000000 overflows to -1794967296. This causes incorrect frame count leading to heap buffer overflow or denial of service. Both values come from the WAV file header and are attacker-controlled. This issue was discovered after an incomplete fix for CVE-2022-33065.",
+   "CVE-2024-50612": "libsndfile through 1.2.2 has an ogg_vorbis.c vorbis_analysis_wrote out-of-bounds read.",
+   "CVE-2024-50613": "libsndfile through 1.2.2 has a reachable assertion, that may lead to application exit, in mpeg_l3_encode.c mpeg_l3_encoder_close.",
+   "CVE-2025-52194": "A buffer overflow vulnerability exists in libsndfile version 1.2.2 and potentially earlier versions when processing malformed IRCAM audio files. The vulnerability occurs in the ircam_read_header function at src/ircam.c:164 during sample rate processing, leading to memory corruption and potential code execution.",
+   "CVE-2025-56226": "Libsndfile <=1.2.2 contains a memory leak vulnerability in the mpeg_l3_encoder_init() function within the mpeg_l3_encode.c file."
+  }
+ },
+ {
+  "name": "libssh2-1.11.1",
+  "pname": "libssh2",
+  "version": "1.11.1",
+  "derivation": "/nix/store/s69b2974gwl5ff2l5jkw2w5fmww9zd8d-libssh2-1.11.1.drv",
+  "affected_by": [
+   "CVE-2025-15661",
+   "CVE-2026-55199",
+   "CVE-2026-55200",
+   "CVE-2026-58050",
+   "CVE-2026-58051",
+   "CVE-2026-66032",
+   "CVE-2026-66033",
+   "CVE-2026-66034",
+   "CVE-2026-66035",
+   "CVE-2026-7598"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-58050": 7.0,
+   "CVE-2026-66033": 7.5,
+   "CVE-2026-66035": 7.5,
+   "CVE-2026-55200": 8.1,
+   "CVE-2026-55199": 5.9,
+   "CVE-2026-66034": 7.5,
+   "CVE-2025-15661": 6.5,
+   "CVE-2026-66032": 8.8,
+   "CVE-2026-7598": 7.3,
+   "CVE-2026-58051": 6.5
+  },
+  "description": {
+   "CVE-2026-58050": "libssh2 through 1.11.1 reads an attacker-controlled 32-bit attribute count from a publickey-subsystem response and uses it in the allocation num_attrs * sizeof(libssh2_publickey_attribute) without bounds checking, so on 32-bit platforms the multiplication overflows to an undersized buffer. A malicious SSH server can then drive the attribute-parsing loop to write past the allocation, causing a heap buffer overflow in a connecting libssh2 client.",
+   "CVE-2026-66033": "libssh2 through 1.11.1, fixed in commit a2ed82d, contains a pre-authentication integer underflow vulnerability in the ssh2_cipher_crypt() function in src/openssl.c that allows a malicious SSH server to crash any connecting client by negotiating AES-GCM ciphers during handshake. Attackers can exploit the underflow in the expression computing blocksize minus aadlen minus authentication tag length to trigger an out-of-bounds read and a memcpy call with a near-SIZE_MAX length argument, causing immediate process crash before any authentication occurs.",
+   "CVE-2026-66035": "libssh2 through 1.11.1, fixed in commit 42e33d8, contains a pre-authentication heap buffer overflow vulnerability that allows a malicious SSH server to corrupt heap metadata in any connecting client by sending a packet with a packet_length smaller than the cipher's block size during Encrypt-then-MAC cipher negotiation. In the fullpacket() function in src/transport.c, the ETM path allocates a buffer of packet_length bytes but copies blocksize minus one bytes via memcpy, causing an overflow that on 32-bit glibc writes attacker-controlled bytes into an adjacent chunk's SIZE field, enabling tcache bin confusion, overlapping live objects, and function pointer overwrite during the session handshake before authentication.",
+   "CVE-2026-55200": "libssh2 1.11.1, fixed in commit 97acf3d, contains an out-of-bounds write vulnerability in ssh2_transport_read() that fails to enforce upper bounds on packet_length field. Remote attackers can send crafted SSH packets with excessively large packet_length values to corrupt heap memory and achieve remote code execution.",
+   "CVE-2026-55199": "libssh2 through 1.11.1, fixed in commit 1762685, contains a pre-authentication denial of service vulnerability in the SSH_MSG_EXT_INFO handler in src/packet.c that allows a malicious SSH server to cause a client CPU exhaustion loop by sending a crafted extension count value. A malicious server can set nr_extensions to 0xFFFFFFFF during key exchange, causing the client to spin in a tight CPU loop for over 60 seconds because return values from _libssh2_get_string() are unchecked and the session timeout does not apply to CPU-bound loops.",
+   "CVE-2026-66034": "libssh2 through 1.11.1, fixed in commit a13bb6c, contains a missing bounds check vulnerability that allows a malicious SSH server to trigger an arbitrary-length heap out-of-bounds read and a free of an uninitialized pointer via the publickey subsystem. In libssh2_publickey_list_fetch(), the version 1 response parser reads a server-controlled comment_len value and advances the parse pointer without verifying sufficient bytes remain in the buffer, causing the out-of-bounds read to leak heap pointers from adjacent allocations defeating ASLR, followed by heap allocator state corruption when the error cleanup path frees an uninitialized pointer from a non-zeroed realloc() region.",
+   "CVE-2025-15661": "libssh2 through 1.11.1, fixed in commit 2dae302, contains an out-of-bounds heap read vulnerability in the sftp_symlink() function in src/sftp.c that allows a malicious SSH server or man-in-the-middle attacker to disclose heap memory contents or cause a crash by sending a crafted SSH_FXP_NAME response. Attackers can supply a link_len value larger than the actual packet data in SSH_FXP_NAME responses for SFTP READLINK and REALPATH operations, triggering a heap buffer over-read of up to target_len minus one bytes due to the missing validation of available packet buffer size before the memcpy operation.",
+   "CVE-2026-66032": "libssh2 through 1.11.1, fixed in commit 5e47761, contains a double-free vulnerability in the sftp_open() function in src/sftp.c that allows a malicious SSH server to corrupt the heap of any authenticated client opening an SFTP session. When a server responds to SSH_FXP_OPEN with SSH_FXP_STATUS containing FX_OK, the response data buffer is freed, and if a subsequent sftp_packet_require() call returns a specific error such as LIBSSH2_ERROR_CHANNEL_PACKET_EXCEEDED, the same pointer is freed a second time, enabling tcache dup conditions on glibc systems that allow overlapping allocations and function pointer overwrites.",
+   "CVE-2026-7598": "A security vulnerability has been detected in libssh2 up to 1.11.1. The impacted element is the function userauth_password of the file src/userauth.c. Such manipulation of the argument username_len/password_len leads to integer overflow. The attack may be launched remotely. The name of the patch is 256d04b60d80bf1190e96b0ad1e91b2174d744b1. A patch should be applied to remediate this issue.",
+   "CVE-2026-58051": "libssh2 through 1.11.1 grows its publickey list with SSH2_REALLOC but does not zero-initialize new entries before parsing populates them, so a parse failure reaching the cleanup path leaves libssh2_publickey_list_free operating on an uninitialized entry. A malicious SSH server offering the publickey subsystem can use a malformed response to make cleanup free an uninitialized, attacker-influenceable attrs pointer in a connecting libssh2 client."
+  }
+ },
+ {
+  "name": "sqlite-3.54.0",
+  "pname": "sqlite",
+  "version": "3.54.0",
+  "derivation": "/nix/store/xwnhbyyxppppmsjxb1c2z7h4xnpyqprk-sqlite-3.54.0.drv",
+  "affected_by": [
+   "CVE-2026-119586"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2026-119586": 7.8
+  },
+  "description": {
+   "CVE-2026-119586": "SQLite command-line shell through 3.54.1 contains a command injection vulnerability in the .recover command that emits attacker-planted dot-commands stored in sqlite_schema.sql values verbatim. Attackers can craft a database whose schema holds a valid CREATE statement followed by a .shell or .system line, executing OS commands when victims pipe .recover output into sqlite3."
+  }
+ },
+ {
+  "name": "zlib-1.4",
+  "pname": "zlib",
+  "version": "1.4",
+  "derivation": "/nix/store/v7kwm6jfvjm1ca0mw8g898wzzc8ww813-zlib-1.4.drv",
+  "affected_by": [
+   "CVE-2023-6992",
+   "CVE-2026-27820"
+  ],
+  "whitelisted": [],
+  "cvssv3_basescore": {
+   "CVE-2023-6992": 4.0,
+   "CVE-2026-27820": 9.8
+  },
+  "description": {
+   "CVE-2023-6992": "Cloudflare version of zlib library was found to be vulnerable to memory corruption issues affecting the deflation algorithm implementation (deflate.c). The issues resulted from improper input validation and heap-based buffer overflow.\nA local attacker could exploit the problem during compression using a crafted malicious file potentially leading to denial of service of the software.\nPatches: The issue has been patched in commit  8352d10 https://github.com/cloudflare/zlib/commit/8352d108c05db1bdc5ac3bdf834dad641694c13c . The upstream repository is not affected.\n",
+   "CVE-2026-27820": "zlib is a Ruby interface for the zlib compression/decompression library. Versions 3.0.0 and below, 3.1.0, 3.1.1, 3.2.0 and 3.2.1 contain a buffer overflow vulnerability in the Zlib::GzipReader. The zstream_buffer_ungets function prepends caller-provided bytes ahead of previously produced output but fails to guarantee the backing Ruby string has enough capacity before the memmove shifts the existing data. This can lead to memory corruption when the buffer length exceeds capacity. This issue has been fixed in versions 3.0.1, 3.1.2 and 3.2.3."
+  }
+ }
+]
