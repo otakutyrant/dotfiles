@@ -216,7 +216,7 @@ Bubblewrap's user namespace, `no_new_privs`, and `nosuid` bind mounts stop
 setuid and file-capability helpers from gaining their host privileges. That
 includes Linux-PAM clients such as `swaylock`, whose `pam_unix` stack calls the
 setuid `/run/wrappers/bin/unix_chkpwd` helper to read `/etc/shadow`, and tools
-that escalate through `pkexec`, `sudo`, `fusermount`, or `newuidmap`.
+that escalate through `pkexec`, `run0`, `fusermount`, or `newuidmap`.
 
 ### XDG discipline
 

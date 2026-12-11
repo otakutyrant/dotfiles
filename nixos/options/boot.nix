@@ -12,8 +12,8 @@ let
 
   # Ask logind to arm systemd-boot's one-shot entry instead of writing firmware
   # variables. systemd-boot consumes LoaderEntryOneShot on the next boot, which
-  # leaves BootOrder and BootNext untouched. polkit authorizes this from the
-  # active local session, so the command needs no sudo rule.
+  # leaves BootOrder and BootNext untouched. Polkit authorizes this from the
+  # active local session.
   win11 = pkgs.replaceVarsWith {
     name = "win11";
     src = ../files/boot/win11.nu;

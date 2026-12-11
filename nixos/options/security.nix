@@ -9,8 +9,11 @@
   };
   environment.etc."gitconfig".source = ../files/gitconfig;
 
-  # Keep sudo password-protected and provide polkit for graphical elevation.
-  security.sudo.wheelNeedsPassword = true;
+  # Use systemd's polkit-authenticated run0 and keep password checks enabled.
+  # Disable sudo so it is not installed alongside the selected elevation path.
+  security.run0.enable = true;
+  security.run0.wheelNeedsPassword = true;
+  security.sudo.enable = false;
   security.polkit.enable = true;
   # These actions authenticate the caller only; the coding agents never run
   # through pkexec or gain another UID. No retained authorization is requested.

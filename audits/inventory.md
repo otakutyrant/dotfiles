@@ -212,6 +212,13 @@ On 2026-12-11, the Home Manager Nushell profile was reduced to the
 also marked `semver` retired from its earlier 2026-12-02 removal. The current
 queue has 226 eligible entities and 35 retired rows.
 
+On 2026-12-11, NixOS privilege elevation moved to systemd `run0`, with
+`security.sudo.enable = false`; the editor's privileged-save mapping now pipes
+through `run0`. The `sudo` package row is retired with its prior partial audit
+history preserved. The systemd package row now includes run0's selected
+privilege-elevation path and is pending re-audit for that changed context.
+Current counts are 225 eligible, 131 context-only, and 36 retired.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
