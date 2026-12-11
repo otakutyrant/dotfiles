@@ -16,7 +16,6 @@ online during that scan.
 | `nixos/files/greetd/regreet-layout.patch`, `nixos/modules/desktop.nix:25`       | ReGreet styles widgets but cannot move them.                                                    | Patch the GTK layout into one left column; authentication is untouched. | ReGreet layout option. Remove when upstream provides an option that reproduces the arrangement.                                      |
 | `home/pkgs/nwg-notifications.nix:25`, `home/pkgs/nwg-notifications-popup.patch` | Upstream limits titles to one line, and GTK themes wash out action labels.                      | Render three summary lines; adjust button frame and contrast CSS.       | Split into a configurable summary-line count and a theme fix. Remove at an equivalent release or configuration.                      |
 | `home/pkgs/wdotool.nix:10`                                                      | The upstream flake at this revision has a workspace-version parsing bug.                        | Package the same locked source directly with `buildRustPackage`.        | Fix workspace-version parsing upstream. Remove the local recipe after nixpkgs packaging lands.                                       |
-| `home/files/bin/page:3`                                                         | The pager starts before piped stdin is fully collected.                                         | Collect stdin once, then forward it to the real `page`.                 | Upstream `page` should read stdin before entering its UI. Remove the wrapper.                                                        |
 | `home/files/libexec/screenshot_delay.nu:5`                                      | WaySip picks the first matching rectangle, and floating windows can overlap tiled ones.         | Enumerate floating windows before tiled windows.                        | WaySip should prefer the focused or floating window, or accept an explicit region list. Remove the ordering workaround.              |
 | `home/pkgs/omasend.nix:57`, `home/pkgs/omasend-disable-updater.patch`           | There is no way to disable release polling or in-app replacement for an immutable installation. | Patch out the update UI and service startup.                            | Add a build-time flag or environment variable that disables updates. Remove the patch.                                               |
 | `home/pkgs/omasend.nix:90`                                                      | NSH expects a checkout-shaped tree and writes into the vendor copy.                             | Symlink crates and Cargo files, copy the CLI, and merge vendor crates.  | Upstream NSH and Omasend should support out-of-tree immutable builds. Remove the preBuild scaffolding.                               |
@@ -113,10 +112,9 @@ online during that scan.
    and it removes several comments.
 2. **`nwg-notifications`** — configurable summary lines and a theming fix;
    removes the local patch.
-3. **`page` stdin race** — small upstream fix; removes the wrapper entirely.
-4. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
+3. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
    packaging.
-5. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
+4. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
    libunibreak.
-6. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
+5. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
    honor the account shell, and honor `CODEX_HOME`.

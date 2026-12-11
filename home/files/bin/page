@@ -1,8 +1,7 @@
 #!/usr/bin/env nu
 
-# Wrap the real Neovim-backed `page` so piped text is fully collected before
-# `page` starts. This avoids typing search keys while `page` is still appending
-# command output into its buffer.
+# Buffer piped input before opening the Neovim-backed pager so its first view
+# contains the complete output.
 def --wrapped main [...args: string] {
     let wrapper = $env.HOME | path join ".local/bin/page" | path expand
     # Skip this wrapper because ~/.local/bin comes before the real `page` in PATH.
@@ -18,7 +17,7 @@ def --wrapped main [...args: string] {
         return
     }
 
-    # Collect the one-shot stdin stream once before forwarding it to page.
+    # Collect piped input before starting the pager's interactive UI.
     let input = open --raw /dev/stdin | collect
     $input | ^$real_page ...$args
 }
