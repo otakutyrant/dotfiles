@@ -27,7 +27,6 @@ online during that scan.
 | `home/files/config/nvim/lua/plugins/lspconfig.lua:108`                          | `cssls` cannot handle Tailwind's `@theme` well.                                                 | Leave the CSS server disabled and use the Tailwind server.              | Report to `vscode-css-languageservice` with a minimal reproducer. Re-enable CSS when fixed.                                          |
 | `home/options/services/swayidle.nix:7`                                          | Ironbar can keep invalid Wayland surfaces after resume.                                         | Restart Ironbar two seconds after resume.                               | Fix the Ironbar surfaces upstream, then remove the restart.                                                                          |
 | `home/options/programs/kitty.nix:22`                                            | The `alt+bar` mapping does not work in kitty.                                                   | Keep the literal bar-character mapping.                                 | Fix kitty's keybinding parser. Restore `alt+bar` when fixed.                                                                         |
-| `home/options/programs/grok.nix:21`                                             | Grok Build defaults to `~/.grok`.                                                               | Set `GROK_HOME` to an XDG configuration path.                           | Add XDG configuration support upstream. Remove the variable.                                                                         |
 | `home/modules/gui-clients.nix:46`, `home/options/env.nix:68`                    | WeChat's FHS sandbox cannot discover the Nix-store cursor theme.                                | Set `XCURSOR_PATH`, `XCURSOR_THEME`, and `XCURSOR_SIZE` in the wrapper. | Set cursor environment generically in the nixpkgs FHS wrapper, or fix the application packaging. Remove the extra wrapper arguments. |
 | `home/options/xdg.nix:15`                                                       | rqbit 9 removed the CLI option for submitting a download to a running server.                   | Bridge magnet links to rqbit's HTTP API.                                | Restore a submit CLI or document a supported API upstream. Remove the bridge.                                                        |
 
@@ -84,11 +83,11 @@ online during that scan.
 - The Zhongdou Sans flake remains an external, user-owned font source. Its local
   `home/pkgs/zhongdou-sans.nix` recipe is dormant. Packaging the font in nixpkgs
   is optional; first confirm redistribution terms and a stable release.
-- Kimi Code, Codex, Grok Build, and OpenCode intentionally use the pinned
-  unstable package set or its recipe to stay current. These selections are
-  visible at their owning modules and in `flake.nix`; there is no separate
-  unstable-only module tree to remove. Kimi's local recipe remains necessary
-  because it builds its native CLI from upstream source.
+- Kimi Code, Codex, and OpenCode intentionally use the pinned unstable package
+  set or its recipe to stay current. These selections are visible at their
+  owning modules and in `flake.nix`; there is no separate unstable-only module
+  tree to remove. Kimi's local recipe remains necessary because it builds its
+  native CLI from upstream source.
 
 ### Backports and already-resolved items
 
