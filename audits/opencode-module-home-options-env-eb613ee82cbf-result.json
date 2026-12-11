@@ -1,0 +1,14 @@
+{
+  "entityId": "module/home/options/env.nix",
+  "identity": "eb613ee82cbff9867095de3100f8d1202c860f830ab4e2fb156f6753b43d92c1",
+  "status": "completed",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "scanner": {
+    "tool": "vulnix 1.12.5",
+    "command": "/nix/store/5598d8a6kwjd8ggsa2g9rrz9ibv1bd5s-vulnix-1.12.5/bin/vulnix --cache-dir /home/otakutyrant/tmp/dotfiles-audits/herdr-env-option-opencode-eb613ee82cbf/scan/vulnix-cache -m http://127.0.0.1:8899/ -C /nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1 -C /nix/store/673jpmxvly15pxm0wnp6iwx5lny9lvrr-dbus-1.16.4 -C /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2",
+    "retrievedAt": "2026-12-10T01:14:24Z",
+    "exitStatus": 2,
+    "coverage": "NVD CVE 2.0 yearly feeds 2021-2026, SHA-256 verified against official .meta files; runtime closures of kitty-0.51.1 (147 paths), dbus-1.16.4 (30 paths), and systemd-262.2 (69 paths), combined closure flagged 8 derivations. Exit 2 means active advisories were reported (scan succeeded, stderr empty). dbus and systemd themselves had no self-matched advisory; kitty matches were KiTTY-for-Windows false positives. All CVSS >= 9.0 matches (brotli CVE-2026-111497, zlib CVE-2026-27820) adjudicated not applicable; no applicable critical vulnerability. Not binary/SBOM analysis; pre-2021 CVEs outside the window."
+  },
+  "summary": "Reviewed module/home/options/env.nix and all five owned artifacts; all SHA-256 digests match assignment.json. The exported systemd.user.sessionVariables allowlist contains only public XDG paths, cursor settings, editor/pager values, and per-tool state/cache directories; no credentials, tokens, proxies, or shell hooks are exported. Generated exports use lib.escapeShellArg per value and were verified with hostile payloads under /bin/sh (no execution, exact round-trip). The DOTFILES_DESKTOP_ENV_LOADED guard prevents duplicate PATH growth on re-source. The greetd .profile and the /bin/sh launcher source only the XDG-managed fragment and call absolute store-path binaries with escaped static argument lists; no eval, temporary files, or privilege crossing. The bash/.keep and X11/.keep sentinels are empty 0444 store files installed as user-owned symlinks and do not overwrite unmanaged targets. Runtime ordering matches the documented contract: user-manager environment precedes graphical-session.target, and both sway-session and xdg-autostart-if-no-desktop-manager targets exist in the evaluated NixOS configuration. Selected kitty 0.51.1, dbus 1.16.4, and systemd 262.2 matched the assignment. vulnix 1.12.5 against the three runtime closures succeeded (exit 2 = advisories found); the only >=9.0 matches were vendor-blind false positives and no applicable critical vulnerability was identified. Non-critical findings were skipped as a group. No critical behavior, leakage, or injection found within scope."
+}

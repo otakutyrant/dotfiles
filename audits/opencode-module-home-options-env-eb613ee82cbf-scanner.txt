@@ -1,0 +1,208 @@
+Scanner evidence
+================
+Entity:    module/home/options/env.nix
+Identity:  eb613ee82cbff9867095de3100f8d1202c860f830ab4e2fb156f6753b43d92c1
+Release:   nixos-26.11
+Date:      2026-12-10 (UTC)
+Agent:     OpenCode
+Model:     opencode/deepseek-v4.1-flash-free
+
+Tool
+----
+vulnix 1.12.5
+  /nix/store/5598d8a6kwjd8ggsa2g9rrz9ibv1bd5s-vulnix-1.12.5/bin/vulnix
+  Built from the pinned nixpkgs input:
+  github:NixOS/nixpkgs/8ffbc60b79e394393670d18a3c9a6b3d72aac6eb
+
+NVD database
+------------
+Feed source : https://nvd.nist.gov/feeds/json/cve/2.0/
+Feeds used  : nvdcve-2.0-{2021,2022,2023,2024,2025,2026}.json.gz
+              (vulnix 1.12.5 loads the current year and the previous five;
+              the "modified" feed was also downloaded and integrity-checked,
+              but a fresh full window does not require it.)
+Retrieved   : 2026-12-10T01:14:24Z .. 2026-12-10T01:14:40Z
+Official feed metadata (lastModifiedDate, from the matching .meta files):
+  2021     2026-12-08T03:03:22-05:00
+  2022     2026-12-05T03:03:36-05:00
+  2023     2026-12-08T03:02:56-05:00
+  2024     2026-12-08T03:02:24-05:00
+  2025     2026-12-08T03:01:44-05:00
+  2026     2026-12-08T03:00:36-05:00
+  modified 2026-12-09T18:00:13-05:00
+
+Integrity check: each downloaded .json.gz was decompressed and its SHA-256
+compared with the sha256 field in the official .meta file. All seven matched:
+  2021     9CE9479A1500E6CACB3CE19C0799DDD1E5875941C97A7F2C5CACEE349CD32F30
+  2022     493F2FC5B95FDF396F4A65A09C2822F4D788232414D98EDB1D60F112E7361C92
+  2023     08D657E74AF32481FA901BDF135396931017A9B6BB5FF762C3F5F43569EB6B3E
+  2024     5C379BD28F975861F81D13FC87AD2965370CF841200330B6CE2D2C8487108CD3
+  2025     C0D6A66ADAF93C97C2FEF4D13E15F9B729804C3B7F22253E73C4FA30265B53E7
+  2026     B99A8295B74ECFA424DA333AFDEFC3FB0826736D9A638757D2E8907418A1E3E6
+  modified ED1D69E4F625650C697F1602C5E8D5E3644151F32B4989CC970E6B03612F1303
+
+Cache/DB    : scan/vulnix-cache/Data.fs
+              Built 2026-12-10T01:14:42Z .. 2026-12-10T01:15:13Z
+
+Why a local mirror: the first attempt used the default NVD mirror and failed
+with requests.exceptions.ReadTimeout from nvd.nist.gov after vulnix's 10 s
+HTTP timeout (rc=1, no scan result; not counted as coverage). The feed files
+were then fetched with curl (retries, 1800 s timeout), integrity-checked
+against the official .meta files, and served read-only to vulnix on
+127.0.0.1:8899. The scan below is the successful run.
+
+Exact command
+-------------
+/nix/store/5598d8a6kwjd8ggsa2g9rrz9ibv1bd5s-vulnix-1.12.5/bin/vulnix \
+  --cache-dir /home/otakutyrant/tmp/dotfiles-audits/herdr-env-option-opencode-eb613ee82cbf/scan/vulnix-cache \
+  -m http://127.0.0.1:8899/ \
+  -C /nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1 \
+  -C /nix/store/673jpmxvly15pxm0wnp6iwx5lny9lvrr-dbus-1.16.4 \
+  -C /nix/store/4hkhxjgvcdww7ahaiwnld5klv4m7f6py-systemd-262.2
+
+Per-output attribution runs used the same command with -D and one -C path at
+a time; their derivation lists are the source of the per-output statements
+below.
+
+Exit status
+-----------
+2
+
+vulnix returns 2 from output() when at least one active advisory is reported.
+stderr was empty (0 bytes), so this is the advisory path, not the RuntimeError
+path (which also exits 2 but writes a traceback). The scan itself succeeded.
+The separate JSON run also exited 2 with empty stderr.
+
+Coverage
+--------
+- Runtime closure (-C) of each selected Home Manager output path.
+- Store paths in the closures: kitty 147, dbus 30, systemd 69 (overlapping).
+- 8 derivations with active advisories in the combined closure.
+- dbus-1.16.4 and systemd-262.2 themselves have no advisory matched by their
+  own pname/version; all systemd-closure hits are transitive libraries.
+- kitty-0.51.1 is matched only by KiTTY-for-Windows CVEs, which are a
+  different product (adjudicated below).
+- NVD window: 2021-2026 yearly feeds only. CVEs published before 2021 are
+  outside this scanner run.
+- Matching model: vulnix intentionally ignores CPE vendor and target software
+  (documented in its Node class), accepting false positives. Every >=9.0 hit
+  was therefore checked against the NVD configuration and the Nix derivation
+  source identity; see adjudication below.
+- This is advisory/version matching, not binary or SBOM analysis, and it is
+  not proof of safety.
+
+Raw output (sanitized; no credentials or secrets are present)
+-------------------------------------------------------------
+8 derivations with active advisories
+
+------------------------------------------------------------------------
+brotli-1.2.1
+
+/nix/store/qb739clhpaxf9b1nnc1sgl4a5cp9acp1-brotli-1.2.1.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2026-111497   9.8
+
+------------------------------------------------------------------------
+gcc-16.2.0
+
+/nix/store/pwn7qrxpmd7y91k04c5ppf0d5d1dxg7q-gcc-16.2.0.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2023-4039     4.8
+
+------------------------------------------------------------------------
+glibc-2.44-57
+
+/nix/store/gg1090xrkfl4b84w4a8csyn75q3qas1p-glibc-2.44-57.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2026-5435     7.3
+https://nvd.nist.gov/vuln/detail/CVE-2026-6238     6.5
+
+------------------------------------------------------------------------
+kitty-0.51.1
+
+/nix/store/zz8jjp9b435s1ibisg6yqp19db08zqkq-kitty-0.51.1.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2024-23749    7.8
+https://nvd.nist.gov/vuln/detail/CVE-2024-25003    7.8
+https://nvd.nist.gov/vuln/detail/CVE-2024-25004    7.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-48795    5.9
+
+------------------------------------------------------------------------
+libsndfile-1.2.2
+
+/nix/store/mqavknk1045br04icqc6shgna71anaf9-libsndfile-1.2.2.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2025-52194    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-37555    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2024-50613    6.5
+https://nvd.nist.gov/vuln/detail/CVE-2024-50612    5.5
+https://nvd.nist.gov/vuln/detail/CVE-2025-56226    5.3
+
+------------------------------------------------------------------------
+libssh2-1.11.1
+
+/nix/store/s69b2974gwl5ff2l5jkw2w5fmww9zd8d-libssh2-1.11.1.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2026-66032    8.8
+https://nvd.nist.gov/vuln/detail/CVE-2026-55200    8.1
+https://nvd.nist.gov/vuln/detail/CVE-2026-66033    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-66034    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-66035    7.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-7598     7.3
+https://nvd.nist.gov/vuln/detail/CVE-2026-58050    7.0
+https://nvd.nist.gov/vuln/detail/CVE-2025-15661    6.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-58051    6.5
+https://nvd.nist.gov/vuln/detail/CVE-2026-55199    5.9
+
+------------------------------------------------------------------------
+sqlite-3.54.0
+
+/nix/store/xwnhbyyxppppmsjxb1c2z7h4xnpyqprk-sqlite-3.54.0.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2026-119586   7.8
+
+------------------------------------------------------------------------
+zlib-1.4
+
+/nix/store/v7kwm6jfvjm1ca0mw8g898wzzc8ww813-zlib-1.4.drv
+CVE                                                CVSSv3
+https://nvd.nist.gov/vuln/detail/CVE-2026-27820    9.8
+https://nvd.nist.gov/vuln/detail/CVE-2023-6992     4.0
+
+Critical-score adjudication (>=9.0)
+-----------------------------------
+CVE-2026-111497 (brotli, CVSS 9.8) - NOT APPLICABLE.
+  NVD configurations for the Google C library are:
+    1.0.3 <= version < 1.0.10
+    1.1.0 <= version < 1.1.1
+    1.2.0 <= version < 1.2.1
+  The advisory text says the fixed versions are 1.0.10, 1.1.1, and 1.2.1.
+  The closure package is nixpkgs brotli 1.2.1 whose homepage is
+  https://github.com/google/brotli, i.e. exactly the fixed 1.2.1 release.
+  The match comes from the same CVE's Go-module configuration
+  andybalholm:brotli < 1.2.7 (product name "brotli"); vulnix ignores the
+  vendor, so our C brotli 1.2.1 matched that unrelated Go module range.
+  Evidence: NVD 2026 feed configuration nodes; nixpkgs brotli.meta.homepage.
+
+CVE-2026-27820 (zlib, CVSS 9.8) - NOT APPLICABLE.
+  The NVD CPE is ruby-lang:zlib with target software "ruby" and describes
+  Ruby's Zlib::GzipReader. The closure package is nixpkgs zlib 1.4 whose
+  homepage is https://zlib.net, the C compression library. Same product
+  name, different product and target platform; vulnix ignores both vendor
+  and target software. No C-library zlib configuration exists for this CVE.
+
+KiTTY matches (not critical, but explains the kitty rows):
+  CVE-2024-23749 / CVE-2024-25003 / CVE-2024-25004 are for 9bis:kitty
+  (KiTTY, a PuTTY fork) with target software "windows" and version
+  <= 0.76.1.13. The closure package is kovidgoyal kitty 0.51.1 for Linux.
+  CVE-2023-48795 lists KiTTY among many SSH products; it is fixed in
+  libssh2 1.11.1 (the advisory lists libssh2 through 1.11.0), and kitty
+  itself does not implement SSH.
+
+Result
+------
+No applicable critical (CVSS >= 9.0) vulnerability was identified in the
+three selected outputs or their runtime closures after adjudicating the
+vendor-blind matches above. The remaining genuine advisories are below the
+critical threshold and were skipped as a group under the audit instruction;
+they were not expanded, remediated, or individually reported.

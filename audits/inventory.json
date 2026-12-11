@@ -3490,7 +3490,7 @@
       "version": "sha256:e0e700e8b51a2138a548f6bac25cc21a8ce0c078b655b64e6aaa620d5e43bf87",
       "location": "home/pkgs/oximedia.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "\u2014 / \u2014; pending; incomplete Kimi attempt dropped 2026-12-11 when the user paused audits"
     },
     {
       "id": "definition/home/pkgs/photocraft.nix",
@@ -3563,7 +3563,19 @@
       "version": "sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
-      "audit": "\u2014 / \u2014; pending"
+      "audit": "2026-12-10 / nixos-26.11, sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871; completed; ledger.md#opencode-module-home-options-env-eb613ee82cbf-started",
+      "reports": [
+        {
+          "agent": "OpenCode",
+          "model": "opencode/deepseek-v4.1-flash-free",
+          "report": "opencode-module-home-options-env-eb613ee82cbf-report.md",
+          "identity": "eb613ee82cbff9867095de3100f8d1202c860f830ab4e2fb156f6753b43d92c1",
+          "version": "sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871",
+          "release": "nixos-26.11",
+          "date": "2026-12-10",
+          "result": "completed"
+        }
+      ]
     },
     {
       "id": "module/home/options/gtk.nix",
