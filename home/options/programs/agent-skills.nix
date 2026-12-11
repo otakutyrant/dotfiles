@@ -29,6 +29,7 @@ in
     // discoveryLinks "kimi-code/skills"
     // discoveryLinks "grok/skills"
     // discoveryLinks "opencode/skills"
-    // discoveryLinks "pi/agent/skills";
+    // discoveryLinks "pi/agent/skills"
+    // discoveryLinks "crush/skills";
 
 }
