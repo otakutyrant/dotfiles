@@ -223,6 +223,12 @@ history preserved. The systemd package row now includes run0's selected
 privilege-elevation path and is pending re-audit for that changed context.
 Current counts are 227 eligible, 131 context-only, and 36 retired.
 
+On 2026-12-11, the Fcitx Qt wrapper helper and all callers were removed after
+Anki, Calibre, and WeChat passed native input checks; WPS also did not trigger
+Fcitx with the override enabled. Its inventory row is retained as retired audit
+history. The queue now has 227 eligible entities, 130 context-only entities, and
+37 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable

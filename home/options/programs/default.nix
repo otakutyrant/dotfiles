@@ -2,43 +2,21 @@
 
 let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
-  withFcitxQt = pkgs.callPackage ../../../lib/wrap-with-fcitx-qt.nix { };
-  # Home Manager calls Anki's withAddons function after reading this package.
-  # Wrap that final package so the add-on and Fcitx wrappers are both retained.
-  ankiWithFcitx = pkgs.anki.overrideAttrs (oldAttrs: {
-    passthru = (oldAttrs.passthru or { }) // {
-      withAddons =
-        addons:
-        withFcitxQt {
-          package = pkgs.anki.withAddons addons;
-          executables = [
-            "anki"
-            "ankiw"
-          ];
-        };
-    };
+  # OBS 32.1.2 crashes in its Wayland keyboard modifier handler under Sway,
+  # including in Safe Mode, so force its Qt platform to XWayland.
+  obsStudio = pkgs.obs-studio.overrideAttrs (previous: {
+    nativeBuildInputs = (previous.nativeBuildInputs or [ ]) ++ [ pkgs.makeWrapper ];
+    postFixup = (previous.postFixup or "") + ''
+      wrapProgram "$out/bin/obs" --set QT_QPA_PLATFORM xcb
+    '';
   });
 in
 {
   # Programs that only need Home Manager's default configuration belong here;
   # programs with additional settings live in focused sibling modules.
-  programs.anki = {
-    enable = true;
-    package = ankiWithFcitx;
-  };
+  programs.anki.enable = true;
   programs.btop.enable = true; # System monitor; show the host's network interfaces.
-  programs.calibre = {
-    enable = true;
-    package = withFcitxQt {
-      package = pkgs.calibre;
-      executables = [
-        "calibre"
-        "ebook-edit"
-        "ebook-viewer"
-        "lrfviewer"
-      ];
-    };
-  };
+  programs.calibre.enable = true;
   programs.fd = {
     enable = true;
     package = noNetwork pkgs.fd;
@@ -47,17 +25,7 @@ in
   programs.firefox.enable = true;
   programs.obs-studio = {
     enable = true;
-    package = withFcitxQt {
-      package = pkgs.obs-studio;
-      executables = [ "obs" ];
-      # OBS 32.1.2 crashes in its Wayland keyboard modifier handler under Sway,
-      # including in Safe Mode. XWayland allows normal startup with Fcitx input.
-      extraWrapperArgs = [
-        "--set"
-        "QT_QPA_PLATFORM"
-        "xcb"
-      ];
-    };
+    package = obsStudio;
   };
   programs.ripgrep = {
     enable = true;

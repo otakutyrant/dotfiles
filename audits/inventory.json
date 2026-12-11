@@ -257,8 +257,8 @@
       "priority": 0,
       "version": "sha256:13f8ceeef0a5f87459ce82b9b0645e575d76d89495a07ba782a43328d5b48f45",
       "location": "lib/wrap-with-fcitx-qt.nix",
-      "contexts": "local module/helper",
-      "audit": "2026-11-14 / sha256:13f8ceeef0a5f87459ce82b9b0645e575d76d89495a07ba782a43328d5b48f45; completed; ledger.md#2026-11-14--modulelibwrap-with-fcitx-qtnix"
+      "contexts": "retired local helper for Fcitx Qt input wrappers",
+      "audit": "— / —; retired 2026-12-11 (Fcitx Qt wrappers removed); prior 2026-11-14 / sha256:13f8ceeef0a5f87459ce82b9b0645e575d76d89495a07ba782a43328d5b48f45; completed; ledger.md#2026-11-14--modulelibwrap-with-fcitx-qtnix"
     },
     {
       "id": "module/nixos/configuration.nix",
@@ -1532,9 +1532,9 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:bec6d9abb48051a76e326def61d80ec8534c43cdef80a0caed759f161b808233",
+      "version": "sha256:94a2d02e6bb7db54f1deacc4ea9560485ee7a011ef23e9d44511e62186752d8a",
       "location": "home/modules/gui-clients.nix",
-      "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces",
+      "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
     },
     {
@@ -3653,7 +3653,7 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:5e5ad410fe0c622031ead516e1ed07158b9a48765f6bd2b065d43f45bf139eed",
+      "version": "sha256:fcabb362863bd41c59f288376996e7e9a0957cbe8925270db841e4a5c337de45",
       "location": "home/options/programs/default.nix",
       "contexts": "Anki, Calibre, OBS, btop, and network-isolated fd and ripgrep program options",
       "audit": "— / —; pending"
