@@ -561,17 +561,6 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
-    "package": "package/grok-build",
-    "version": "1.0.92",
-    "declaration": "home/options/programs/grok.nix",
-    "repository": "https://github.com/xai-org/grok-build",
-    "mapping": "official source repository; release correspondence unverified",
-    "homepage": "https://docs.x.ai/build/overview",
-    "sourceUrl": "https://x.ai/cli/grok-1.0.92-linux-x86_64",
-    "licenseStatus": "unfree",
-    "licenseSource": "nixpkgs binary-package meta.license; public source repository declares Apache-2.0"
-  },
-  {
     "package": "package/gvfs",
     "version": "1.60.3",
     "declaration": "nixos/modules/desktop.nix",

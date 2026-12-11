@@ -130,8 +130,8 @@ queue now has 228 eligible entities and 29 retired rows.
 
 The shared global `AGENTS.md` now detects Herdr-managed panes through Herdr's
 native `HERDR_ENV=1` marker and directs first-time agent interaction to
-`herdr --skill`. The Codex, Kimi Code, Grok Build, and OpenCode option rows
-remain pending re-audit for the changed shared instructions.
+`herdr --skill`. The Codex, Kimi Code, and OpenCode option rows remain pending
+re-audit for the changed shared instructions.
 
 On 2026-12-10, the Herdr Home Manager module added stable nixpkgs `herdr-core`
 for the iOS companion app. Its SSH-backed terminal runtime is separate from the
@@ -197,11 +197,11 @@ new launcher shares the common Bubblewrap policy and mounts Pi's agent directory
 as its writable state. The module row remains pending under its new digest. No
 entity is added or retired, so the queue counts are unchanged.
 
-On 2026-12-11, Grok Build stopped overriding the pinned unstable package and now
-selects `grok-build` 1.0.92 from `nixpkgs-unstable` revision
-`e713fda5ec9fad59317d86214b1ee646a11896ea`. The package row is pending re-audit
-for that identity. The 1.0.98 and 1.0.97 reports remain historical. No entity is
-added or retired, so the queue counts are unchanged.
+On 2026-12-12, Grok Build was removed from the declared configuration, including
+its package, Home Manager option, launchers, sandbox, polkit action, XDG state,
+and skill discovery link. The module and package inventory rows are retired;
+their audit history and reports remain preserved. The current queue has 225
+eligible entities, 131 context-only entities, and 38 retired rows.
 
 On 2026-12-11, the Home Manager Nushell profile was reduced to the
 `desktop_notifications` plugin after shell-history review. The unused `formats`,

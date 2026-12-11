@@ -33,7 +33,6 @@ let
     "TRITON_CACHE_DIR"
     "CODEX_HOME"
     "KIMI_CODE_HOME"
-    "GROK_HOME"
     "NPM_CONFIG_USERCONFIG"
   ];
   desktopEnvironment = lib.getAttrs desktopNames config.home.sessionVariables;
@@ -52,8 +51,6 @@ in
     XDG_CACHE_HOME = config.xdg.cacheHome;
     XDG_DATA_HOME = config.xdg.dataHome;
     XDG_STATE_HOME = config.xdg.stateHome;
-    GROK_HOME = "${XDG_CONFIG_HOME}/grok";
-
     # Default command-line tools used by many programs, not just by Nushell.
     EDITOR = "nvim";
     VISUAL = "nvim";

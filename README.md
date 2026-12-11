@@ -276,8 +276,7 @@ collection, live in `$XDG_DATA_HOME/agents/skills`. Every declared agent must
 load shared skills from that directory through native settings or discovery
 links that point into the XDG data tree. The
 [shared skills module](home/options/programs/agent-skills.nix) owns installation
-and the discovery links for Codex, Kimi Code, Grok Build, OpenCode, and Pi
-Coding Agent.
+and the discovery links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 
 Antigravity IDE remains an exception. Its documented global skill directory is
 `~/.gemini/config/skills`. Google's custom discovery manifest documents support
@@ -285,14 +284,13 @@ for Antigravity App, CLI, and IDE extensions, with the standalone IDE omitted.
 Support for external skill directories in the standalone IDE is unverified.
 
 Global instructions and workspace routing are maintained under `home/files`.
-Codex, Kimi Code, Grok Build, OpenCode, and Pi Coding Agent install the shared
-`AGENTS.md` at their XDG configuration paths. Codex, Kimi Code, Grok Build,
-OpenCode, and Pi Coding Agent have trusted sandbox launchers for working with
-untrusted repositories.
+Codex, Kimi Code, OpenCode, and Pi Coding Agent install the shared `AGENTS.md`
+at their XDG configuration paths. Codex, Kimi Code, OpenCode, and Pi Coding
+Agent have trusted sandbox launchers for working with untrusted repositories.
 
-The ordinary `kimi`, `grok`, `opencode`, and `pi` commands authenticate the
-current user through polkit before starting outside a sandbox. The agents keep
-the user's UID; authentication grants no additional file or system access. Their
+The ordinary `kimi`, `opencode`, and `pi` commands authenticate the current user
+through polkit before starting outside a sandbox. The agents keep the user's
+UID; authentication grants no additional file or system access. Their
 `*-sandbox` launchers call the packaged binaries directly and need no
 confirmation.
 
@@ -305,9 +303,9 @@ public key on the Wi-Fi LAN and keeps password and root logins disabled. The
 Herdr module also installs the user-owned
 [`herdr-continuations`](https://github.com/otakutyrant/herdr-continuations)
 plugin at a pinned commit. A Herdr status event arms one continuation when a
-Codex, Grok Build, Kimi Code, or OpenCode pane shows a usage-limit message. The
-timer delivers it after the stated reset time, or once after five hours when no
-reset time is available. It does not retry a delivered continuation. A wall that
+Codex, Kimi Code, or OpenCode pane shows a usage-limit message. The timer
+delivers it after the stated reset time, or once after five hours when no reset
+time is available. It does not retry a delivered continuation. A wall that
 becomes due while another session is selected in that pane waits until its own
 session is selected again, and is discarded after two days.
 

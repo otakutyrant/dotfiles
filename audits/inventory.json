@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-11",
+  "reconciled": "2026-12-12",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -31,12 +31,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 48,
-      "declaredPackages": 164
+      "options": 47,
+      "declaredPackages": 163
     },
-    "currentEligibleCount": 227,
+    "currentEligibleCount": 225,
     "currentContextOnlyCount": 131,
-    "retiredCount": 36
+    "retiredCount": 38
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -171,8 +171,9 @@
       "priority": 0,
       "version": "sha256:55d397fc1f4cf2b75affdb82341b2c78e161259efc9085bd1b4d760e0b673b6d",
       "location": "home/options/programs/grok.nix",
-      "contexts": "local module/helper; Grok Build package, credentials, sandbox state, and polkit-confirmed unsandboxed launch",
-      "audit": "— / —; pending"
+      "contexts": "retired Home Manager option for Grok Build; removed with its package, launchers, sandbox, XDG state, polkit action, and skill discovery",
+      "audit": "— / —; retired 2026-12-12 (Grok Build integration removed; prior status: pending)",
+      "retired": "2026-12-12"
     },
     {
       "id": "module/home/options/programs/herdr.nix",
@@ -829,10 +830,10 @@
       "priority": 0,
       "version": "1.0.92",
       "location": "home/options/programs/grok.nix",
-      "contexts": "Grok Build coding agent selected from pinned nixpkgs-unstable grok-build 1.0.92; prebuilt xAI binary, sandboxed CLI",
+      "contexts": "retired Grok Build package declaration; removed from the Home Manager profile",
       "sourceUrl": "https://x.ai/cli/grok-1.0.92-linux-x86_64",
       "sourceSha256": "add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb",
-      "audit": "— / —; pending re-audit for nixos-26.11, 1.0.92 from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; prior 2026-12-03 / nixos-26.11, 1.0.98; partial, release revision identified, advisory reachability unverified; ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial in ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary",
+      "audit": "— / —; retired 2026-12-12 (package declaration removed; prior status: pending re-audit for nixos-26.11, 1.0.92 from pinned nixpkgs-unstable; prior 2026-12-03 / nixos-26.11, 1.0.98 partial, ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial, ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary)",
       "variants": [
         {
           "name": "grok-build",
@@ -843,7 +844,8 @@
             "home/options/programs/grok.nix"
           ]
         }
-      ]
+      ],
+      "retired": "2026-12-12"
     },
     {
       "id": "package/herdr",
@@ -9370,7 +9372,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "d9dc40378a701d54a807348d57f99e42edefc5c684f0b55cf0084d6c0917d671"
+      "sha256": "5796aec8606cfa507240d95aa0166aac9dd9f80eccdb15c154a8635a088aa4b5"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9411,10 +9413,6 @@
     {
       "path": "home/files/bin/crush-sandbox",
       "sha256": "02f412c7b97d1feb0db786c89e2c1f51d3748f5f9c0c59d0d3bb19c5ea1da130"
-    },
-    {
-      "path": "home/files/bin/grok-sandbox",
-      "sha256": "4bf8a6536a114b1fcdc94d9f8e20376c3d54e3fd1eefe3633cc48fe909299685"
     },
     {
       "path": "home/files/bin/kimi-sandbox",

@@ -27,7 +27,6 @@ in
   xdg.configFile =
     discoveryLinks "codex/skills"
     // discoveryLinks "kimi-code/skills"
-    // discoveryLinks "grok/skills"
     // discoveryLinks "opencode/skills"
     // discoveryLinks "pi/agent/skills"
     // discoveryLinks "crush/skills";
