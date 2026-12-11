@@ -1,16 +1,15 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 
 let
-  # Home Manager can add shell-expansion fragments to XDG_DATA_DIRS, such as
-  # `${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}`. Those fragments are valid in POSIX
-  # session setup scripts, but Nushell would store them literally and break
-  # programs like Neovim that split XDG_DATA_DIRS.
-  nushellEnvironmentVariables = lib.removeAttrs config.home.sessionVariables [ "XDG_DATA_DIRS" ];
+  # Home Manager's POSIX session-variable value can contain shell expansions.
+  # Emit the evaluated session path as a Nushell list for programs that read it.
+  nushellEnvironmentVariables = config.home.sessionVariables // {
+    XDG_DATA_DIRS = config.home.sessionPath;
+  };
   # This template keeps the Nushell environment logic in Nushell while still
   # receiving Home Manager's evaluated session path as a Nushell list literal.
   nushellExtraEnv = pkgs.replaceVars ./extra-env.nu {
