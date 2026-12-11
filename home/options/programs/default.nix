@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
@@ -15,6 +15,7 @@ in
   # Programs that only need Home Manager's default configuration belong here;
   # programs with additional settings live in focused sibling modules.
   programs.anki.enable = true;
+  programs.anki.prefsFile.force = true;
   programs.btop.enable = true; # System monitor; show the host's network interfaces.
   programs.calibre.enable = true;
   programs.fd = {
@@ -32,8 +33,4 @@ in
     package = noNetwork pkgs.ripgrep;
   }; # Grep alternative.
   programs.yt-dlp.enable = true; # YouTube downloader.
-
-  # Anki's module owns this file through home.file, so merge force through that
-  # same option while deriving its target from XDG_DATA_HOME.
-  home.file."${config.xdg.dataHome}/Anki2/prefs21.db".force = true;
 }
