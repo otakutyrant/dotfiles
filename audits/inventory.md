@@ -206,6 +206,12 @@ selects `grok-build` 1.0.92 from `nixpkgs-unstable` revision
 for that identity. The 1.0.98 and 1.0.97 reports remain historical. No entity is
 added or retired, so the queue counts are unchanged.
 
+On 2026-12-11, the Home Manager Nushell profile was reduced to the
+`desktop_notifications` plugin after shell-history review. The unused `formats`,
+`hcl`, `polars`, `query`, and `skim` package rows were retired. Reconciliation
+also marked `semver` retired from its earlier 2026-12-02 removal. The current
+queue has 226 eligible entities and 35 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
