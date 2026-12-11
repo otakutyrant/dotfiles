@@ -200,6 +200,12 @@ new launcher shares the common Bubblewrap policy and mounts Pi's agent directory
 as its writable state. The module row remains pending under its new digest. No
 entity is added or retired, so the queue counts are unchanged.
 
+On 2026-12-11, Grok Build stopped overriding the pinned unstable package and now
+selects `grok-build` 1.0.92 from `nixpkgs-unstable` revision
+`e713fda5ec9fad59317d86214b1ee646a11896ea`. The package row is pending re-audit
+for that identity. The 1.0.98 and 1.0.97 reports remain historical. No entity is
+added or retired, so the queue counts are unchanged.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable

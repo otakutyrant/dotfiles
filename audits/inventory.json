@@ -151,7 +151,7 @@
     {
       "id": "module/home/options/programs/grok.nix",
       "priority": 0,
-      "version": "sha256:4dad258f5e16b7870d33f831ddb52d27fc9179d0852d6cee43213f806e732ecc",
+      "version": "sha256:55d397fc1f4cf2b75affdb82341b2c78e161259efc9085bd1b4d760e0b673b6d",
       "location": "home/options/programs/grok.nix",
       "contexts": "local module/helper; Grok Build package, credentials, sandbox state, and polkit-confirmed unsandboxed launch",
       "audit": "— / —; pending"
@@ -778,17 +778,17 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 0,
-      "version": "1.0.98",
+      "version": "1.0.92",
       "location": "home/options/programs/grok.nix",
-      "contexts": "Grok Build coding agent from pinned nixpkgs-unstable recipe with local 1.0.98 source override; prebuilt xAI binary, sandboxed CLI; public source repository not yet matched to this release",
-      "sourceUrl": "https://x.ai/cli/grok-1.0.98-linux-x86_64",
-      "sourceSha256": "60e9ae9afbe0f06ed154877593a31a26460b6bc61374ebab1ec1009261c5b0aa",
-      "audit": "2026-12-03 / nixos-26.11, 1.0.98; partial, release revision identified, advisory reachability unverified; ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial in ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary",
+      "contexts": "Grok Build coding agent selected from pinned nixpkgs-unstable grok-build 1.0.92; prebuilt xAI binary, sandboxed CLI",
+      "sourceUrl": "https://x.ai/cli/grok-1.0.92-linux-x86_64",
+      "sourceSha256": "add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb",
+      "audit": "— / —; pending re-audit for nixos-26.11, 1.0.92 from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; prior 2026-12-03 / nixos-26.11, 1.0.98; partial, release revision identified, advisory reachability unverified; ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial in ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary",
       "variants": [
         {
           "name": "grok-build",
-          "path": "/nix/store/3hjyrrghg1qqgqmfhg28jx5fbq1zj6iq-grok-build-1.0.98",
-          "version": "1.0.98",
+          "path": "/nix/store/wp9x4xfqs4fnw01gkbk6k6c7c64adv40-grok-build-1.0.92",
+          "version": "1.0.92",
           "scope": "Home Manager package",
           "declarations": ["home/options/programs/grok.nix"]
         }
