@@ -28,4 +28,13 @@
       <allow_active>auth_self</allow_active>
     </defaults>
   </action>
+  <action id="org.otakutyrant.agent-launch.pi">
+    <description>Run Pi Coding Agent outside the sandbox</description>
+    <message>Enter your password to run Pi Coding Agent with access to your files</message>
+    <defaults>
+      <allow_any>auth_self</allow_any>
+      <allow_inactive>auth_self</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
 </policyconfig>

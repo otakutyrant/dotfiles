@@ -189,9 +189,9 @@
     {
       "id": "module/home/options/programs/pi.nix",
       "priority": 0,
-      "version": "sha256:38b0f5f85861383ea570077f77e4accc743040da4ec3203b35f1dc81c6c9ff5d",
+      "version": "sha256:a8a58f78156413a8536c058600b2f968abf796723108173eb0b016a9c6247f03",
       "location": "home/options/programs/pi.nix",
-      "contexts": "Pi Coding Agent XDG agent directory selection and shared global instruction installation",
+      "contexts": "Pi Coding Agent XDG agent directory selection, shared global instruction installation, sandbox state, and polkit-confirmed unsandboxed launch",
       "audit": "— / —; pending"
     },
     {
@@ -9340,6 +9340,10 @@
       "sha256": "94539034af86aa0b956e363b12127adfc0b97bbbd824eef93974a0e56b0285aa"
     },
     {
+      "path": "home/files/bin/pi-sandbox",
+      "sha256": "87357976d367ad5f38476d3249a3f6cd0ee39e35bd2882a327c46d2fb6acd7c8"
+    },
+    {
       "path": "home/files/bin/sandbox",
       "sha256": "9e2082b9dc5d32c5b8a5fd0cf5415d9fdade375177073f4b133f1f8ecc173339"
     },
@@ -9534,6 +9538,10 @@
     {
       "path": "nixos/files/nvidia/50-limit-free-buffer-pool-in-wayland-compositors.json",
       "sha256": "ded0cdbb3520d7f15597ec530eb7de9440aa3585dedf5cedec715babc4b9b68c"
+    },
+    {
+      "path": "nixos/files/polkit-1/actions/org.otakutyrant.agent-launch.policy",
+      "sha256": "0fb371cd74da604855e1d375e384e890df446f539a43b623b025406992250671"
     }
   ],
   "retiredOwnedArtifacts": [

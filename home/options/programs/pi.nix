@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }:
@@ -13,4 +14,12 @@
 
   # Pi releases frequently; keep the coding agent on the pinned unstable set.
   home.packages = [ pkgs.unstable.pi-coding-agent ];
+  home.file.".local/bin/pi" = {
+    source = pkgs.replaceVars ../../files/libexec/confirm-agent.nu {
+      pkcheck = lib.getExe' pkgs.polkit "pkcheck";
+      action = "org.otakutyrant.agent-launch.pi";
+      executable = lib.getExe pkgs.unstable.pi-coding-agent;
+    };
+    executable = true;
+  };
 }
