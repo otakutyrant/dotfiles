@@ -39,7 +39,6 @@ during that scan; check each destination before filing.
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `home/modules/gui-clients.nix:10`                                                                                                                                 | The pinned nixpkgs `wayshot` lacks the released BGR888 stride fix and Nushell completion.    | Pin 1.7.1 and install the Nushell completion in `postInstall`.               | Update nixpkgs to 1.7.1 or newer and package the completion. Remove the override.                                                  |
 | `home/options/programs/codex.nix:9`                                                                                                                               | Upstream 0.173.0 is newer than the pinned unstable recipe's 0.172.0.                         | Local source and Cargo hash override while retaining nixpkgs build patches.  | Update nixpkgs `codex`. Remove the override when the pinned package supplies 0.173.0 or newer.                                     |
-| `home/options/programs/grok.nix:9`                                                                                                                                | The pinned unstable recipe supplies 1.0.92 while xAI's stable channel supplies 1.0.98.       | Fixed-hash binary override.                                                  | Update nixpkgs `grok-build`. The 1.0.98 audit remains partial because release/source correspondence is unverified.                 |
 | `home/options/programs/nushell/default.nix:76`                                                                                                                    | This nixpkgs revision marks the `dbus`, `net`, and `units` Nushell plugins as broken.        | Omit those plugins from the profile.                                         | Unbreak the plugin packages in nixpkgs, then restore them.                                                                         |
 | `home/options/programs/mpv.nix:15`                                                                                                                                | mpv's libass is not built with libunibreak, so long Chinese subtitle lines wrap poorly.      | Override libass for this mpv package with `--enable-libunibreak`.            | Enable libunibreak in nixpkgs libass or expose the build option. Remove the override.                                              |
 | `home/pkgs/kimi-code.nix:17`, `home/modules/development.nix:57`                                                                                                   | Kimi targets pnpm 10 and Node.js 24.15, while the package set defaults to pnpm 12.           | Pin pnpm 10, Node 24, and override pnpm's slim runtime argument.             | Add pnpm 12 compatibility upstream and clear the nixpkgs pnpm warning. Remove the pins when supported.                             |
@@ -114,6 +113,9 @@ during that scan; check each destination before filing.
   pin are absent from the current declarations. Keep their audit history in the
   inventory; no upstream submission is needed for a workaround that is no longer
   selected.
+- `home/options/programs/grok.nix` no longer overrides `grok-build`. It selects
+  the locked `nixpkgs-unstable` package, currently 1.0.92. The 1.0.98 binary pin
+  is retired; its audit history stays in the inventory.
 
 ## Suggested first batch
 
@@ -125,8 +127,8 @@ during that scan; check each destination before filing.
 3. **`page` stdin race** — small upstream fix; removes the wrapper entirely.
 4. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
    packaging.
-5. **nixpkgs version bumps** — wayshot, codex, grok, Nushell plugins, and
-   `libass` libunibreak.
+5. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
+   libunibreak. Grok Build now follows the locked `nixpkgs-unstable` package.
 6. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
    honor the account shell, and honor `CODEX_HOME`.
 7. **Sway text-input-v3** — investigate first. If Sway still lacks it, this is
