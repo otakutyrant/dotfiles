@@ -2510,7 +2510,7 @@
       "priority": 1,
       "version": "10.34.7",
       "location": "home/modules/development.nix, ",
-      "contexts": "declaration: pnpm_10, home",
+      "contexts": "declaration: pnpm, pnpm_10, home",
       "audit": "\u2014 / \u2014; pending",
       "variants": [
         {
