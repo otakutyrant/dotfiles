@@ -212,6 +212,13 @@ On 2026-12-11, the Home Manager Nushell profile was reduced to the
 also marked `semver` retired from its earlier 2026-12-02 removal. The current
 queue has 226 eligible entities and 35 retired rows.
 
+On 2026-12-11, Crush 0.104.0 was selected from the pinned unstable package set.
+Home Manager installs shared global instructions and skill discovery, a
+polkit-confirmed direct launcher, and the trusted `crush-sandbox` launcher with
+a private XDG root. The module and package rows are pending audit; this
+declaration change did not authorize an audit. The current queue has 228
+eligible entities, 131 context-only entities, and 35 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
