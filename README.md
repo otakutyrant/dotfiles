@@ -286,12 +286,13 @@ Support for external skill directories in the standalone IDE is unverified.
 
 Global instructions and workspace routing are maintained under `home/files`.
 Codex, Kimi Code, Grok Build, OpenCode, and Pi Coding Agent install the shared
-`AGENTS.md` at their XDG configuration paths. Codex, Kimi Code, Grok Build, and
-OpenCode have trusted sandbox launchers for working with untrusted repositories.
+`AGENTS.md` at their XDG configuration paths. Codex, Kimi Code, Grok Build,
+OpenCode, and Pi Coding Agent have trusted sandbox launchers for working with
+untrusted repositories.
 
-The ordinary `kimi`, `grok`, and `opencode` commands authenticate the current
-user through polkit before starting outside a sandbox. The agents keep the
-user's UID; authentication grants no additional file or system access. Their
+The ordinary `kimi`, `grok`, `opencode`, and `pi` commands authenticate the
+current user through polkit before starting outside a sandbox. The agents keep
+the user's UID; authentication grants no additional file or system access. Their
 `*-sandbox` launchers call the packaged binaries directly and need no
 confirmation.
 

@@ -194,6 +194,12 @@ Pi's agent directory. The module and package rows are pending audit; this
 declaration change did not authorize an audit. The queue now has 232 eligible
 entities, 131 context-only entities, and 29 retired rows.
 
+On 2026-12-11, Pi Coding Agent gained a trusted `pi-sandbox` launcher and a
+polkit-confirmed `pi` wrapper, matching the other installed coding agents. The
+new launcher shares the common Bubblewrap policy and mounts Pi's agent directory
+as its writable state. The module row remains pending under its new digest. No
+entity is added or retired, so the queue counts are unchanged.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
