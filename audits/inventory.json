@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-10",
+  "reconciled": "2026-12-11",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -20,11 +20,11 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 47,
-      "declaredPackages": 170
+      "declaredPackages": 164
     },
-    "currentEligibleCount": 232,
+    "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
-    "retiredCount": 29
+    "retiredCount": 35
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -6329,7 +6329,8 @@
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "declaration: nushellPlugins.formats",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-12-11 (removed from the Home Manager Nushell profile as unused; prior status: pending)",
+      "retired": "2026-12-11",
       "variants": [
         {
           "name": "nu_plugin_formats",
@@ -6360,7 +6361,8 @@
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "declaration: nushellPlugins.hcl",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-12-11 (removed from the Home Manager Nushell profile as unused; prior status: pending)",
+      "retired": "2026-12-11",
       "variants": [
         {
           "name": "nu_plugin_hcl",
@@ -6391,7 +6393,8 @@
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "declaration: nushellPlugins.polars",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-12-11 (removed from the Home Manager Nushell profile as unused; prior status: pending)",
+      "retired": "2026-12-11",
       "variants": [
         {
           "name": "nu_plugin_polars",
@@ -6422,7 +6425,8 @@
       "version": "0.112.2",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "declaration: nushellPlugins.query",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-12-11 (removed from the Home Manager Nushell profile as unused; prior status: pending)",
+      "retired": "2026-12-11",
       "variants": [
         {
           "name": "nu_plugin_query",
@@ -6452,8 +6456,9 @@
       "priority": 2,
       "version": "0.11.16",
       "location": "home/options/programs/nushell/default.nix",
-      "contexts": "declaration: nushellPlugins.semver",
-      "audit": "\u2014 / \u2014; pending",
+      "contexts": "former nushellPlugins.semver declaration removed during the 2026-12-02 nixpkgs 26.11 migration",
+      "audit": "\u2014 / \u2014; retired 2026-12-02 (removed from the declaration in the nixpkgs 26.11 migration; inventory reconciled 2026-12-11; prior status: pending)",
+      "retired": "2026-12-02",
       "variants": [
         {
           "name": "nu_plugin_semver",
@@ -6484,7 +6489,8 @@
       "version": "0.27.0",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "declaration: nushellPlugins.skim",
-      "audit": "\u2014 / \u2014; pending",
+      "audit": "\u2014 / \u2014; retired 2026-12-11 (removed from the Home Manager Nushell profile as unused; prior status: pending)",
+      "retired": "2026-12-11",
       "variants": [
         {
           "name": "nu_plugin_skim",

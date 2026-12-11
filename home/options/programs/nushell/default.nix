@@ -68,13 +68,6 @@ in
     # load their commands.
     plugins = with pkgs.nushellPlugins; [
       desktop_notifications # Send desktop notifications from Nushell scripts.
-      formats # Add extra converters for structured file formats.
-      hcl # Parse HashiCorp Configuration Language files such as Terraform configs.
-      polars # Add dataframe commands backed by the Polars data engine.
-      query # Query structured data such as JSON, XML, HTML, and web responses.
-      skim # Integrate the skim fuzzy finder with Nushell pipelines.
-      # dbus, net, and units are omitted because this nixpkgs revision marks
-      # their Nushell plugin packages as broken.
     ];
   };
 }
