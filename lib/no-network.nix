@@ -17,8 +17,8 @@
   file capabilities therefore cannot gain its host privileges. Do not wrap
   programs whose core operation needs such a helper, including Linux-PAM clients
   such as screen lockers that call `/run/wrappers/bin/unix_chkpwd` to read
-  `/etc/shadow`, and tools that escalate through `pkexec`, `sudo`, `fusermount`,
-  or `newuidmap`.
+  `/etc/shadow`, and tools that escalate through `pkexec`, `run0`,
+  `fusermount`, or `newuidmap`.
 */
 package:
 

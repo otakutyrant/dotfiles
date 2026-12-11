@@ -32,11 +32,11 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 48,
-      "declaredPackages": 165
+      "declaredPackages": 164
     },
-    "currentEligibleCount": 228,
+    "currentEligibleCount": 227,
     "currentContextOnlyCount": 131,
-    "retiredCount": 35
+    "retiredCount": 36
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -309,9 +309,9 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:cd9ddc30c5e32982ac294183cdc72aaee35f358436e4818c30112c6011937a6a",
+      "version": "sha256:02dc23235b7cc037fb5b058b6cae57fa8b97b2a6da3aa9a7e8df467d345c6765",
       "location": "nixos/options/security.nix",
-      "contexts": "local module/helper; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
+      "contexts": "local module/helper; systemd run0 and polkit privilege elevation; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
     },
     {
@@ -1288,7 +1288,7 @@
       "version": "1.9.17p2",
       "location": "nixos/options/security.nix; nixos/options/users.nix",
       "contexts": "NixOS sudo wheel password policy and wheel group membership",
-      "audit": "2026-12-03 / nixos-26.11, 1.9.17p2; partial, generated policy verified and closure scanned; ledger.md#2026-12-03--packagesudo-1917p2-on-nixos-2611; prior 2026-11-29 / 1.9.17p2; partial, live sudoers unreadable; ledger.md#2026-11-28--packagesudo-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesudo",
+      "audit": "— / —; retired 2026-12-11 (replaced by systemd run0); prior 2026-12-03 / nixos-26.11, 1.9.17p2; partial, generated policy verified and closure scanned; ledger.md#2026-12-03--packagesudo-1917p2-on-nixos-2611; prior 2026-11-29 / 1.9.17p2; partial, live sudoers unreadable; ledger.md#2026-11-28--packagesudo-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesudo",
       "variants": [
         {
           "name": "sudo",
@@ -1296,7 +1296,8 @@
           "version": "1.9.17p2",
           "scope": "system/fonts"
         }
-      ]
+      ],
+      "retired": "2026-12-11"
     },
     {
       "id": "package/systemd",
@@ -1314,9 +1315,9 @@
       },
       "priority": 0,
       "version": "262.2",
-      "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix",
-      "contexts": "NixOS system and user service manager; directly referenced Home Manager systemctl/systemd-run/busctl commands",
-      "audit": "2026-12-03 / nixos-26.11, 262.2; completed for sampled Manager authorization, live units, and current closure; ledger.md#2026-12-03--packagesystemd-2622-on-nixos-2611; prior 2026-11-29 / 260.5 + current user environment; partial, live units unavailable; ledger.md#2026-11-29--packagesystemd-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesystemd",
+      "location": "nixos/options/networking.nix; nixos/options/nix.nix; nixos/options/security.nix; nixos/modules/desktop.nix; home/options/services/swayidle.nix; home/options/xdg.nix; home/options/env.nix",
+      "contexts": "NixOS system and user service manager including run0 privilege elevation; directly referenced Home Manager systemctl/systemd-run/busctl commands",
+      "audit": "— / —; pending re-audit (run0 privilege elevation enabled); prior 2026-12-03 / nixos-26.11, 262.2; completed for sampled Manager authorization, live units, and current closure; ledger.md#2026-12-03--packagesystemd-2622-on-nixos-2611; prior 2026-11-29 / 260.5 + current user environment; partial, live units unavailable; ledger.md#2026-11-29--packagesystemd-continuation; prior 2026-11-18 partial ledger.md#2026-11-18--packagesystemd",
       "variants": [
         {
           "name": "systemd",
@@ -1330,6 +1331,7 @@
           "version": "262.2",
           "scope": "declaration: systemd",
           "declarations": [
+            "nixos/options/security.nix",
             "home/options/services/swayidle.nix",
             "home/options/xdg.nix"
           ]

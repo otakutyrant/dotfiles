@@ -139,12 +139,11 @@ vim.g.maplocalleader = " " -- <\> as the local leader key, may be userd by some 
 -- ## Additional keymaps
 --
 -- Write forcibly as root in Command-line mode.
--- https://stackoverflow.com/questions/2600783/how-does-the-vim-write-with-sudo-trick-work
 vim.keymap.set(
     "c",
     "w!!",
-    "w !sudo tee %",
-    { desc = "🛠️ Save with sudo privileges." }
+    "w !run0 --pipe tee %",
+    { desc = "🛠️ Save with elevated privileges." }
 )
 
 vim.keymap.set(

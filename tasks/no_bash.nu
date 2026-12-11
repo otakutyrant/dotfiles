@@ -68,7 +68,7 @@ def workflow-violations [name: string, text: string]: nothing -> list<record> {
 
 # Recognize command positions and shell APIs, leaving ordinary prose as data.
 def line-reason [extension: string, code: string]: nothing -> string {
-    let invocation = '(?:^|[;&|`]|\$\(|\^|\b(?:env|exec|command|sudo)\s+)(?:[\x22\x27])?(?:[^\s\x22\x27;|()`]*/)?(?:ba)?sh(?:[\x22\x27]|\s|$)'
+    let invocation = '(?:^|[;&|`]|\$\(|\^|\b(?:env|exec|command|run0)\s+)(?:[\x22\x27])?(?:[^\s\x22\x27;|()`]*/)?(?:ba)?sh(?:[\x22\x27]|\s|$)'
     let quoted_executable = '\b(?:spawn(?:Sync)?|execFile(?:Sync)?|execvp|Command::new|subprocess\.(?:run|call|Popen|check_call|check_output))\s*\(\s*\[?\s*[\x22\x27](?:[^\s\x22\x27]*/)?(?:ba)?sh[\x22\x27]'
     let shell_option = '(?i)\bshell\s*[:=]\s*(?:true|[\x22\x27](?:[^\x22\x27]*/)?(?:ba)?sh[\x22\x27])'
     let nix_hook = '\b(?:shellHook|preShellHook|postShellHook|preBuild|postBuild|preInstall|postInstall|preCheck|postCheck|preInstallCheck|postInstallCheck|buildPhase|installPhase|checkPhase|installCheckPhase|configurePhase|unpackPhase|patchPhase|fixupPhase)\s*=\s*(?:[\x22]|\x27\x27)'

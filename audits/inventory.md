@@ -219,6 +219,13 @@ a private XDG root. The module and package rows are pending audit; this
 declaration change did not authorize an audit. The current queue has 228
 eligible entities, 131 context-only entities, and 35 retired rows.
 
+On 2026-12-11, NixOS privilege elevation moved to systemd `run0`, with
+`security.sudo.enable = false`; the editor's privileged-save mapping now pipes
+through `run0`. The `sudo` package row is retired with its prior partial audit
+history preserved. The systemd package row now includes run0's selected
+privilege-elevation path and is pending re-audit for that changed context.
+Current counts are 227 eligible, 131 context-only, and 36 retired.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
