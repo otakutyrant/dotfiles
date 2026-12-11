@@ -5025,3 +5025,23 @@ recipe change.
 - Resume only on a new explicit user request. At that point, re-reconcile the
   inventory against the changed dotfiles and re-key affected identity inputs
   before selecting an entity.
+
+## 2026-12-11 — Sarasa Fixed SC uses upstream archive
+
+`home/pkgs/sarasa-fixed-sc.nix` now packages the upstream `SarasaFixedSC-TTF`
+v1.0.44 archive directly, pinned by SHA-256, instead of using stable nixpkgs'
+combined `sarasa-gothic` output. The derivation installs the ten TTF files in
+the dedicated archive as supplied. The local Python extractor and its inventory
+row in the temporary-solutions report were removed.
+
+The archive URL is
+`https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.44/SarasaFixedSC-TTF-1.0.44.7z`,
+with hash `sha256-SiHaD4dh8IleKEqzrZpikRaJLgnHGRQBCMnUt4le4nc=`. The recipe
+identity is
+`sha256:43a26adf162bf840293301a9cc4d95be77dda304cfdee4997790c4be68c3e2dd`; the
+built output is
+`/nix/store/hybzig4qipjhiivsfakdsz7g36gypmw3-sarasa-fixed-sc-1.0.44`.
+
+The package and definition inventory identities are pending re-audit; prior
+Codex and Kimi audit records remain historical. No audit was performed for this
+change, and no inventory entity was added or retired.
