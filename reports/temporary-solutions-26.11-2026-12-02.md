@@ -13,7 +13,7 @@ during that scan; check each destination before filing.
 
 | Local location                                                                  | Comment or limitation                                                                           | Local workaround                                                                   | Upstream action and removal condition                                                                                                |
 | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `lib/wrap-with-fcitx-qt.nix:16`                                                 | Sway does not implement the Wayland text-input protocol used by Qt.                             | Wrap selected Qt applications with Fcitx's Qt module; rewrite WPS desktop entries. | Verify current Sway/Qt support. If still missing, upstream Sway or Qt. Remove the wrapper when native text input works.              |
+| `lib/wrap-with-fcitx-qt.nix:16`                                                 | Sway implements text-input-v3/input-method-v2 and Qt supports text-input-v3, which lacks some Qt features such as querying input direction. | Wrap selected Qt applications with Fcitx's Qt module; rewrite WPS desktop entries. | No Sway protocol implementation is missing. Remove the wrapper when the affected applications work with native text input.           |
 | `nixos/files/greetd/regreet-layout.patch`, `nixos/modules/desktop.nix:25`       | ReGreet styles widgets but cannot move them.                                                    | Patch the GTK layout into one left column; authentication is untouched.            | ReGreet layout option. Remove when upstream provides an option that reproduces the arrangement.                                      |
 | `home/pkgs/nwg-notifications.nix:25`, `home/pkgs/nwg-notifications-popup.patch` | Upstream limits titles to one line, and GTK themes wash out action labels.                      | Render three summary lines; adjust button frame and contrast CSS.                  | Split into a configurable summary-line count and a theme fix. Remove at an equivalent release or configuration.                      |
 | `home/pkgs/wdotool.nix:10`                                                      | The upstream flake at this revision has a workspace-version parsing bug.                        | Package the same locked source directly with `buildRustPackage`.                   | Fix workspace-version parsing upstream. Remove the local recipe after nixpkgs packaging lands.                                       |
@@ -77,8 +77,9 @@ during that scan; check each destination before filing.
   Sway, including in Safe Mode. A generic upstream report needs an isolated
   reproducer first.
 - `home/options/programs/default.nix:6` — Anki and other Qt applications are
-  wrapped for Fcitx on this Sway session. This is local integration; the
-  `wrap-with-fcitx-qt` limitation is tracked in section A.
+  wrapped for Fcitx on this Sway session. The current Qt Wayland text-input-v3
+  backend has feature gaps such as querying input direction; no Sway protocol
+  implementation is missing.
 - `home/options/services/rqbit.nix:21` — Clash's fake-IP DNS maps the default
   DHT bootstrap hostnames into `198.18.0.0/16`. Using real IPv4 addresses and
   binding to the physical Wi-Fi interface is a local network policy.

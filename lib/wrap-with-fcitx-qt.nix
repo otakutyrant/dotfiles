@@ -13,10 +13,11 @@
   extraWrapperArgs ? [ ],
 }:
 
-# Sway does not implement the Wayland text-input protocol used by Qt, so Qt
-# applications need Fcitx's Qt input module even when the rest of the desktop
-# uses Fcitx's native Wayland frontend. Keep the override local to the listed
-# executables instead of changing every process in the session.
+# Sway implements text-input-v3 and input-method-v2, and Qt Wayland supports
+# text-input-v3. That protocol has feature gaps in Qt (for example, it cannot
+# query input direction), so selected applications keep using Fcitx's Qt
+# module. Keep the override local to those executables instead of changing
+# every process in the session.
 symlinkJoin {
   name = "${lib.getName package}-with-fcitx-qt";
   paths = [ package ];
