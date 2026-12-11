@@ -23,15 +23,16 @@ in
     # command and replaces the legacy Python-based kimi-cli.
     config.programs.codex.package # Codex CLI.
     ((pkgs.chatgpt.override { codex = null; }).overrideAttrs (previous: {
-      # GUI launches may lack the shell's CODEX_HOME. Keep the existing
-      # Electron profile when switching to the release's ChatGPT package.
+      # Desktop launchers bypass shell session variables; provide explicit defaults
+      # so the GUI shares CODEX_HOME with the CLI and retains the legacy Codex Electron profile
+      # from CODEX_ELECTRON_USER_DATA_PATH.
       # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
       postFixup = ''
         gappsWrapperArgs+=(--set-default CODEX_HOME ${lib.escapeShellArg config.home.sessionVariables.CODEX_HOME})
         gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
       ''
       + (previous.postFixup or "");
-    })) # ChatGPT desktop app; retain the existing Electron profile.
+    })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
     # Intentionally use unstable for bleeding-edge OpenCode releases and features.
     pkgs.unstable.opencode # Open AI harness.
     # Intentionally use unstable for the freshest agentic IDE release; the FHS
