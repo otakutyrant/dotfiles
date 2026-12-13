@@ -1,0 +1,36 @@
+#!/usr/bin/env nu
+
+# Run Codex with the latest Sol model inside the common repository sandbox.
+def --wrapped main [
+    # Run without access to the host's multi-user Nix daemon.
+    --no-nix-daemon
+    # Arguments and flags passed unchanged to Codex.
+    ...args: string
+] {
+    mut sandbox_args = ["--model" "gpt-6.2-sol" "--reasoning-effort" "medium"]
+    if $no_nix_daemon {
+        $sandbox_args = $sandbox_args | append "--no-nix-daemon"
+    }
+    ^codex-sandbox ...$sandbox_args ...$args
+}
+
+# Run one non-interactive Sol task inside the Bubblewrap sandbox and then exit.
+def --wrapped "main exec" [
+    # Run without access to the host's multi-user Nix daemon.
+    --no-nix-daemon
+    # Task for the sandboxed Codex worker to complete.
+    prompt: string
+    # Additional arguments and flags passed to `codex exec`.
+    ...args: string
+] {
+    mut sandbox_args = [
+        "exec"
+        $prompt
+        "--model" "gpt-6.2-sol"
+        "--reasoning-effort" "medium"
+    ]
+    if $no_nix_daemon {
+        $sandbox_args = $sandbox_args | append "--no-nix-daemon"
+    }
+    ^codex-sandbox ...$sandbox_args ...$args
+}

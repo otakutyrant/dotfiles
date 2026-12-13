@@ -32,6 +32,16 @@ let
         --add-flags "--config approvals_reviewer=auto_review" \
         --add-flags "--config tui.mouse_scroll_speed=3.0" \
         --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\",\"${config.home.homeDirectory}/Projects\"]'"
+
+      makeWrapper $out/bin/codex $out/bin/sol \
+        --add-flags "--model gpt-6.2-sol" \
+        --add-flags "--config model_reasoning_effort=medium"
+      makeWrapper $out/bin/codex $out/bin/terra \
+        --add-flags "--model gpt-6.1-terra" \
+        --add-flags "--config model_reasoning_effort=medium"
+      makeWrapper $out/bin/codex $out/bin/luna \
+        --add-flags "--model gpt-6-luna" \
+        --add-flags "--config model_reasoning_effort=high"
     '';
   };
 in
