@@ -14,9 +14,6 @@ let
   # receiving Home Manager's evaluated session path as a Nushell list literal.
   nushellExtraEnv = pkgs.replaceVars ./extra-env.nu {
     sessionPath = builtins.toJSON config.home.sessionPath;
-    secretTool = "${
-      pkgs.callPackage ../../../../lib/no-network.nix { } pkgs.libsecret
-    }/bin/secret-tool";
   };
 in
 

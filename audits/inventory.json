@@ -224,10 +224,10 @@
     {
       "id": "module/home/options/scripts.nix",
       "priority": 0,
-      "version": "sha256:79259ccf65c4473d2ed82e1787b3b3813fd1f18cf1ead1dcb468d12cd6761a55",
+      "version": "sha256:0935d80a1d899ddde963f4144405c98f69dbd6903f2c01576787fdb0b7f1d2cd",
       "location": "home/options/scripts.nix",
-      "contexts": "Home Manager script installation and common Bubblewrap launcher, including the public GitHub token lookup and isolated Git settings",
-      "audit": "— / —; pending re-audit (common sandbox adds public GitHub credential forwarding); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
+      "contexts": "Home Manager script installation, including the on-demand host GitHub CLI credential and isolated sandbox Git settings",
+      "audit": "— / —; pending re-audit (host GitHub wrapper and sandbox credential forwarding); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
     },
     {
       "id": "module/home/options/services/gnome-keyring.nix",
@@ -950,7 +950,7 @@
       },
       "priority": 0,
       "version": "0.21.8.2",
-      "location": "home/modules/cli-utilities.nix, home/options/programs/nushell/default.nix, home/options/scripts.nix",
+      "location": "home/modules/cli-utilities.nix, home/options/scripts.nix",
       "contexts": "Stable nixpkgs libsecret (source sha256-FClIM5xblx2PaoxwmVIfb9MZtv5z0mlLTm0zEO0otuY=); network-isolated Secret Service client selected in the home profile and by both GitHub token lookup scripts",
       "audit": "— / —; pending",
       "variants": [
@@ -961,7 +961,6 @@
           "scope": "home",
           "declarations": [
             "home/modules/cli-utilities.nix",
-            "home/options/programs/nushell/default.nix",
             "home/options/scripts.nix"
           ]
         }
@@ -1583,9 +1582,9 @@
     {
       "id": "module/home/options/programs/git.nix",
       "priority": 1,
-      "version": "sha256:6a4443ee9ead6bec607efb5142f644a74efb3d5ed710a457da59932ac825e902",
+      "version": "sha256:c8633455d7dc1a5fd63c383b71ebcb6e99378e347b6ee6680fd4e63b69afe2ff",
       "location": "home/options/programs/git.nix",
-      "contexts": "Host Git settings, including URL-scoped GitHub CLI credential helpers",
+      "contexts": "Host Git settings with URL-scoped helpers using the on-demand host GitHub CLI wrapper",
       "audit": "— / —; pending"
     },
     {
@@ -1615,9 +1614,9 @@
     {
       "id": "module/home/options/programs/nushell/default.nix",
       "priority": 1,
-      "version": "sha256:26f60a5e3fe1bd16372d53e80b388d559ca9e0537f59d0608372d27a8257f057",
+      "version": "sha256:8467760a7365ac943d80d92083c1700e1fbdee13d0fff6f6adb621a9be99c156",
       "location": "home/options/programs/nushell/default.nix",
-      "contexts": "Nushell startup and private GitHub token lookup through the local Secret Service",
+      "contexts": "Nushell startup and removal of inherited GH_TOKEN",
       "audit": "— / —; pending"
     },
     {
@@ -4986,7 +4985,7 @@
       },
       "priority": 2,
       "version": "2.102.0",
-      "location": "home/modules/cli-utilities.nix, home/options/programs/git.nix, home/files/libexec/sandbox.nu",
+      "location": "home/modules/cli-utilities.nix, home/options/scripts.nix, home/files/libexec/gh.nu, home/files/libexec/sandbox.nu",
       "contexts": "Home profile GitHub CLI, called by the host and sandbox Git credential helpers",
       "audit": "— / —; pending",
       "variants": [
@@ -5003,7 +5002,8 @@
           "scope": "declaration: gh",
           "declarations": [
             "home/modules/cli-utilities.nix",
-            "home/options/programs/git.nix",
+            "home/options/scripts.nix",
+            "home/files/libexec/gh.nu",
             "home/files/libexec/sandbox.nu"
           ]
         }
@@ -9546,6 +9546,10 @@
       "sha256": "938c3ae9dd3f84fb5a0b7eee3efdbf6398337b32196f942a881dfbc12e3121a0"
     },
     {
+      "path": "home/files/libexec/gh.nu",
+      "sha256": "a4c15895e89722189053dff4372dd5e80696ea5d2f262cf6e037c7fc67173c25"
+    },
+    {
       "path": "home/files/libexec/gpu_status.nu",
       "sha256": "0559674ddc3a1d2d4e81abe74e15c51aea2eae94a2b578728b99dd874e8fe92c"
     },
@@ -9607,7 +9611,7 @@
     },
     {
       "path": "home/options/programs/nushell/extra-env.nu",
-      "sha256": "3839cb565cabe9546eda8776015c448dba0ba36f9f5ca5bb08adc83f38538ec9"
+      "sha256": "fef9b5925a153562a9b2fbc14211fe43befd682eb6816a8751da05b6354c17d0"
     },
     {
       "path": "nixos/files/boot/win11.nu",

@@ -1,5 +1,13 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  githubHelper = "!${lib.escapeShellArg "${config.home.homeDirectory}/.local/bin/gh"} auth git-credential";
+in
 {
   # User-wide Git settings. Home Manager renders this to ~/.config/git/config.
   programs.git = {
@@ -18,15 +26,15 @@
         g = "log --name-only --graph --all --date=format-local:'%Y-%m-%d %H:%M:%S' --format='%C(auto)%h%d %cd %s'";
         l = "log --name-only";
       };
-      # Reset the helper chain only for GitHub HTTPS and let gh read GH_TOKEN.
+      # Use the host wrapper even when Git runs outside interactive Nushell.
       credential = {
         "https://github.com".helper = [
           ""
-          "!gh auth git-credential"
+          githubHelper
         ];
         "https://gist.github.com".helper = [
           ""
-          "!gh auth git-credential"
+          githubHelper
         ];
       };
       filter.lfs = {

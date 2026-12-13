@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+in
 {
   # Install personal executable scripts explicitly instead of discovering an
   # old Stow directory tree from the main Home Manager configuration.
@@ -11,9 +14,17 @@
   # These launchers need evaluated paths; keep their source templates separate
   # from scripts installed verbatim so no profile layout or XDG default leaks
   # into the raw source.
+  home.file.".local/bin/gh" = {
+    source = pkgs.replaceVars ../files/libexec/gh.nu {
+      inherit secretTool;
+      nu = "${pkgs.nushell}/bin/nu";
+      gh = "${pkgs.gh}/bin/gh";
+    };
+    executable = true;
+  };
   home.file.".local/bin/sandbox" = {
     source = pkgs.replaceVars ../files/libexec/sandbox.nu {
-      secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+      inherit secretTool;
       python = "${pkgs.python3}/bin/python3";
       credentialHandoff = "${../files/libexec/sandbox_bwrap.py}";
     };

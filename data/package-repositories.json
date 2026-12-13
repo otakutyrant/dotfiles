@@ -464,7 +464,7 @@
   {
     "package": "package/gh",
     "version": "2.102.0",
-    "declaration": "home/modules/cli-utilities.nix, home/options/programs/git.nix, ",
+    "declaration": "home/modules/cli-utilities.nix, home/options/scripts.nix",
     "repository": "https://github.com/cli/cli",
     "mapping": "source URL",
     "homepage": "https://cli.github.com/",
@@ -695,7 +695,7 @@
   {
     "package": "package/libsecret",
     "version": "0.21.8.2",
-    "declaration": "home/modules/cli-utilities.nix, home/options/programs/nushell/default.nix, home/options/scripts.nix",
+    "declaration": "home/modules/cli-utilities.nix, home/options/scripts.nix",
     "repository": "https://gitlab.gnome.org/GNOME/libsecret",
     "mapping": "homepage",
     "homepage": "https://gitlab.gnome.org/GNOME/libsecret",

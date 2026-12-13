@@ -294,15 +294,17 @@ UID; authentication grants no additional file or system access. Their
 `*-sandbox` launchers call the packaged binaries directly and need no
 confirmation.
 
-Host Nushell reads the GitHub `private-repos` token from GNOME Keyring at
-startup. The sandbox launchers require a separate `public-pr` entry and pass
-that token to the sandboxed process and its children. Store both with
+The host `gh` wrapper reads the GitHub `private-repos` token from GNOME Keyring
+on each invocation and exports it only to GitHub CLI. Host Git uses that wrapper
+for GitHub and Gist HTTPS authentication. The sandbox launchers require a
+separate `public-pr` entry and pass that token to the sandboxed process and its
+children. Store both with
 `secret-tool store --label="GitHub private repositories" service github role private-repos`
 and
 `secret-tool store --label="GitHub public contributions" service github role public-pr`.
 Enter each token when prompted. Use the fine-grained PAT for the private entry
-and the classic PAT with `public_repo` for the public entry. Git uses GitHub CLI
-for HTTPS authentication, and sandbox commits use `otakutyrant@gmail.com`.
+and the classic PAT with `public_repo` for the public entry. Sandbox commits use
+`otakutyrant@gmail.com`.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.
