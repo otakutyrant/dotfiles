@@ -9567,7 +9567,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "0ced48f6aec8ddf5ef8514cd30311acb93f1d44a3aaec858c83fcf910367e03c"
+      "sha256": "90a21b45c8ae6e315531ccf6b178b248e44aef55f7f032e7d9b1ed37ba6cb812"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",
