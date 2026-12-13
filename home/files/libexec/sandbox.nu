@@ -264,7 +264,7 @@ def --wrapped main [
         "--setenv" "GIT_CONFIG_KEY_1"
         "user.email"
         "--setenv" "GIT_CONFIG_VALUE_1"
-        "64188229+otakutyrant@users.noreply.github.com"
+        "otakutyrant@gmail.com"
         "--setenv" "GIT_CONFIG_KEY_2"
         "credential.https://github.com.helper"
         "--setenv" "GIT_CONFIG_VALUE_2"

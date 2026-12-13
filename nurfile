@@ -393,7 +393,7 @@ def main [action: string, service: string, name: string, role: string, value: st
                 test ! -S "$XDG_RUNTIME_DIR/bus" &&
                 test "$GIT_CONFIG_GLOBAL" = /dev/null &&
                 test "$GIT_CONFIG_SYSTEM" = /dev/null &&
-                test "$(git -C /tmp config user.email)" = 64188229+otakutyrant@users.noreply.github.com &&
+                test "$(git -C /tmp config user.email)" = otakutyrant@gmail.com &&
                 test "$(git -C /tmp config credential.https://github.com.helper)" = "!gh auth git-credential"'
             | complete
         })

@@ -302,7 +302,7 @@ and
 `secret-tool store --label="GitHub public contributions" service github role public-pr`.
 Enter each token when prompted. Use the fine-grained PAT for the private entry
 and the classic PAT with `public_repo` for the public entry. Git uses GitHub CLI
-for HTTPS authentication, and sandbox commits use the GitHub noreply address.
+for HTTPS authentication, and sandbox commits use `otakutyrant@gmail.com`.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.
