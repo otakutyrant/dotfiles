@@ -9613,7 +9613,7 @@
     },
     {
       "path": "home/options/programs/nushell/extra-env.nu",
-      "sha256": "fef9b5925a153562a9b2fbc14211fe43befd682eb6816a8751da05b6354c17d0"
+      "sha256": "3936d223d5a963bd07ca2112c70ff518d95ccd9b1e74f8e8068c3b80589f32a1"
     },
     {
       "path": "nixos/files/boot/win11.nu",
