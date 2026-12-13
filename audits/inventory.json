@@ -153,10 +153,10 @@
     {
       "id": "module/home/options/programs/codex.nix",
       "priority": 0,
-      "version": "sha256:aa16e542e8ef21df1a43136d169f23336ea1083685b9e9e19292f7e0ab1e229b",
+      "version": "sha256:a990c52eb6bb94420f7341b3a733de41ec045c5850c98cf0bf0f806cfb83129f",
       "location": "home/options/programs/codex.nix",
       "contexts": "Codex package wrapper, automatic approval review defaults, explicit sandbox writable roots for ~/tmp and ~/Projects, and retirement of former managed rule files",
-      "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
+      "audit": "— / —; pending re-audit (package selection and shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
     },
     {
       "id": "module/home/options/programs/direnv.nix",
@@ -570,15 +570,17 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 0,
-      "version": "0.173.0",
+      "version": "0.172.0",
       "location": "home/options/programs/codex.nix; home/modules/development.nix",
-      "contexts": "declared unstable.codex as base package for Home Manager wrapper; installed wrapper is a separate entity",
-      "audit": "2026-12-03 / nixos-26.11, 0.173.0; partial, shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; prior same-identity review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
+      "sourceUrl": "https://github.com/openai/codex/tree/3d86e43b075adeba2193ec5c22ac92f55afd82e6",
+      "sourceHash": "sha256-MDLBCNRb/1DNPZWegnF2yFDQU4IdSsgQcYOh0JV3EN8=",
+      "contexts": "declared unstable.codex from nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea as base package for Home Manager wrapper; installed wrapper is a separate entity",
+      "audit": "2026-12-02 / nixos-26.11, 0.172.0; partial; ledger.md#2026-12-02--packagecodex-01720-updated-unstable-selection; prior 2026-12-03 / nixos-26.11, 0.173.0; partial, shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; earlier 0.173.0 review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
       "variants": [
         {
           "name": "codex",
-          "path": "/nix/store/9gnn3p33l01ygskqx77zqsl0rjc2jan1-codex-0.173.0",
-          "version": "0.173.0",
+          "path": "/nix/store/n4sbiqjcfq61y7jws8bq7k3bg4fmxcj8-codex-0.172.0",
+          "version": "0.172.0",
           "scope": "base unstable.codex package declared in Home Manager",
           "declarations": [
             "home/options/programs/codex.nix",
@@ -625,15 +627,15 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 0,
-      "version": "0.173.0",
+      "version": "0.172.0",
       "location": "home/options/programs/codex.nix",
       "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex; selects on-request approval, workspace-write, automatic review, and writable roots ~/tmp and ~/Projects",
-      "audit": "— / —; pending re-audit after wrapper writable-root change; prior 2026-12-03 / nixos-26.11, 0.173.0 partial (wrapper), shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; prior same-identity review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release",
+      "audit": "— / —; pending re-audit after base package and wrapper writable-root changes; prior 2026-12-03 / nixos-26.11, 0.173.0 partial (wrapper), shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; earlier 0.173.0 review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release; prior 0.172.0 wrapper review ledger.md#2026-12-02--packagecodex-01720-updated-unstable-selection",
       "variants": [
         {
           "name": "codex-with-faster-scrolling",
-          "path": "/nix/store/mac46dm5xybxzhnmch1i4l971w99h4p9-codex-with-faster-scrolling",
-          "version": "0.173.0",
+          "path": "/nix/store/wn2wvcx1s9qs15j4gnwxxd9yacnr2jc1-codex-with-faster-scrolling",
+          "version": "0.172.0",
           "scope": "Home Manager programs.codex.package wrapper around base unstable.codex"
         }
       ]

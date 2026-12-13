@@ -6,22 +6,9 @@
 }:
 
 let
-  # Upstream 0.173.0 is newer than the pinned unstable recipe's 0.172.0.
-  # Retain nixpkgs' build and runtime fixes until its package catches up.
-  codexLatest = pkgs.unstable.codex.overrideAttrs (
-    finalAttrs: _previous: {
-      version = "0.173.0";
-      buildCommit = "1920a2494b8717bb64337a9b49a3fac4af586109";
-      src = pkgs.fetchFromGitHub {
-        owner = "openai";
-        repo = "codex";
-        rev = finalAttrs.buildCommit;
-        hash = "sha256-zkDGLrm3Axi1raJlliepPzeS9PU2VwnlddFnrSr63x4=";
-      };
-      cargoHash = "sha256-yG1XYjACXbsDMaNe8rHYKJxi7NbGg09kJMb72FfwTvA=";
-    }
-  );
   # Intentionally use unstable for bleeding-edge Codex releases and features.
+  inherit (pkgs.unstable) codex;
+
   # Keep Codex's mutable config.toml under Codex's control while applying
   # repository-owned CLI defaults to every invocation. Route eligible prompts
   # to automatic review within the workspace-write sandbox.
@@ -30,8 +17,8 @@ let
     # Home Manager uses the package version to distinguish modern TOML Codex
     # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
     # it across the wrapper or home.preferXdgDirectories silently has no effect.
-    inherit (codexLatest) version;
-    paths = [ codexLatest ];
+    inherit (codex) version;
+    paths = [ codex ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     # Sequential audits prepare dedicated checkouts under ~/tmp. The trusted
     # Projects under ~/Projects are user-owned or explicitly trusted and need
