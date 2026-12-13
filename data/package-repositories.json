@@ -1254,17 +1254,6 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
-    "package": "package/qbittorrent",
-    "version": "5.2.2",
-    "declaration": "home/modules/gui-clients.nix, home/options/xdg.nix, ",
-    "repository": "https://github.com/qbittorrent/qBittorrent",
-    "mapping": "source URL",
-    "homepage": "https://www.qbittorrent.org",
-    "sourceUrl": "https://github.com/qbittorrent/qBittorrent/archive/release-5.2.2.tar.gz",
-    "licenseStatus": "free",
-    "licenseSource": "nixpkgs meta.license"
-  },
-  {
     "package": "package/regreet",
     "version": "0.3.0 + layout patch",
     "declaration": "nixos/modules/desktop.nix; nixos/files/greetd/regreet-layout.patch",

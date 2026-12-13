@@ -39,7 +39,6 @@
   [clipcat, "https://github.com/xrelkd/clipcat", "43 / 0", "1 / 0", 1.2315552992954133, Dual-active, "354 / 1", "19 / 4", 1.5482990176775506, Assessed, "2026-11-29T20:08:13Z"],
   [docker, "https://github.com/docker/cli", "81 / 31", "6 / 6", 1.2276808663718846, Dual-active, "624 / 187", "87 / 52", 1.4722655654046402, Assessed, "2026-11-29T20:08:13Z"],
   [fd, "https://github.com/sharkdp/fd", "25 / 11", "10 / 4", 1.222080775922671, Dual-active, "222 / 50", "76 / 20", 1.5082241399429808, Assessed, "2026-11-29T20:08:13Z"],
-  [qbittorrent, "https://github.com/qbittorrent/qBittorrent", "81 / 57", "65 / 92", 1.2163486392790899, Dual-active, "730 / 129", "597 / 448", 1.5560825477236486, Assessed, "2026-11-29T20:08:13Z"],
   [starship, "https://github.com/starship/starship", "43 / 22", "11 / 8", 1.2151285839180699, Dual-active, "444 / 112", "126 / 83", 1.4806343345874016, Assessed, "2026-11-29T20:08:13Z"],
   [linux-pam, "https://github.com/linux-pam/linux-pam", "19 / 4", "5 / 1", 1.2146681965522197, Dual-active, "76 / 6", "32 / 19", 1.405732553371754, Assessed, "2026-11-29T20:08:13Z"],
   [statix, "https://github.com/molybdenumsoftware/statix", "40 / 1", "1 / 0", 1.2136759027137776, Dual-active, "2837 / 10", "6 / 0", 1.5232436387022052, Assessed, "2026-11-29T20:08:13Z"],

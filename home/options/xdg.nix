@@ -21,11 +21,6 @@ let
     nu = "${pkgs.nushell}/bin/nu";
     systemctl = "${pkgs.systemd}/bin/systemctl";
   };
-  # Use the same rendered entry in the application menu and XDG autostart so
-  # both launch the qBittorrent package selected by this Home Manager profile.
-  qbittorrentDesktopEntry = renderTemplate ../files/applications/qbittorrent.desktop {
-    qbittorrent = "${pkgs.qbittorrent}/bin/qbittorrent";
-  };
 in
 {
   # libexec holds helpers that are invoked by their owner rather than directly
@@ -94,7 +89,6 @@ in
         gnomeTextEditor = "${pkgs.gnome-text-editor}/bin/gnome-text-editor";
         scratchpad = "${home}/Nutstore Files/Nutstore/scratchpad";
       };
-  xdg.configFile."autostart/qbittorrent.desktop".source = qbittorrentDesktopEntry;
 
   # Register rqbit as the default handler for magnet links. It submits links to
   # the persistent rqbit user service defined in the main Home Manager profile.
@@ -104,7 +98,6 @@ in
         rqbitMagnetHandler = "${home}/.local/libexec/rqbit-magnet-handler";
         systemdRun = "${pkgs.systemd}/bin/systemd-run";
       };
-  xdg.dataFile."applications/qbittorrent.desktop".source = qbittorrentDesktopEntry;
 
   xdg.dataFile."applications/poweroff.desktop".source = ../files/applications/poweroff.desktop;
   xdg.dataFile."applications/reboot.desktop".source = ../files/applications/reboot.desktop;

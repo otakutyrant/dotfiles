@@ -229,6 +229,13 @@ Fcitx with the override enabled. Its inventory row is retained as retired audit
 history. The queue now has 227 eligible entities, 130 context-only entities, and
 37 retired rows.
 
+On 2026-12-13, qBittorrent was removed from the declared configuration, along
+with its Home Manager selection, rendered desktop entry and autostart, package
+repository mapping, and package-maintenance report rows. Its inventory row was
+deleted rather than retained as retired because it had no recorded audit result,
+report, or ledger entry, so no audit history was lost. The current queue has 224
+eligible entities, 131 context-only entities, and 38 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable
