@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-12",
+  "reconciled": "2026-12-13",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -32,9 +32,9 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 47,
-      "declaredPackages": 163
+      "declaredPackages": 162
     },
-    "currentEligibleCount": 225,
+    "currentEligibleCount": 224,
     "currentContextOnlyCount": 131,
     "retiredCount": 38
   },
@@ -75,7 +75,7 @@
   "packageMaintenance": {
     "snapshot": "2026-11-30",
     "basis": "Upstream PR and issue activity. This maintenance assessment is separate from the security audit status.",
-    "count": 183
+    "count": 182
   },
   "entities": [
     {
@@ -2681,44 +2681,6 @@
           "scope": "declaration: python3",
           "declarations": [
             "home/modules/development.nix"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "package/qbittorrent",
-      "maintenance": {
-        "repository": "https://github.com/qbittorrent/qBittorrent",
-        "monthlyPrCounts": "81 / 57",
-        "monthlyIssuesCounts": "65 / 92",
-        "monthlyHealthScore": 1.2163486392790899,
-        "monthlyHealthTier": "Dual-active",
-        "yearlyPrCounts": "730 / 129",
-        "yearlyIssuesCounts": "597 / 448",
-        "yearlyHealthScore": 1.5560825477236486,
-        "status": "Assessed",
-        "asOf": "2026-11-29T20:08:13Z"
-      },
-      "priority": 1,
-      "version": "5.2.2",
-      "location": "home/modules/gui-clients.nix, home/options/xdg.nix, ",
-      "contexts": "declaration: qbittorrent, home",
-      "audit": "— / —; pending",
-      "variants": [
-        {
-          "name": "qbittorrent",
-          "path": "/nix/store/w63116appafd375ridbl8igv2izmvcc7-qbittorrent-5.2.2",
-          "version": "5.2.2",
-          "scope": "home"
-        },
-        {
-          "name": "qbittorrent",
-          "path": "/nix/store/w63116appafd375ridbl8igv2izmvcc7-qbittorrent-5.2.2",
-          "version": "5.2.2",
-          "scope": "declaration: qbittorrent",
-          "declarations": [
-            "home/modules/gui-clients.nix",
-            "home/options/xdg.nix"
           ]
         }
       ]
@@ -9381,10 +9343,6 @@
     {
       "path": "home/files/applications/poweroff.desktop",
       "sha256": "5fd2330fc787dbe376353c7cb357ad95a5dbb154b1744613d72da909e04bf322"
-    },
-    {
-      "path": "home/files/applications/qbittorrent.desktop",
-      "sha256": "295877081d17ca5020a19713243c4c4ea8527bc7e51ea208453683efd33bb0b1"
     },
     {
       "path": "home/files/applications/reboot.desktop",

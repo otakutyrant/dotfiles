@@ -41,7 +41,7 @@ in
     (noNetwork pkgs.gnused) # Maintained stream editor for in-place text replacement.
     pkgs.macchina # System information shower, an alternative to lsb-release.
     (noNetwork pkgs.clipcat) # Clipboard manager with Wayland history support.
-    pkgs.rqbit # BitTorrent client, an alternative to Fragments or qBittorrent.
+    pkgs.rqbit # BitTorrent client.
 
     # Media tools, Rust-powered
     pkgs.local.imageflow # Image tool, an alternative to ImageMagick.
