@@ -186,9 +186,8 @@ bindsym $mod+d exec --no-startup-id rofi -show drun
 # Returning to ReGreet while preserving this session would require custom session
 # switching or a different display manager; that complexity is not wanted here.
 bindsym $mod+Shift+l exec swaylock -f
-# Select a Clipcat item, then paste it into the application that had focus
-# before Rofi opened. `&&` prevents a paste if the menu is cancelled.
-bindsym $mod+p exec --no-startup-id clipcat-menu insert && wdotool key --clearmodifiers ctrl+v
+# Select a Clipcat item and paste it into the focused application.
+bindsym --no-repeat $mod+p exec --no-startup-id "$HOME/.local/libexec/clipcat_paste.nu"
 # Consume PrintScreen on key-down. A release binding lets Fcitx5 see the press
 # but not the release, causing its virtual keyboard to repeat the key.
 # Close the lock fd in the child so wl-copy cannot keep it after the selector.
