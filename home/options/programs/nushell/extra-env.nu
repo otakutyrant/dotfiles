@@ -15,12 +15,5 @@ const api_keys_path = $nu.default-config-dir | path join "api_keys.nu"
 const api_keys = if ($api_keys_path | path exists) { $api_keys_path } else { null }
 source-env $api_keys
 
-# Refresh the private credential even when this shell inherits a GH_TOKEN.
+# Nested shells can inherit GH_TOKEN from a shell started before this change.
 hide-env --ignore-errors GH_TOKEN
-let github_private = (^"@secretTool@" lookup service github role private-repos | complete)
-let github_token = $github_private.stdout | str trim
-if $github_private.exit_code == 0 and ($github_token | is-not-empty) {
-    $env.GH_TOKEN = $github_token
-} else {
-    print --stderr "warning: GitHub private token unavailable in GNOME Keyring (service github, role private-repos)"
-}

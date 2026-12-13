@@ -114,6 +114,10 @@
               path = homeConfig.home.file.".local/bin/codeql".source;
             }
             {
+              name = "gh.nu";
+              path = homeConfig.home.file.".local/bin/gh".source;
+            }
+            {
               name = "sandbox.nu";
               path = homeConfig.home.file.".local/bin/sandbox".source;
             }
