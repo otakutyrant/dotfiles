@@ -693,6 +693,17 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
+    "package": "package/libsecret",
+    "version": "0.21.8.2",
+    "declaration": "home/modules/cli-utilities.nix, home/options/programs/nushell/default.nix, home/options/scripts.nix",
+    "repository": "https://gitlab.gnome.org/GNOME/libsecret",
+    "mapping": "homepage",
+    "homepage": "https://gitlab.gnome.org/GNOME/libsecret",
+    "sourceUrl": "mirror://gnome/sources/libsecret/0.21/libsecret-0.21.8.2.tar.xz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/libunibreak",
     "version": "6.1",
     "declaration": "home/options/programs/mpv.nix",

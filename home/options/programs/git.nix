@@ -18,16 +18,15 @@
         g = "log --name-only --graph --all --date=format-local:'%Y-%m-%d %H:%M:%S' --format='%C(auto)%h%d %cd %s'";
         l = "log --name-only";
       };
-      # GitHub CLI owns mutable authentication state, while Git delegates only
-      # GitHub HTTPS credential requests to its authenticated account.
+      # Reset the helper chain only for GitHub HTTPS and let gh read GH_TOKEN.
       credential = {
         "https://github.com".helper = [
           ""
-          "${pkgs.gh}/bin/gh auth git-credential"
+          "!gh auth git-credential"
         ];
         "https://gist.github.com".helper = [
           ""
-          "${pkgs.gh}/bin/gh auth git-credential"
+          "!gh auth git-credential"
         ];
       };
       filter.lfs = {

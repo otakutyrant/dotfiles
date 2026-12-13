@@ -11,6 +11,14 @@
   # These launchers need evaluated paths; keep their source templates separate
   # from scripts installed verbatim so no profile layout or XDG default leaks
   # into the raw source.
+  home.file.".local/bin/sandbox" = {
+    source = pkgs.replaceVars ../files/libexec/sandbox.nu {
+      secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+      python = "${pkgs.python3}/bin/python3";
+      credentialHandoff = "${../files/libexec/sandbox_bwrap.py}";
+    };
+    executable = true;
+  };
   home.file.".local/bin/codeql" = {
     source = pkgs.replaceVars ../files/libexec/codeql.nu {
       codeql = "${pkgs.codeql}/bin/codeql";

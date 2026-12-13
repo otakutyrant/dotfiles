@@ -114,6 +114,10 @@
               path = homeConfig.home.file.".local/bin/codeql".source;
             }
             {
+              name = "sandbox.nu";
+              path = homeConfig.home.file.".local/bin/sandbox".source;
+            }
+            {
               name = "nvidia-settings.nu";
               path = homeConfig.home.file.".local/bin/nvidia-settings".source;
             }
@@ -138,6 +142,7 @@
           nushell
           panoptorProcessCompose
           prettier
+          python3
           local.nur
           ripgrep
           selene

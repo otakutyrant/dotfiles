@@ -12,6 +12,7 @@ in
   home.packages = [
     config.programs.git.package # Distributed version control system.
     pkgs.gh # GitHub client and Git credential helper.
+    (noNetwork pkgs.libsecret) # secret-tool talks to the local Secret Service.
     pkgs.git-lfs # A Git extension for large files.
 
     config.programs.ssh.package # SSH client and related secure-shell utilities.

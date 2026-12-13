@@ -1,5 +1,7 @@
 #!/usr/bin/env nu
 
+# Isolate agents with Bubblewrap and look up their public GitHub token on the host.
+
 # Build the common Bubblewrap sandbox used by agent-specific launchers.
 def --wrapped main [
     # Mount this agent state directory read-write inside the otherwise private home.
@@ -96,6 +98,7 @@ def --wrapped main [
         # runners can reach the system profile's immutable shell.
         "--dir", "/bin"
         "--symlink", "/run/current-system/sw/bin/sh"
+        # no-bash-allow: Agent subprocess runners require this POSIX compatibility symlink.
         "/bin/sh"
         "--dir", "/var"
         "--symlink", "../tmp"
@@ -215,10 +218,9 @@ def --wrapped main [
         }
     }
 
-    # Do not inherit secrets or ambient authority through environment variables.
-    # Rebuild a small deterministic environment after clearing everything.
+    # The credential handoff clears the host environment before applying these
+    # options. Keep host Git configuration and Secret Service access outside.
     $arguments = $arguments | append [
-        "--clearenv"
         "--setenv" "HOME"
         $host_home
         "--setenv" "USER"
@@ -249,6 +251,28 @@ def --wrapped main [
         $term
         "--setenv" "LANG"
         "C.UTF-8"
+        "--setenv" "GIT_CONFIG_GLOBAL"
+        "/dev/null"
+        "--setenv" "GIT_CONFIG_SYSTEM"
+        "/dev/null"
+        "--setenv" "GIT_CONFIG_COUNT"
+        "4"
+        "--setenv" "GIT_CONFIG_KEY_0"
+        "user.name"
+        "--setenv" "GIT_CONFIG_VALUE_0"
+        "otakutyrant"
+        "--setenv" "GIT_CONFIG_KEY_1"
+        "user.email"
+        "--setenv" "GIT_CONFIG_VALUE_1"
+        "64188229+otakutyrant@users.noreply.github.com"
+        "--setenv" "GIT_CONFIG_KEY_2"
+        "credential.https://github.com.helper"
+        "--setenv" "GIT_CONFIG_VALUE_2"
+        ""
+        "--setenv" "GIT_CONFIG_KEY_3"
+        "credential.https://github.com.helper"
+        "--setenv" "GIT_CONFIG_VALUE_3"
+        "!gh auth git-credential"
     ]
     $arguments = $arguments | append $agent_environment
 
@@ -303,6 +327,17 @@ def --wrapped main [
         ]
     }
 
-    $arguments = $arguments | append ["--chdir" $repository]
-    ^bwrap ...$arguments "--" $command ...$command_args
+    let github_public = (^"@secretTool@" lookup service github role public-pr | complete)
+    let github_token = $github_public.stdout | str trim
+    if $github_public.exit_code != 0 or ($github_token | is-empty) {
+        error make {
+            msg: "Sandbox requires a GitHub public token in GNOME Keyring (service github, role public-pr)"
+        }
+    }
+
+    # Give only the handoff process the token. Bubblewrap receives its setenv
+    # option over a file descriptor so the token stays out of the process list.
+    hide-env --ignore-errors GH_TOKEN GITHUB_TOKEN
+    $env.DOTFILES_SANDBOX_GH_TOKEN = $github_token
+    ^"@python@" -I "@credentialHandoff@" ...$arguments "--chdir" $repository "--" $command ...$command_args
 }
