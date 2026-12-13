@@ -53,7 +53,7 @@ in
     (noNetwork pkgs.local.waysip)
     # Provides wl-copy/wl-paste and wl-clip, which is similar to xclip on Wayland.
     (noNetwork pkgs.wl-clipboard-rs)
-    # Sends the paste shortcut after selecting a Clipcat item.
+    # Used to send Ctrl+V after selecting a Clipcat item from the menu.
     (noNetwork pkgs.local.wdotool)
     (noNetwork pkgs.awww) # Rust wallpaper daemon used by Waytrogen.
     (noNetwork pkgs.local.nwg-notifications) # Patched notification daemon with readable action buttons.

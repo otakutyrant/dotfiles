@@ -29,10 +29,6 @@ in
     source = rqbitMagnetHandler;
     executable = true;
   };
-  home.file.".local/libexec/clipcat_paste.nu" = {
-    source = ../files/libexec/clipcat_paste.nu;
-    executable = true;
-  };
   home.file.".local/libexec/screenshot_delay.nu".source = ../files/libexec/screenshot_delay.nu;
 
   # Clipcat has separate configuration files for its clipboard daemon and
