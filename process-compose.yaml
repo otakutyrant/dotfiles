@@ -97,7 +97,7 @@ processes:
       paths:
         - path: .
           include:
-            ["*.nix", "*.nu", "*.lua", "*.yaml", "*.yml", "*.toml", "*.json", "*.desktop", "*.md", "*.html", "nurfile"]
+            ["*.nix", "*.nu", "*.lua", "*.py", "*.yaml", "*.yml", "*.toml", "*.json", "*.desktop", "*.md", "*.html", "nurfile"]
           exclude: [".direnv/**"]
         - path: home/files/bin
         - path: nixos/files/git-hooks

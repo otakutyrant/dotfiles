@@ -32,9 +32,9 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 47,
-      "declaredPackages": 162
+      "declaredPackages": 163
     },
-    "currentEligibleCount": 224,
+    "currentEligibleCount": 225,
     "currentContextOnlyCount": 131,
     "retiredCount": 38
   },
@@ -224,10 +224,10 @@
     {
       "id": "module/home/options/scripts.nix",
       "priority": 0,
-      "version": "sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005",
+      "version": "sha256:79259ccf65c4473d2ed82e1787b3b3813fd1f18cf1ead1dcb468d12cd6761a55",
       "location": "home/options/scripts.nix",
-      "contexts": "local module/helper",
-      "audit": "— / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; pending re-audit (home/files/bin/sandbox and crush-sandbox changed); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
+      "contexts": "Home Manager script installation and common Bubblewrap launcher, including the public GitHub token lookup and isolated Git settings",
+      "audit": "— / —; pending re-audit (common sandbox adds public GitHub credential forwarding); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
     },
     {
       "id": "module/home/options/services/gnome-keyring.nix",
@@ -935,6 +935,39 @@
       ]
     },
     {
+      "id": "package/libsecret",
+      "maintenance": {
+        "repository": "https://gitlab.gnome.org/GNOME/libsecret",
+        "monthlyPrCounts": "4 / 0",
+        "monthlyIssueCounts": "1 / 2",
+        "monthlyHealthScore": 0.8788127476508886,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "21 / 4",
+        "yearlyIssueCounts": "9 / 9",
+        "yearlyHealthScore": 1.1273544040320589,
+        "status": "Assessed",
+        "asOf": "2026-12-13"
+      },
+      "priority": 0,
+      "version": "0.21.8.2",
+      "location": "home/modules/cli-utilities.nix, home/options/programs/nushell/default.nix, home/options/scripts.nix",
+      "contexts": "Stable nixpkgs libsecret (source sha256-FClIM5xblx2PaoxwmVIfb9MZtv5z0mlLTm0zEO0otuY=); network-isolated Secret Service client selected in the home profile and by both GitHub token lookup scripts",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "libsecret-without-network",
+          "path": "/nix/store/3qqjps0sbicndhllbk89fjzj82rsnylg-libsecret-without-network",
+          "version": "0.21.8.2",
+          "scope": "home",
+          "declarations": [
+            "home/modules/cli-utilities.nix",
+            "home/options/programs/nushell/default.nix",
+            "home/options/scripts.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/linux-pam",
       "maintenance": {
         "repository": "https://github.com/linux-pam/linux-pam",
@@ -1550,9 +1583,9 @@
     {
       "id": "module/home/options/programs/git.nix",
       "priority": 1,
-      "version": "sha256:f295dfed8cf2f591a15503f0c6631de7120ffab37f5afa3e3fa182d70fb466b7",
+      "version": "sha256:6a4443ee9ead6bec607efb5142f644a74efb3d5ed710a457da59932ac825e902",
       "location": "home/options/programs/git.nix",
-      "contexts": "local module/helper",
+      "contexts": "Host Git settings, including URL-scoped GitHub CLI credential helpers",
       "audit": "— / —; pending"
     },
     {
@@ -1574,7 +1607,7 @@
     {
       "id": "module/home/options/programs/npm.nix",
       "priority": 1,
-      "version": "sha256:181d8aef4299c63627d6de24e910e810cbb07f8d8108f75f609d166fd1b6028e",
+      "version": "sha256:52225ef9a76a678ccb1a568e98f998d1c27e52540ea9764563090abdcf07a6c5",
       "location": "home/options/programs/npm.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1582,9 +1615,9 @@
     {
       "id": "module/home/options/programs/nushell/default.nix",
       "priority": 1,
-      "version": "sha256:7f9a758b064041886dacb1a706702d9c111777b3d16b3a254796399b9e2ce64d",
+      "version": "sha256:26f60a5e3fe1bd16372d53e80b388d559ca9e0537f59d0608372d27a8257f057",
       "location": "home/options/programs/nushell/default.nix",
-      "contexts": "local module/helper",
+      "contexts": "Nushell startup and private GitHub token lookup through the local Secret Service",
       "audit": "— / —; pending"
     },
     {
@@ -2664,8 +2697,8 @@
       },
       "priority": 1,
       "version": "3.13.15",
-      "location": "home/modules/development.nix; home/options/programs/herdr.nix",
-      "contexts": "development Python runtime and Herdr plugin runtime",
+      "location": "flake.nix; home/modules/development.nix; home/options/programs/herdr.nix; home/options/scripts.nix",
+      "contexts": "Development and Herdr Python runtime, including the sandbox credential descriptor handoff and its fixture",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -2680,7 +2713,10 @@
           "version": "3.13.15",
           "scope": "declaration: python3",
           "declarations": [
-            "home/modules/development.nix"
+            "flake.nix",
+            "home/modules/development.nix",
+            "home/options/programs/herdr.nix",
+            "home/options/scripts.nix"
           ]
         }
       ]
@@ -3581,9 +3617,9 @@
     {
       "id": "module/home/modules/cli-utilities.nix",
       "priority": 2,
-      "version": "sha256:ae5852de8a7cb9b4f7f5f3faa95ce7b86ac7ccd05f0523391ed998e62a572904",
+      "version": "sha256:115063998cd813291d8235a16f535c2dbc5feaa920dec46a568c922b94345238",
       "location": "home/modules/cli-utilities.nix",
-      "contexts": "local module/helper; selected local file and Wayland commands wrapped with Bubblewrap network namespaces",
+      "contexts": "local module/helper; selected local file and Wayland commands wrapped with Bubblewrap network namespaces; includes network-isolated secret-tool",
       "audit": "— / —; pending"
     },
     {
@@ -4950,8 +4986,8 @@
       },
       "priority": 2,
       "version": "2.102.0",
-      "location": "home/modules/cli-utilities.nix, home/options/programs/git.nix, ",
-      "contexts": "declaration: gh, home",
+      "location": "home/modules/cli-utilities.nix, home/options/programs/git.nix, home/files/libexec/sandbox.nu",
+      "contexts": "Home profile GitHub CLI, called by the host and sandbox Git credential helpers",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -4967,7 +5003,8 @@
           "scope": "declaration: gh",
           "declarations": [
             "home/modules/cli-utilities.nix",
-            "home/options/programs/git.nix"
+            "home/options/programs/git.nix",
+            "home/files/libexec/sandbox.nu"
           ]
         }
       ]
@@ -9389,10 +9426,6 @@
       "sha256": "87357976d367ad5f38476d3249a3f6cd0ee39e35bd2882a327c46d2fb6acd7c8"
     },
     {
-      "path": "home/files/bin/sandbox",
-      "sha256": "9e2082b9dc5d32c5b8a5fd0cf5415d9fdade375177073f4b133f1f8ecc173339"
-    },
-    {
       "path": "home/files/config/autostart/gnome-text-editor-scratchpad.desktop",
       "sha256": "059128ab77a0100f83d81ab6e0226670f1f7c77b20dbbdd44e60ee4869f92342"
     },
@@ -9533,6 +9566,14 @@
       "sha256": "2a944722b6f29aa51c0b0b88af1ddbcf6a1a83ed050eea585f49fa73ff69869d"
     },
     {
+      "path": "home/files/libexec/sandbox.nu",
+      "sha256": "0ced48f6aec8ddf5ef8514cd30311acb93f1d44a3aaec858c83fcf910367e03c"
+    },
+    {
+      "path": "home/files/libexec/sandbox_bwrap.py",
+      "sha256": "6cb90cd6c7a70bad539f46dfb8f0a805db896637aa0262fb6b81888f5dc0bd19"
+    },
+    {
       "path": "home/files/libexec/screenshot_delay.nu",
       "sha256": "a9ece4a2a3caa55c13ecc042fdb2131a4a82c5c82b0771d257f367fc47fb2f63"
     },
@@ -9566,7 +9607,7 @@
     },
     {
       "path": "home/options/programs/nushell/extra-env.nu",
-      "sha256": "21457b870bb323d825fcc307e4d8e93324c3eeab89baf97844251f35ec8a412c"
+      "sha256": "3839cb565cabe9546eda8776015c448dba0ba36f9f5ca5bb08adc83f38538ec9"
     },
     {
       "path": "nixos/files/boot/win11.nu",

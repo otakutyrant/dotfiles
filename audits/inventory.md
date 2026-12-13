@@ -236,6 +236,12 @@ deleted rather than retained as retired because it had no recorded audit result,
 report, or ledger entry, so no audit history was lost. The current queue has 224
 eligible entities, 131 context-only entities, and 38 retired rows.
 
+Home Manager now installs network-isolated libsecret for GNOME Keyring. The
+Nushell startup and shared sandbox launcher look up separate GitHub credentials.
+The sandbox credential handoff and Git settings are part of the launcher
+option's audit scope. The current queue has 225 eligible entities, 131
+context-only entities, and 38 retired rows.
+
 ## Release and package-set identity
 
 The current flake targets host release `nixos-26.11`. Its locked stable

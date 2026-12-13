@@ -360,14 +360,53 @@ export def "nur test-architecture" [] {
     }
 }
 
-# Verify that command runners which unconditionally invoke /bin/sh can start
-# inside the otherwise minimal sandbox without changing its Nushell default.
+# Exercise the sandbox's POSIX runner and credential wiring with fixture data.
 export def "nur test-sandbox-shell" [] {
-    let result = (
-        ^home/files/bin/sandbox --no-nix-daemon /bin/sh -c 'test "$SHELL" = /run/current-system/sw/bin/nu'
-        | complete
-    )
-    ensure-success $result "Sandbox /bin/sh compatibility check"
+    let directory = (^mktemp --directory | str trim)
+    let launcher = $directory | path join sandbox.nu
+    let missing_launcher = $directory | path join sandbox-missing.nu
+    let secret_tool = $directory | path join secret-tool
+    let fixture = '#!/usr/bin/env nu
+def main [action: string, service: string, name: string, role: string, value: string] {
+    if [$action $service $name $role $value] == [lookup service github role public-pr] {
+        print sandbox-public-fixture
+    }
+}
+'
+    try {
+        let template = (
+            open --raw home/files/libexec/sandbox.nu
+            | str replace '@python@' (which python3 | first | get path)
+            | str replace '@credentialHandoff@' ($env.PWD | path join home/files/libexec/sandbox_bwrap.py)
+        )
+        $fixture | save $secret_tool
+        $template | str replace '@secretTool@' $secret_tool | save $launcher
+        $template | str replace '@secretTool@' (which "false" | first | get path) | save $missing_launcher
+        ^chmod +x $secret_tool $launcher $missing_launcher
+        let result = (with-env {GH_TOKEN: "host-private-fixture", GITHUB_TOKEN: "host-other-fixture"} {
+            ^$launcher --no-nix-daemon /bin/sh -c 'test "$SHELL" = /run/current-system/sw/bin/nu &&
+                test "$GH_TOKEN" = sandbox-public-fixture &&
+                test -z "$GITHUB_TOKEN" &&
+                test -z "$DOTFILES_SANDBOX_GH_TOKEN" &&
+                test -z "$DBUS_SESSION_BUS_ADDRESS" &&
+                test ! -e "$HOME/.gitconfig" &&
+                test ! -S "$XDG_RUNTIME_DIR/bus" &&
+                test "$GIT_CONFIG_GLOBAL" = /dev/null &&
+                test "$GIT_CONFIG_SYSTEM" = /dev/null &&
+                test "$(git -C /tmp config user.email)" = 64188229+otakutyrant@users.noreply.github.com &&
+                test "$(git -C /tmp config credential.https://github.com.helper)" = "!gh auth git-credential"'
+            | complete
+        })
+        ensure-success $result "Sandbox /bin/sh and GitHub isolation check"
+        let missing = (^$missing_launcher --no-nix-daemon /bin/true | complete)
+        if $missing.exit_code == 0 or not ($missing.stderr | str contains "role public-pr") {
+            error make {msg: "Sandbox accepted a missing public GitHub token"}
+        }
+    } catch {|failure|
+        ^rm -r -- $directory
+        error make {msg: $failure.msg}
+    }
+    ^rm -r -- $directory
 }
 
 # Prove that IDE diagnostics fail invalid source despite a zero exit status.
