@@ -66,6 +66,24 @@ let
   crush = pkgs.unstable.crush.overrideAttrs (previous: {
     patches = (previous.patches or [ ]) ++ [ ../files/patches/crush-no-release-check.patch ];
   });
+  agentUsageConfig =
+    family:
+    pkgs.linkFarm "agent-usage-config-${family}" {
+      "config.toml" = pkgs.writeText "agent-usage-config-${family}.toml" (
+        builtins.replaceStrings
+          [
+            "providers = [\"codex\", \"kimi\", \"grok\"]"
+            "@codexHome@"
+            "@grokHome@"
+          ]
+          [
+            "providers = [\"${family}\"]"
+            config.home.sessionVariables.CODEX_HOME
+            config.home.sessionVariables.GROK_HOME
+          ]
+          (builtins.readFile ../files/herdr/command-usage.toml)
+      );
+    };
 
   relativeRoot = "agents/skills";
   sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
@@ -287,29 +305,10 @@ in
           nu = lib.getExe pkgs.nushell;
           registry = "${config.xdg.configHome}/herdr/plugins.json";
           opencodeLog = "${config.xdg.dataHome}/opencode-sandbox/data/opencode/log/opencode.log";
-          usageConfig = pkgs.linkFarm "agent-quota-config" {
-            "config.toml" = pkgs.replaceVars ../files/herdr/command-usage.toml {
-              codexHome = config.home.sessionVariables.CODEX_HOME;
-              grokHome = config.home.sessionVariables.GROK_HOME;
-            };
-          };
+          opencodeDb = "${config.xdg.dataHome}/opencode-sandbox/data/opencode/opencode.db";
           kimiHome = config.home.sessionVariables.KIMI_CODE_HOME;
           grokHome = config.home.sessionVariables.GROK_HOME;
-          kimi = lib.getExe pkgs.local.kimi-code;
-          timeout = lib.getExe' pkgs.coreutils "timeout";
-          xdgShim = pkgs.linkFarm "agent-usage-xdg-open-shim" [
-            {
-              name = "xdg-open";
-              path = pkgs.writeTextFile {
-                name = "xdg-open.nu";
-                executable = true;
-                text = ''
-                  #!${lib.getExe pkgs.nushell} --no-config-file
-                  exit 0
-                '';
-              };
-            }
-          ];
+          providerConfigs = builtins.toJSON (lib.genAttrs [ "codex" "kimi" "grok" ] agentUsageConfig);
         };
         executable = true;
       };

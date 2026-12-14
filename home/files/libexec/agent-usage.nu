@@ -1,36 +1,21 @@
 #!@nu@ --no-config-file
 
-def collect-quotas [plugin: record] {
+def collect-provider-quotas [plugin: record, family: string, config_dir: string] {
     let binary = $plugin.plugin_root | path join bin/usagebar
     let result = (with-env {KIMI_CODE_HOME: "@kimiHome@", GROK_HOME: "@grokHome@"} {
-        ^$binary --config-dir "@usageConfig@" collect --all --quotas-only --format v1 --panes '[]' | complete
+        ^$binary --config-dir $config_dir collect --all --quotas-only --format v1 --panes '[]' | complete
     })
     if $result.exit_code != 0 { return [] }
     let snapshot = $result.stdout | from json
-    if $snapshot.version? == 1 { $snapshot.providers } else { [] }
-}
-
-def kimi-expired [providers: list<any>] {
-    $providers | any {|provider|
-        let expired = ($provider.note? | default "") | str contains "expired or unavailable"
-        ($provider.family == "kimi") and ($provider.status == "needs-login") and $expired
+    if $snapshot.version? == 1 {
+        $snapshot.providers | where family == $family
+    } else {
+        []
     }
 }
 
-# The collector reads the stored access token but never refreshes it. Kimi's
-# own login path refreshes an existing token through ensureFresh() and owns the
-# credential lock and rotation. Put a no-op xdg-open first on PATH so a revoked
-# token cannot open a browser from a quota query, and bound the call so the
-# device flow cannot hold the command open. Failure stays silent; the collector
-# reports the remaining state.
-def refresh-kimi [] {
-    try {
-        with-env {KIMI_CODE_HOME: "@kimiHome@", PATH: (["@xdgShim@"] ++ $env.PATH)} {
-            ^"@timeout@" 20 "@kimi@" login | complete | ignore
-        }
-    } catch { null }
-}
-
+# Collect each configured provider in one Agent Usage call. Avoid a serial Kimi
+# login refresh here because it can hold the whole report open for 20 seconds.
 def quotas [] {
     let plugins = try { open "@registry@" } catch { return [] }
     let plugin = (
@@ -38,11 +23,10 @@ def quotas [] {
         | where {|entry| $entry.plugin_id == "usagebar" and $entry.enabled }
         | first
     )
-    let providers = (collect-quotas $plugin)
-    if not (kimi-expired $providers) { return $providers }
-    refresh-kimi
-    let refreshed = (collect-quotas $plugin)
-    if ($refreshed | is-empty) { $providers } else { $refreshed }
+    let configs = "@providerConfigs@" | from json
+    [codex kimi grok]
+    | par-each {|family| collect-provider-quotas $plugin $family $configs.$family }
+    | flatten
 }
 
 # The collector reports epoch seconds in UTC; show the reset in local time.
@@ -50,9 +34,7 @@ def reset-at [seconds: int] {
     $seconds * (1sec | into int) | into datetime | date to-timezone local | format date '%F %T %Z'
 }
 
-# The collector keeps usedPercentage fractional but rounds remainingPercent to
-# an integer, so a window can read "1.85% used · 98% remaining". Derive both
-# sides from the same ratio and drop trailing zeros.
+# Keep fractional remaining percentages when the provider supplies them.
 def percent [value: number] {
     let rounded = $value | into float | math round --precision 2
     if $rounded == ($rounded | math floor) {
@@ -75,9 +57,34 @@ def quota-window [windows: list<any>, minutes: int] {
     let reset = if $window.resetsAt? != null {
         $" · resets (reset-at $window.resetsAt)"
     } else { "" }
-    let used = (percent $window.usedPercentage)
     let remaining = (percent (remaining-percent $window))
-    $"($used)% used · ($remaining)% remaining($reset)"
+    $"($remaining)% remaining($reset)"
+}
+
+def quota-exhausted [agent: string] {
+    if $agent == "deepseek" {
+        let record = try {
+            open "@opencodeDb@"
+            | query db "SELECT json_extract(data, '$.time.created') AS created, json_extract(data, '$.error.retryAfterMs') AS retry FROM session_message WHERE json_extract(data, '$.model.id') = 'deepseek-v4.1-flash-free' AND json_extract(data, '$.error.retryAfterMs') IS NOT NULL ORDER BY created DESC LIMIT 1"
+            | first
+        } catch { null }
+        if $record == null { return "No daily limit reported" }
+        let reset = ($record.created + $record.retry) / 1000
+        let now = (date now | into int) / (1sec | into int)
+        if $reset <= $now { return "Daily quota available" }
+        return $"Daily quota exhausted · resets (reset-at $reset)"
+    }
+
+    let log = try { open --raw "@opencodeLog@" } catch { return "No daily limit reported" }
+    let entries = $log | lines | where {|line| $line | str contains "per day limit exceeded" }
+    let entry = $entries | last
+    if $entry == null { return "No daily limit reported" }
+    let retry = $entry | parse -r 'Please retry in (?P<delay>[0-9hms.]+)' | get -o 0.delay
+    if $retry == null { return "Daily quota exhausted · reset time unavailable" }
+    let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
+    let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
+    let reset = ((date now) + ($seconds * 1sec)) | into int
+    $"Daily quota exhausted · resets (reset-at $reset)"
 }
 
 def provider [providers: list<any>, family: string] {
@@ -155,22 +162,24 @@ def main [] {
     let codex = provider $providers codex
     let kimi = provider $providers kimi
     let grok = provider $providers grok
-    let report = [
+    let primary = [
         "luna (gpt-6-luna with high reasoning, cheap and paid Plus-tier quota)"
         "terra (gpt-6.1-terra with medium reasoning, paid Plus-tier quota)"
         (
             render-agent "sol (gpt-6.2-sol with medium reasoning, expensive and paid Plus-tier quota)" $codex
         )
+    ] | str join (char newline)
+    let others = [
         (
             render-agent "kimi (kimi-code/kimi-for-coding, free and extremely limited quota)" $kimi
         )
         (
-            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
+            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + $"  (quota-exhausted deepseek)" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
         )
         (render-agent "grok (grok-4.7, paid Plus-tier quota)" $grok false)
         (
-            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
+            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + $"  (quota-exhausted gemini)" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
         )
     ] | str join ((char newline) + (char newline))
-    $report
+    $primary + (char newline) + (char newline) + $others
 }

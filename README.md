@@ -320,9 +320,10 @@ arguments directly to Codex, which applies its native sandbox settings. Bare
 `codex` exits with model-selection guidance.
 
 `agent-usages` lists each executable agent command with its configured model,
-reasoning level, quota windows, and provider details. The Codex account quota is
-shown under `sol`. Grok publishes a weekly window. DeepSeek and Gemini display
-that five-hour and weekly quotas are unpublished.
+reasoning level, remaining quota, and provider details. It checks OpenCode's
+DeepSeek and Gemini daily-limit errors and shows the reset time when available.
+Provider quota requests run concurrently, and Kimi login refresh does not block
+the report.
 
 The host `gh` wrapper reads the GitHub `private-repos` token from GNOME Keyring
 on each invocation and exports it only to GitHub CLI. Host Git uses that wrapper
