@@ -16,10 +16,15 @@ def quotas [] {
     if $snapshot.version == 1 { $snapshot.providers } else { [] }
 }
 
+# The collector reports epoch seconds in UTC; show the reset in local time.
+def reset-at [seconds: int] {
+    $seconds * (1sec | into int) | into datetime | date to-timezone local | format date '%F %T %Z'
+}
+
 def quota-window [windows: list<any>, minutes: int] {
     let window = $windows | where windowMinutes == $minutes | first
     let reset = if $window.resetsAt? != null {
-        $" · resets ($window.resetsAt * (1sec | into int) | into datetime | format date '%F %T %Z')"
+        $" · resets (reset-at $window.resetsAt)"
     } else { "" }
     $"($window.usedPercentage)% used · ($window.remainingPercent)% remaining($reset)"
 }
