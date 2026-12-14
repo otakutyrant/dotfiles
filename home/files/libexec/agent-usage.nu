@@ -88,30 +88,30 @@ def quota-window [windows: list<any>, minutes: int] {
     $"($remaining)% remaining($reset)"
 }
 
-def quota-exhausted [agent: string] {
+def daily-quota [agent: string] {
     if $agent == "deepseek" {
         let record = try {
             open "@opencodeDb@"
             | query db "SELECT json_extract(data, '$.time.created') AS created, json_extract(data, '$.error.retryAfterMs') AS retry FROM session_message WHERE json_extract(data, '$.model.id') = 'deepseek-v4.1-flash-free' AND json_extract(data, '$.error.retryAfterMs') IS NOT NULL ORDER BY created DESC LIMIT 1"
             | first
         } catch { null }
-        if $record == null { return "Daily quota  No daily limit reported" }
+        if $record == null { return "No daily limit reported" }
         let reset = (($record.created + $record.retry) / 1000) | into int
         let now = (date now | into int) / (1sec | into int)
-        if $reset <= $now { return "Daily quota  Available" }
-        return $"Daily quota  0% remaining · resets (reset-at $reset)"
+        if $reset <= $now { return "Available" }
+        return $"0% remaining · resets (reset-at $reset)"
     }
 
-    let log = try { open --raw "@opencodeLog@" } catch { return "Daily quota  No daily limit reported" }
+    let log = try { open --raw "@opencodeLog@" } catch { return "No daily limit reported" }
     let entries = $log | lines | where {|line| $line | str contains "per day limit exceeded" }
     let entry = $entries | last
-    if $entry == null { return "Daily quota  No daily limit reported" }
+    if $entry == null { return "No daily limit reported" }
     let retry = $entry | parse -r 'Please retry in (?P<delay>[0-9hms.]+)' | get -o 0.delay
-    if $retry == null { return "Daily quota  0% remaining · reset time unavailable" }
+    if $retry == null { return "0% remaining · reset time unavailable" }
     let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
     let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
     let reset = ((((date now) + ($seconds * 1sec)) | into int) / (1sec | into int)) | into int
-    $"Daily quota  0% remaining · resets (reset-at $reset)"
+    $"0% remaining · resets (reset-at $reset)"
 }
 
 def provider [providers: list<any>, family: string] {
@@ -156,6 +156,10 @@ def describe [providers: list<any>, family: string, five_hour: bool = true] {
     }
 }
 
+def quota-line [label: string, value: string]: nothing -> string {
+    $"  ($label | fill --alignment left --width 14)($value)"
+}
+
 # Render one executable command and any quota windows supplied for it.
 def render-agent [
     heading: string
@@ -174,10 +178,10 @@ def render-agent [
     | where {|value| $value != "" }
     | str join " · "
     let five_hour_line = if $five_hour {
-        try { $"  5-hour quota  (quota-window $windows 300)" } catch { "  5-hour quota  Unavailable" }
+        quota-line "5-hour quota" (try { quota-window $windows 300 } catch { "Unavailable" })
     } else { null }
     let weekly_line = if $weekly {
-        try { $"  Weekly quota  (quota-window $windows 10080)" } catch { "  Weekly quota  Unavailable" }
+        quota-line "Weekly quota" (try { quota-window $windows 10080 } catch { "Unavailable" })
     } else { null }
     [$heading $five_hour_line $weekly_line $"  ($details)"]
     | compact
@@ -202,11 +206,11 @@ def main [] {
             render-agent "kimi (kimi-code/kimi-for-coding, free and extremely limited quota)" $kimi
         )
         (
-            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + $"  (quota-exhausted deepseek)" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
+            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + (quota-line "Daily quota" (daily-quota deepseek)) + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
         )
         (render-agent "grok (grok-4.7, paid Plus-tier quota)" $grok false)
         (
-            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + $"  (quota-exhausted gemini)" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
+            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + (quota-line "Daily quota" (daily-quota gemini)) + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
         )
     ] | str join ((char newline) + (char newline))
     $primary + (char newline) + (char newline) + $others
