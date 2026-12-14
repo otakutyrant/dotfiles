@@ -35,9 +35,8 @@ in
     })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
     # Intentionally use unstable for bleeding-edge OpenCode releases and features.
     pkgs.unstable.opencode # Open AI harness.
-    # Intentionally use unstable for the freshest agentic IDE release; the FHS
-    # wrapper supplies the linker environment its downloaded agent tooling expects.
-    pkgs.unstable.antigravity-ide-fhs # Agentic development platform; ships its own desktop entry.
+    # Intentionally use unstable for the latest Antigravity command-line agent.
+    pkgs.unstable.antigravity-cli
 
     ## Database
     pkgs.postgresql
