@@ -103,7 +103,14 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
             }
         }
         gemini => {
-            let runner = [$EXECUTABLE --model $MODEL ...$args]
+            let runner = [
+                $EXECUTABLE
+                --settings
+                "@antigravitySettings@"
+                --model
+                $MODEL
+                ...$args
+            ]
             if $prompt == null { $runner } else { [...$runner --print $prompt] }
         }
     }

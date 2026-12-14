@@ -242,8 +242,8 @@ def --wrapped main [
 
     if $antigravity {
 
-        # Use the same managed provider settings and skill links as agy while
-        # keeping sandbox conversations and writable configuration separate.
+        # Keep Antigravity conversations and writable workspace trust separate
+        # from those used by the host invocation.
         let gemini_home = $host_home | path join .gemini
         mkdir "@antigravitySandboxCache@"
         $arguments = $arguments | append [

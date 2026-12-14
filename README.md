@@ -285,8 +285,10 @@ links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 The `agy` launcher redirects Antigravity's fixed `~/.gemini` paths into the XDG
 config, cache, and state directories. Its settings select the Gemini API
 provider, and its skill discovery links point into the shared XDG data tree.
-Home Manager copies the shared Gemini configuration once and preserves the
-original directory. Existing legacy conversations remain there.
+Home Manager seeds the provider setting in writable CLI state. Antigravity keeps
+workspace trust in the same file. Home Manager copies the shared Gemini
+configuration once and preserves the original directory and legacy
+conversations.
 
 Store the Antigravity API key in GNOME Keyring with
 `secret-tool store --label="Gemini for Antigravity" service gemini role antigravity`.

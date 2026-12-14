@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:1448776332062dbce2ec5222233fe9f7ea989073990bef24876d5d9468b17be0",
+      "version": "sha256:409558dd19f471af587ed163f6cd1bd50619455c0369987ef0173326363acd0d",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -393,7 +393,7 @@
       "priority": 0,
       "version": "1.5.13",
       "location": "home/modules/agents.nix; flake.nix",
-      "contexts": "declaration: unstable.antigravity-cli; XDG paths projected into the CLI mount namespace and Gemini API credential read from GNOME Keyring",
+      "contexts": "declaration: unstable.antigravity-cli; XDG paths projected into the CLI mount namespace, writable settings with workspace trust, and Gemini API credential read from GNOME Keyring",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -9650,7 +9650,7 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "b8e97011f05843710e10544725a8fe5967c8c091b546ca609314d6cbd9efc7cb"
+      "sha256": "a79a2968312abf65991a54d3ea338d948d5839a2cd59e46722fc4f80f57e6e6e"
     },
     {
       "path": "home/files/libexec/launch-codex.nu",
@@ -9670,7 +9670,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "ef71b1483c5e855a2556b632aedc58574fad821ef444516c9a645b873a7c5113"
+      "sha256": "c2584ed057ff8e188d92409bf2845ab38af80b8cc3fd1fa1005ea2545ff7577e"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",

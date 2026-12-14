@@ -65,6 +65,7 @@ let
   };
   geminiModel = "gemini-3.8-flash";
   antigravityState = "${config.xdg.stateHome}/antigravity";
+
   antigravityConfig = "${config.xdg.configHome}/antigravity";
   antigravityLegacy = "${config.home.homeDirectory}/.gemini";
   codexLaunchers = {
@@ -104,6 +105,7 @@ let
     gemini = {
       executable = lib.getExe' pkgs.unstable.antigravity-cli "agy";
       model = geminiModel;
+      antigravitySettings = ../files/antigravity/settings.json;
     };
   };
 in
@@ -131,24 +133,33 @@ in
       "pi/agent/AGENTS.md".source = ../files/AGENTS.md;
       "grok/AGENTS.md".source = ../files/AGENTS.md;
       "AGENTS.md".source = ../files/AGENTS.md;
-      "antigravity/settings.json".source = ../files/antigravity/settings.json;
       "antigravity/shared/.keep".text = "";
     };
 
   xdg.stateFile =
     discoveryLinks "antigravity/antigravity-cli/skills"
-    // discoveryLinks "antigravity/sandbox/antigravity-cli/skills"
-    // {
-      "antigravity/antigravity-cli/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
-      "antigravity/sandbox/antigravity-cli/settings.json".source =
-        config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
-    };
+    // discoveryLinks "antigravity/sandbox/antigravity-cli/skills";
 
-  # Seed the CLI's copy of the shared Gemini configuration once. Other Gemini
-  # applications still use the original directory.
+  # Antigravity saves workspace trust in settings.json and can replace the file.
+  # Seed the provider default after link cleanup, leaving existing settings writable.
   # no-bash-allow: Home Manager activation requires its shell DAG interface.
   home.activation.importAntigravityConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    for settings in ${
+      lib.escapeShellArgs [
+        "${antigravityState}/antigravity-cli/settings.json"
+        "${antigravitySandboxState}/antigravity-cli/settings.json"
+      ]
+    }; do
+      if [ ! -e "$settings" ] && [ ! -L "$settings" ]; then
+        (
+          umask 077
+          run ${pkgs.coreutils}/bin/cp -T --update=none --no-preserve=mode -- \
+            ${../files/antigravity/settings.json} "$settings"
+        )
+      fi
+    done
+
+    # Other Gemini applications still use the original shared config directory.
     if [ ! -e ${lib.escapeShellArg "${antigravityState}/.shared-config-imported"} ]; then
       if [ -d ${lib.escapeShellArg "${antigravityLegacy}/config"} ]; then
         run ${pkgs.coreutils}/bin/cp -a --update=none -- \
@@ -190,6 +201,7 @@ in
             socketDir = "";
             xdgRoot = "";
             effort = "";
+            antigravitySettings = "";
           }
           // spec
         );
