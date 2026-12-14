@@ -50,6 +50,7 @@ in
     cursorSize = toString config.home.pointerCursor.size;
   };
   xdg.configFile."ironbar/config.toml".source = renderTemplate ../files/config/ironbar/config.toml {
+    dynamicWallpaper = "${home}/.local/bin/dynamic-wallpaper";
     gpuStatus = "${home}/.local/libexec/gpu_status.nu";
   };
   xdg.configFile."ironbar/style.css".source = ../files/config/ironbar/style.css;

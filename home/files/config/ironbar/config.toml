@@ -43,6 +43,16 @@ type = "clock"
 format = "  %a %F %T"
 
 [[monitors.DP-3.end]]
+type = "custom"
+name = "dynamic-wallpaper"
+
+[[monitors.DP-3.end.bar]]
+type = "button"
+name = "dynamic-wallpaper-toggle"
+label = "W"
+on_click = "!@dynamicWallpaper@"
+
+[[monitors.DP-3.end]]
 type = "tray"
 # Keep each application's original tray icon instead of allowing the configured
 # GTK icon theme to replace it with a themed alternative.

@@ -19,6 +19,18 @@
   margin-left: 8px;
 }
 
+/* Keep the dynamic-wallpaper control visible without GTK button chrome. */
+#dynamic-wallpaper-toggle {
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  border-radius: 0;
+  color: #000000;
+  background-image: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
 /* Keep unfocused workspace labels readable on the white panel. */
 .workspaces .item {
   min-width: 28px;

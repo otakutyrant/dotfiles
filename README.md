@@ -61,8 +61,10 @@ applications; the normal Sway session starts after authentication. The
 
 The desktop brings together:
 
-- Ironbar for workspaces, tray icons, and system information, including a
-  Nushell helper for NVIDIA GPU statistics.
+- Ironbar for workspaces, tray icons, system information, and a `W` control for
+  toggling the dynamic wallpaper, including a Nushell helper for NVIDIA GPU
+  statistics. Ironbar starts with the graphical session, so its wallpaper
+  control appears automatically.
 - Rofi for application launching and selection menus.
 - Wayshot and Waysip for screenshots, with captures saved under
   `~/Pictures/Screenshots` and copied to the clipboard.

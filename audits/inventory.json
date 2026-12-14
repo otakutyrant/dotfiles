@@ -9474,11 +9474,11 @@
     },
     {
       "path": "home/files/config/ironbar/config.toml",
-      "sha256": "8aa07bea7e9c803570277be3918b0f6b07892831982542a5056972a6f8ca255f"
+      "sha256": "7c63ff9f4a6bef4a2ccb8f5fb64c5f8018e9171b5c240f5401d2a363d9ddfee8"
     },
     {
       "path": "home/files/config/ironbar/style.css",
-      "sha256": "d0e2b07b4ddc9107063ac0a7444cbc1e71ee8d801c6a7cf7298c6e24b9f32352"
+      "sha256": "b1b8e56ee1713b412cb29d691cc65293f96687350a1d6e8782246e294aca5625"
     },
     {
       "path": "home/files/config/localsend/configure-preferences.nu",
