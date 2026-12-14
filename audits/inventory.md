@@ -335,9 +335,9 @@ temporary fork row in the 2026-12-02 report is resolved.
 
 `agent-usages` retries Kimi once after a bounded `kimi login` when the collector
 reports an expired access token. Kimi's login path refreshes an existing token
-through its own credential lock and rotation; the retry hides `xdg-open` so a
-revoked token cannot open a browser from a quota query, and a missing refresh
-token still surfaces the collector's login instruction.
+through its own credential lock and rotation. The refresh runs alongside the
+other provider checks, has a 10-second timeout, and intercepts `xdg-open` to
+keep the quota check from launching Kimi's browser-based login flow.
 
 The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
 selects Grok 4.7. These are launcher settings for the existing pinned packages.

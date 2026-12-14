@@ -322,8 +322,9 @@ arguments directly to Codex, which applies its native sandbox settings. Bare
 `agent-usages` lists each executable agent command with its configured model,
 reasoning level, remaining quota, and provider details. It checks OpenCode's
 DeepSeek and Gemini daily-limit errors and shows the reset time when available.
-Provider quota requests run concurrently, and Kimi login refresh does not block
-the report.
+Provider quota requests run concurrently. If Kimi's cached access token is
+stale, the command gives Kimi up to 10 seconds to refresh it and then retries
+the quota check once.
 
 The host `gh` wrapper reads the GitHub `private-repos` token from GNOME Keyring
 on each invocation and exports it only to GitHub CLI. Host Git uses that wrapper

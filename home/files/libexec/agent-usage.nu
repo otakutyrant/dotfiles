@@ -1,4 +1,5 @@
 #!@nu@ --no-config-file
+# Collect and render agent quota through the installed Agent Usage plugin and OpenCode state.
 
 def collect-provider-quotas [plugin: record, family: string, config_dir: string] {
     let binary = $plugin.plugin_root | path join bin/usagebar
@@ -14,8 +15,27 @@ def collect-provider-quotas [plugin: record, family: string, config_dir: string]
     }
 }
 
-# Collect each configured provider in one Agent Usage call. Avoid a serial Kimi
-# login refresh here because it can hold the whole report open for 20 seconds.
+# Keep Kimi's credential rotation in its native CLI. If it falls back to device
+# login, suppress the browser and bound the wait in this provider's worker.
+def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<record> {
+    let providers = (collect-provider-quotas $plugin kimi $config_dir)
+    let expired = ($providers | any {|provider|
+        let note = $provider.note?
+        $provider.status == needs-login and $note != null and ($note | str starts-with "Kimi login is expired or unavailable")
+    })
+    if not $expired { return $providers }
+
+    let _ = try {
+        with-env {KIMI_CODE_HOME: "@kimiHome@", PATH: (["@kimiBrowserShim@"] ++ $env.PATH)} {
+            ^"@timeout@" --kill-after=1s 10s "@kimi@" login | complete
+        }
+    }
+    let retried = try { collect-provider-quotas $plugin kimi $config_dir } catch { [] }
+    if ($retried | is-empty) { $providers } else { $retried }
+}
+
+# A stale Kimi credential can delay its own result. Other providers collect
+# concurrently with its bounded refresh and retry.
 def quotas [] {
     let plugins = try { open "@registry@" } catch { return [] }
     let plugin = (
@@ -25,7 +45,14 @@ def quotas [] {
     )
     let configs = "@providerConfigs@" | from json
     [codex kimi grok]
-    | par-each {|family| collect-provider-quotas $plugin $family ($configs | get $family) }
+    | par-each {|family|
+        let config_dir = $configs | get $family
+        if $family == "kimi" {
+            collect-kimi-quotas $plugin $config_dir
+        } else {
+            collect-provider-quotas $plugin $family $config_dir
+        }
+    }
     | flatten
 }
 
