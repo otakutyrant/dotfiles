@@ -9650,7 +9650,7 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "18157ab020e089171a19e5f398626d23a5921aa1689be2258b2f1b7d1a0fa255"
+      "sha256": "b8e97011f05843710e10544725a8fe5967c8c091b546ca609314d6cbd9efc7cb"
     },
     {
       "path": "home/files/libexec/launch-codex.nu",

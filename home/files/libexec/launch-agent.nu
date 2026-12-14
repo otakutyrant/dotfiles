@@ -104,7 +104,7 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
         }
         gemini => {
             let runner = [$EXECUTABLE --model $MODEL ...$args]
-            if $prompt == null { $runner } else { [...$runner $"--print=($prompt)"] }
+            if $prompt == null { $runner } else { [...$runner --print $prompt] }
         }
     }
     exec "@nu@" --no-config-file "@sandbox@" ...$options ...$command
