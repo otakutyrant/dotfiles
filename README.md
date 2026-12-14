@@ -282,8 +282,8 @@ links that point into the XDG data tree. The
 [agents module](home/modules/agents.nix) owns installation and the discovery
 links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 
-Antigravity CLI remains an exception. Its shared skill discovery through the XDG
-data directory is unverified.
+Antigravity CLI uses discovery links under `~/.gemini/antigravity-cli/skills`
+that point into the same XDG data tree.
 
 Global instructions and workspace routing are maintained under `home/files`.
 Codex, Kimi Code, OpenCode, and Pi Coding Agent install the shared `AGENTS.md`
