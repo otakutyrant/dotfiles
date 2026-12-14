@@ -2,6 +2,14 @@
 
 let
   secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+  renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
+  dynamicWallpaper = renderTemplate ../files/libexec/dynamic_wallpaper.nu {
+    mpvpaper = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.mpvpaper}/bin/mpvpaper";
+    nu = "${pkgs.nushell}/bin/nu";
+    systemctl = "${pkgs.systemd}/bin/systemctl";
+    systemdRun = "${pkgs.systemd}/bin/systemd-run";
+    wallpaperDirectory = "${config.home.homeDirectory}/Videos/Dynamic Wallpapers";
+  };
 in
 {
   # Install personal executable scripts explicitly instead of discovering an
@@ -41,6 +49,10 @@ in
     source = pkgs.replaceVars ../files/libexec/nvidia-settings.nu {
       configHome = config.xdg.configHome;
     };
+    executable = true;
+  };
+  home.file.".local/bin/dynamic-wallpaper" = {
+    source = dynamicWallpaper;
     executable = true;
   };
 }

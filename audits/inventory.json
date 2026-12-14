@@ -32,9 +32,9 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 47,
-      "declaredPackages": 163
+      "declaredPackages": 164
     },
-    "currentEligibleCount": 225,
+    "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
     "retiredCount": 38
   },
@@ -224,10 +224,10 @@
     {
       "id": "module/home/options/scripts.nix",
       "priority": 0,
-      "version": "sha256:0935d80a1d899ddde963f4144405c98f69dbd6903f2c01576787fdb0b7f1d2cd",
+      "version": "sha256:905483cb0293fabdd500aac0595f0a9ec210442ea3df55db9c2a4ad519a73d37",
       "location": "home/options/scripts.nix",
-      "contexts": "Home Manager script installation, including the on-demand host GitHub CLI credential and isolated sandbox Git settings",
-      "audit": "— / —; pending re-audit (host GitHub wrapper and sandbox credential forwarding); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
+      "contexts": "Home Manager script installation, including on-demand host GitHub credentials, isolated sandbox Git settings, and the dynamic wallpaper toggle",
+      "audit": "— / —; pending re-audit (dynamic wallpaper command installation); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
     },
     {
       "id": "module/home/options/services/gnome-keyring.nix",
@@ -1568,9 +1568,9 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:94a2d02e6bb7db54f1deacc4ea9560485ee7a011ef23e9d44511e62186752d8a",
+      "version": "sha256:b7bed1e032bc6289176992f0137526dfde65f2830b86d2c83d3604e936554532",
       "location": "home/modules/gui-clients.nix",
-      "contexts": "local module/helper; selected Wayland utilities and desktop clients use private network namespaces; Qt IME overrides removed",
+      "contexts": "local module/helper; selected Wayland utilities and desktop clients, including mpvpaper, use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
     },
     {
@@ -5905,6 +5905,31 @@
       ]
     },
     {
+      "id": "package/mpvpaper",
+      "priority": 2,
+      "version": "1.9",
+      "location": "home/modules/gui-clients.nix",
+      "contexts": "declaration: mpvpaper, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "mpvpaper-without-network",
+          "path": "/nix/store/244frlq9q4ygy7wxb3mh60v4c9kbkzd0-mpvpaper-without-network",
+          "version": "1.9",
+          "scope": "home"
+        },
+        {
+          "name": "mpvpaper",
+          "path": "/nix/store/5gsd5l2vv62f8y6raw1yaywwazbgg4sc-mpvpaper-1.9",
+          "version": "1.9",
+          "scope": "declaration: mpvpaper",
+          "declarations": [
+            "home/modules/gui-clients.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/mtools",
       "priority": 2,
       "version": "4.0.49",
@@ -9546,6 +9571,10 @@
     {
       "path": "home/files/libexec/codeql.nu",
       "sha256": "938c3ae9dd3f84fb5a0b7eee3efdbf6398337b32196f942a881dfbc12e3121a0"
+    },
+    {
+      "path": "home/files/libexec/dynamic_wallpaper.nu",
+      "sha256": "9f5124e038cee78ce7f766d6f9f302e3faf17262e1efd0fbfc0929a95d0ba16c"
     },
     {
       "path": "home/files/libexec/gh.nu",

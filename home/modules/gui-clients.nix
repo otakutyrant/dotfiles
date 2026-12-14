@@ -56,6 +56,7 @@ in
     # Used to send Ctrl+V after selecting a Clipcat item from the menu.
     (noNetwork pkgs.local.wdotool)
     (noNetwork pkgs.awww) # Rust wallpaper daemon used by Waytrogen.
+    (noNetwork pkgs.mpvpaper) # Video wallpaper renderer used by dynamic-wallpaper.
     (noNetwork pkgs.local.nwg-notifications) # Patched notification daemon with readable action buttons.
 
     # GNOME

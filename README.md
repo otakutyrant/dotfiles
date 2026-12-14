@@ -70,6 +70,8 @@ The desktop brings together:
   wdotool for pasting a selected history item.
 - Waytrogen with awww for wallpapers, nwg-notifications for notifications, and
   Swayidle with Swaylock for idle handling and locking.
+- Run `dynamic-wallpaper` to start mpvpaper with a random video from
+  `~/Videos/Dynamic Wallpapers` on `DP-3`; run it again to stop the wallpaper.
 - PipeWire with graphical and terminal mixers, plus fcitx5/Rime for Chinese
   input through the native Wayland frontend.
 

@@ -814,6 +814,17 @@
     "licenseSource": null
   },
   {
+    "package": "package/mpvpaper",
+    "version": "1.9",
+    "declaration": "home/modules/gui-clients.nix",
+    "repository": "https://github.com/GhostNaN/mpvpaper",
+    "mapping": "homepage",
+    "homepage": "https://github.com/GhostNaN/mpvpaper",
+    "sourceUrl": "https://github.com/GhostNaN/mpvpaper/archive/1.9.tar.gz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
+  },
+  {
     "package": "package/nautilus",
     "version": "50.3.1",
     "declaration": "home/modules/gui-clients.nix, ",
