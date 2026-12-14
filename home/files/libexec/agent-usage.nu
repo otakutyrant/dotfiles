@@ -175,11 +175,11 @@ def main [] {
             render-agent "kimi (kimi-code/kimi-for-coding, free and extremely limited quota)" $kimi
         )
         (
-            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + $"  (quota-exhausted deepseek)" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
+            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + $"  (quota-exhausted deepseek)" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
         )
         (render-agent "grok (grok-4.7, paid Plus-tier quota)" $grok false)
         (
-            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + $"  (quota-exhausted gemini)" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
+            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + $"  (quota-exhausted gemini)" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
         )
     ] | str join ((char newline) + (char newline))
     $primary + (char newline) + (char newline) + $others
