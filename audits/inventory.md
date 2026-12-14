@@ -326,6 +326,13 @@ remain in the inventory as retired history. Grok Build returned from the pinned
 unstable package set. The renamed sandbox launchers verify a public GitHub
 origin, and the system polkit actions for launching agents were removed.
 
+Agent Usage now installs from upstream `senna-lang/herdr-agent-usage` at the
+pinned v0.5.31 commit instead of the temporary user-owned fork. That release
+contains the Kimi quota collector merged in
+[#174](https://github.com/senna-lang/herdr-agent-usage/pull/174), which derives
+the managed credential from the configured base URL and OAuth host. The
+temporary fork row in the 2026-12-02 report is resolved.
+
 The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
 selects Grok 4.7. These are launcher settings for the existing pinned packages.
 

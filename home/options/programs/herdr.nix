@@ -8,8 +8,8 @@
 let
   herdr = "${pkgs.herdr}/bin/herdr";
   continuationsRevision = "ca4b17ba0d557caff438471081175e6ea5a54526";
-  # Temporary until senna-lang/herdr-agent-usage merges the Kimi support PR.
-  usagebarRevision = "697a30defac549bc43b9c4d6bfcaabdc2ae5d5e7";
+  # Upstream v0.5.31 carries the Kimi quota collector merged in #174.
+  usagebarRevision = "962a7fe3ffa9e77e1a5814ecfd15b0348e20007c";
   pluginRegistry = "${config.xdg.configHome}/herdr/plugins.json";
   herdrConfig = "${config.xdg.configHome}/herdr/config.toml";
   usagebarConfig = "${config.xdg.configHome}/herdr/plugins/config/usagebar/config.toml";
@@ -70,14 +70,15 @@ in
     fi
   '';
 
-  # The fork is user-owned and pinned. Herdr's install hook builds bin/usagebar
-  # from this checkout; the upstream v0.5.28 release binary lacks Kimi support.
+  # Pin upstream so the Kimi quota collector and its credential selection stay
+  # reproducible; the install hook builds bin/usagebar from this checkout
+  # instead of trusting a release archive.
   # no-bash-allow: Home Manager activation runs the guarded Herdr registration through its required shell interface.
   home.activation.installHerdrAgentUsage = lib.hm.dag.entryAfter [ "installHerdrContinuations" ] ''
     if ! ${pkgs.jq}/bin/jq -e --arg revision ${lib.escapeShellArg usagebarRevision} '
       any(.[];
         .plugin_id == "usagebar" and .enabled == true and
-        .source.kind == "github" and .source.owner == "otakutyrant" and
+        .source.kind == "github" and .source.owner == "senna-lang" and
         .source.repo == "herdr-agent-usage" and .source.resolved_commit == $revision
       )
     ' ${lib.escapeShellArg pluginRegistry} >/dev/null 2>&1; then
@@ -92,7 +93,7 @@ in
           pkgs.stdenv.cc
         ]
       }:$PATH"
-      ${herdr} plugin install otakutyrant/herdr-agent-usage --ref ${lib.escapeShellArg usagebarRevision} --yes
+      ${herdr} plugin install senna-lang/herdr-agent-usage --ref ${lib.escapeShellArg usagebarRevision} --yes
     fi
   '';
 
