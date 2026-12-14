@@ -19,8 +19,16 @@
   margin-left: 8px;
 }
 
-/* Keep the dynamic-wallpaper control visible without GTK button chrome. */
-#dynamic-wallpaper-toggle {
+/* The named custom widget wraps its button, so clear both GTK nodes and their
+ * hover/pressed states to keep the W control flush with the panel. */
+#dynamic-wallpaper-toggle,
+#dynamic-wallpaper-toggle:focus,
+#dynamic-wallpaper-toggle:hover,
+#dynamic-wallpaper-toggle:active,
+#dynamic-wallpaper-toggle button,
+#dynamic-wallpaper-toggle button:focus,
+#dynamic-wallpaper-toggle button:hover,
+#dynamic-wallpaper-toggle button:active {
   margin: 0;
   padding: 0 8px;
   border: none;
