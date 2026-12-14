@@ -2805,18 +2805,27 @@
         "asOf": "2026-12-02T18:56:56Z"
       },
       "priority": 1,
-      "version": "2.0.0",
-      "location": "home/modules/gui-clients.nix",
-      "contexts": "declaration: rofi, home; Wayland application and clipboard menus",
+      "version": "2.1.1",
+      "location": "home/modules/gui-clients.nix, nixos/modules/desktop.nix",
+      "contexts": "Wayland application and clipboard menus; wlroots screencast picker with direct network access disabled",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "rofi",
-          "path": "/nix/store/yj06x6p853pxx8fq12sq1fgzcqn88kdj-rofi-2.0.0",
-          "version": "2.0.0",
+          "path": "/nix/store/m3r83lwascmfpbg2qnnwcqm9qispkvc0-rofi-2.1.1",
+          "version": "2.1.1",
           "scope": "home",
           "declarations": [
             "home/modules/gui-clients.nix"
+          ]
+        },
+        {
+          "name": "rofi-without-network",
+          "path": "/nix/store/nw4kkp3xg4dzrximd7iijcgaxz2dqcxj-rofi-without-network",
+          "version": "2.1.1",
+          "scope": "wlroots screencast picker",
+          "declarations": [
+            "nixos/modules/desktop.nix"
           ]
         }
       ]
@@ -3458,21 +3467,21 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "0.8.2",
+      "version": "0.9.0",
       "location": "nixos/modules/desktop.nix, ",
-      "contexts": "declaration: xdg-desktop-portal-wlr, system/fonts",
+      "contexts": "Sway screenshot and screencast backend; invokes the explicitly configured Rofi picker",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "xdg-desktop-portal-wlr",
-          "path": "/nix/store/lzakb5gklr0r5myxkwj40v4vlbi9k911-xdg-desktop-portal-wlr-0.8.2",
-          "version": "0.8.2",
+          "path": "/nix/store/zcl0rad31z38mf20dlda5pbxi48042wl-xdg-desktop-portal-wlr-0.9.0",
+          "version": "0.9.0",
           "scope": "system/fonts"
         },
         {
           "name": "xdg-desktop-portal-wlr",
-          "path": "/nix/store/lzakb5gklr0r5myxkwj40v4vlbi9k911-xdg-desktop-portal-wlr-0.8.2",
-          "version": "0.8.2",
+          "path": "/nix/store/zcl0rad31z38mf20dlda5pbxi48042wl-xdg-desktop-portal-wlr-0.9.0",
+          "version": "0.9.0",
           "scope": "declaration: xdg-desktop-portal-wlr",
           "declarations": [
             "nixos/modules/desktop.nix"
@@ -3797,7 +3806,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:6bd81e6fa0d59886ea12dd14086e90cb6b52d7db9574a8b9cf64d382a1c49542",
+      "version": "sha256:7de4798b02c74b7191275a5aa3966c506cfd2ed3a90360e4479c3285f9d95db4",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending",
