@@ -398,6 +398,22 @@ def main [action: string, service: string, name: string, role: string, value: st
             | complete
         })
         ensure-success $result "Sandbox /bin/sh and GitHub isolation check"
+        let empty = (do {
+            cd /var/empty
+            ^$launcher --verify-public --no-nix-daemon /run/current-system/sw/bin/nu --no-config-file -c '
+                if (pwd) != "/var/empty" { exit 1 }
+                let mount = open --raw /proc/self/mountinfo | lines | any {|row| $row =~ " /var/empty ro(?:[, ])" }
+                if not $mount { exit 1 }
+            ' | complete
+        })
+        ensure-success $empty "Read-only sandbox smoke-test workspace"
+        let non_repository = (do {
+            cd $directory
+            ^$launcher --verify-public --no-nix-daemon /bin/true | complete
+        })
+        if $non_repository.exit_code == 0 or not ($non_repository.stderr | str contains "root of a GitHub clone") {
+            error make {msg: "Sandbox accepted a non-Git workspace outside /var/empty"}
+        }
         let missing = (^$missing_launcher --no-nix-daemon /bin/true | complete)
         if $missing.exit_code == 0 or not ($missing.stderr | str contains "role public-pr") {
             error make {msg: "Sandbox accepted a missing public GitHub token"}

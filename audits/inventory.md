@@ -338,3 +338,6 @@ The `gemini` launcher now selects Gemini 3.8 Flash through Antigravity CLI. It
 shares the managed provider settings and Keyring entry with `agy` and uses its
 own sandbox state. Luna, Terra, and Sol forward to the native Codex CLI. Crush
 remains available through its own command.
+
+The sandbox accepts `/var/empty` as a read-only workspace for smoke tests.
+Public GitHub origin verification applies to repository workspaces.

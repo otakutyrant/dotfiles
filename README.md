@@ -309,11 +309,12 @@ at their XDG configuration paths.
 Run `kimi`, `deepseek`, `grok`, and `gemini` at the root of a standalone Git
 clone. The launchers require `gh` to confirm that `origin` is public on
 github.com before starting Bubblewrap. The check leaves local changes within the
-sandbox's trust boundary. All seven commands accept `exec "<prompt>"`. `gemini`
-uses the same provider settings and Keyring entry as `agy`, with separate
-sandbox state. The three Codex launchers pass arguments directly to Codex, which
-applies its native sandbox settings. Bare `codex` exits with model-selection
-guidance.
+sandbox's trust boundary. For smoke tests, launch from `/var/empty`, which the
+sandbox mounts read-only without checking for a Git remote. All seven commands
+accept `exec "<prompt>"`. `gemini` uses the same provider settings and Keyring
+entry as `agy`, with separate sandbox state. The three Codex launchers pass
+arguments directly to Codex, which applies its native sandbox settings. Bare
+`codex` exits with model-selection guidance.
 
 `agent --usages` shows five-hour and weekly quota windows and reset times where
 the authenticated provider supplies them. It reuses the installed Herdr Agent

@@ -48,7 +48,8 @@ than repository content, owns the isolation policy.
 
 Start these commands at the root of a standalone Git clone with a public
 github.com origin verified by `gh`. The wrappers forward ordinary agent
-arguments and normalize each agent's headless interface.
+arguments and normalize each agent's headless interface. For smoke tests,
+`/var/empty` is a read-only workspace that requires no Git remote.
 
 ## Respect the sandbox's guarantees and limits.
 

@@ -9454,7 +9454,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "85e8fe47fbda4bef34d4bbf6bb57434b47414baae5c920feed242a0295d2f4f3"
+      "sha256": "a5852b881c21ece66976757410876cb4432e165930758e8ad486068ff7ecf860"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9670,7 +9670,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "c2584ed057ff8e188d92409bf2845ab38af80b8cc3fd1fa1005ea2545ff7577e"
+      "sha256": "2ae6da38ba81a9581c4ef3ccac5739680e3e21189b97f8f060ee1bc2e4d21749"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",

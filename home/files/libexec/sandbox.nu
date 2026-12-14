@@ -53,7 +53,7 @@ def --wrapped main [
     --xdg-root: string
     # Do not expose the host's multi-user Nix daemon to the sandbox.
     --no-nix-daemon
-    # Require a public github.com origin verified by GitHub CLI.
+    # Require a public GitHub origin except when testing from /var/empty.
     --verify-public
     # Mount isolated Antigravity state and provide its Gemini API key.
     --antigravity
@@ -63,7 +63,11 @@ def --wrapped main [
     ...command_args: string
 ] {
     let repository = pwd | path expand
-    let slug = if $verify_public { github-origin $repository }
+    # /var/empty is the standalone smoke-test workspace. It has no Git
+    # metadata and is mounted read-only so test runs cannot populate it.
+    let empty_workspace = $repository == "/var/empty"
+    let slug = if $verify_public and not $empty_workspace { github-origin $repository }
+    let workspace_mount = if $empty_workspace { "--ro-bind" } else { "--bind" }
     let github_public = (^"@secretTool@" lookup service github role public-pr | complete)
     let github_token = $github_public.stdout | str trim
     if $github_public.exit_code != 0 or ($github_token | is-empty) {
@@ -72,7 +76,7 @@ def --wrapped main [
         }
     }
 
-    if $verify_public {
+    if $slug != null {
         verify-public $slug $github_token
     }
 
@@ -147,9 +151,9 @@ def --wrapped main [
         "--ro-bind", "/run/current-system/sw"
         "/run/current-system/sw"
 
-        # The current directory is the only ordinary host directory writable
-        # from the sandbox. Bind it after the private /tmp so clones there remain visible.
-        "--bind", $repository
+        # Bind the workspace after the private /tmp so clones there remain visible.
+        $workspace_mount
+        $repository
         $repository
 
         # Some agent command runners invoke a fixed /bin/sh before they inspect
