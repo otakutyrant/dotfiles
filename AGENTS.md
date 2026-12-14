@@ -22,9 +22,9 @@ defaults.
 
 ## Isolate concurrent dotfiles work
 
-For every dotfiles change, including an audit or inventory update, create a
-dedicated Git worktree and uniquely named branch before editing. Keep the main
-`master` worktree available for integration. Commit the completed change on its
+Use the session's dedicated Git worktree and branch for dotfiles edits,
+including audit and inventory updates. Keep the main `master` worktree available
+for integration and user-requested squashes. Commit the completed change on its
 branch with a Conventional Commit message, then merge that branch into `master`
 with an ordinary, non-forced merge. Resolve conflicts without discarding either
 agent's work and rerun affected checks after integration.
