@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:a65e18faaa839e2b6754f8cfdde1906dd66ac470a7d9c22878096abd9adeb88e",
+      "version": "sha256:5943d0f83bae5818d102f4843087799c76dc835f8b7f5c6bfbb28c8183e2bed6",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"

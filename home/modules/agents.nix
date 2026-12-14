@@ -174,12 +174,15 @@ in
       "pi/agent/AGENTS.md".source = ../files/AGENTS.md;
       "grok/AGENTS.md".source = ../files/AGENTS.md;
       "AGENTS.md".source = ../files/AGENTS.md;
-      "antigravity/shared/.keep".text = "";
+      "antigravity/shared/AGENTS.md".source = ../files/AGENTS.md;
     };
 
   xdg.stateFile =
     discoveryLinks "antigravity/antigravity-cli/skills"
-    // discoveryLinks "antigravity/sandbox/antigravity-cli/skills";
+    // discoveryLinks "antigravity/sandbox/antigravity-cli/skills"
+    // {
+      "antigravity/sandbox/config/AGENTS.md".source = ../files/AGENTS.md;
+    };
 
   # Antigravity saves workspace trust in settings.json and can replace the file.
   # Seed the provider default after link cleanup, leaving existing settings writable.
