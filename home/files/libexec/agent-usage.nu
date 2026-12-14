@@ -57,7 +57,7 @@ def main [--usages] {
         error make {msg: "Run agent --usages"}
     }
     let providers = try { quotas } catch { [] }
-    [
+    let rows = [
         ...(describe $providers codex)
         ...(describe $providers kimi)
         {
@@ -73,5 +73,13 @@ def main [--usages] {
             "Weekly quota": "Not published"
             Details: "Gemini API usage and rate limits are per project · Google AI Studio"
         }
-    ] | table --expand
+    ]
+    $rows | each {|row|
+        [
+            $row.Agent
+            $"  5-hour quota  ($row.'5-hour quota')"
+            $"  Weekly quota  ($row.'Weekly quota')"
+            $"  ($row.Details)"
+        ] | str join (char newline)
+    } | str join ((char newline) + (char newline))
 }
