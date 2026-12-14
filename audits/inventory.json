@@ -9625,7 +9625,7 @@
     },
     {
       "path": "home/files/libexec/agent-usage.nu",
-      "sha256": "2c5fb0a4388eca41bbcd5a7e07a1961eaaacd4e8990136ecc25caefd66906efe"
+      "sha256": "4e322bd3dd066133082f6b17fad4841415a1e3042a97834b072161dfa764aa33"
     },
     {
       "path": "home/files/libexec/codeql.nu",
