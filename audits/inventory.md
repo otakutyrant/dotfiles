@@ -331,4 +331,5 @@ selects Grok 4.7. These are launcher settings for the existing pinned packages.
 
 Antigravity CLI retains its pinned package and uses a launcher that projects its
 XDG directories onto the native Gemini paths. The launcher reads its Gemini API
-key from GNOME Keyring.
+key from GNOME Keyring. Home Manager seeds the provider default in writable CLI
+state when settings are absent. Antigravity saves workspace trust in that file.

@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:347dfb625ad736d004d22cfeb390db4418817016dd572ad1ef776d4937596925",
+      "version": "sha256:7ff4db10711d315b769e0487e2feedd00aa43520b5505b9634525ebcf5f36eb8",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -393,7 +393,7 @@
       "priority": 0,
       "version": "1.5.13",
       "location": "home/modules/agents.nix; flake.nix",
-      "contexts": "declaration: unstable.antigravity-cli; XDG paths projected into the CLI mount namespace and Gemini API credential read from GNOME Keyring",
+      "contexts": "declaration: unstable.antigravity-cli; XDG paths projected into the CLI mount namespace, writable settings with workspace trust, and Gemini API credential read from GNOME Keyring",
       "audit": "— / —; pending",
       "variants": [
         {

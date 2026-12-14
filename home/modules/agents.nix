@@ -64,6 +64,7 @@ let
   };
   geminiModel = "gemini-3.8-flash";
   antigravityState = "${config.xdg.stateHome}/antigravity";
+  antigravitySettings = lib.escapeShellArg "${antigravityState}/antigravity-cli/settings.json";
   antigravityConfig = "${config.xdg.configHome}/antigravity";
   antigravityLegacy = "${config.home.homeDirectory}/.gemini";
   codexLauncher = model: effort: {
@@ -129,19 +130,24 @@ in
       "pi/agent/AGENTS.md".source = ../files/AGENTS.md;
       "grok/AGENTS.md".source = ../files/AGENTS.md;
       "AGENTS.md".source = ../files/AGENTS.md;
-      "antigravity/settings.json".source = ../files/antigravity/settings.json;
       "antigravity/shared/.keep".text = "";
     };
 
-  xdg.stateFile = discoveryLinks "antigravity/antigravity-cli/skills" // {
-    "antigravity/antigravity-cli/settings.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
-  };
+  xdg.stateFile = discoveryLinks "antigravity/antigravity-cli/skills";
 
-  # Seed the CLI's copy of the shared Gemini configuration once. Other Gemini
-  # applications still use the original directory.
+  # Antigravity saves workspace trust in settings.json and can replace the file.
+  # Seed the provider default after link cleanup, leaving existing settings writable.
   # no-bash-allow: Home Manager activation requires its shell DAG interface.
   home.activation.importAntigravityConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ ! -e ${antigravitySettings} ] && [ ! -L ${antigravitySettings} ]; then
+      (
+        umask 077
+        run ${pkgs.coreutils}/bin/cp -T --update=none --no-preserve=mode -- \
+          ${../files/antigravity/settings.json} ${antigravitySettings}
+      )
+    fi
+
+    # Other Gemini applications still use the original shared config directory.
     if [ ! -e ${lib.escapeShellArg "${antigravityState}/.shared-config-imported"} ]; then
       if [ -d ${lib.escapeShellArg "${antigravityLegacy}/config"} ]; then
         run ${pkgs.coreutils}/bin/cp -a --update=none -- \
