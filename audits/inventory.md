@@ -339,6 +339,10 @@ through its own credential lock and rotation. The refresh runs alongside the
 other provider checks, has a 10-second timeout, and intercepts `xdg-open` to
 keep the quota check from launching Kimi's browser-based login flow.
 
+On 2026-12-15, Home Manager replaced Photocraft with Pinta 3.1.2 as the image
+editor. The Photocraft package row remains retired history, and the new Pinta
+declaration is pending audit; the declared-package queue count is unchanged.
+
 The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
 selects Grok 4.7. These are launcher settings for the existing pinned packages.
 

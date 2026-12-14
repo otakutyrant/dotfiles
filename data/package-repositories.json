@@ -1144,15 +1144,15 @@
     "licenseSource": "nixpkgs meta.license"
   },
   {
-    "package": "package/photocraft",
-    "version": "0.23.1",
-    "declaration": "home/modules/gui-clients.nix, ",
-    "repository": "https://github.com/storytold/photocraft",
-    "mapping": "explicit",
-    "homepage": null,
-    "sourceUrl": "https://github.com/storytold/photocraft/archive/refs/tags/v0.23.1.tar.gz",
-    "licenseStatus": "unknown",
-    "licenseSource": null
+    "package": "package/pinta",
+    "version": "3.1.2",
+    "declaration": "home/modules/gui-clients.nix",
+    "repository": "https://github.com/PintaProject/Pinta",
+    "mapping": "source URL",
+    "homepage": "https://www.pinta-project.com/",
+    "sourceUrl": "https://github.com/PintaProject/Pinta/archive/3.1.2.tar.gz",
+    "licenseStatus": "free",
+    "licenseSource": "nixpkgs meta.license"
   },
   {
     "package": "package/pipewire",

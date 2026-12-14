@@ -1,11 +1,11 @@
 [Default Applications]
 
-image/bmp=ai.storyteller.photocraft.desktop
-image/jpeg=ai.storyteller.photocraft.desktop
-image/jpg=ai.storyteller.photocraft.desktop
-image/png=ai.storyteller.photocraft.desktop
-image/tiff=ai.storyteller.photocraft.desktop
-image/x-bmp=ai.storyteller.photocraft.desktop
+image/bmp=com.github.PintaProject.Pinta.desktop
+image/jpeg=com.github.PintaProject.Pinta.desktop
+image/jpg=com.github.PintaProject.Pinta.desktop
+image/png=com.github.PintaProject.Pinta.desktop
+image/tiff=com.github.PintaProject.Pinta.desktop
+image/x-bmp=com.github.PintaProject.Pinta.desktop
 
 text/plain=nvim.desktop
 

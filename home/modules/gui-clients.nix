@@ -38,7 +38,7 @@ in
     pkgs.local.nutstore # Sync client.
     (noNetwork pkgs.waytrogen) # Wallpaper chooser, Rust-powered.
     (noNetwork pkgs.pwvucontrol) # Graphical mixer for PipeWire, Rust-powered.
-    (noNetwork pkgs.photocraft) # Rust image editor with layered PSD support.
+    (noNetwork pkgs.pinta) # Simple local image editor.
     pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
     pkgs.local.nmrs # GTK4 NetworkManager frontend.
     pkgs.local.omasend # Trial LocalSend-compatible client; launch it only while LocalSend is stopped.

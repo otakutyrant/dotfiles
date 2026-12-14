@@ -36,7 +36,7 @@
     },
     "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
-    "retiredCount": 38
+    "retiredCount": 39
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -7055,8 +7055,8 @@
       "priority": 2,
       "version": "0.23.1",
       "location": "home/modules/gui-clients.nix, ",
-      "contexts": "declaration: photocraft, home",
-      "audit": "— / —; pending",
+      "contexts": "retired 2026-12-15; replaced by pinta",
+      "audit": "— / —; retired 2026-12-15 (replaced by Pinta; prior status: pending)",
       "variants": [
         {
           "name": "photocraft",
@@ -7072,6 +7072,31 @@
           "declarations": [
             "home/modules/gui-clients.nix"
           ]
+        }
+      ]
+    },
+    {
+      "id": "package/pinta",
+      "priority": 2,
+      "version": "3.1.2",
+      "location": "home/modules/gui-clients.nix",
+      "contexts": "declaration: pinta, home",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "Pinta",
+          "path": "/nix/store/b6zfknk903hhs7hc99ldwj8qcnv26i3s-Pinta-3.1.2",
+          "version": "3.1.2",
+          "scope": "declaration: pinta",
+          "declarations": [
+            "home/modules/gui-clients.nix"
+          ]
+        },
+        {
+          "name": "Pinta",
+          "path": "/nix/store/qqkmjrb0ffpm60dchnd06ayq02wczfpk-Pinta-without-network",
+          "version": "3.1.2",
+          "scope": "home"
         }
       ]
     },
