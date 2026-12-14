@@ -69,7 +69,7 @@ def quota-exhausted [agent: string] {
             | first
         } catch { null }
         if $record == null { return "No daily limit reported" }
-        let reset = ($record.created + $record.retry) / 1000
+        let reset = (($record.created + $record.retry) / 1000) | into int
         let now = (date now | into int) / (1sec | into int)
         if $reset <= $now { return "Daily quota available" }
         return $"Daily quota exhausted · resets (reset-at $reset)"
@@ -83,7 +83,7 @@ def quota-exhausted [agent: string] {
     if $retry == null { return "Daily quota exhausted · reset time unavailable" }
     let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
     let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
-    let reset = ((date now) + ($seconds * 1sec)) | into int
+    let reset = ((((date now) + ($seconds * 1sec)) | into int) / (1sec | into int)) | into int
     $"Daily quota exhausted · resets (reset-at $reset)"
 }
 
