@@ -118,6 +118,7 @@ in
     // discoveryLinks "grok/skills"
     // discoveryLinks "crush/skills"
     // {
+      "codex/ipc/.keep".text = "";
       "kimi-code/AGENTS.md".source = ../files/AGENTS.md;
       "kimi-code/server/.keep".text = "";
       "opencode/AGENTS.md".source = ../files/AGENTS.md;
@@ -143,7 +144,9 @@ in
   '';
 
   home.file =
-    lib.mapAttrs' (
+    # Antigravity CLI discovers global skills through this Gemini directory.
+    discoveryLinks ".gemini/antigravity-cli/skills"
+    // lib.mapAttrs' (
       name: spec:
       lib.nameValuePair ".local/bin/${name}" {
         source = pkgs.replaceVars ../files/libexec/launch-agent.nu (
