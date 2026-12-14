@@ -363,6 +363,37 @@
       ]
     },
     {
+      "id": "package/antigravity-cli",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-12-14T08:53:50Z"
+      },
+      "priority": 0,
+      "version": "1.5.13",
+      "location": "home/modules/development.nix; flake.nix",
+      "contexts": "declaration: unstable.antigravity-cli; command-line agent selected for Home Manager",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "antigravity-cli",
+          "path": "/nix/store/g9g38wsk403mvzg4xr21m2jcsiwxpi46-antigravity-cli-1.5.13",
+          "version": "1.5.13",
+          "scope": "declaration: unstable.antigravity-cli",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/antigravity-ide-fhs",
       "maintenance": {
         "repository": null,
@@ -379,8 +410,8 @@
       "priority": 0,
       "version": "2.9.0",
       "location": "home/modules/development.nix; flake.nix",
-      "contexts": "declaration: unstable.antigravity-ide-fhs; FHS-wrapped agentic IDE selected for Home Manager",
-      "audit": "— / —; pending",
+      "contexts": "retired declaration: unstable.antigravity-ide-fhs; FHS-wrapped agentic IDE formerly selected for Home Manager",
+      "audit": "— / —; pending; retired 2026-12-14 (replaced by unstable.antigravity-cli)",
       "variants": [
         {
           "name": "antigravity-ide",
