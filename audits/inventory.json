@@ -9637,7 +9637,7 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "0a7d2878ee0da344f3ebf8779f85a92d12f480b76d80c247db2f3848c6d3c141"
+      "sha256": "a27d2ccf45f638dfe2c609781044d8923c756709c0da11ae1d87c024dec83eb7"
     },
     {
       "path": "home/files/libexec/nvidia-settings.nu",
@@ -9653,7 +9653,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "31f918189f0e186b3c4c13f27d3e008b0c35ebec30953848e2eed200f66b4fb5"
+      "sha256": "3115520550a1ef3f12fdae36150fd6305bc472ac1e49f39a1f38288cb2db26b6"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",

@@ -35,8 +35,8 @@ def verify-public [slug: string, token: string] {
     let response = (with-env {GH_TOKEN: $token, GH_PROMPT_DISABLED: "1"} {
         ^"@gh@" api --hostname github.com $"repos/($slug)" --jq '[.visibility, .full_name] | @tsv' | complete
     })
-    let expected = $"public(char tab)($slug | str downcase)"
-    if ($response.exit_code != 0) or (($response.stdout | str trim | str downcase) != $expected) {
+    let expected = $"public(char tab)($slug | str lowercase)"
+    if ($response.exit_code != 0) or (($response.stdout | str trim | str lowercase) != $expected) {
         error make {msg: $"gh could not verify ($slug) as a public GitHub repository"}
     }
 }

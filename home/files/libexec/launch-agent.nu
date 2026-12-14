@@ -62,9 +62,21 @@ def launch [
             }
         }
         deepseek => {
-            let runner = ["@env@" "OPENCODE_DISABLE_PROJECT_CONFIG=true" $EXECUTABLE]
+            # OpenCode's TUI reads the model from configuration; only run
+            # accepts a model flag in the installed OpenCode release.
+            let config = {
+                model: $MODEL
+                small_model: $MODEL
+                enabled_providers: [opencode]
+            } | to json --raw
+            let runner = [
+                "@env@"
+                "OPENCODE_DISABLE_PROJECT_CONFIG=true"
+                $"OPENCODE_CONFIG_CONTENT=($config)"
+                $EXECUTABLE
+            ]
             if $prompt == null {
-                [...$runner --auto ...$args --model $MODEL]
+                [...$runner --standalone --auto ...$args]
             } else {
                 [
                     ...$runner
