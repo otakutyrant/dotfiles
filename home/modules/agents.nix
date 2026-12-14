@@ -294,6 +294,21 @@ in
           };
           kimiHome = config.home.sessionVariables.KIMI_CODE_HOME;
           grokHome = config.home.sessionVariables.GROK_HOME;
+          kimi = lib.getExe pkgs.local.kimi-code;
+          timeout = lib.getExe' pkgs.coreutils "timeout";
+          xdgShim = pkgs.linkFarm "agent-usage-xdg-open-shim" [
+            {
+              name = "xdg-open";
+              path = pkgs.writeTextFile {
+                name = "xdg-open.nu";
+                executable = true;
+                text = ''
+                  #!${lib.getExe pkgs.nushell} --no-config-file
+                  exit 0
+                '';
+              };
+            }
+          ];
         };
         executable = true;
       };

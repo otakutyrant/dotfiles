@@ -333,6 +333,12 @@ contains the Kimi quota collector merged in
 the managed credential from the configured base URL and OAuth host. The
 temporary fork row in the 2026-12-02 report is resolved.
 
+`agent --usages` now retries Kimi once after a bounded `kimi login` when the
+collector reports an expired access token. Kimi's login path refreshes an
+existing token through its own credential lock and rotation; the retry hides
+`xdg-open` so a revoked token cannot open a browser from a quota query, and a
+missing refresh token still surfaces the collector's login instruction.
+
 The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
 selects Grok 4.7. These are launcher settings for the existing pinned packages.
 

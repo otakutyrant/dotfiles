@@ -129,9 +129,9 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:69c8b9ccaf1ce2e5f0f6237c373684f091d1d4fb09546d856799ca5a39847c12",
+      "version": "sha256:e79d78633f5630bf56a9772e6cf0832807616c6490371ece49c7f886717d8c06",
       "location": "home/modules/agents.nix",
-      "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
+      "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, quota reporting with a bounded Kimi credential refresh before retrying an expired reading",
       "audit": "— / —; pending"
     },
     {

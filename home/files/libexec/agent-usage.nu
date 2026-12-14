@@ -1,5 +1,36 @@
 #!@nu@ --no-config-file
 
+def collect-quotas [plugin: record] {
+    let binary = $plugin.plugin_root | path join bin/usagebar
+    let result = (with-env {KIMI_CODE_HOME: "@kimiHome@", GROK_HOME: "@grokHome@"} {
+        ^$binary --config-dir "@usageConfig@" collect --all --quotas-only --format v1 --panes '[]' | complete
+    })
+    if $result.exit_code != 0 { return [] }
+    let snapshot = $result.stdout | from json
+    if $snapshot.version? == 1 { $snapshot.providers } else { [] }
+}
+
+def kimi-expired [providers: list<any>] {
+    $providers | any {|provider|
+        let expired = ($provider.note? | default "") | str contains "expired or unavailable"
+        ($provider.family == "kimi") and ($provider.status == "needs-login") and $expired
+    }
+}
+
+# The collector reads the stored access token but never refreshes it. Kimi's
+# own login path refreshes an existing token through ensureFresh() and owns the
+# credential lock and rotation. Put a no-op xdg-open first on PATH so a revoked
+# token cannot open a browser from a quota query, and bound the call so the
+# device flow cannot hold the command open. Failure stays silent; the collector
+# reports the remaining state.
+def refresh-kimi [] {
+    try {
+        with-env {KIMI_CODE_HOME: "@kimiHome@", PATH: (["@xdgShim@"] ++ $env.PATH)} {
+            ^"@timeout@" 20 "@kimi@" login | complete | ignore
+        }
+    } catch { null }
+}
+
 def quotas [] {
     let plugins = try { open "@registry@" } catch { return [] }
     let plugin = (
@@ -7,13 +38,11 @@ def quotas [] {
         | where {|entry| $entry.plugin_id == "usagebar" and $entry.enabled }
         | first
     )
-    let binary = $plugin.plugin_root | path join bin/usagebar
-    let result = (with-env {KIMI_CODE_HOME: "@kimiHome@", GROK_HOME: "@grokHome@"} {
-        ^$binary --config-dir "@usageConfig@" collect --all --quotas-only --format v1 --panes '[]' | complete
-    })
-    if $result.exit_code != 0 { return [] }
-    let snapshot = $result.stdout | from json
-    if $snapshot.version == 1 { $snapshot.providers } else { [] }
+    let providers = (collect-quotas $plugin)
+    if not (kimi-expired $providers) { return $providers }
+    refresh-kimi
+    let refreshed = (collect-quotas $plugin)
+    if ($refreshed | is-empty) { $providers } else { $refreshed }
 }
 
 # The collector reports epoch seconds in UTC; show the reset in local time.
