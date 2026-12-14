@@ -50,12 +50,34 @@ def reset-at [seconds: int] {
     $seconds * (1sec | into int) | into datetime | date to-timezone local | format date '%F %T %Z'
 }
 
+# The collector keeps usedPercentage fractional but rounds remainingPercent to
+# an integer, so a window can read "1.85% used · 98% remaining". Derive both
+# sides from the same ratio and drop trailing zeros.
+def percent [value: number] {
+    let rounded = $value | into float | math round --precision 2
+    if $rounded == ($rounded | math floor) {
+        $rounded | into int
+    } else {
+        $rounded
+    }
+}
+
+def remaining-percent [window: record] {
+    if $window.usedPercentage? == null {
+        $window.remainingPercent? | default 0
+    } else {
+        100 - $window.usedPercentage
+    }
+}
+
 def quota-window [windows: list<any>, minutes: int] {
     let window = $windows | where windowMinutes == $minutes | first
     let reset = if $window.resetsAt? != null {
         $" · resets (reset-at $window.resetsAt)"
     } else { "" }
-    $"($window.usedPercentage)% used · ($window.remainingPercent)% remaining($reset)"
+    let used = (percent $window.usedPercentage)
+    let remaining = (percent (remaining-percent $window))
+    $"($used)% used · ($remaining)% remaining($reset)"
 }
 
 def describe [providers: list<any>, family: string] {
@@ -75,7 +97,8 @@ def describe [providers: list<any>, family: string] {
         let details = [$provider.planType? $provider.source? $provider.status? ($provider.note? | default $provider.action?)]
             | compact | where {|value| $value != "" } | str join " · "
         let other = $windows | where {|window| $window.windowMinutes not-in [300 10080] } | each {|window|
-            $"($window.tag) ($window.remainingPercent)% remaining ($window.resetIn)"
+            let remaining = (percent (remaining-percent $window))
+            $"($window.tag) ($remaining)% remaining ($window.resetIn)"
         } | str join " · "
         {
             Agent: $family
