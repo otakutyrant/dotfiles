@@ -25,7 +25,7 @@ def quotas [] {
     )
     let configs = "@providerConfigs@" | from json
     [codex kimi grok]
-    | par-each {|family| collect-provider-quotas $plugin $family $configs.$family }
+    | par-each {|family| collect-provider-quotas $plugin $family ($configs | get $family) }
     | flatten
 }
 
@@ -88,14 +88,15 @@ def quota-exhausted [agent: string] {
 }
 
 def provider [providers: list<any>, family: string] {
-    try {
-        $providers | where family == $family | first
-    } catch {
+    let selected = $providers | where family == $family
+    if ($selected | is-empty) {
         {
             windows: []
             status: "unavailable"
             note: "No reading from the installed Agent Usage collector"
         }
+    } else {
+        $selected | first
     }
 }
 
