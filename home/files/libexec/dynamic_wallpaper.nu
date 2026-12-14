@@ -57,7 +57,7 @@ def main []: nothing -> nothing {
 
     let videos = (
         glob ($WALLPAPER_DIRECTORY | path join "**" "*")
-        | where { (($it | path parse).extension | str lowercase) in $VIDEO_EXTENSIONS }
+        | where {|video| (($video | path parse).extension | str lowercase) in $VIDEO_EXTENSIONS }
     )
     if ($videos | is-empty) {
         error make {
