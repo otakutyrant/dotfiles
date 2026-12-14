@@ -285,10 +285,6 @@ links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 Dotfiles manages agent releases through Nix. The installed agent commands
 suppress prompts to update themselves at startup.
 
-The shared agent instructions use `skills-footer [<skill> ...]` to format the
-final response's skill disclosure. Each agent supplies the names it applied to
-the current prompt.
-
 The `agy` launcher redirects Antigravity's fixed `~/.gemini` paths into the XDG
 config, cache, and state directories. Its settings select the Gemini API
 provider, and its skill discovery links point into the shared XDG data tree.

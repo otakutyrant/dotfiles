@@ -67,16 +67,6 @@ let
     patches = (previous.patches or [ ]) ++ [ ../files/patches/crush-no-release-check.patch ];
   });
 
-  skillsFooter = pkgs.callPackage ../../lib/no-network.nix { } (
-    pkgs.writeTextFile {
-      name = "skills-footer";
-      destination = "/bin/skills-footer";
-      executable = true;
-      text = builtins.replaceStrings [ "@nu@" ] [ (lib.getExe pkgs.nushell) ] (
-        builtins.readFile ../files/libexec/skills-footer.nu
-      );
-    }
-  );
   relativeRoot = "agents/skills";
   sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
   entries = builtins.readDir tyrantSkills;
@@ -344,7 +334,6 @@ in
     crush
     pi
     antigravity
-    skillsFooter
 
     pkgs.strace # Codex uses strace to diagnose process and system-call behavior.
     pkgs.rsync # Codex uses rsync for efficient, metadata-aware file synchronization.

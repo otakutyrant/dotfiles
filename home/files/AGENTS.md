@@ -145,6 +145,8 @@ release is published.
 
 # Disclose applied skills in every final response.
 
-Run `skills-footer` with one argument per skill applied to the current prompt.
-Use no arguments if no skills were applied. End the final response with the
-exact line the command prints. Count only skills used for this prompt.
+End every final response with `Skills applied: <skill names>`, listing exactly
+the skills applied to the single prompt that triggered that response. Do not
+include skills applied only to earlier prompts in the conversation. Write
+`Skills applied: None` when that prompt did not apply any skill, so every
+response reports its own prompt-specific skill use explicitly.

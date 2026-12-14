@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:5943d0f83bae5818d102f4843087799c76dc835f8b7f5c6bfbb28c8183e2bed6",
+      "version": "sha256:69c8b9ccaf1ce2e5f0f6237c373684f091d1d4fb09546d856799ca5a39847c12",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -7698,7 +7698,7 @@
       "version": "sha256:02522bce1bd8e2905cfa9338e48feaa2805a4a031c619295c3854ab293530f1d",
       "location": "home/modules/agents.nix",
       "contexts": "Local Nushell command that formats the agent skill-disclosure footer, installed with networking disabled",
-      "audit": "— / —; pending"
+      "audit": "— / —; retired 2026-12-14"
     },
     {
       "id": "package/starship",
@@ -9465,7 +9465,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "04055802691095a20b0a441ba3df8b5249862cb75a0785102f296a3a43a80480"
+      "sha256": "3159721bda2cde8e1df738e2b10529f03d065ae2560055bb6a1ff64432aad81c"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9690,10 +9690,6 @@
     {
       "path": "home/files/libexec/screenshot_delay.nu",
       "sha256": "a9ece4a2a3caa55c13ecc042fdb2131a4a82c5c82b0771d257f367fc47fb2f63"
-    },
-    {
-      "path": "home/files/libexec/skills-footer.nu",
-      "sha256": "02522bce1bd8e2905cfa9338e48feaa2805a4a031c619295c3854ab293530f1d"
     },
     {
       "path": "home/files/libexec/start-desktop-session.sh",
