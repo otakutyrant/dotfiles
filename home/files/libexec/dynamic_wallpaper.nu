@@ -86,7 +86,8 @@ def main []: nothing -> nothing {
         # Use bottom above background-layer swaybg, but beneath normal windows.
         "-l", "bottom"
         "-p"
-        "-o", "no-audio --loop --no-resume-playback --no-save-position-on-quit --hwdec=auto-safe --profile=fast"
+        "-o"
+        "no-audio --loop --no-resume-playback --no-save-position-on-quit --hwdec=auto-safe --profile=fast"
         DP-3
         $video
     ]

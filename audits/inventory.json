@@ -647,7 +647,7 @@
       "sourceHash": "sha256-zGl7xxA+dd1dyJbqn08q4gLmo5EFnhYDzOI456UdeuY=",
       "vendorHash": "sha256-KpmBF3cgrGmoLcaGnzWfDAb3ZHpkwdFokkJVrNu9Xeo=",
       "patches": {
-        "home/files/patches/crush-no-release-check.patch": "sha256:9d3e71d1a99aacb097e95416664e49ae2bc9d6e02e8d3d1829036043584d9ee5"
+        "home/files/patches/crush-no-release-check.patch": "sha256:d277b134c256f8079a824dfe893dd6470e03615d6ca44d92bed7acc9fcdef7c2"
       },
       "contexts": "declaration: unstable.crush from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; standalone CLI with a local patch disabling the background release check",
       "audit": "— / —; pending",
@@ -9637,7 +9637,7 @@
     },
     {
       "path": "home/files/libexec/dynamic_wallpaper.nu",
-      "sha256": "5c63cedb345883c60a9bb86de70516c2ab57a7b6825f081ad25d1c048f5abbfd"
+      "sha256": "318f7452a539f343c21480a13ce80419e0dff66c31fe17c654f00012b91f3080"
     },
     {
       "path": "home/files/libexec/gh.nu",
@@ -9689,7 +9689,7 @@
     },
     {
       "path": "home/files/patches/crush-no-release-check.patch",
-      "sha256": "9d3e71d1a99aacb097e95416664e49ae2bc9d6e02e8d3d1829036043584d9ee5"
+      "sha256": "d277b134c256f8079a824dfe893dd6470e03615d6ca44d92bed7acc9fcdef7c2"
     },
     {
       "path": "home/files/rime/default.custom.yaml",
