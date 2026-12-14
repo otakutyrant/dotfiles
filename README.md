@@ -282,8 +282,15 @@ links that point into the XDG data tree. The
 [agents module](home/modules/agents.nix) owns installation and the discovery
 links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 
-Antigravity CLI uses discovery links under `~/.gemini/antigravity-cli/skills`
-that point into the same XDG data tree.
+The `agy` launcher redirects Antigravity's fixed `~/.gemini` paths into the XDG
+config, cache, and state directories. Its settings select the Gemini API
+provider, and its skill discovery links point into the shared XDG data tree.
+Home Manager copies the shared Gemini configuration once and preserves the
+original directory. Existing legacy conversations remain there.
+
+Store the Antigravity API key in GNOME Keyring with
+`secret-tool store --label="Gemini for Antigravity" service gemini role antigravity`.
+The launcher supplies the key as `GEMINI_API_KEY` when it starts Antigravity.
 
 Global instructions and workspace routing are maintained under `home/files`.
 Codex, Kimi Code, OpenCode, and Pi Coding Agent install the shared `AGENTS.md`

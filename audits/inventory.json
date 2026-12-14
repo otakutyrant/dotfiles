@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:0ae5e50360a40daf0abbf4d298693e7e3dec42c561effb20c1e7db88ecf3281c",
+      "version": "sha256:347dfb625ad736d004d22cfeb390db4418817016dd572ad1ef776d4937596925",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -393,7 +393,7 @@
       "priority": 0,
       "version": "1.5.13",
       "location": "home/modules/agents.nix; flake.nix",
-      "contexts": "declaration: unstable.antigravity-cli; command-line agent selected for Home Manager",
+      "contexts": "declaration: unstable.antigravity-cli; XDG paths projected into the CLI mount namespace and Gemini API credential read from GNOME Keyring",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -9452,6 +9452,10 @@
       "sha256": "74493fbbaafa743a3f03eb04ef82041f465f083b20a459d586f217c92781d46e"
     },
     {
+      "path": "home/files/antigravity/settings.json",
+      "sha256": "f61604259fc14294ed668832e71662624fce87af97c436b3f3e7f9bf6540bb57"
+    },
+    {
       "path": "home/files/applications/poweroff.desktop",
       "sha256": "5fd2330fc787dbe376353c7cb357ad95a5dbb154b1744613d72da909e04bf322"
     },
@@ -9606,6 +9610,10 @@
     {
       "path": "home/files/herdr/usagebar-config.toml",
       "sha256": "8d6377536d6261ed8e7b49432521ecbdbbbcbca8b7bd0b340146b928a3a9f747"
+    },
+    {
+      "path": "home/files/libexec/agy.nu",
+      "sha256": "07167712b1569b5dce0c9aacc2c9b5f1600dd2d01db2dc02f33cd2d830f82044"
     },
     {
       "path": "home/files/libexec/agent-usage.nu",

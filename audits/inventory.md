@@ -324,3 +324,7 @@ origin, and the system polkit actions for launching agents were removed.
 
 The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
 selects Grok 4.7. These are launcher settings for the existing pinned packages.
+
+Antigravity CLI retains its pinned package and uses a launcher that projects its
+XDG directories onto the native Gemini paths. The launcher reads its Gemini API
+key from GNOME Keyring.

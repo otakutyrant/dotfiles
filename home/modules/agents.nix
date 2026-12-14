@@ -63,6 +63,9 @@ let
     };
   };
   geminiModel = "gemini-3.8-flash";
+  antigravityState = "${config.xdg.stateHome}/antigravity";
+  antigravityConfig = "${config.xdg.configHome}/antigravity";
+  antigravityLegacy = "${config.home.homeDirectory}/.gemini";
   codexLauncher = model: effort: {
     executable = lib.getExe' codexWithFasterScrolling "codex";
     inherit model effort;
@@ -126,7 +129,28 @@ in
       "pi/agent/AGENTS.md".source = ../files/AGENTS.md;
       "grok/AGENTS.md".source = ../files/AGENTS.md;
       "AGENTS.md".source = ../files/AGENTS.md;
+      "antigravity/settings.json".source = ../files/antigravity/settings.json;
+      "antigravity/shared/.keep".text = "";
     };
+
+  xdg.stateFile = discoveryLinks "antigravity/antigravity-cli/skills" // {
+    "antigravity/antigravity-cli/settings.json".source =
+      config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
+  };
+
+  # Seed the CLI's copy of the shared Gemini configuration once. Other Gemini
+  # applications still use the original directory.
+  # no-bash-allow: Home Manager activation requires its shell DAG interface.
+  home.activation.importAntigravityConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ ! -e ${lib.escapeShellArg "${antigravityState}/.shared-config-imported"} ]; then
+      if [ -d ${lib.escapeShellArg "${antigravityLegacy}/config"} ]; then
+        run ${pkgs.coreutils}/bin/cp -a --update=none -- \
+          ${lib.escapeShellArg "${antigravityLegacy}/config/."} \
+          ${lib.escapeShellArg "${antigravityConfig}/shared"}
+      fi
+      run ${pkgs.coreutils}/bin/touch ${lib.escapeShellArg "${antigravityState}/.shared-config-imported"}
+    fi
+  '';
 
   home.sessionVariables = {
     KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
@@ -145,9 +169,7 @@ in
   '';
 
   home.file =
-    # Antigravity CLI discovers global skills through this Gemini directory.
-    discoveryLinks ".gemini/antigravity-cli/skills"
-    // lib.mapAttrs' (
+    lib.mapAttrs' (
       name: spec:
       lib.nameValuePair ".local/bin/${name}" {
         source = pkgs.replaceVars ../files/libexec/launch-agent.nu (
@@ -176,6 +198,19 @@ in
       };
       ".local/bin/sandbox" = {
         source = sandbox;
+        executable = true;
+      };
+      ".local/bin/agy" = {
+        source = pkgs.replaceVars ../files/libexec/agy.nu {
+          inherit secretTool;
+          nu = lib.getExe pkgs.nushell;
+          bwrap = lib.getExe pkgs.bubblewrap;
+          agy = lib.getExe' pkgs.unstable.antigravity-cli "agy";
+          legacyDirectory = antigravityLegacy;
+          stateDirectory = antigravityState;
+          sharedConfig = "${antigravityConfig}/shared";
+          cacheDirectory = "${config.xdg.cacheHome}/antigravity";
+        };
         executable = true;
       };
       ".local/bin/codex" = {
