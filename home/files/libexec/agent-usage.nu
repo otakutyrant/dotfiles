@@ -68,23 +68,23 @@ def quota-exhausted [agent: string] {
             | query db "SELECT json_extract(data, '$.time.created') AS created, json_extract(data, '$.error.retryAfterMs') AS retry FROM session_message WHERE json_extract(data, '$.model.id') = 'deepseek-v4.1-flash-free' AND json_extract(data, '$.error.retryAfterMs') IS NOT NULL ORDER BY created DESC LIMIT 1"
             | first
         } catch { null }
-        if $record == null { return "No daily limit reported" }
+        if $record == null { return "Daily quota  No daily limit reported" }
         let reset = (($record.created + $record.retry) / 1000) | into int
         let now = (date now | into int) / (1sec | into int)
-        if $reset <= $now { return "Daily quota available" }
-        return $"Daily quota exhausted · resets (reset-at $reset)"
+        if $reset <= $now { return "Daily quota  Available" }
+        return $"Daily quota  0% remaining · resets (reset-at $reset)"
     }
 
-    let log = try { open --raw "@opencodeLog@" } catch { return "No daily limit reported" }
+    let log = try { open --raw "@opencodeLog@" } catch { return "Daily quota  No daily limit reported" }
     let entries = $log | lines | where {|line| $line | str contains "per day limit exceeded" }
     let entry = $entries | last
-    if $entry == null { return "No daily limit reported" }
+    if $entry == null { return "Daily quota  No daily limit reported" }
     let retry = $entry | parse -r 'Please retry in (?P<delay>[0-9hms.]+)' | get -o 0.delay
-    if $retry == null { return "Daily quota exhausted · reset time unavailable" }
+    if $retry == null { return "Daily quota  0% remaining · reset time unavailable" }
     let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
     let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
     let reset = ((((date now) + ($seconds * 1sec)) | into int) / (1sec | into int)) | into int
-    $"Daily quota exhausted · resets (reset-at $reset)"
+    $"Daily quota  0% remaining · resets (reset-at $reset)"
 }
 
 def provider [providers: list<any>, family: string] {
