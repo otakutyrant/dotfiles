@@ -70,26 +70,6 @@ def remaining-percent [window: record] {
     }
 }
 
-def daily-limit [agent: string] {
-    let log = try { open --raw "@opencodeLog@" } catch { return "No daily limit reported" }
-    let pattern = if $agent == "deepseek" {
-        "Free usage limit reached"
-    } else {
-        "per day limit exceeded"
-    }
-    let entry = $log | lines | where {|line| $line | str contains $pattern } | last
-    if $entry == null { return "No daily limit reported" }
-    let retry = $entry | parse -r 'Please retry in (?P<delay>[0-9hms.]+)' | get -o 0.delay
-    if $retry == null {
-        return "Exceeded · reset time unavailable"
-    }
-    let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
-    let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
-    let reset = (date now) + ($seconds * 1sec)
-    let local_reset = $reset | date to-timezone local | format date '%F %T %Z'
-    $"Exceeded · resets ($local_reset)"
-}
-
 def quota-window [windows: list<any>, minutes: int] {
     let window = $windows | where windowMinutes == $minutes | first
     let reset = if $window.resetsAt? != null {
@@ -98,6 +78,18 @@ def quota-window [windows: list<any>, minutes: int] {
     let used = (percent $window.usedPercentage)
     let remaining = (percent (remaining-percent $window))
     $"($used)% used · ($remaining)% remaining($reset)"
+}
+
+def provider [providers: list<any>, family: string] {
+    try {
+        $providers | where family == $family | first
+    } catch {
+        {
+            windows: []
+            status: "unavailable"
+            note: "No reading from the installed Agent Usage collector"
+        }
+    }
 }
 
 def describe [providers: list<any>, family: string, five_hour: bool = true] {
@@ -129,35 +121,56 @@ def describe [providers: list<any>, family: string, five_hour: bool = true] {
     }
 }
 
-# Show quota windows and reset times for the configured agents.
+# Render one executable command and any quota windows supplied for it.
+def render-agent [
+    heading: string
+    provider: record
+    five_hour: bool = true
+    weekly: bool = true
+] {
+    let windows = $provider.windows? | default []
+    let details = [
+        $provider.planType?
+        $provider.source?
+        $provider.status?
+        ($provider.note? | default $provider.action?)
+    ]
+    | compact
+    | where {|value| $value != "" }
+    | str join " · "
+    let five_hour_line = if $five_hour {
+        try { $"  5-hour quota  (quota-window $windows 300)" } catch { "  5-hour quota  Unavailable" }
+    } else { null }
+    let weekly_line = if $weekly {
+        try { $"  Weekly quota  (quota-window $windows 10080)" } catch { "  Weekly quota  Unavailable" }
+    } else { null }
+    [$heading $five_hour_line $weekly_line $"  ($details)"]
+    | compact
+    | str join (char newline)
+}
+
+# Show executable commands with the quota information each provider publishes.
 def main [] {
     let providers = try { quotas } catch { [] }
-    let rows = [
-        ...(describe $providers codex)
-        ...(describe $providers kimi)
-        {
-            Agent: deepseek
-            "5-hour quota": null
-            "Weekly quota": null
-            "Daily quota": (daily-limit deepseek)
-            Details: "OpenCode Console · DeepSeek V4.1 Flash Free"
-        }
-        ...(describe $providers grok false)
-        {
-            Agent: gemini
-            "5-hour quota": null
-            "Weekly quota": null
-            "Daily quota": (daily-limit gemini)
-            Details: "Gemini API usage and rate limits are per project · Google AI Studio"
-        }
-    ]
-    $rows | each {|row|
-        [
-            $row.Agent
-            (if ($row.'5-hour quota'? | default null) == null { null } else { $"  5-hour quota  ($row.'5-hour quota')" })
-            (if $row.'Daily quota'? != null { $"  Daily quota  ($row.'Daily quota')" } else { null })
-            $"  Weekly quota  ($row.'Weekly quota')"
-            $"  ($row.Details)"
-        ] | compact | str join (char newline)
-    } | str join ((char newline) + (char newline))
+    let codex = provider $providers codex
+    let kimi = provider $providers kimi
+    let grok = provider $providers grok
+    let report = [
+        "luna (gpt-6-luna with high reasoning, cheap and paid Plus-tier quota)"
+        "terra (gpt-6.1-terra with medium reasoning, paid Plus-tier quota)"
+        (
+            render-agent "sol (gpt-6.2-sol with medium reasoning, expensive and paid Plus-tier quota)" $codex
+        )
+        (
+            render-agent "kimi (kimi-code/kimi-for-coding, free and extremely limited quota)" $kimi
+        )
+        (
+            "deepseek (opencode/deepseek-v4.1-flash-free, free and extremely limited quota, slow)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + "  OpenCode Console · DeepSeek V4.1 Flash Free"
+        )
+        (render-agent "grok (grok-4.7, paid Plus-tier quota)" $grok false)
+        (
+            "gemini (gemini-3.8-flash, free and extremely limited quota)" + (char newline) + "  5-hour quota  Not published" + (char newline) + "  Weekly quota  Not published" + (char newline) + "  Gemini API usage and rate limits are per project · Google AI Studio"
+        )
+    ] | str join ((char newline) + (char newline))
+    $report
 }
