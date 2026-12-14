@@ -70,6 +70,26 @@ def remaining-percent [window: record] {
     }
 }
 
+def daily-limit [agent: string] {
+    let log = try { open --raw "@opencodeLog@" } catch { return "No daily limit reported" }
+    let pattern = if $agent == "deepseek" {
+        "Free usage limit reached"
+    } else {
+        "per day limit exceeded"
+    }
+    let entry = $log | lines | where {|line| $line | str contains $pattern } | last
+    if $entry == null { return "No daily limit reported" }
+    let retry = $entry | parse -r 'Please retry in (?P<delay>[0-9hms.]+)' | get -o 0.delay
+    if $retry == null {
+        return "Exceeded · reset time unavailable"
+    }
+    let duration = $retry | parse -r '(?:(?P<hours>[0-9.]+)h)?(?:(?P<minutes>[0-9.]+)m)?(?:(?P<seconds>[0-9.]+)s)?' | first
+    let seconds = (($duration.hours? | default 0 | into float) * 3600) + (($duration.minutes? | default 0 | into float) * 60) + ($duration.seconds? | default 0 | into float)
+    let reset = (date now) + ($seconds * 1sec)
+    let local_reset = $reset | date to-timezone local | format date '%F %T %Z'
+    $"Exceeded · resets ($local_reset)"
+}
+
 def quota-window [windows: list<any>, minutes: int] {
     let window = $windows | where windowMinutes == $minutes | first
     let reset = if $window.resetsAt? != null {
@@ -117,15 +137,17 @@ def main [] {
         ...(describe $providers kimi)
         {
             Agent: deepseek
-            "5-hour quota": "Not published"
-            "Weekly quota": "Not published"
+            "5-hour quota": null
+            "Weekly quota": null
+            "Daily quota": (daily-limit deepseek)
             Details: "OpenCode Console · DeepSeek V4.1 Flash Free"
         }
         ...(describe $providers grok false)
         {
             Agent: gemini
-            "5-hour quota": "Not published"
-            "Weekly quota": "Not published"
+            "5-hour quota": null
+            "Weekly quota": null
+            "Daily quota": (daily-limit gemini)
             Details: "Gemini API usage and rate limits are per project · Google AI Studio"
         }
     ]
@@ -133,6 +155,7 @@ def main [] {
         [
             $row.Agent
             (if ($row.'5-hour quota'? | default null) == null { null } else { $"  5-hour quota  ($row.'5-hour quota')" })
+            (if $row.'Daily quota'? != null { $"  Daily quota  ($row.'Daily quota')" } else { null })
             $"  Weekly quota  ($row.'Weekly quota')"
             $"  ($row.Details)"
         ] | compact | str join (char newline)

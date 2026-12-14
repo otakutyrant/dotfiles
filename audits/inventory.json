@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:ae300f892d08c399ff624b8fe7b30f84e295e5ea20ab691d7ef4cae03ede9a54",
+      "version": "sha256:45046e289b30a247535c71d367f0d3aecfc2a7f20f8a7fa3ac0ad963082bfd88",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, quota reporting with a bounded Kimi credential refresh before retrying an expired reading",
       "audit": "— / —; pending"
@@ -9633,7 +9633,7 @@
     },
     {
       "path": "home/files/libexec/agent-usage.nu",
-      "sha256": "d552c4e774664ff6ab20b010c939eed84434005fd62a59048c609000682f5391"
+      "sha256": "52f84f1fac7b829cc75baa05f4d92308590b0fedbcb357dfe319f4bfee9c93b0"
     },
     {
       "path": "home/files/libexec/codeql.nu",

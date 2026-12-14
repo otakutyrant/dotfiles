@@ -319,11 +319,10 @@ entry as `agy`, with separate sandbox state. The three Codex launchers pass
 arguments directly to Codex, which applies its native sandbox settings. Bare
 `codex` exits with model-selection guidance.
 
-`agent-usages` shows five-hour and weekly quota windows and their reset times,
-rendered in the local timezone, where the authenticated provider supplies them.
-It reuses the installed Herdr Agent Usage collector for Codex, Kimi, and Grok.
-OpenCode Console's free model and the Gemini API do not publish those windows
-through this collector. Check Gemini project usage in Google AI Studio.
+`agent-usages` shows five-hour and weekly quota windows for Codex, Kimi, and
+Grok, with Grok's five-hour window omitted. For DeepSeek and Gemini it reports
+daily quota errors recorded by OpenCode and their retry time when supplied by
+the provider.
 
 The host `gh` wrapper reads the GitHub `private-repos` token from GNOME Keyring
 on each invocation and exports it only to GitHub CLI. Host Git uses that wrapper

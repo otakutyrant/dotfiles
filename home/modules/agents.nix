@@ -286,6 +286,7 @@ in
         source = pkgs.replaceVars ../files/libexec/agent-usage.nu {
           nu = lib.getExe pkgs.nushell;
           registry = "${config.xdg.configHome}/herdr/plugins.json";
+          opencodeLog = "${config.xdg.dataHome}/opencode-sandbox/data/opencode/log/opencode.log";
           usageConfig = pkgs.linkFarm "agent-quota-config" {
             "config.toml" = pkgs.replaceVars ../files/herdr/command-usage.toml {
               codexHome = config.home.sessionVariables.CODEX_HOME;
