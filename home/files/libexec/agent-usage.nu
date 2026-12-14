@@ -80,13 +80,13 @@ def quota-window [windows: list<any>, minutes: int] {
     $"($used)% used · ($remaining)% remaining($reset)"
 }
 
-def describe [providers: list<any>, family: string] {
+def describe [providers: list<any>, family: string, five_hour: bool = true] {
     let selected = $providers | where family == $family
     if ($selected | is-empty) {
         return [
             {
                 Agent: $family
-                "5-hour quota": "Unavailable"
+                "5-hour quota": (if $five_hour { "Unavailable" } else { null })
                 "Weekly quota": "Unavailable"
                 Details: "No reading from the installed Agent Usage collector"
             }
@@ -102,7 +102,7 @@ def describe [providers: list<any>, family: string] {
         } | str join " · "
         {
             Agent: $family
-            "5-hour quota": (try { quota-window $windows 300 } catch { "Unavailable" })
+            "5-hour quota": (if $five_hour { try { quota-window $windows 300 } catch { "Unavailable" } } else { null })
             "Weekly quota": (try { quota-window $windows 10080 } catch { "Unavailable" })
             Details: ([$details $other] | where {|value| $value != "" } | str join " · ")
         }
@@ -123,7 +123,7 @@ def main [--usages] {
             "Weekly quota": "Not published"
             Details: "OpenCode Console · DeepSeek V4.1 Flash Free"
         }
-        ...(describe $providers grok)
+        ...(describe $providers grok false)
         {
             Agent: gemini
             "5-hour quota": "Not published"
@@ -134,9 +134,9 @@ def main [--usages] {
     $rows | each {|row|
         [
             $row.Agent
-            $"  5-hour quota  ($row.'5-hour quota')"
+            (if ($row.'5-hour quota'? | default null) == null { null } else { $"  5-hour quota  ($row.'5-hour quota')" })
             $"  Weekly quota  ($row.'Weekly quota')"
             $"  ($row.Details)"
-        ] | str join (char newline)
+        ] | compact | str join (char newline)
     } | str join ((char newline) + (char newline))
 }
