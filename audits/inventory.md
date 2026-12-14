@@ -26,6 +26,10 @@ scripts, patches, and application configuration; runtime-managed editor plugins
 and transitive dependencies are reviewed within that scope, not asserted
 individually audited.
 
+The wlroots screencast portal selects a network-isolated Rofi picker through its
+NixOS service configuration. The Home Manager profile also selects Rofi for
+application launching and clipboard menus.
+
 ## Current standalone audit queue
 
 The standing audit request, narrowed on 2026-11-26, covers currently declared

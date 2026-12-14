@@ -5,6 +5,9 @@
   ...
 }:
 
+let
+  noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
+in
 {
   # Enable Sway as a system login session. User-facing helper packages live in
   # Home Manager, while NixOS provides the compositor and session integration.
@@ -210,6 +213,12 @@
       # The wlroots backend handles Sway screen sharing and screenshots.
       xdg-desktop-portal-wlr
     ];
+    # The portal service's PATH excludes the Home Manager profile. Give it an
+    # explicit picker so PipeWire clients can request a monitor selection.
+    wlr.settings.screencast = {
+      chooser_type = "dmenu";
+      chooser_cmd = "${noNetwork pkgs.rofi}/bin/rofi -dmenu -p 'Select a source to share'";
+    };
     config.common.default = [ "gtk" ];
     # Override Sway's GTK-only default so screen sharing uses wlroots first.
     config.sway.default = lib.mkForce [
