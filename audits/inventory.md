@@ -332,3 +332,8 @@ selects Grok 4.7. These are launcher settings for the existing pinned packages.
 Antigravity CLI retains its pinned package and uses a launcher that projects its
 XDG directories onto the native Gemini paths. The launcher reads its Gemini API
 key from GNOME Keyring.
+
+The `gemini` launcher now selects Gemini 3.8 Flash through Antigravity CLI. It
+shares the managed provider settings and Keyring entry with `agy` and uses its
+own sandbox state. Luna, Terra, and Sol forward to the native Codex CLI. Crush
+remains available through its own command.

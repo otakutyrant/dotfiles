@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:347dfb625ad736d004d22cfeb390db4418817016dd572ad1ef776d4937596925",
+      "version": "sha256:1448776332062dbce2ec5222233fe9f7ea989073990bef24876d5d9468b17be0",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -646,7 +646,7 @@
       "sourceSha256": null,
       "sourceHash": "sha256-zGl7xxA+dd1dyJbqn08q4gLmo5EFnhYDzOI456UdeuY=",
       "vendorHash": "sha256-KpmBF3cgrGmoLcaGnzWfDAb3ZHpkwdFokkJVrNu9Xeo=",
-      "contexts": "declaration: unstable.crush from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; sandboxed CLI",
+      "contexts": "declaration: unstable.crush from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; standalone CLI",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -9454,7 +9454,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "8a4e7c8f256fd9c652223c7305b8849b6a8cc31a05ebff86c1a0b9765712b5da"
+      "sha256": "85e8fe47fbda4bef34d4bbf6bb57434b47414baae5c920feed242a0295d2f4f3"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9605,10 +9605,6 @@
       "sha256": "1577f2755a59c57b8151aa853a72c0a1ca180e56062f753458da05e41cabc9d6"
     },
     {
-      "path": "home/files/crush/crush.json",
-      "sha256": "d224530723b08299148bf1a170fd72fbe1d97e82133236b0ca39cd336478dc30"
-    },
-    {
       "path": "home/files/herdr/command-usage.toml",
       "sha256": "d3de3b99cb5bb6c203bcab3431cc2344d1efcafbbd03210572e38ee6182cbfcf"
     },
@@ -9654,7 +9650,11 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "c414a8542ff0e7ee0ba42f9dac04cee9d3a3ed780cc2808843dd49a2b3a8b7f4"
+      "sha256": "18157ab020e089171a19e5f398626d23a5921aa1689be2258b2f1b7d1a0fa255"
+    },
+    {
+      "path": "home/files/libexec/launch-codex.nu",
+      "sha256": "ed9c7c3722ac20b60504e077a7368bffdddefe9bf4ceb42b63e8dc2a8bb9f2aa"
     },
     {
       "path": "home/files/libexec/nvidia-settings.nu",
@@ -9670,7 +9670,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "3115520550a1ef3f12fdae36150fd6305bc472ac1e49f39a1f38288cb2db26b6"
+      "sha256": "ef71b1483c5e855a2556b632aedc58574fad821ef444516c9a645b873a7c5113"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",
@@ -9730,6 +9730,13 @@
     }
   ],
   "retiredOwnedArtifacts": [
+    {
+      "path": "home/files/crush/crush.json",
+      "sha256": "d224530723b08299148bf1a170fd72fbe1d97e82133236b0ca39cd336478dc30",
+      "retired": "2026-12-14",
+      "successor": "home/files/antigravity/settings.json",
+      "reason": "The gemini launcher now selects Antigravity CLI."
+    },
     {
       "path": "home/files/codex/safety.rules",
       "sha256": "2cd73906a6d916cb8241ce2573d040d33235401960803e56469b9285d43e48e7",

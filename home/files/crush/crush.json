@@ -1,9 +1,0 @@
-{
-  "models": {
-    "large": { "provider": "gemini", "model": "@geminiModel@" },
-    "small": { "provider": "gemini", "model": "@geminiModel@" }
-  },
-  "options": {
-    "context_paths": ["@instructions@"]
-  }
-}

@@ -41,10 +41,8 @@ Start the appropriate agent-specific launcher from the untrusted repository's
 root. Use the launcher interface consistently so the trusted wrapper, rather
 than repository content, owns the isolation policy.
 
-- Run `luna --sandbox`, `terra --sandbox`, or `sol --sandbox` for Codex.
 - Run `kimi`, `deepseek`, `grok`, or `gemini` for the corresponding agent.
-- Add `exec "<prompt>"` after the launcher for bounded delegation. For Codex,
-  use `sol exec --sandbox "<prompt>"` or its Luna or Terra equivalent.
+- Add `exec "<prompt>"` after the launcher for bounded delegation.
 - Use `sandbox --verify-public <agent-command>` for an agent without a dedicated
   launcher.
 
@@ -68,12 +66,6 @@ current user appears in `trusted-users`; never weaken or bypass that check.
 Do not copy or invoke Bubblewrap commands from an untrusted repository. Use the
 trusted launchers maintained under `~/.local/bin` by the dotfiles repository so
 untrusted content cannot redefine the sandbox boundary.
-
-The Codex launchers in `--sandbox` mode invoke Codex with
-`--dangerously-bypass-approvals-and-sandbox`. The trusted outer Bubblewrap
-sandbox is the enforcement boundary: it limits the worker to the current
-repository, the selected agent state, and the explicitly exposed system
-resources. Do not use Codex `--sandbox` options to redefine that boundary.
 
 # Detect Herdr-managed sessions.
 

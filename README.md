@@ -302,15 +302,16 @@ at their XDG configuration paths.
 | `kimi`                 | Kimi Code with K2.8 Preview (high reasoning)         |
 | `deepseek`             | OpenCode with DeepSeek V4.1 Flash Free               |
 | `grok`                 | Grok Build with Grok 4.7                             |
-| `gemini`               | Crush with Gemini 3.8 Flash                          |
+| `gemini`               | Antigravity with Gemini 3.8 Flash                    |
 
 Run `kimi`, `deepseek`, `grok`, and `gemini` at the root of a standalone Git
 clone. The launchers require `gh` to confirm that `origin` is public on
 github.com before starting Bubblewrap. The check leaves local changes within the
-sandbox's trust boundary. All seven commands accept `exec "<prompt>"`. Codex
-uses its native sandbox by default. Add `--sandbox` to the Codex invocation,
-after `exec` for a one-shot task for the same public-repository check and
-Bubblewrap isolation. Bare `codex` exits with model-selection guidance.
+sandbox's trust boundary. All seven commands accept `exec "<prompt>"`. `gemini`
+uses the same provider settings and Keyring entry as `agy`, with separate
+sandbox state. The three Codex launchers pass arguments directly to Codex, which
+applies its native sandbox settings. Bare `codex` exits with model-selection
+guidance.
 
 `agent --usages` shows five-hour and weekly quota windows and reset times where
 the authenticated provider supplies them. It reuses the installed Herdr Agent
@@ -330,10 +331,8 @@ Enter each token when prompted. Use the fine-grained PAT for the private entry
 and the classic PAT with `public_repo` for the public entry. Sandbox commits use
 `otakutyrant@gmail.com`.
 
-For Gemini, store the dedicated API key with
-`secret-tool store --label="Gemini for Crush" service gemini role crush`. The
-sandbox passes that key to Crush as `GEMINI_API_KEY`. Configure Kimi Code and
-Grok Build through their normal sign-in flows in a public clone.
+Configure Kimi Code and Grok Build through their normal sign-in flows in a
+public clone.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.

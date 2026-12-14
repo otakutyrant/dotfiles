@@ -55,8 +55,8 @@ def --wrapped main [
     --no-nix-daemon
     # Require a public github.com origin verified by GitHub CLI.
     --verify-public
-    # Look up a dedicated Gemini API key for this sandbox.
-    --gemini-key
+    # Mount isolated Antigravity state and provide its Gemini API key.
+    --antigravity
     # Agent executable. This is required so the generic launcher never chooses an agent implicitly.
     command: string
     # Arguments and flags passed unchanged to the agent executable.
@@ -99,6 +99,10 @@ def --wrapped main [
     }
     if ($xdg_root != null) and ($state_dir != null) {
         error make {msg: "--xdg-root cannot be combined with --state-dir"}
+    }
+
+    if $antigravity and (($state_dir != null) or ($xdg_root != null)) {
+        error make {msg: "--antigravity supplies its own state paths"}
     }
 
     # Bubblewrap starts with an empty mount namespace. Expose only immutable Nix
@@ -236,9 +240,25 @@ def --wrapped main [
         $arguments = $arguments | append ["--bind" $expanded_root $expanded_root]
     }
 
+    if $antigravity {
+
+        # Use the same managed provider settings and skill links as agy while
+        # keeping sandbox conversations and writable configuration separate.
+        let gemini_home = $host_home | path join .gemini
+        mkdir "@antigravitySandboxCache@"
+        $arguments = $arguments | append [
+            "--bind" "@antigravitySandboxState@"
+            $gemini_home
+            "--bind" "@antigravitySandboxCache@"
+            ($gemini_home | path join antigravity-cli cache)
+            "--ro-bind" "@antigravityConfig@/settings.json"
+            "@antigravityConfig@/settings.json"
+        ]
+    }
+
     let host_data_home = $env.XDG_DATA_HOME? | default ($host_home | path join ".local/share")
     let shared_skills = $host_data_home | path join "agents/skills"
-    if (($state_dir != null) or ($xdg_root != null)) and ($shared_skills | path exists) {
+    if (($state_dir != null) or ($xdg_root != null) or $antigravity) and ($shared_skills | path exists) {
         # Make XDG-backed skill links work without exposing the rest of host data.
         let target_skills = $xdg_data_home | path join "agents/skills"
         let target_agents = $xdg_data_home | path join "agents"
@@ -387,12 +407,12 @@ def --wrapped main [
     # option over a file descriptor so the token stays out of the process list.
     hide-env --ignore-errors GH_TOKEN GITHUB_TOKEN
     $env.DOTFILES_SANDBOX_GH_TOKEN = $github_token
-    let gemini_keyring = if $gemini_key {
-        let lookup = (^"@secretTool@" lookup service gemini role crush | complete)
+    let gemini_keyring = if $antigravity {
+        let lookup = (^"@secretTool@" lookup service gemini role antigravity | complete)
         let key = $lookup.stdout | str trim
         if $lookup.exit_code != 0 or ($key | is-empty) {
             error make {
-                msg: "Gemini requires an API key in GNOME Keyring (service gemini, role crush)"
+                msg: "Gemini requires an API key in GNOME Keyring (service gemini, role antigravity)"
             }
         }
         {DOTFILES_SANDBOX_GEMINI_KEY: $key}

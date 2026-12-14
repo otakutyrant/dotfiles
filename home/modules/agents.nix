@@ -49,34 +49,39 @@ let
       source = config.lib.file.mkOutOfStoreSymlink "${sharedRoot}/${baseNameOf target}";
     });
   secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+  antigravitySandboxState = "${antigravityState}/sandbox";
+  antigravitySandboxCache = "${config.xdg.cacheHome}/antigravity/sandbox";
   sandbox = pkgs.replaceVars ../files/libexec/sandbox.nu {
-    inherit secretTool;
+    inherit
+      secretTool
+      antigravitySandboxState
+      antigravitySandboxCache
+      antigravityConfig
+      ;
     git = lib.getExe pkgs.gitMinimal;
     gh = lib.getExe pkgs.gh;
     python = "${pkgs.python3}/bin/python3";
     credentialHandoff = "${../files/libexec/sandbox_bwrap.py}";
   };
-  crushConfig = pkgs.linkFarm "gemini-crush-config" {
-    "crush.json" = pkgs.replaceVars ../files/crush/crush.json {
-      inherit geminiModel;
-      instructions = ../files/AGENTS.md;
-    };
-  };
   geminiModel = "gemini-3.8-flash";
   antigravityState = "${config.xdg.stateHome}/antigravity";
   antigravityConfig = "${config.xdg.configHome}/antigravity";
   antigravityLegacy = "${config.home.homeDirectory}/.gemini";
-  codexLauncher = model: effort: {
-    executable = lib.getExe' codexWithFasterScrolling "codex";
-    inherit model effort;
-    state = config.home.sessionVariables.CODEX_HOME;
-    stateEnv = "CODEX_HOME";
-    socketDir = "ipc";
+  codexLaunchers = {
+    luna = {
+      model = "gpt-6-luna";
+      effort = "high";
+    };
+    terra = {
+      model = "gpt-6.1-terra";
+      effort = "medium";
+    };
+    sol = {
+      model = "gpt-6.2-sol";
+      effort = "medium";
+    };
   };
   launchers = {
-    luna = codexLauncher "gpt-6-luna" "high";
-    terra = codexLauncher "gpt-6.1-terra" "medium";
-    sol = codexLauncher "gpt-6.2-sol" "medium";
     kimi = {
       executable = lib.getExe pkgs.local.kimi-code;
       model = "kimi-code/kimi-for-coding";
@@ -97,10 +102,8 @@ let
       stateEnv = "GROK_HOME";
     };
     gemini = {
-      executable = lib.getExe pkgs.unstable.crush;
-      model = "gemini/${geminiModel}";
-      xdgRoot = "${config.xdg.dataHome}/crush-sandbox";
-      inherit crushConfig;
+      executable = lib.getExe' pkgs.unstable.antigravity-cli "agy";
+      model = geminiModel;
     };
   };
 in
@@ -111,7 +114,6 @@ in
     })
     // {
       "opencode-sandbox/.keep".text = "";
-      "crush-sandbox/.keep".text = "";
     };
 
   xdg.configFile =
@@ -133,10 +135,15 @@ in
       "antigravity/shared/.keep".text = "";
     };
 
-  xdg.stateFile = discoveryLinks "antigravity/antigravity-cli/skills" // {
-    "antigravity/antigravity-cli/settings.json".source =
-      config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
-  };
+  xdg.stateFile =
+    discoveryLinks "antigravity/antigravity-cli/skills"
+    // discoveryLinks "antigravity/sandbox/antigravity-cli/skills"
+    // {
+      "antigravity/antigravity-cli/settings.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
+      "antigravity/sandbox/antigravity-cli/settings.json".source =
+        config.lib.file.mkOutOfStoreSymlink "${antigravityConfig}/settings.json";
+    };
 
   # Seed the CLI's copy of the shared Gemini configuration once. Other Gemini
   # applications still use the original directory.
@@ -183,13 +190,25 @@ in
             socketDir = "";
             xdgRoot = "";
             effort = "";
-            inherit crushConfig;
           }
           // spec
         );
         executable = true;
       }
     ) launchers
+    // lib.mapAttrs' (
+      name: spec:
+      lib.nameValuePair ".local/bin/${name}" {
+        source = pkgs.replaceVars ../files/libexec/launch-codex.nu (
+          spec
+          // {
+            nu = lib.getExe pkgs.nushell;
+            executable = lib.getExe' codexWithFasterScrolling "codex";
+          }
+        );
+        executable = true;
+      }
+    ) codexLaunchers
     // {
       # Keep project routing outside the global Codex context.
       "Projects/AGENTS.md" = {
