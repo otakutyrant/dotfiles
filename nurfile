@@ -1040,17 +1040,90 @@ def assess-repository-forgejo [repository: string, year_start: string, month_sta
     }
 }
 
-# Compare declared Nix packages' upstream activity or a GitHub repository
-# over rolling 365-day and 30-day windows. GitHub search indexing can lag; REST
-# rejects incomplete results. Return typed records unless display flags are set.
+def upstream-forge-url [url: string]: nothing -> any {
+    let candidate = $url
+    | str replace --regex '^(?:git\+)?(?:https?|git)://(?:codeload\.(?=github\.com/))?' https://
+    let repository = if ($candidate | str starts-with https://gitlab.) {
+        $candidate
+        | str replace --regex '/-/.*$' ''
+        | parse --regex '^(?<root>https://gitlab\.[A-Za-z0-9.-]+(?:/[A-Za-z0-9._-]+){2,})/?(?:[?#].*)?$'
+        | get --optional 0.root
+    } else {
+        $candidate
+        | parse --regex '^(?<root>https://(?:github\.com|codeberg\.org)/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+)(?:[/?#]|$)'
+        | get --optional 0.root
+    }
+    if $repository != null {
+        $repository | str replace --regex '\.git$' ''
+    }
+}
+
+def nixpkgs-assessment-source [target: string]: nothing -> record {
+    let attribute = $target | str substring 5..
+    let expression = '
+        let
+          nixpkgs = (builtins.getFlake (toString ./.)).inputs.nixpkgs;
+          lib = nixpkgs.lib;
+          pkgs = import nixpkgs {
+            system = builtins.currentSystem;
+            config.allowUnfree = true;
+          };
+          attribute = builtins.getEnv "DOTFILES_ASSESS_NIXPKGS_ATTRIBUTE";
+          package = lib.attrByPath (lib.splitString "." attribute) null pkgs;
+        in
+        if !lib.isDerivation package then null
+        else {
+          unfree = lib.any (license: (license.free or true) == false)
+            (lib.toList (package.meta.license or []));
+          urls = builtins.filter builtins.isString (
+            [ (package.src.gitRepoUrl or null) (package.src.url or null) ]
+            ++ (package.src.urls or [])
+            ++ [ (package.meta.homepage or null) (package.meta.changelog or null) ]
+          );
+        }
+    '
+    # ensure-success checks the captured exit code and preserves Nix diagnostics.
+    # nu-lint-ignore: check_complete_exit_code
+    let result = with-env {DOTFILES_ASSESS_NIXPKGS_ATTRIBUTE: $attribute} {
+        ^nix eval --json --impure --read-only --option allow-import-from-derivation false --expr $expression | complete
+    }
+    ensure-success $result $"Resolving nixpkgs package ($target)"
+    let metadata = try {
+        $result.stdout | from json
+    } catch {|failure|
+        error make {
+            msg: $"Invalid nixpkgs metadata for ($target)"
+            help: $failure.msg
+        }
+    }
+    if $metadata == null {
+        error make {msg: $"($target) does not name a nixpkgs package"}
+    }
+    {
+        package_name: $target
+        repository: (
+            $metadata.urls
+            | each {|url| upstream-forge-url $url }
+            | get --optional 0
+        )
+        unfree: $metadata.unfree
+    }
+}
+
+# Compare upstream activity for declared packages, pkgs.<attribute> from pinned
+# nixpkgs, or a GitHub repository over rolling 365-day and 30-day windows.
+# GitHub search indexing can lag, and REST rejects incomplete results. Return
+# typed records unless display flags are set.
 export def "nur assess-repo" [
     --color
     --left
     --at: string = ""
-    ...targets: string
+    ...targets: string # Declared package names, pkgs.<attribute>, or GitHub repositories.
 ] {
     if ($targets | is-empty) {
-        error make {msg: "Provide a declared Nix package name or GitHub repository"}
+        error make {
+            msg: "Provide a declared package name, pkgs.<attribute>, or GitHub repository"
+        }
     }
     let sources = open data/package-repositories.json
 
@@ -1089,8 +1162,11 @@ export def "nur assess-repo" [
     let rows = (
         $targets
         | each {|target|
-            let direct = not ($target | str starts-with 'package/') and ($target | str contains '/')
-            let source = if $direct {
+            let nixpkgs = $target | str starts-with pkgs.
+            let direct = not $nixpkgs and not ($target | str starts-with 'package/') and ($target | str contains '/')
+            let source = if $nixpkgs {
+                nixpkgs-assessment-source $target
+            } else if $direct {
                 let parts = $target | parse --regex '^(?:https://github[.]com/)?(?<owner>[A-Za-z0-9-]+)/(?<repo>[A-Za-z0-9._-]+)/?$' | get -o 0
                 if $parts == null {
                     error make {msg: $"Expected owner/repo or a GitHub repository URL: ($target)"}
