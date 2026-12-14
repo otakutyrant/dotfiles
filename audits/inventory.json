@@ -402,7 +402,7 @@
           "version": "1.5.13",
           "scope": "declaration: unstable.antigravity-cli",
           "declarations": [
-            "home/modules/development.nix"
+            "home/modules/agents.nix"
           ]
         }
       ]
@@ -436,7 +436,8 @@
             "home/modules/development.nix"
           ]
         }
-      ]
+      ],
+      "retired": "2026-12-14"
     },
     {
       "id": "package/autostart-clash-verge",
@@ -525,7 +526,8 @@
           "name": "chatgpt",
           "path": "/nix/store/jzdg0s7vb08rsbfxy929qb8vhznvyp4h-chatgpt-26.1117.41037",
           "version": "26.1117.41037",
-          "scope": "home"
+          "scope": "home",
+          "declarations": []
         },
         {
           "name": "chatgpt",
@@ -533,7 +535,7 @@
           "version": "26.1117.41037",
           "scope": "declaration: stable nixpkgs chatgpt with bundled Codex",
           "declarations": [
-            "home/modules/development.nix"
+            "home/modules/agents.nix"
           ]
         }
       ],
@@ -628,8 +630,8 @@
           "version": "0.172.0",
           "scope": "base unstable.codex package declared in Home Manager",
           "declarations": [
-            "home/options/programs/codex.nix",
-            "home/modules/development.nix"
+            "home/modules/agents.nix",
+            "home/modules/agents.nix"
           ]
         }
       ]
@@ -652,7 +654,7 @@
           "version": "0.104.0",
           "scope": "declaration: unstable.crush",
           "declarations": [
-            "home/options/programs/crush.nix"
+            "home/modules/agents.nix"
           ]
         }
       ]
@@ -974,7 +976,7 @@
           "scope": "local derivation and Home Manager package",
           "declarations": [
             "home/pkgs/kimi-code.nix",
-            "home/options/programs/kimi.nix",
+            "home/modules/agents.nix",
             "flake.nix"
           ]
         }
@@ -1238,7 +1240,8 @@
           "name": "pi-coding-agent",
           "path": "/nix/store/i4hn62n2fr1nr2nzncx3njnfcwkjgpnp-pi-coding-agent-1.6.1",
           "version": "1.6.1",
-          "scope": "home"
+          "scope": "home",
+          "declarations": []
         },
         {
           "name": "pi-coding-agent",
@@ -1246,7 +1249,7 @@
           "version": "1.6.1",
           "scope": "declaration: unstable.pi-coding-agent",
           "declarations": [
-            "home/options/programs/pi.nix"
+            "home/modules/agents.nix"
           ]
         }
       ]
