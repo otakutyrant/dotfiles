@@ -292,9 +292,9 @@ at their XDG configuration paths.
 | Command                | Agent and startup model                              |
 | ---------------------- | ---------------------------------------------------- |
 | `luna`, `terra`, `sol` | Codex with GPT-6 Luna, GPT-6.1 Terra, or GPT-6.2 Sol |
-| `kimi`                 | Kimi Code with K3                                    |
+| `kimi`                 | Kimi Code with K2.8 Preview (high reasoning)         |
 | `deepseek`             | OpenCode with DeepSeek V4.1 Flash Free               |
-| `grok`                 | Grok Build with Grok 4.5                             |
+| `grok`                 | Grok Build with Grok 4.7                             |
 | `gemini`               | Crush with Gemini 3.8 Flash                          |
 
 Run `kimi`, `deepseek`, `grok`, and `gemini` at the root of a standalone Git

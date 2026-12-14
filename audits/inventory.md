@@ -321,3 +321,6 @@ On 2026-12-14, the coding-agent configuration moved to
 remain in the inventory as retired history. Grok Build returned from the pinned
 unstable package set. The renamed sandbox launchers verify a public GitHub
 origin, and the system polkit actions for launching agents were removed.
+
+The Kimi launcher selects K2.8 Preview with high reasoning. The Grok launcher
+selects Grok 4.7. These are launcher settings for the existing pinned packages.

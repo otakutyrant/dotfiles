@@ -11,7 +11,7 @@ def launch [
     no_nix_daemon: bool
 ] {
     let prompt = $task.0?
-    let codex = "@effort@" != ""
+    let codex = $NAME in [luna terra sol]
     let flags = if $codex {
         ["--model" $MODEL "--config" "model_reasoning_effort=@effort@"]
     } else {
@@ -44,21 +44,33 @@ def launch [
         error make {msg: $"($NAME) uses ($MODEL); remove model-selection flags"}
     }
 
+    if $NAME in [kimi grok] and ($args | any {|arg| $arg =~ '^(-m|--model($|=))' }) {
+        error make {msg: $"($NAME) uses ($MODEL); remove model-selection flags"}
+    }
+
     let command = match $NAME {
         kimi => {
+
+            # Kimi applies the environment override to inference even when
+            # its saved configuration or resumed session has a different effort.
+            let runner = [
+                "@env@"
+                "KIMI_MODEL_THINKING_EFFORT=@effort@"
+                $EXECUTABLE
+                --model
+                $MODEL
+            ]
             if $prompt != null {
                 [
-                    $EXECUTABLE
-                    --model
-                    $MODEL
+                    ...$runner
                     ...$args
                     --prompt
                     $prompt
                 ]
             } else if ($args | any {|arg| $arg =~ '^(-p$|--prompt($|=))' }) {
-                [$EXECUTABLE --model $MODEL ...$args]
+                [...$runner ...$args]
             } else {
-                [$EXECUTABLE --model $MODEL --auto ...$args]
+                [...$runner --auto ...$args]
             }
         }
         deepseek => {

@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:75e54553227f60440169caadc9dcdfca5e246a466c8489e18322a979cb31809e",
+      "version": "sha256:0ae5e50360a40daf0abbf4d298693e7e3dec42c561effb20c1e7db88ecf3281c",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -9637,7 +9637,7 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "a27d2ccf45f638dfe2c609781044d8923c756709c0da11ae1d87c024dec83eb7"
+      "sha256": "c414a8542ff0e7ee0ba42f9dac04cee9d3a3ed780cc2808843dd49a2b3a8b7f4"
     },
     {
       "path": "home/files/libexec/nvidia-settings.nu",

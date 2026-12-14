@@ -76,7 +76,8 @@ let
     sol = codexLauncher "gpt-6.2-sol" "medium";
     kimi = {
       executable = lib.getExe pkgs.local.kimi-code;
-      model = "kimi-code/k3";
+      model = "kimi-code/kimi-for-coding";
+      effort = "high";
       state = config.home.sessionVariables.KIMI_CODE_HOME;
       stateEnv = "KIMI_CODE_HOME";
       socketDir = "server";
@@ -88,7 +89,7 @@ let
     };
     grok = {
       executable = lib.getExe' pkgs.unstable.grok-build "grok";
-      model = "grok-4.5";
+      model = "grok-4.7";
       state = config.home.sessionVariables.GROK_HOME;
       stateEnv = "GROK_HOME";
     };
