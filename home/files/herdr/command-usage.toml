@@ -1,0 +1,10 @@
+[ui]
+providers = ["codex", "kimi", "grok"]
+
+[[codex.profiles]]
+id = "codex"
+codex_home = "@codexHome@"
+
+[[grok.profiles]]
+id = "grok"
+grok_home = "@grokHome@"

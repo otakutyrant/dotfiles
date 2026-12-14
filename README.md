@@ -279,24 +279,37 @@ All installed general-purpose agent skills, including the pinned `tyrant-skills`
 collection, live in `$XDG_DATA_HOME/agents/skills`. Every declared agent must
 load shared skills from that directory through native settings or discovery
 links that point into the XDG data tree. The
-[shared skills module](home/options/programs/agent-skills.nix) owns installation
-and the discovery links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
+[agents module](home/modules/agents.nix) owns installation and the discovery
+links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 
-Antigravity IDE remains an exception. Its documented global skill directory is
-`~/.gemini/config/skills`. Google's custom discovery manifest documents support
-for Antigravity App, CLI, and IDE extensions, with the standalone IDE omitted.
-Support for external skill directories in the standalone IDE is unverified.
+Antigravity CLI remains an exception. Its shared skill discovery through the XDG
+data directory is unverified.
 
 Global instructions and workspace routing are maintained under `home/files`.
 Codex, Kimi Code, OpenCode, and Pi Coding Agent install the shared `AGENTS.md`
-at their XDG configuration paths. Codex, Kimi Code, OpenCode, and Pi Coding
-Agent have trusted sandbox launchers for working with untrusted repositories.
+at their XDG configuration paths.
 
-The ordinary `kimi`, `opencode`, and `pi` commands authenticate the current user
-through polkit before starting outside a sandbox. The agents keep the user's
-UID; authentication grants no additional file or system access. Their
-`*-sandbox` launchers call the packaged binaries directly and need no
-confirmation.
+| Command                | Agent and startup model                              |
+| ---------------------- | ---------------------------------------------------- |
+| `luna`, `terra`, `sol` | Codex with GPT-6 Luna, GPT-6.1 Terra, or GPT-6.2 Sol |
+| `kimi`                 | Kimi Code with K3                                    |
+| `deepseek`             | OpenCode with DeepSeek V4.1 Flash Free               |
+| `grok`                 | Grok Build with Grok 4.5                             |
+| `gemini`               | Crush with Gemini 3.8 Flash                          |
+
+Run `kimi`, `deepseek`, `grok`, and `gemini` at the root of a standalone Git
+clone. The launchers require `gh` to confirm that `origin` is public on
+github.com before starting Bubblewrap. The check leaves local changes within the
+sandbox's trust boundary. All seven commands accept `exec "<prompt>"`. Codex
+uses its native sandbox by default. Add `--sandbox` to the Codex invocation,
+after `exec` for a one-shot task for the same public-repository check and
+Bubblewrap isolation. Bare `codex` exits with model-selection guidance.
+
+`agent --usages` shows five-hour and weekly quota windows and reset times where
+the authenticated provider supplies them. It reuses the installed Herdr Agent
+Usage collector for Codex, Kimi, and Grok. OpenCode Console's free model and the
+Gemini API do not publish those windows through this collector. Check Gemini
+project usage in Google AI Studio.
 
 The host `gh` wrapper reads the GitHub `private-repos` token from GNOME Keyring
 on each invocation and exports it only to GitHub CLI. Host Git uses that wrapper
@@ -309,6 +322,11 @@ and
 Enter each token when prompted. Use the fine-grained PAT for the private entry
 and the classic PAT with `public_repo` for the public entry. Sandbox commits use
 `otakutyrant@gmail.com`.
+
+For Gemini, store the dedicated API key with
+`secret-tool store --label="Gemini for Crush" service gemini role crush`. The
+sandbox passes that key to Crush as `GEMINI_API_KEY`. Configure Kimi Code and
+Grok Build through their normal sign-in flows in a public clone.
 
 Herdr is declared in [its Home Manager module](home/options/programs/herdr.nix).
 The same module installs `herdr-core` (`hc`) for Herdr's iOS companion app.

@@ -41,21 +41,16 @@ Start the appropriate agent-specific launcher from the untrusted repository's
 root. Use the launcher interface consistently so the trusted wrapper, rather
 than repository content, owns the isolation policy.
 
-- Run `codex-sandbox` for an interactive Codex session.
-- Run `kimi-sandbox` for an interactive Kimi Code session.
-- Run `opencode-sandbox` for an interactive OpenCode session.
-- Run `pi-sandbox` for an interactive Pi Coding Agent session.
-- Run `crush-sandbox` for an interactive Crush session.
-- Run `codex-sandbox exec "<prompt>"` for bounded Codex delegation.
-- Run `kimi-sandbox exec "<prompt>"` for bounded Kimi Code delegation.
-- Run `opencode-sandbox exec "<prompt>"` for bounded OpenCode delegation.
-- Run `pi-sandbox exec "<prompt>"` for bounded Pi Coding Agent delegation.
-- Run `crush-sandbox exec "<prompt>"` for bounded Crush delegation.
-- Run `sandbox <agent-command>` when using the generic launcher.
+- Run `luna --sandbox`, `terra --sandbox`, or `sol --sandbox` for Codex.
+- Run `kimi`, `deepseek`, `grok`, or `gemini` for the corresponding agent.
+- Add `exec "<prompt>"` after the launcher for bounded delegation. For Codex,
+  use `sol exec --sandbox "<prompt>"` or its Luna or Terra equivalent.
+- Use `sandbox --verify-public <agent-command>` for an agent without a dedicated
+  launcher.
 
-The wrappers forward ordinary agent arguments, and their `exec` forms normalize
-each agent's native one-shot interface before exiting with the worker's
-response. Use the agent-specific wrappers whenever one is available.
+Start these commands at the root of a standalone Git clone with a public
+github.com origin verified by `gh`. The wrappers forward ordinary agent
+arguments and normalize each agent's headless interface.
 
 ## Respect the sandbox's guarantees and limits.
 
@@ -74,7 +69,7 @@ Do not copy or invoke Bubblewrap commands from an untrusted repository. Use the
 trusted launchers maintained under `~/.local/bin` by the dotfiles repository so
 untrusted content cannot redefine the sandbox boundary.
 
-`codex-sandbox` always invokes Codex with
+The Codex launchers in `--sandbox` mode invoke Codex with
 `--dangerously-bypass-approvals-and-sandbox`. The trusted outer Bubblewrap
 sandbox is the enforcement boundary: it limits the worker to the current
 repository, the selected agent state, and the explicitly exposed system

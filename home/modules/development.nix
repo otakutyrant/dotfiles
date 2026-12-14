@@ -1,9 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 let
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
@@ -17,27 +12,6 @@ in
     ## Editor
     pkgs.neovim
     pkgs.python3Packages.pynvim
-
-    ## Agent
-    # Install the locally packaged Kimi Code CLI. It provides the `kimi`
-    # command and replaces the legacy Python-based kimi-cli.
-    config.programs.codex.package # Codex CLI.
-    ((pkgs.chatgpt.override { codex = null; }).overrideAttrs (previous: {
-      # Desktop launchers bypass shell session variables; provide explicit defaults
-      # so the GUI shares CODEX_HOME with the CLI and retains the legacy Codex Electron profile
-      # from CODEX_ELECTRON_USER_DATA_PATH.
-      # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
-      postFixup = ''
-        gappsWrapperArgs+=(--set-default CODEX_HOME ${lib.escapeShellArg config.home.sessionVariables.CODEX_HOME})
-        gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
-      ''
-      + (previous.postFixup or "");
-    })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
-    # Intentionally use unstable for bleeding-edge OpenCode releases and features.
-    pkgs.unstable.opencode # Open AI harness.
-    # Intentionally use unstable for the freshest agentic IDE release; the FHS
-    # wrapper supplies the linker environment its downloaded agent tooling expects.
-    pkgs.unstable.antigravity-ide-fhs # Agentic development platform; ships its own desktop entry.
 
     ## Database
     pkgs.postgresql

@@ -1,0 +1,239 @@
+{
+  config,
+  lib,
+  pkgs,
+  tyrantSkills,
+  ...
+}:
+
+let
+  # Intentionally use unstable for bleeding-edge Codex releases and features.
+  inherit (pkgs.unstable) codex;
+
+  # Keep Codex's mutable config.toml under Codex's control while applying
+  # repository-owned CLI defaults to every invocation. Route eligible prompts
+  # to automatic review within the workspace-write sandbox.
+  codexWithFasterScrolling = pkgs.symlinkJoin {
+    name = "codex-with-faster-scrolling";
+    # Home Manager uses the package version to distinguish modern TOML Codex
+    # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
+    # it across the wrapper or home.preferXdgDirectories silently has no effect.
+    inherit (codex) version;
+    paths = [ codex ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    # Sequential audits prepare dedicated checkouts under ~/tmp. The trusted
+    # Projects under ~/Projects are user-owned or explicitly trusted and need
+    # direct edits from Codex sessions opened in dotfiles. The outer sandbox still
+    # enforces a separate Bubblewrap boundary for untrusted repositories.
+    # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
+    postBuild = ''
+      wrapProgram $out/bin/codex \
+        --add-flags "--config approval_policy=on-request" \
+        --add-flags "--config sandbox_mode=workspace-write" \
+        --add-flags "--config approvals_reviewer=auto_review" \
+        --add-flags "--config tui.mouse_scroll_speed=3.0" \
+        --add-flags "--config sandbox_workspace_write.writable_roots='[\"${config.home.homeDirectory}/tmp\",\"${config.home.homeDirectory}/Projects\"]'"
+
+    '';
+  };
+  relativeRoot = "agents/skills";
+  sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
+  entries = builtins.readDir tyrantSkills;
+  names = builtins.filter (
+    name: entries.${name} == "directory" && builtins.pathExists "${tyrantSkills}/${name}/SKILL.md"
+  ) (builtins.attrNames entries);
+  # Link complete skill directories so clients can resolve supporting assets.
+  discoveryLinks =
+    root:
+    lib.genAttrs (map (name: "${root}/${name}") names) (target: {
+      source = config.lib.file.mkOutOfStoreSymlink "${sharedRoot}/${baseNameOf target}";
+    });
+  secretTool = "${pkgs.callPackage ../../lib/no-network.nix { } pkgs.libsecret}/bin/secret-tool";
+  sandbox = pkgs.replaceVars ../files/libexec/sandbox.nu {
+    inherit secretTool;
+    git = lib.getExe pkgs.gitMinimal;
+    gh = lib.getExe pkgs.gh;
+    python = "${pkgs.python3}/bin/python3";
+    credentialHandoff = "${../files/libexec/sandbox_bwrap.py}";
+  };
+  crushConfig = pkgs.linkFarm "gemini-crush-config" {
+    "crush.json" = pkgs.replaceVars ../files/crush/crush.json {
+      inherit geminiModel;
+      instructions = ../files/AGENTS.md;
+    };
+  };
+  geminiModel = "gemini-3.8-flash";
+  codexLauncher = model: effort: {
+    executable = lib.getExe' codexWithFasterScrolling "codex";
+    inherit model effort;
+    state = config.home.sessionVariables.CODEX_HOME;
+    stateEnv = "CODEX_HOME";
+    socketDir = "ipc";
+  };
+  launchers = {
+    luna = codexLauncher "gpt-6-luna" "high";
+    terra = codexLauncher "gpt-6.1-terra" "medium";
+    sol = codexLauncher "gpt-6.2-sol" "medium";
+    kimi = {
+      executable = lib.getExe pkgs.local.kimi-code;
+      model = "kimi-code/k3";
+      state = config.home.sessionVariables.KIMI_CODE_HOME;
+      stateEnv = "KIMI_CODE_HOME";
+      socketDir = "server";
+    };
+    deepseek = {
+      executable = lib.getExe pkgs.unstable.opencode;
+      model = "opencode/deepseek-v4.1-flash-free";
+      xdgRoot = "${config.xdg.dataHome}/opencode-sandbox";
+    };
+    grok = {
+      executable = lib.getExe' pkgs.unstable.grok-build "grok";
+      model = "grok-4.5";
+      state = config.home.sessionVariables.GROK_HOME;
+      stateEnv = "GROK_HOME";
+    };
+    gemini = {
+      executable = lib.getExe pkgs.unstable.crush;
+      model = "gemini/${geminiModel}";
+      xdgRoot = "${config.xdg.dataHome}/crush-sandbox";
+      inherit crushConfig;
+    };
+  };
+in
+{
+  xdg.dataFile =
+    lib.genAttrs (map (name: "${relativeRoot}/${name}") names) (target: {
+      source = "${tyrantSkills}/${baseNameOf target}";
+    })
+    // {
+      "opencode-sandbox/.keep".text = "";
+      "crush-sandbox/.keep".text = "";
+    };
+
+  xdg.configFile =
+    discoveryLinks "codex/skills"
+    // discoveryLinks "kimi-code/skills"
+    // discoveryLinks "opencode/skills"
+    // discoveryLinks "pi/agent/skills"
+    // discoveryLinks "grok/skills"
+    // discoveryLinks "crush/skills"
+    // {
+      "kimi-code/AGENTS.md".source = ../files/AGENTS.md;
+      "kimi-code/server/.keep".text = "";
+      "opencode/AGENTS.md".source = ../files/AGENTS.md;
+      "pi/agent/AGENTS.md".source = ../files/AGENTS.md;
+      "grok/AGENTS.md".source = ../files/AGENTS.md;
+      "AGENTS.md".source = ../files/AGENTS.md;
+    };
+
+  home.sessionVariables = {
+    KIMI_CODE_HOME = "${config.xdg.configHome}/kimi-code";
+    GROK_HOME = "${config.xdg.configHome}/grok";
+    PI_CODING_AGENT_DIR = "${config.xdg.configHome}/pi/agent";
+    CRUSH_SKILLS_DIR = sharedRoot;
+  };
+
+  # Herdr probes the native Kimi binary during installation. The user-facing
+  # launcher requires a verified public checkout even for native CLI flags.
+  # no-bash-allow: Home Manager activation uses Herdr's shell installer interface.
+  home.activation.installHerdrKimiIntegration = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    PATH=${lib.makeBinPath [ pkgs.local.kimi-code ]}:$PATH \
+      KIMI_CODE_HOME=${lib.escapeShellArg config.home.sessionVariables.KIMI_CODE_HOME} \
+      ${lib.getExe pkgs.herdr} integration install kimi
+  '';
+
+  home.file =
+    lib.mapAttrs' (
+      name: spec:
+      lib.nameValuePair ".local/bin/${name}" {
+        source = pkgs.replaceVars ../files/libexec/launch-agent.nu (
+          {
+            inherit name;
+            nu = lib.getExe pkgs.nushell;
+            inherit sandbox;
+            env = lib.getExe' pkgs.coreutils "env";
+            state = "";
+            stateEnv = "";
+            socketDir = "";
+            xdgRoot = "";
+            effort = "";
+            inherit crushConfig;
+          }
+          // spec
+        );
+        executable = true;
+      }
+    ) launchers
+    // {
+      # Keep project routing outside the global Codex context.
+      "Projects/AGENTS.md" = {
+        source = ../files/Projects/AGENTS.md;
+        force = true;
+      };
+      ".local/bin/sandbox" = {
+        source = sandbox;
+        executable = true;
+      };
+      ".local/bin/codex" = {
+        source = pkgs.replaceVars ../files/libexec/codex-command.nu { nu = lib.getExe pkgs.nushell; };
+        executable = true;
+      };
+      ".local/bin/agent" = {
+        source = pkgs.replaceVars ../files/libexec/agent-usage.nu {
+          nu = lib.getExe pkgs.nushell;
+          registry = "${config.xdg.configHome}/herdr/plugins.json";
+          usageConfig = pkgs.linkFarm "agent-quota-config" {
+            "config.toml" = pkgs.replaceVars ../files/herdr/command-usage.toml {
+              codexHome = config.home.sessionVariables.CODEX_HOME;
+              grokHome = config.home.sessionVariables.GROK_HOME;
+            };
+          };
+          kimiHome = config.home.sessionVariables.KIMI_CODE_HOME;
+          grokHome = config.home.sessionVariables.GROK_HOME;
+        };
+        executable = true;
+      };
+    };
+
+  # Codex reads this context as its global behavior prompt.
+  programs.codex = {
+    enable = true;
+    package = codexWithFasterScrolling;
+    context = builtins.readFile ../files/AGENTS.md;
+  };
+
+  # The former rule files were copied into Codex's mutable config directory.
+  # Archive only those two files after the rules module has been retired.
+  # no-bash-allow: Home Manager activation requires its shell DAG interface.
+  home.activation.retireCodexRules = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run ${pkgs.nushell}/bin/nu --no-config-file ${../files/libexec/retire_codex_rules.nu} \
+      ${lib.escapeShellArg "${config.xdg.configHome}/codex/rules"} \
+      ${lib.escapeShellArg "${config.xdg.stateHome}/codex/rule-backups"}
+  '';
+
+  # General diagnostics and file utilities for Codex-driven development.
+  home.packages = [
+    ((pkgs.chatgpt.override { codex = null; }).overrideAttrs (previous: {
+      # Desktop launchers bypass shell session variables; provide explicit defaults
+      # so the GUI shares CODEX_HOME with the CLI and retains the legacy Codex Electron profile
+      # from CODEX_ELECTRON_USER_DATA_PATH.
+      # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
+      postFixup = ''
+        gappsWrapperArgs+=(--set-default CODEX_HOME ${lib.escapeShellArg config.home.sessionVariables.CODEX_HOME})
+        gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
+      ''
+      + (previous.postFixup or "");
+    })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
+    # Intentionally use unstable for bleeding-edge OpenCode releases and features.
+    pkgs.unstable.opencode
+    pkgs.unstable.crush
+    pkgs.unstable.pi-coding-agent
+    # Intentionally use unstable for the latest Antigravity command-line agent.
+    pkgs.unstable.antigravity-cli
+
+    pkgs.strace # Codex uses strace to diagnose process and system-call behavior.
+    pkgs.rsync # Codex uses rsync for efficient, metadata-aware file synchronization.
+    pkgs.lsof # Codex uses lsof to identify processes that hold files or sockets.
+    pkgs.iproute2 # Codex uses the iproute2 `ss` command to inspect network sockets.
+  ];
+}

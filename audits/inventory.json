@@ -1,5 +1,5 @@
 {
-  "reconciled": "2026-12-13",
+  "reconciled": "2026-12-14",
   "basis": "Declared configuration, not a live-profile assertion. Evaluated Home Manager packages, NixOS system/font packages, explicit package references, plugins, local Nix modules/definitions, and locked flake inputs. Service implementation and runtime-managed plugins remain in owning module audit scope.",
   "maintenancePolicy": "For entities never audited, retain only the current version and identity; overwrite earlier unaudited values without version-change or inventory-maintenance history. Preserve exact audited identities and outcomes in the ledger and reports, and preserve retired entity history.",
   "auditQueue": {
@@ -31,8 +31,8 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 47,
-      "declaredPackages": 164
+      "options": 41,
+      "declaredPackages": 165
     },
     "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
@@ -127,6 +127,14 @@
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab; completed; ledger.md#2026-11-13--modulehomeconfigurationnix"
     },
     {
+      "id": "module/home/modules/agents.nix",
+      "priority": 0,
+      "version": "sha256:679a5ee67aed8c6277314c7e853687e6f58c4a36d3b2d3c86ce339516e21bf29",
+      "location": "home/modules/agents.nix",
+      "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
+      "audit": "— / —; pending"
+    },
+    {
       "id": "module/home/options/programs/audit-queue.nix",
       "priority": 0,
       "version": "sha256:a9025befb7f9948aa78dabb49c58a1ab8bc22aeb9afa8a919f1d18c333faa13b",
@@ -140,7 +148,8 @@
       "version": "sha256:4c2016037c3dd024d286c8ae9434fa0669d6fbfadb4c0cf862d0e38a48e57f2b",
       "location": "home/options/programs/agent-skills.nix",
       "contexts": "shared coding-agent skill installation and discovery links, including Pi Coding Agent and Crush",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/programs/codex-rules.nix",
@@ -156,7 +165,8 @@
       "version": "sha256:a990c52eb6bb94420f7341b3a733de41ec045c5850c98cf0bf0f806cfb83129f",
       "location": "home/options/programs/codex.nix",
       "contexts": "Codex package wrapper, automatic approval review defaults, explicit sandbox writable roots for ~/tmp and ~/Projects, and retirement of former managed rule files",
-      "audit": "— / —; pending re-audit (package selection and shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix"
+      "audit": "— / —; pending re-audit (package selection and shared AGENTS.md changed); prior 2026-11-18 / sha256:5ca29d5c643f7976ba00334f68c5b8bf2d24629888cf820f30c33b7135d25c17; completed with high finding; ledger.md#2026-11-18--modulehomeoptionsprogramscodexnix; prior 2026-11-14 / sha256:135853476f09bd7050f9ba8887735bded065c1a97418c6dc50fd6d4820dde2ac; completed; ledger.md#2026-11-14--modulehomeoptionsprogramscodexnix; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/programs/direnv.nix",
@@ -195,7 +205,8 @@
       "version": "sha256:f9a29989357cde9c9881e86044ae491189577481aafeaf61610bbe8f8d97f29c",
       "location": "home/options/programs/kimi.nix",
       "contexts": "Kimi Code package, XDG configuration and state, shared AGENTS.md, Herdr Kimi integration hook, and polkit-confirmed unsandboxed launch; the mutable user config owns the default thinking effort",
-      "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix"
+      "audit": "— / —; pending re-audit (shared AGENTS.md changed); prior 2026-11-14 / sha256:9719cc102caef96c99eedac47900f176bed6a461d90db66aa5b164f958940698; completed; ledger.md#2026-11-14--modulehomeoptionsprogramskiminix; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/programs/opencode.nix",
@@ -203,7 +214,8 @@
       "version": "sha256:fc2f763dd917ae14c3ce08656f719bc27b49cc5a70c8534a7c3baebd25492f3e",
       "location": "home/options/programs/opencode.nix",
       "contexts": "OpenCode XDG global instruction installation from the shared AGENTS.md and polkit-confirmed unsandboxed launch",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/programs/pi.nix",
@@ -211,7 +223,8 @@
       "version": "sha256:a8a58f78156413a8536c058600b2f968abf796723108173eb0b016a9c6247f03",
       "location": "home/options/programs/pi.nix",
       "contexts": "Pi Coding Agent XDG agent directory selection, shared global instruction installation, sandbox state, and polkit-confirmed unsandboxed launch",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/programs/crush.nix",
@@ -219,14 +232,15 @@
       "version": "sha256:7c920c17f9e39f40bebb6a73ad185c124e20bcadceb9df28a83aa4f2fc8e152b",
       "location": "home/options/programs/crush.nix",
       "contexts": "Crush 0.104.0 selection, isolated XDG sandbox state, shared instructions and skills, and polkit-confirmed direct launch",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-14 (consolidated in home/modules/agents.nix)",
+      "retired": "2026-12-14"
     },
     {
       "id": "module/home/options/scripts.nix",
       "priority": 0,
-      "version": "sha256:905483cb0293fabdd500aac0595f0a9ec210442ea3df55db9c2a4ad519a73d37",
+      "version": "sha256:ba85c44ea0bcbb995d77eadd87f071394c63515527afe08de8695c69bf5457d4",
       "location": "home/options/scripts.nix",
-      "contexts": "Home Manager script installation, including on-demand host GitHub credentials, isolated sandbox Git settings, and the dynamic wallpaper toggle",
+      "contexts": "Home Manager script installation, including on-demand host GitHub credentials and the dynamic wallpaper toggle",
       "audit": "— / —; pending re-audit (dynamic wallpaper command installation); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
     },
     {
@@ -310,9 +324,9 @@
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:02dc23235b7cc037fb5b058b6cae57fa8b97b2a6da3aa9a7e8df467d345c6765",
+      "version": "sha256:7f0081965575dff48fbc3f2291f4541caa56b293dfbff1093143a12c145fdae6",
       "location": "nixos/options/security.nix",
-      "contexts": "local module/helper; systemd run0 and polkit privilege elevation; root-owned system Git config and pre-push hook for main and master; user-authenticated polkit actions for unsandboxed coding agents",
+      "contexts": "Systemd run0 and polkit privilege elevation, system-wide pre-push hook, PAM, controller udev rules, and virtual-input group",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
     },
     {
@@ -363,6 +377,37 @@
       ]
     },
     {
+      "id": "package/antigravity-cli",
+      "maintenance": {
+        "repository": null,
+        "monthlyPrCounts": null,
+        "monthlyIssuesCounts": null,
+        "monthlyHealthScore": null,
+        "monthlyHealthTier": null,
+        "yearlyPrCounts": null,
+        "yearlyIssuesCounts": null,
+        "yearlyHealthScore": null,
+        "status": "Unfree package; no forge URL",
+        "asOf": "2026-12-14T08:53:50Z"
+      },
+      "priority": 0,
+      "version": "1.5.13",
+      "location": "home/modules/agents.nix; flake.nix",
+      "contexts": "declaration: unstable.antigravity-cli; command-line agent selected for Home Manager",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "antigravity-cli",
+          "path": "/nix/store/g9g38wsk403mvzg4xr21m2jcsiwxpi46-antigravity-cli-1.5.13",
+          "version": "1.5.13",
+          "scope": "declaration: unstable.antigravity-cli",
+          "declarations": [
+            "home/modules/development.nix"
+          ]
+        }
+      ]
+    },
+    {
       "id": "package/antigravity-ide-fhs",
       "maintenance": {
         "repository": null,
@@ -379,8 +424,8 @@
       "priority": 0,
       "version": "2.9.0",
       "location": "home/modules/development.nix; flake.nix",
-      "contexts": "declaration: unstable.antigravity-ide-fhs; FHS-wrapped agentic IDE selected for Home Manager",
-      "audit": "— / —; pending",
+      "contexts": "retired declaration: unstable.antigravity-ide-fhs; FHS-wrapped agentic IDE formerly selected for Home Manager",
+      "audit": "— / —; pending; retired 2026-12-14 (replaced by unstable.antigravity-cli)",
       "variants": [
         {
           "name": "antigravity-ide",
@@ -472,7 +517,7 @@
       },
       "priority": 0,
       "version": "26.1117.41037",
-      "location": "home/modules/development.nix",
+      "location": "home/modules/agents.nix",
       "contexts": "stable nixpkgs ChatGPT with bundled Codex; Home Manager preserves CODEX_HOME and Electron profile paths",
       "audit": "— / —; pending re-audit for nixos-26.11, new package source, runtime and wrapper; prior 2026-11-29 / nixos-26.05, 26.917.71314 installed override sha256-WwC/aPBOdyuIlHavaeDjVdHKEzTDdRKrQnhMcDmJgUY=; partial, native call paths unresolved; ledger.md#2026-11-29--packagechatgpt-continuation; prior 2026-11-26 partial ledger.md#2026-11-26--packagechatgpt-continuation",
       "variants": [
@@ -571,7 +616,7 @@
       },
       "priority": 0,
       "version": "0.172.0",
-      "location": "home/options/programs/codex.nix; home/modules/development.nix",
+      "location": "home/modules/agents.nix",
       "sourceUrl": "https://github.com/openai/codex/tree/3d86e43b075adeba2193ec5c22ac92f55afd82e6",
       "sourceHash": "sha256-MDLBCNRb/1DNPZWegnF2yFDQU4IdSsgQcYOh0JV3EN8=",
       "contexts": "declared unstable.codex from nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea as base package for Home Manager wrapper; installed wrapper is a separate entity",
@@ -594,7 +639,7 @@
       "maintenance": null,
       "priority": 0,
       "version": "0.104.0",
-      "location": "home/options/programs/crush.nix",
+      "location": "home/modules/agents.nix",
       "sourceUrl": "https://github.com/charmbracelet/crush/tree/v0.104.0",
       "sourceSha256": null,
       "sourceHash": "sha256-zGl7xxA+dd1dyJbqn08q4gLmo5EFnhYDzOI456UdeuY=",
@@ -628,7 +673,7 @@
       },
       "priority": 0,
       "version": "0.172.0",
-      "location": "home/options/programs/codex.nix",
+      "location": "home/modules/agents.nix",
       "contexts": "Home Manager programs.codex.package wrapper around base unstable.codex; selects on-request approval, workspace-write, automatic review, and writable roots ~/tmp and ~/Projects",
       "audit": "— / —; pending re-audit after base package and wrapper writable-root changes; prior 2026-12-03 / nixos-26.11, 0.173.0 partial (wrapper), shipped dependency inventory verified; ledger.md#2026-12-03--packagecodex-01730-and-nix-wrapper-continuation; earlier 0.173.0 review ledger.md#2026-12-02--packagecodex-0173-latest-upstream-release; prior 0.172.0 wrapper review ledger.md#2026-12-02--packagecodex-01720-updated-unstable-selection",
       "variants": [
@@ -831,23 +876,22 @@
       },
       "priority": 0,
       "version": "1.0.92",
-      "location": "home/options/programs/grok.nix",
-      "contexts": "retired Grok Build package declaration; removed from the Home Manager profile",
+      "location": "home/modules/agents.nix",
+      "contexts": "Pinned unstable Grok Build executable selected by the grok Bubblewrap launcher",
       "sourceUrl": "https://x.ai/cli/grok-1.0.92-linux-x86_64",
       "sourceSha256": "add4d201dbf2c0bd6077a36feb55a76939de30bae48dbb06f16b2307d38ceacb",
-      "audit": "— / —; retired 2026-12-12 (package declaration removed; prior status: pending re-audit for nixos-26.11, 1.0.92 from pinned nixpkgs-unstable; prior 2026-12-03 / nixos-26.11, 1.0.98 partial, ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial, ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary)",
+      "audit": "— / —; retired 2026-12-12 (package declaration removed; prior status: pending re-audit for nixos-26.11, 1.0.92 from pinned nixpkgs-unstable; prior 2026-12-03 / nixos-26.11, 1.0.98 partial, ledger.md#2026-12-03--packagegrok-build-1098-continuation; prior same-identity review ledger.md#2026-12-02--packagegrok-build-1098-official-stable-binary; prior 1.0.97 partial, ledger.md#2026-12-02--packagegrok-build-1097-official-stable-binary); re-declared 2026-12-14, pending re-audit",
       "variants": [
         {
           "name": "grok-build",
           "path": "/nix/store/wp9x4xfqs4fnw01gkbk6k6c7c64adv40-grok-build-1.0.92",
           "version": "1.0.92",
-          "scope": "Home Manager package",
+          "scope": "Pinned unstable executable used by the Grok launcher",
           "declarations": [
-            "home/options/programs/grok.nix"
+            "home/modules/agents.nix"
           ]
         }
-      ],
-      "retired": "2026-12-12"
+      ]
     },
     {
       "id": "package/herdr",
@@ -919,7 +963,7 @@
       },
       "priority": 0,
       "version": "2.9.0",
-      "location": "home/pkgs/kimi-code.nix; home/options/programs/kimi.nix; flake.nix",
+      "location": "home/pkgs/kimi-code.nix; home/modules/agents.nix; flake.nix",
       "contexts": "local derivation called with pinned nixpkgs-unstable, Home Manager package, XDG Kimi Code home, high default thinking effort",
       "audit": "— / —; pending re-audit (2.9.0 source and dependencies); prior 2026-12-03 / nixos-26.11, 2.8.1 partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
       "variants": [
@@ -1097,7 +1141,7 @@
       },
       "priority": 0,
       "version": "2.4.1",
-      "location": "home/modules/development.nix; flake.nix",
+      "location": "home/modules/agents.nix",
       "contexts": "unstable OpenCode agent selected for Home Manager",
       "audit": "2026-12-03 / nixos-26.11, 2.4.1; completed for installed Linux static critical-issue scope; ledger.md#2026-12-03--packageopencode-241-on-nixos-2611; prior 2026-11-27 / nixos-26.05 / 2.0.32 / sha256-6jriTzAGqotLRx9YkAIHoNTamWJzMH0VdLNPbxNDMnY=; partial, ELF membership unverified; ledger.md#2026-11-27--packageopencode-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--packageopencode",
       "variants": [
@@ -1174,7 +1218,7 @@
       "id": "package/pi-coding-agent",
       "priority": 0,
       "version": "1.6.1",
-      "location": "home/options/programs/pi.nix",
+      "location": "home/modules/agents.nix",
       "contexts": "declaration: unstable.pi-coding-agent; XDG agent directory and shared global instructions",
       "audit": "2026-12-10 / nixos-26.11, 1.6.1 completed by OpenCode; ledger.md#opencode-package-pi-coding-agent-1-6-1-0sJNgCA6",
       "reports": [
@@ -1560,7 +1604,7 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:c5f58cf8a9cc56b738e6a085f273f827657915c4fcc700e7bb795fa35fd96e6e",
+      "version": "sha256:4ed41ab695c1daec2f21dc1bf68d68543aeb4be8967a0f4d41a30da037a0600b",
       "location": "home/modules/development.nix",
       "contexts": "local module/helper; selected local static analysis and language server commands use private network namespaces; schema-downloading servers retain network access",
       "audit": "— / —; pending"
@@ -2698,7 +2742,7 @@
       },
       "priority": 1,
       "version": "3.13.15",
-      "location": "flake.nix; home/modules/development.nix; home/options/programs/herdr.nix; home/options/scripts.nix",
+      "location": "flake.nix; home/modules/development.nix; home/options/programs/herdr.nix; home/modules/agents.nix",
       "contexts": "Development and Herdr Python runtime, including the sandbox credential descriptor handoff and its fixture",
       "audit": "— / —; pending",
       "variants": [
@@ -5219,7 +5263,7 @@
       "id": "package/hadolint",
       "priority": 2,
       "version": "2.14.0",
-      "location": "home/options/programs/codex-rules.nix, home/options/programs/codex.nix, ",
+      "location": "home/options/programs/codex-rules.nix, home/modules/agents.nix, ",
       "contexts": "declaration: local.hadolint from pinned nixpkgs-hadolint input, home",
       "audit": "— / —; unaudited; retired 2026-12-01",
       "variants": [
@@ -5311,7 +5355,7 @@
       },
       "priority": 2,
       "version": "7.0.0",
-      "location": "home/options/programs/codex.nix, ",
+      "location": "home/modules/agents.nix, ",
       "contexts": "declaration: iproute2, home, system/fonts",
       "audit": "— / —; pending",
       "variants": [
@@ -5639,7 +5683,7 @@
       },
       "priority": 2,
       "version": "4.99.6",
-      "location": "home/options/programs/codex.nix, ",
+      "location": "home/modules/agents.nix, ",
       "contexts": "declaration: lsof, home",
       "audit": "— / —; pending",
       "variants": [
@@ -5804,7 +5848,7 @@
       },
       "priority": 2,
       "version": "26.05pre-git",
-      "location": "home/options/programs/codex.nix",
+      "location": "home/modules/agents.nix",
       "contexts": "declaration: makeWrapper",
       "audit": "— / —; pending",
       "variants": [
@@ -7394,7 +7438,7 @@
       },
       "priority": 2,
       "version": "3.5.0",
-      "location": "home/options/programs/codex.nix, ",
+      "location": "home/modules/agents.nix, ",
       "contexts": "declaration: rsync, home, system/fonts",
       "audit": "— / —; pending",
       "variants": [
@@ -7724,7 +7768,7 @@
       },
       "priority": 2,
       "version": "7.2",
-      "location": "home/options/programs/codex.nix, ",
+      "location": "home/modules/agents.nix, ",
       "contexts": "declaration: strace, home, system/fonts",
       "audit": "— / —; pending",
       "variants": [
@@ -9398,7 +9442,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "5796aec8606cfa507240d95aa0166aac9dd9f80eccdb15c154a8635a088aa4b5"
+      "sha256": "8a4e7c8f256fd9c652223c7305b8849b6a8cc31a05ebff86c1a0b9765712b5da"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9429,18 +9473,6 @@
       "sha256": "e7fd34fe615d3c71ff32c61eeba7f42d2b44c1730d6895649197f6f6e20b0955"
     },
     {
-      "path": "home/files/bin/codex-sandbox",
-      "sha256": "6d835c5662140b80c99e04d6cd3cb2fab9d3da39a37af31fac0fce124297f80f"
-    },
-    {
-      "path": "home/files/bin/crush-sandbox",
-      "sha256": "02f412c7b97d1feb0db786c89e2c1f51d3748f5f9c0c59d0d3bb19c5ea1da130"
-    },
-    {
-      "path": "home/files/bin/kimi-sandbox",
-      "sha256": "8e10c56fec0c57a971f518e1d34d5c56f2f2610b97dd8f6d9c153c69e98ff6cc"
-    },
-    {
       "path": "home/files/bin/l",
       "sha256": "a4aa16cb9924202ef4e30100ae74eca3fbaa41b96ec304347442bb1ed7843677"
     },
@@ -9449,16 +9481,12 @@
       "sha256": "94539034af86aa0b956e363b12127adfc0b97bbbd824eef93974a0e56b0285aa"
     },
     {
-      "path": "home/files/bin/pi-sandbox",
-      "sha256": "87357976d367ad5f38476d3249a3f6cd0ee39e35bd2882a327c46d2fb6acd7c8"
+      "path": "home/files/config/autostart/awww-daemon.desktop",
+      "sha256": "933553760dba0a7f78ea78a1190c48763d8831f29feb0fdda37d118207bcc5d9"
     },
     {
       "path": "home/files/config/autostart/gnome-text-editor-scratchpad.desktop",
       "sha256": "059128ab77a0100f83d81ab6e0226670f1f7c77b20dbbdd44e60ee4869f92342"
-    },
-    {
-      "path": "home/files/config/autostart/awww-daemon.desktop",
-      "sha256": "933553760dba0a7f78ea78a1190c48763d8831f29feb0fdda37d118207bcc5d9"
     },
     {
       "path": "home/files/config/clipcat/clipcat-menu.toml",
@@ -9478,7 +9506,7 @@
     },
     {
       "path": "home/files/config/ironbar/style.css",
-      "sha256": "b1b8e56ee1713b412cb29d691cc65293f96687350a1d6e8782246e294aca5625"
+      "sha256": "e27a7d0989c4eb4c79340c1c4e19877432be4098bd150f6937fc35ed8674a8f6"
     },
     {
       "path": "home/files/config/localsend/configure-preferences.nu",
@@ -9561,6 +9589,14 @@
       "sha256": "1577f2755a59c57b8151aa853a72c0a1ca180e56062f753458da05e41cabc9d6"
     },
     {
+      "path": "home/files/crush/crush.json",
+      "sha256": "d224530723b08299148bf1a170fd72fbe1d97e82133236b0ca39cd336478dc30"
+    },
+    {
+      "path": "home/files/herdr/command-usage.toml",
+      "sha256": "d3de3b99cb5bb6c203bcab3431cc2344d1efcafbbd03210572e38ee6182cbfcf"
+    },
+    {
       "path": "home/files/herdr/config.toml",
       "sha256": "41400c78ae90a1cc220ef4c89f42429455a87cd8cf3cdcd2feb1dc807c1a6067"
     },
@@ -9569,8 +9605,16 @@
       "sha256": "8d6377536d6261ed8e7b49432521ecbdbbbcbca8b7bd0b340146b928a3a9f747"
     },
     {
+      "path": "home/files/libexec/agent-usage.nu",
+      "sha256": "06929a901455881112034eb583ca79d17142c801e9600db6446400e7ed25812e"
+    },
+    {
       "path": "home/files/libexec/codeql.nu",
       "sha256": "938c3ae9dd3f84fb5a0b7eee3efdbf6398337b32196f942a881dfbc12e3121a0"
+    },
+    {
+      "path": "home/files/libexec/codex-command.nu",
+      "sha256": "d2316ecc90150c9b4bdf91275b22ef331483fcbe315b7b8749ce7a94e021bb71"
     },
     {
       "path": "home/files/libexec/dynamic_wallpaper.nu",
@@ -9589,24 +9633,28 @@
       "sha256": "2fbca1d79024265dec75c247e67e29bf20b41a28889ef88752516587512e3e2b"
     },
     {
-      "path": "home/files/libexec/nvidia-settings.nu",
-      "sha256": "22a143be94e1a8d011b66c5270b058931ca248fec3a06f104e74fbeb074c92d0"
+      "path": "home/files/libexec/launch-agent.nu",
+      "sha256": "0a7d2878ee0da344f3ebf8779f85a92d12f480b76d80c247db2f3848c6d3c141"
     },
     {
-      "path": "home/files/libexec/rqbit_magnet_handler.nu",
-      "sha256": "f7696462b5e125138aa5967b1487608cefd898f99be9f8debdbeb64974bbc0c6"
+      "path": "home/files/libexec/nvidia-settings.nu",
+      "sha256": "22a143be94e1a8d011b66c5270b058931ca248fec3a06f104e74fbeb074c92d0"
     },
     {
       "path": "home/files/libexec/retire_codex_rules.nu",
       "sha256": "2a944722b6f29aa51c0b0b88af1ddbcf6a1a83ed050eea585f49fa73ff69869d"
     },
     {
+      "path": "home/files/libexec/rqbit_magnet_handler.nu",
+      "sha256": "f7696462b5e125138aa5967b1487608cefd898f99be9f8debdbeb64974bbc0c6"
+    },
+    {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "90a21b45c8ae6e315531ccf6b178b248e44aef55f7f032e7d9b1ed37ba6cb812"
+      "sha256": "31f918189f0e186b3c4c13f27d3e008b0c35ebec30953848e2eed200f66b4fb5"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",
-      "sha256": "6cb90cd6c7a70bad539f46dfb8f0a805db896637aa0262fb6b81888f5dc0bd19"
+      "sha256": "ac93816b41b989bfc3e5d2a14dda509f716713af4d04d5b932659328cabc4d9d"
     },
     {
       "path": "home/files/libexec/screenshot_delay.nu",
@@ -9659,10 +9707,6 @@
     {
       "path": "nixos/files/nvidia/50-limit-free-buffer-pool-in-wayland-compositors.json",
       "sha256": "ded0cdbb3520d7f15597ec530eb7de9440aa3585dedf5cedec715babc4b9b68c"
-    },
-    {
-      "path": "nixos/files/polkit-1/actions/org.otakutyrant.agent-launch.policy",
-      "sha256": "0fb371cd74da604855e1d375e384e890df446f539a43b623b025406992250671"
     }
   ],
   "retiredOwnedArtifacts": [
@@ -9706,6 +9750,41 @@
       "retired": "2026-11-05",
       "successor": "home/files/libexec/nvidia-settings.nu",
       "reason": "Moved into a Home Manager-rendered launcher template with configured XDG paths."
+    },
+    {
+      "path": "home/files/bin/codex-sandbox",
+      "sha256": "6d835c5662140b80c99e04d6cd3cb2fab9d3da39a37af31fac0fce124297f80f",
+      "retired": "2026-12-14",
+      "successor": "home/modules/agents.nix",
+      "reason": "Coding-agent launch commands and policy consolidated in the agents module."
+    },
+    {
+      "path": "home/files/bin/crush-sandbox",
+      "sha256": "02f412c7b97d1feb0db786c89e2c1f51d3748f5f9c0c59d0d3bb19c5ea1da130",
+      "retired": "2026-12-14",
+      "successor": "home/modules/agents.nix",
+      "reason": "Coding-agent launch commands and policy consolidated in the agents module."
+    },
+    {
+      "path": "home/files/bin/kimi-sandbox",
+      "sha256": "8e10c56fec0c57a971f518e1d34d5c56f2f2610b97dd8f6d9c153c69e98ff6cc",
+      "retired": "2026-12-14",
+      "successor": "home/modules/agents.nix",
+      "reason": "Coding-agent launch commands and policy consolidated in the agents module."
+    },
+    {
+      "path": "home/files/bin/pi-sandbox",
+      "sha256": "87357976d367ad5f38476d3249a3f6cd0ee39e35bd2882a327c46d2fb6acd7c8",
+      "retired": "2026-12-14",
+      "successor": "home/modules/agents.nix",
+      "reason": "Coding-agent launch commands and policy consolidated in the agents module."
+    },
+    {
+      "path": "nixos/files/polkit-1/actions/org.otakutyrant.agent-launch.policy",
+      "sha256": "0fb371cd74da604855e1d375e384e890df446f539a43b623b025406992250671",
+      "retired": "2026-12-14",
+      "successor": "home/modules/agents.nix",
+      "reason": "Coding-agent launch commands and policy consolidated in the agents module."
     }
   ]
 }

@@ -2,6 +2,45 @@
 
 # Isolate agents with Bubblewrap and look up their public GitHub token on the host.
 
+# Check the literal origin on the host before any repository code runs.
+# GitHub visibility identifies the remote; local changes remain untrusted.
+def github-origin [repository: path] {
+    let metadata = $repository | path join .git
+    if ($metadata | path type) != dir {
+        error make {
+            msg: "Start the agent at the root of a GitHub clone with its own .git directory"
+        }
+    }
+    let valid = (^"@git@" --git-dir $metadata rev-parse --git-dir | complete)
+    let origin = (
+        ^"@git@" config --file ($metadata | path join config) --no-includes --get-all remote.origin.url
+        | complete
+    )
+    if $valid.exit_code != 0 or $origin.exit_code != 0 {
+        error make {msg: "The checkout must have a GitHub origin"}
+    }
+
+    let matches = (
+        $origin.stdout
+        | str trim
+        | parse --regex '^(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)(?<slug>[a-zA-Z0-9-]+/[a-zA-Z0-9_.-]+?)(?:\.git)?/?$'
+    )
+    if ($matches | length) != 1 {
+        error make {msg: "The checkout must have a single github.com origin"}
+    }
+    $matches | get 0.slug
+}
+
+def verify-public [slug: string, token: string] {
+    let response = (with-env {GH_TOKEN: $token, GH_PROMPT_DISABLED: "1"} {
+        ^"@gh@" api --hostname github.com $"repos/($slug)" --jq '[.visibility, .full_name] | @tsv' | complete
+    })
+    let expected = $"public(char tab)($slug | str downcase)"
+    if ($response.exit_code != 0) or (($response.stdout | str trim | str downcase) != $expected) {
+        error make {msg: $"gh could not verify ($slug) as a public GitHub repository"}
+    }
+}
+
 # Build the common Bubblewrap sandbox used by agent-specific launchers.
 def --wrapped main [
     # Mount this agent state directory read-write inside the otherwise private home.
@@ -14,12 +53,29 @@ def --wrapped main [
     --xdg-root: string
     # Do not expose the host's multi-user Nix daemon to the sandbox.
     --no-nix-daemon
+    # Require a public github.com origin verified by GitHub CLI.
+    --verify-public
+    # Look up a dedicated Gemini API key for this sandbox.
+    --gemini-key
     # Agent executable. This is required so the generic launcher never chooses an agent implicitly.
     command: string
     # Arguments and flags passed unchanged to the agent executable.
     ...command_args: string
 ] {
     let repository = pwd | path expand
+    let slug = if $verify_public { github-origin $repository }
+    let github_public = (^"@secretTool@" lookup service github role public-pr | complete)
+    let github_token = $github_public.stdout | str trim
+    if $github_public.exit_code != 0 or ($github_token | is-empty) {
+        error make {
+            msg: "Sandbox requires a GitHub public token in GNOME Keyring (service github, role public-pr)"
+        }
+    }
+
+    if $verify_public {
+        verify-public $slug $github_token
+    }
+
     let host_home = $env.HOME | path expand
     let user_profile = $host_home | path join ".local/state/nix/profile"
     let uid = ^id -u | str trim
@@ -77,11 +133,6 @@ def --wrapped main [
         "--ro-bind", $user_profile
         $user_profile
 
-        # The current directory is the only ordinary host directory writable
-        # from the sandbox. Run this launcher from the repository root.
-        "--bind", $repository
-        $repository
-
         # Give the agent fresh temporary and runtime filesystems. In particular,
         # do not expose the host D-Bus, SSH/GPG agents, Wayland, Docker, Podman,
         # or other Unix sockets normally found below /run, /tmp, and /var/tmp.
@@ -91,6 +142,11 @@ def --wrapped main [
         "--dir", $runtime_dir
         "--ro-bind", "/run/current-system/sw"
         "/run/current-system/sw"
+
+        # The current directory is the only ordinary host directory writable
+        # from the sandbox. Bind it after the private /tmp so clones there remain visible.
+        "--bind", $repository
+        $repository
 
         # Some agent command runners invoke a fixed /bin/sh before they inspect
         # the requested command or $SHELL. Keep Nushell as the advertised
@@ -327,17 +383,25 @@ def --wrapped main [
         ]
     }
 
-    let github_public = (^"@secretTool@" lookup service github role public-pr | complete)
-    let github_token = $github_public.stdout | str trim
-    if $github_public.exit_code != 0 or ($github_token | is-empty) {
-        error make {
-            msg: "Sandbox requires a GitHub public token in GNOME Keyring (service github, role public-pr)"
-        }
-    }
-
     # Give only the handoff process the token. Bubblewrap receives its setenv
     # option over a file descriptor so the token stays out of the process list.
     hide-env --ignore-errors GH_TOKEN GITHUB_TOKEN
     $env.DOTFILES_SANDBOX_GH_TOKEN = $github_token
-    ^"@python@" -I "@credentialHandoff@" ...$arguments "--chdir" $repository "--" $command ...$command_args
+    let gemini_keyring = if $gemini_key {
+        let lookup = (^"@secretTool@" lookup service gemini role crush | complete)
+        let key = $lookup.stdout | str trim
+        if $lookup.exit_code != 0 or ($key | is-empty) {
+            error make {
+                msg: "Gemini requires an API key in GNOME Keyring (service gemini, role crush)"
+            }
+        }
+        {DOTFILES_SANDBOX_GEMINI_KEY: $key}
+    } else {
+        {}
+    }
+    hide-env --ignore-errors DOTFILES_SANDBOX_GEMINI_KEY
+    let bwrap_arguments = $arguments
+    with-env $gemini_keyring {
+        ^"@python@" -I "@credentialHandoff@" ...$bwrap_arguments "--chdir" $repository "--" $command ...$command_args
+    }
 }

@@ -30,14 +30,6 @@ in
     };
     executable = true;
   };
-  home.file.".local/bin/sandbox" = {
-    source = pkgs.replaceVars ../files/libexec/sandbox.nu {
-      inherit secretTool;
-      python = "${pkgs.python3}/bin/python3";
-      credentialHandoff = "${../files/libexec/sandbox_bwrap.py}";
-    };
-    executable = true;
-  };
   home.file.".local/bin/codeql" = {
     source = pkgs.replaceVars ../files/libexec/codeql.nu {
       codeql = "${pkgs.codeql}/bin/codeql";

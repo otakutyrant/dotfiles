@@ -96,6 +96,11 @@ their service or autostart launch paths. The wrapper rewrites desktop entries
 that embed an original store-absolute executable path. The flake development
 shell continues to select its own tools for development workflows.
 
+The Home Manager development profile now selects `antigravity-cli` from the
+pinned unstable package set instead of the FHS-wrapped Antigravity IDE. The IDE
+inventory entry is retained as retired history; the CLI is a new pending
+identity.
+
 The 2026-12-07 NixOS review added the previously missing earlyoom package row.
 Its root service now uses systemd `PrivateNetwork`, preserving its ability to
 inspect and kill host processes. Current counts are 228 eligible, 133 context
@@ -310,3 +315,9 @@ table. Maintenance sorts by monthly health score. Use `nur inventory --no-open`
 to generate it without opening a browser, or `nur inventory --output <path>` to
 choose a new HTML file. The JSON file is the sole row-level source; this
 document records scope and interpretation.
+
+On 2026-12-14, the coding-agent configuration moved to
+[`home/modules/agents.nix`](../home/modules/agents.nix). The former options
+remain in the inventory as retired history. Grok Build returned from the pinned
+unstable package set. The renamed sandbox launchers verify a public GitHub
+origin, and the system polkit actions for launching agents were removed.
