@@ -32,7 +32,7 @@
     "currentEligibleByType": {
       "definitions": 15,
       "options": 41,
-      "declaredPackages": 165
+      "declaredPackages": 166
     },
     "currentEligibleCount": 226,
     "currentContextOnlyCount": 131,
@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:e485a8c771a2d37f16a1e13e1bde26c72d04b19beebb07947b4214fae2cfb174",
+      "version": "sha256:a65e18faaa839e2b6754f8cfdde1906dd66ac470a7d9c22878096abd9adeb88e",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -7693,6 +7693,14 @@
       ]
     },
     {
+      "id": "package/skills-footer",
+      "priority": 2,
+      "version": "sha256:02522bce1bd8e2905cfa9338e48feaa2805a4a031c619295c3854ab293530f1d",
+      "location": "home/modules/agents.nix",
+      "contexts": "Local Nushell command that formats the agent skill-disclosure footer, installed with networking disabled",
+      "audit": "— / —; pending"
+    },
+    {
       "id": "package/starship",
       "maintenance": {
         "repository": "https://github.com/starship/starship",
@@ -9457,7 +9465,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "3159721bda2cde8e1df738e2b10529f03d065ae2560055bb6a1ff64432aad81c"
+      "sha256": "04055802691095a20b0a441ba3df8b5249862cb75a0785102f296a3a43a80480"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9682,6 +9690,10 @@
     {
       "path": "home/files/libexec/screenshot_delay.nu",
       "sha256": "a9ece4a2a3caa55c13ecc042fdb2131a4a82c5c82b0771d257f367fc47fb2f63"
+    },
+    {
+      "path": "home/files/libexec/skills-footer.nu",
+      "sha256": "02522bce1bd8e2905cfa9338e48feaa2805a4a031c619295c3854ab293530f1d"
     },
     {
       "path": "home/files/libexec/start-desktop-session.sh",

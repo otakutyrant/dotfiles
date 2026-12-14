@@ -344,3 +344,6 @@ Public GitHub origin verification applies to repository workspaces.
 
 Agent launchers suppress release checks through their supported controls. The
 Crush package uses a local patch to skip its background CLI release check.
+
+The shared agent instructions use a local, network-disabled command to format
+the per-prompt skills footer. The caller reports which skills it applied.
