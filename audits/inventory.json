@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:409558dd19f471af587ed163f6cd1bd50619455c0369987ef0173326363acd0d",
+      "version": "sha256:e485a8c771a2d37f16a1e13e1bde26c72d04b19beebb07947b4214fae2cfb174",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, and quota reporting",
       "audit": "— / —; pending"
@@ -646,7 +646,10 @@
       "sourceSha256": null,
       "sourceHash": "sha256-zGl7xxA+dd1dyJbqn08q4gLmo5EFnhYDzOI456UdeuY=",
       "vendorHash": "sha256-KpmBF3cgrGmoLcaGnzWfDAb3ZHpkwdFokkJVrNu9Xeo=",
-      "contexts": "declaration: unstable.crush from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; standalone CLI",
+      "patches": {
+        "home/files/patches/crush-no-release-check.patch": "sha256:9d3e71d1a99aacb097e95416664e49ae2bc9d6e02e8d3d1829036043584d9ee5"
+      },
+      "contexts": "declaration: unstable.crush from pinned nixpkgs-unstable e713fda5ec9fad59317d86214b1ee646a11896ea; standalone CLI with a local patch disabling the background release check",
       "audit": "— / —; pending",
       "variants": [
         {
@@ -9454,7 +9457,7 @@
   "ownedArtifacts": [
     {
       "path": "home/files/AGENTS.md",
-      "sha256": "a5852b881c21ece66976757410876cb4432e165930758e8ad486068ff7ecf860"
+      "sha256": "3159721bda2cde8e1df738e2b10529f03d065ae2560055bb6a1ff64432aad81c"
     },
     {
       "path": "home/files/Projects/AGENTS.md",
@@ -9650,7 +9653,7 @@
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "a79a2968312abf65991a54d3ea338d948d5839a2cd59e46722fc4f80f57e6e6e"
+      "sha256": "bf4d04e5e697f477dae13d5836d5cb18a3d677f17a09cd01a354948567340f98"
     },
     {
       "path": "home/files/libexec/launch-codex.nu",
@@ -9683,6 +9686,10 @@
     {
       "path": "home/files/libexec/start-desktop-session.sh",
       "sha256": "17c7d4a78ab0d632c0b1d66d4047576366663142c54c53671706a9360a881078"
+    },
+    {
+      "path": "home/files/patches/crush-no-release-check.patch",
+      "sha256": "9d3e71d1a99aacb097e95416664e49ae2bc9d6e02e8d3d1829036043584d9ee5"
     },
     {
       "path": "home/files/rime/default.custom.yaml",

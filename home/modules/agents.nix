@@ -28,6 +28,7 @@ let
     # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
     postBuild = ''
       wrapProgram $out/bin/codex \
+        --add-flags "--config check_for_update_on_startup=false" \
         --add-flags "--config approval_policy=on-request" \
         --add-flags "--config sandbox_mode=workspace-write" \
         --add-flags "--config approvals_reviewer=auto_review" \
@@ -36,6 +37,36 @@ let
 
     '';
   };
+  # Nix owns agent releases, including when these executables are invoked
+  # directly from the profile or from a launcher that clears the environment.
+  withoutReleaseCheck =
+    package: executable: variable: value:
+    pkgs.symlinkJoin {
+      name = "${lib.getName package}-without-release-check";
+      inherit (package) version;
+      paths = [ package ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      # no-bash-allow: Nix stdenv runs this wrapper phase through its shell interface.
+      postBuild = ''
+        wrapProgram "$out/bin/${executable}" --set ${
+          lib.escapeShellArgs [
+            variable
+            value
+          ]
+        }
+      '';
+    };
+  opencode = withoutReleaseCheck pkgs.unstable.opencode "opencode" "OPENCODE_DISABLE_AUTOUPDATE" "1";
+  pi = withoutReleaseCheck pkgs.unstable.pi-coding-agent "pi" "PI_SKIP_VERSION_CHECK" "1";
+  antigravity =
+    withoutReleaseCheck pkgs.unstable.antigravity-cli "agy" "AGY_CLI_DISABLE_AUTO_UPDATE"
+      "true";
+  # Crush's CLI release check has no upstream opt-out. Provider catalog
+  # refreshes have their own setting and are unrelated to the CLI release.
+  crush = pkgs.unstable.crush.overrideAttrs (previous: {
+    patches = (previous.patches or [ ]) ++ [ ../files/patches/crush-no-release-check.patch ];
+  });
+
   relativeRoot = "agents/skills";
   sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
   entries = builtins.readDir tyrantSkills;
@@ -92,7 +123,7 @@ let
       socketDir = "server";
     };
     deepseek = {
-      executable = lib.getExe pkgs.unstable.opencode;
+      executable = lib.getExe' opencode "opencode";
       model = "opencode/deepseek-v4.1-flash-free";
       xdgRoot = "${config.xdg.dataHome}/opencode-sandbox";
     };
@@ -103,7 +134,7 @@ let
       stateEnv = "GROK_HOME";
     };
     gemini = {
-      executable = lib.getExe' pkgs.unstable.antigravity-cli "agy";
+      executable = lib.getExe' antigravity "agy";
       model = geminiModel;
       antigravitySettings = ../files/antigravity/settings.json;
     };
@@ -236,7 +267,7 @@ in
           inherit secretTool;
           nu = lib.getExe pkgs.nushell;
           bwrap = lib.getExe pkgs.bubblewrap;
-          agy = lib.getExe' pkgs.unstable.antigravity-cli "agy";
+          agy = lib.getExe' antigravity "agy";
           legacyDirectory = antigravityLegacy;
           stateDirectory = antigravityState;
           sharedConfig = "${antigravityConfig}/shared";
@@ -289,17 +320,17 @@ in
       # from CODEX_ELECTRON_USER_DATA_PATH.
       # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
       postFixup = ''
+        gappsWrapperArgs+=(--set CODEX_SPARKLE_ENABLED false)
         gappsWrapperArgs+=(--set-default CODEX_HOME ${lib.escapeShellArg config.home.sessionVariables.CODEX_HOME})
         gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
       ''
       + (previous.postFixup or "");
     })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
     # Intentionally use unstable for bleeding-edge OpenCode releases and features.
-    pkgs.unstable.opencode
-    pkgs.unstable.crush
-    pkgs.unstable.pi-coding-agent
-    # Intentionally use unstable for the latest Antigravity command-line agent.
-    pkgs.unstable.antigravity-cli
+    opencode
+    crush
+    pi
+    antigravity
 
     pkgs.strace # Codex uses strace to diagnose process and system-call behavior.
     pkgs.rsync # Codex uses rsync for efficient, metadata-aware file synchronization.

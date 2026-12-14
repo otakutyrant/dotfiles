@@ -137,6 +137,12 @@ Clipcat must own the copied entry and record it in history. Verify that the
 requested text appears in `clipcatctl list` before reporting success, without
 exposing unrelated clipboard history.
 
+# Update agents through dotfiles.
+
+Agent versions are managed through the pinned dotfiles configuration. Never
+prompt the user to update the agent running the current session when a new
+release is published.
+
 # Disclose applied skills in every final response.
 
 End every final response with `Skills applied: <skill names>`, listing exactly

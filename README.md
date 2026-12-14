@@ -282,6 +282,9 @@ links that point into the XDG data tree. The
 [agents module](home/modules/agents.nix) owns installation and the discovery
 links for Codex, Kimi Code, OpenCode, and Pi Coding Agent.
 
+Dotfiles manages agent releases through Nix. The installed agent commands
+suppress prompts to update themselves at startup.
+
 The `agy` launcher redirects Antigravity's fixed `~/.gemini` paths into the XDG
 config, cache, and state directories. Its settings select the Gemini API
 provider, and its skill discovery links point into the shared XDG data tree.

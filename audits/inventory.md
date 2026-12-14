@@ -341,3 +341,6 @@ remains available through its own command.
 
 The sandbox accepts `/var/empty` as a read-only workspace for smoke tests.
 Public GitHub origin verification applies to repository workspaces.
+
+Agent launchers suppress release checks through their supported controls. The
+Crush package uses a local patch to skip its background CLI release check.

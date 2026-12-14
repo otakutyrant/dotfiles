@@ -40,6 +40,7 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
             # its saved configuration or resumed session has a different effort.
             let runner = [
                 "@env@"
+                "KIMI_CODE_NO_AUTO_UPDATE=1"
                 "KIMI_MODEL_THINKING_EFFORT=@effort@"
                 $EXECUTABLE
                 --model
@@ -90,7 +91,7 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
         grok => {
             let runner = [
                 "@env@"
-                "GROK_AUTO_UPDATE=0"
+                "GROK_DISABLE_AUTOUPDATER=1"
                 $EXECUTABLE
                 --always-approve
                 --model
