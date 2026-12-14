@@ -78,12 +78,15 @@ def main []: nothing -> nothing {
         "--property=Type=exec"
         "--property=Restart=no"
         "--property=KillMode=control-group"
+        "--property=TimeoutStopSec=5s"
         "--"
         # systemd-run treats the substituted executable and following values as the service command.
         @mpvpaper@
-        "-f"
+        # Keep mpvpaper in the foreground so systemd can supervise and stop it.
+        # Use bottom above background-layer swaybg, but beneath normal windows.
+        "-l", "bottom"
         "-p"
-        "-o" "no-audio --loop --hwdec=auto-safe --profile=fast"
+        "-o", "no-audio --loop --hwdec=auto-safe --profile=fast"
         DP-3
         $video
     ]
