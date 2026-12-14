@@ -109,10 +109,8 @@ def describe [providers: list<any>, family: string, five_hour: bool = true] {
     }
 }
 
-def main [--usages] {
-    if not $usages {
-        error make {msg: "Run agent --usages"}
-    }
+# Show quota windows and reset times for the configured agents.
+def main [] {
     let providers = try { quotas } catch { [] }
     let rows = [
         ...(describe $providers codex)

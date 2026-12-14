@@ -282,7 +282,7 @@ in
         source = pkgs.replaceVars ../files/libexec/codex-command.nu { nu = lib.getExe pkgs.nushell; };
         executable = true;
       };
-      ".local/bin/agent" = {
+      ".local/bin/agent-usages" = {
         source = pkgs.replaceVars ../files/libexec/agent-usage.nu {
           nu = lib.getExe pkgs.nushell;
           registry = "${config.xdg.configHome}/herdr/plugins.json";

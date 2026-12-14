@@ -319,7 +319,7 @@ entry as `agy`, with separate sandbox state. The three Codex launchers pass
 arguments directly to Codex, which applies its native sandbox settings. Bare
 `codex` exits with model-selection guidance.
 
-`agent --usages` shows five-hour and weekly quota windows and their reset times,
+`agent-usages` shows five-hour and weekly quota windows and their reset times,
 rendered in the local timezone, where the authenticated provider supplies them.
 It reuses the installed Herdr Agent Usage collector for Codex, Kimi, and Grok.
 OpenCode Console's free model and the Gemini API do not publish those windows
