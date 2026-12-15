@@ -15,27 +15,38 @@ def collect-provider-quotas [plugin: record, family: string, config_dir: string]
     }
 }
 
-# Keep Kimi's credential rotation in its native CLI. If it falls back to device
-# login, suppress the browser and bound the wait in this provider's worker.
+# The collector treats an expiring access token as a login failure even when
+# the SDK can renew it. Kimi owns renewal and serializes it with other clients.
 def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<record> {
     let providers = (collect-provider-quotas $plugin kimi $config_dir)
-    let expired = ($providers | any {|provider|
-        let note = $provider.note?
-        $provider.status == needs-login and $note != null and ($note | str starts-with "Kimi login is expired or unavailable")
-    })
-    if not $expired { return $providers }
+    if not ($providers | any {|provider| $provider.status == needs-login }) { return $providers }
 
-    let _ = try {
-        with-env {KIMI_CODE_HOME: "@kimiHome@", PATH: (["@kimiBrowserShim@"] ++ $env.PATH)} {
-            ^"@timeout@" --kill-after=1s 10s "@kimi@" login | complete
+    let refresh = (with-env {KIMI_CODE_HOME: "@kimiHome@", KIMI_CODE_NO_AUTO_UPDATE: "1"} {
+        ^"@kimi@" __refresh_managed_auth | complete
+    })
+    let retried = try {
+        collect-provider-quotas $plugin kimi $config_dir | where status != needs-login
+    } catch { [] }
+    if ($retried | is-not-empty) { return $retried }
+
+    let outcome = match $refresh.exit_code {
+        2 => {
+            status: "needs-login"
+            note: "Kimi Code requires login. Run /login in Kimi Code."
         }
+        0 => {
+            status: "unavailable"
+            note: "Kimi quota collector could not read the current credential"
+        }
+        _ => {status: "unavailable", note: "Kimi credential renewal failed"}
     }
-    let retried = try { collect-provider-quotas $plugin kimi $config_dir } catch { [] }
-    if ($retried | is-empty) { $providers } else { $retried }
+    [
+        ($outcome | merge {family: "kimi", windows: []})
+    ]
 }
 
 # A stale Kimi credential can delay its own result. Other providers collect
-# concurrently with its bounded refresh and retry.
+# concurrently with its refresh and retry.
 def quotas [] {
     let plugins = try { open "@registry@" } catch { return [] }
     let plugin = (

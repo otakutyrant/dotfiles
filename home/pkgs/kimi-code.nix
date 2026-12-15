@@ -69,6 +69,7 @@ stdenv.mkDerivation {
   pname = "kimi-code";
   inherit (appPackage) version;
   inherit src;
+  patches = [ ./kimi-code-refresh-managed-auth.patch ];
 
   pnpmDeps = fetchPnpmDeps {
     pname = "kimi-code";

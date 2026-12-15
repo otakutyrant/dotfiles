@@ -309,10 +309,6 @@ in
           kimiHome = config.home.sessionVariables.KIMI_CODE_HOME;
           grokHome = config.home.sessionVariables.GROK_HOME;
           kimi = lib.getExe pkgs.local.kimi-code;
-          timeout = lib.getExe' pkgs.coreutils "timeout";
-          kimiBrowserShim = pkgs.linkFarm "agent-usage-browser-shim" {
-            xdg-open = lib.getExe' pkgs.coreutils "true";
-          };
           providerConfigs = builtins.toJSON (lib.genAttrs [ "codex" "kimi" "grok" ] agentUsageConfig);
         };
         executable = true;

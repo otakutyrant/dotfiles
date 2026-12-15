@@ -333,11 +333,12 @@ contains the Kimi quota collector merged in
 the managed credential from the configured base URL and OAuth host. The
 temporary fork row in the 2026-12-02 report is resolved.
 
-`agent-usages` retries Kimi once after a bounded `kimi login` when the collector
-reports an expired access token. Kimi's login path refreshes an existing token
-through its own credential lock and rotation. The refresh runs alongside the
-other provider checks, has a 10-second timeout, and intercepts `xdg-open` to
-keep the quota check from launching Kimi's browser-based login flow.
+`agent-usages` checks Kimi's managed credential through the native SDK when the
+collector reports a login problem. The local Kimi patch exposes the SDK's
+non-interactive OAuth renewal to the reporter. Renewal uses Kimi's credential
+lock and runs alongside the other provider checks. After retrying the quota
+lookup, the reporter distinguishes SDK-confirmed login requirements from renewal
+and collection failures.
 
 On 2026-12-15, Home Manager replaced Photocraft with Pinta 3.1.2 as the image
 editor. The Photocraft package row remains retired history, and the new Pinta

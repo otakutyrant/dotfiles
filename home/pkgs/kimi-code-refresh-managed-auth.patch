@@ -1,0 +1,54 @@
+--- a/apps/kimi-code/src/cli/commands.ts
++++ b/apps/kimi-code/src/cli/commands.ts
+@@ -13,6 +13,7 @@
+ import { registerAppCommand } from './sub/app';
+ import { registerInstallDesktopCommand } from './sub/install-desktop';
+ import { registerLoginCommand } from './sub/login';
++import { registerRefreshManagedAuthCommand } from './sub/refresh-managed-auth';
+ import { registerProviderCommand } from './sub/provider';
+ import { registerSessionCommand } from './sub/session';
+ import { registerVisCommand } from './sub/vis';
+@@ -155,6 +156,7 @@
+   registerAcpCommand(program);
+   registerWebCommand(program);
+   registerLoginCommand(program);
++  registerRefreshManagedAuthCommand(program);
+   registerDoctorCommand(program);
+   registerVisCommand(program);
+   registerInstallDesktopCommand(program);
+--- /dev/null
++++ b/apps/kimi-code/src/cli/sub/refresh-managed-auth.ts
+@@ -0,0 +1,33 @@
++/** Headless access to the Kimi SDK's managed credential renewal. */
++
++import { KIMI_CODE_PROVIDER_NAME } from '@moonshot-ai/kimi-code-oauth';
++import {
++  ErrorCodes,
++  isKimiError,
++  KimiAuthFacade,
++  resolveConfigPath,
++  resolveKimiHome,
++} from '@moonshot-ai/kimi-code-sdk';
++import type { Command } from 'commander';
++
++import { createKimiCodeHostIdentity } from '#/cli/host-identity';
++
++/** Exit with 0 for a usable credential, 2 when login is required, or 1 on renewal failure. */
++export function registerRefreshManagedAuthCommand(parent: Command): void {
++  parent.command('__refresh_managed_auth', { hidden: true }).action(async () => {
++    try {
++      const homeDir = resolveKimiHome();
++      const auth = new KimiAuthFacade({
++        homeDir,
++        configPath: resolveConfigPath({ homeDir }),
++        identity: createKimiCodeHostIdentity(),
++      });
++      await auth.resolveOAuthTokenProvider(KIMI_CODE_PROVIDER_NAME).getAccessToken();
++    } catch (error) {
++      const requiresLogin =
++        isKimiError(error) &&
++        (error.code === ErrorCodes.AUTH_LOGIN_REQUIRED || error.code === ErrorCodes.PROVIDER_AUTH_ERROR);
++      process.exitCode = requiresLogin ? 2 : 1;
++    }
++  });
++}

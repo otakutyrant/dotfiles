@@ -97,10 +97,10 @@
     {
       "id": "definition/home/pkgs/kimi-code.nix",
       "priority": 0,
-      "version": "sha256:7623337c6d7b203b17252c7d78e6b99776ccb241dece394fb70eb1759e80e927",
+      "version": "sha256:c75eb2254056f99b9b2de6a7ea2ea5dfeedb85955285abc864893ca121283bdd",
       "location": "home/pkgs/kimi-code.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "— / —; pending re-audit (Kimi Code 2.9.0 source and dependency hash); prior 2026-11-12 / sha256:919a71fe62a3a4b84acffdfa60c6bbcd8c7dc9b2e739f684edc036c1bd07cd00; critical-found (lockfile advisories, reachability unverified); ledger.md#2026-11-12--definitionhomepkgskimi-codenix"
+      "audit": "— / —; pending re-audit (Kimi Code 2.9.0 source, dependencies, and managed OAuth command patch); prior 2026-11-12 / sha256:919a71fe62a3a4b84acffdfa60c6bbcd8c7dc9b2e739f684edc036c1bd07cd00; critical-found (lockfile advisories, reachability unverified); ledger.md#2026-11-12--definitionhomepkgskimi-codenix"
     },
     {
       "id": "input/flake-utils",
@@ -129,9 +129,9 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:1310965092e98ce6033ef5f52900158ebe4913d7d23da0647ea722aba10f2bfc",
+      "version": "sha256:39bb965d7e28e5fdd4ddfb9e8f0ce39ee4ceb65f068d9494394ce3e078dabed3",
       "location": "home/modules/agents.nix",
-      "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, parallel quota reporting with bounded Kimi credential refresh, and OpenCode daily-limit status",
+      "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, parallel quota reporting with native non-interactive Kimi credential renewal, and OpenCode daily-limit status",
       "audit": "— / —; pending"
     },
     {
@@ -968,17 +968,18 @@
       },
       "priority": 0,
       "version": "2.9.0",
-      "location": "home/pkgs/kimi-code.nix; home/modules/agents.nix; flake.nix",
+      "location": "home/pkgs/kimi-code.nix; home/pkgs/kimi-code-refresh-managed-auth.patch; home/modules/agents.nix; flake.nix",
       "contexts": "local derivation called with pinned nixpkgs-unstable, Home Manager package, XDG Kimi Code home, high default thinking effort",
-      "audit": "— / —; pending re-audit (2.9.0 source and dependencies); prior 2026-12-03 / nixos-26.11, 2.8.1 partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
+      "audit": "— / —; pending re-audit (2.9.0 source, dependencies, and managed OAuth command patch); prior 2026-12-03 / nixos-26.11, 2.8.1 partial, installed SEA inspected; ledger.md#2026-12-03--packagekimi-code-281-continuation; prior same-identity review ledger.md#2026-12-02--packagekimi-code-281-updated-unstable-selection; prior 2026-11-29 / nixos-26.05, 2.0.2 partial; ledger.md#2026-11-29--packagekimi-code-continuation",
       "variants": [
         {
           "name": "kimi-code",
-          "path": "/nix/store/3r20cwhlzsjhspx9c2hshxnfikyspmm6-kimi-code-2.9.0",
+          "path": "/nix/store/96pcfzwfmzha5dxl52lggyzndws929kr-kimi-code-2.9.0",
           "version": "2.9.0",
           "scope": "local derivation and Home Manager package",
           "declarations": [
             "home/pkgs/kimi-code.nix",
+            "home/pkgs/kimi-code-refresh-managed-auth.patch",
             "home/modules/agents.nix",
             "flake.nix"
           ]
@@ -9658,7 +9659,7 @@
     },
     {
       "path": "home/files/libexec/agent-usage.nu",
-      "sha256": "25b47fc8bcc094bec5c8c77905d15234494d9b2c4c8589d105e1972b3b77f0a0"
+      "sha256": "29ebe80577b61de10ee614d23bb87d07ac0ef4333f0555d2d7368fb305832c1f"
     },
     {
       "path": "home/files/libexec/codeql.nu",
