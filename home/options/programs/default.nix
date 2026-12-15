@@ -15,7 +15,6 @@ in
   # Programs that only need Home Manager's default configuration belong here;
   # programs with additional settings live in focused sibling modules.
   programs.anki.enable = true;
-  programs.anki.prefsFile.force = true;
   programs.btop.enable = true; # System monitor; show the host's network interfaces.
   programs.calibre.enable = true;
   programs.fd = {

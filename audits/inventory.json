@@ -3714,7 +3714,7 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:fcabb362863bd41c59f288376996e7e9a0957cbe8925270db841e4a5c337de45",
+      "version": "sha256:04e7ca8b2e4bbeb1ed91f8f4f7cc339da381a9026701bc8f9d543ee89420aed0",
       "location": "home/options/programs/default.nix",
       "contexts": "Anki, Calibre, OBS, btop, and network-isolated fd and ripgrep program options",
       "audit": "— / —; pending"

@@ -44,7 +44,6 @@ online during that scan.
 | Local location                                 | Comment or limitation                                                                                       | Local workaround                                                                  | Upstream action and removal condition                                                                             |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `home/modules/home-manager.nix:10`             | The reason `programs.home-manager.enable = true` does not work well is unknown.                             | Install `pkgs.home-manager` explicitly.                                           | Diagnose first; this is an unexplained permanent workaround. Then fix or document it in Home Manager.             |
-| `home/options/programs/default.nix:68`         | Anki's module owns `prefs21.db` through `home.file`, so the module cannot set `force` on that target.       | Set `force` through the same `home.file` option.                                  | Expose ownership or `force` in the Home Manager Anki module. Remove the workaround.                               |
 | `home/options/programs/neovim.nix:16`          | Fixed Nix store mtimes can make stale Lua bytecode appear current.                                          | Clear compiled Lua entries during activation while keeping the cache directory.   | Invalidate bytecode properly in Home Manager or Neovim. Remove the activation cleanup.                            |
 | `home/options/services/localsend.nix:10`       | LocalSend's mutable JSON state cannot be merged through Home Manager.                                       | Run a Nushell merge for the one policy-controlled preference.                     | Add environment or CLI configuration to LocalSend, or a merge mechanism to Home Manager. Remove the merge script. |
 | `home/options/xdg.nix:125`                     | GTK keeps an older `mimeinfo.cache` after `xdg.dataFile` links are created.                                 | Run `update-desktop-database` after `linkGeneration`.                             | Have Home Manager refresh the per-user desktop database after linking. Remove the activation step.                |
@@ -101,13 +100,11 @@ online during that scan.
 
 ## Suggested first batch
 
-1. **Home Manager fix** — Anki `force`. One upstream repository, high
-   confidence, and it removes several comments.
-2. **`nwg-notifications`** — configurable summary lines and a theming fix;
+1. **`nwg-notifications`** — configurable summary lines and a theming fix;
    removes the local patch.
-3. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
+2. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
    packaging.
-4. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
+3. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
    libunibreak.
-5. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
+4. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
    honor the account shell, and honor `CODEX_HOME`.
