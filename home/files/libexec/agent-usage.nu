@@ -15,19 +15,30 @@ def collect-provider-quotas [plugin: record, family: string, config_dir: string]
     }
 }
 
-# The collector treats an expiring access token as a login failure even when
-# the SDK can renew it. Kimi owns renewal and serializes it with other clients.
+def kimi-token-expiring [provider: record]: nothing -> bool {
+    ($provider.note? | default "") in [
+        'Kimi login is expired or unavailable — run `/login` in Kimi Code'
+        "Kimi quota unavailable until Kimi Code renews its access token"
+    ]
+}
+
+# Kimi owns renewal and serializes it with other clients. Older collectors
+# label an expiring access token as a login failure.
 def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<record> {
     let providers = (collect-provider-quotas $plugin kimi $config_dir)
-    if not ($providers | any {|provider| $provider.status == needs-login }) { return $providers }
+    let needs_auth = ($providers | any {|provider|
+        $provider.status == needs-login or (kimi-token-expiring $provider)
+    })
+    if not $needs_auth { return $providers }
 
     let refresh = (with-env {KIMI_CODE_HOME: "@kimiHome@", KIMI_CODE_NO_AUTO_UPDATE: "1"} {
         ^"@kimi@" __refresh_managed_auth | complete
     })
-    let retried = try {
-        collect-provider-quotas $plugin kimi $config_dir | where status != needs-login
-    } catch { [] }
-    if ($retried | is-not-empty) { return $retried }
+    let retried = try { collect-provider-quotas $plugin kimi $config_dir } catch { [] }
+    let usable = ($retried | where {|provider|
+        $provider.status != needs-login and not (kimi-token-expiring $provider)
+    })
+    if ($usable | is-not-empty) { return $usable }
 
     let outcome = match $refresh.exit_code {
         2 => {
@@ -40,8 +51,14 @@ def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<re
         }
         _ => {status: "unavailable", note: "Kimi credential renewal failed"}
     }
+    let latest = if ($retried | is-empty) { $providers } else { $retried }
+    # Remove the manual startup fallback after switching to the headless usage
+    # command from https://github.com/MoonshotAI/kimi-code/pull/4373.
+    let note = if $refresh.exit_code != 2 and ($latest | any {|provider| kimi-token-expiring $provider }) {
+        $"($outcome.note). Run `kimi`, leave it idle for 10 seconds to allow it to refresh the access token, then exit. Run `agent-usages` again to confirm your quota."
+    } else { $outcome.note }
     [
-        ($outcome | merge {family: "kimi", windows: []})
+        ($outcome | upsert note $note | merge {family: "kimi", windows: []})
     ]
 }
 
