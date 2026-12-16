@@ -129,6 +129,10 @@
               name = "rqbit-magnet-handler.nu";
               path = homeConfig.home.file.".local/libexec/rqbit-magnet-handler".source;
             }
+            {
+              name = "launch-kitty.nu";
+              path = homeConfig.home.file.".local/libexec/launch-kitty.nu".source;
+            }
           ];
       };
 

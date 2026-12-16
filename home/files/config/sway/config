@@ -174,7 +174,7 @@ workspace_auto_back_and_forth yes
 
 # # Additional keymaps
 
-bindsym $mod+Return exec kitty
+bindsym --no-repeat $mod+Return exec @flock@ "$XDG_RUNTIME_DIR/sway-launch-kitty.lock" @nu@ --no-config-file "@launchKitty@"
 
 # Start Nautilus with mod+n.
 bindsym $mod+n exec nautilus

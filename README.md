@@ -122,8 +122,8 @@ navigation and editing habits.
 
 ### Keyboard hierarchy
 
-Sway manages GUI clients, Kitty hosts the terminal, Herdr manages terminal panes
-and tabs, and Neovim manages files and tabpages.
+Sway manages GUI clients, Herdr manages terminal panes and tabs, and Neovim
+manages editor windows and tabpages.
 
 | Layer  | Modifier       | Numbered destination              | Close                   |
 | ------ | -------------- | --------------------------------- | ----------------------- |
@@ -140,16 +140,17 @@ In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
 and `Alt+n` opens a tab. Press `Alt+Space`, release it, then press `?` to see
 all active bindings.
 
-In Neovim Normal mode, press `Space`, then `h/j/k/l` to move focus or `n` to
-open a tabpage.
+In Neovim Normal mode, hold `Space` for at least 150 ms, then press `h/j/k/l` to
+move focus, `n` to open a tabpage, `s/v` to split, or `q` to close. Tapping
+`Space` still starts the sequential leader shortcuts.
 
 `Super+Shift+l` locks the screen while keeping the Sway session and running
 applications open.
 
 The authoritative bindings live in the
 [Sway configuration](home/files/config/sway/config),
-[Kitty module](home/options/programs/kitty.nix),
-[Herdr configuration](home/files/herdr/config.toml), and
+[Herdr configuration](home/files/herdr/config.toml),
+[NixOS Space chords](nixos/files/keyd/space-chords.conf), and
 [Neovim configuration](home/files/config/nvim).
 
 ## Repository structure

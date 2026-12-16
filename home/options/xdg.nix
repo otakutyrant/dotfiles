@@ -21,6 +21,11 @@ let
     nu = "${pkgs.nushell}/bin/nu";
     systemctl = "${pkgs.systemd}/bin/systemctl";
   };
+  launchKitty = renderTemplate ../files/libexec/launch-kitty.nu {
+    herdr = "${pkgs.herdr}/bin/herdr";
+    kitty = "${lib.getExe config.programs.kitty.package}";
+    swaymsg = "${pkgs.sway}/bin/swaymsg";
+  };
 in
 {
   # libexec holds helpers that are invoked by their owner rather than directly
@@ -30,6 +35,7 @@ in
     executable = true;
   };
   home.file.".local/libexec/screenshot_delay.nu".source = ../files/libexec/screenshot_delay.nu;
+  home.file.".local/libexec/launch-kitty.nu".source = launchKitty;
 
   # Clipcat has separate configuration files for its clipboard daemon and
   # clients. Keep their Unix socket paths in sync so the menu and CLI can talk
@@ -48,6 +54,9 @@ in
   xdg.configFile."sway/config".source = renderTemplate ../files/config/sway/config {
     cursorTheme = config.home.pointerCursor.name;
     cursorSize = toString config.home.pointerCursor.size;
+    launchKitty = "${home}/.local/libexec/launch-kitty.nu";
+    flock = "${pkgs.util-linux}/bin/flock";
+    nu = "${pkgs.nushell}/bin/nu";
   };
   xdg.configFile."ironbar/config.toml".source = renderTemplate ../files/config/ironbar/config.toml {
     dynamicWallpaper = "${home}/.local/bin/dynamic-wallpaper";

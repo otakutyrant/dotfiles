@@ -377,6 +377,25 @@ vim.keymap.set(
     { desc = "🛠️ Quick split horizontally." }
 )
 
+-- keyd emits these function keys for the physical hold-Space chords.
+for key, leader_key in pairs({
+    F13 = "h",
+    F14 = "j",
+    F15 = "k",
+    F16 = "l",
+    F17 = "n",
+    F18 = "s",
+    F19 = "v",
+    F20 = "q",
+}) do
+    vim.keymap.set(
+        "n",
+        "<" .. key .. ">",
+        "<leader>" .. leader_key,
+        { remap = true }
+    )
+end
+
 -- # Others
 
 -- Disable useless netrw.

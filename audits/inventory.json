@@ -31,12 +31,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 41,
-      "declaredPackages": 166
+      "options": 42,
+      "declaredPackages": 168
     },
-    "currentEligibleCount": 226,
+    "currentEligibleCount": 229,
     "currentContextOnlyCount": 131,
-    "retiredCount": 39
+    "retiredCount": 38
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -75,7 +75,7 @@
   "packageMaintenance": {
     "snapshot": "2026-11-30",
     "basis": "Upstream PR and issue activity. This maintenance assessment is separate from the security audit status.",
-    "count": 182
+    "count": 187
   },
   "entities": [
     {
@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:315903f9361baab9023186c3dc41500b8324e569e77a89433a97f1b57b794058",
+      "version": "sha256:fd6936fc5e682eb7f9573cb87901a5e979954899a7ba879bc8f25c7370ff4a8a",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -302,6 +302,20 @@
         {
           "path": "nixos/files/boot/win11.nu",
           "sha256": "3a7589a4d94f365a7bef2bf24ada16335febc5ee5bc60bd35f0e407a5a9caea6"
+        }
+      ]
+    },
+    {
+      "id": "module/nixos/options/keyd.nix",
+      "priority": 0,
+      "version": "sha256:63f7b9ae08eba6626301aa23cb176aaa9baa33f8e9847d948267dd7a42c951cf",
+      "location": "nixos/options/keyd.nix",
+      "contexts": "NixOS keyd service, physical keyboard tap/hold Space layer, local Unix IPC, and input and uinput device access",
+      "audit": "— / —; pending",
+      "sources": [
+        {
+          "path": "nixos/files/keyd/space-chords.conf",
+          "sha256": "4c9c6b597d5521e611b090923934020665ccc20be6e27079fbb162944ed0dc06"
         }
       ]
     },
@@ -902,7 +916,7 @@
       "id": "package/herdr",
       "priority": 0,
       "version": "0.9.5",
-      "location": "home/options/programs/herdr.nix",
+      "location": "home/options/programs/herdr.nix; home/options/xdg.nix",
       "contexts": "stable nixpkgs Herdr TUI; commit-pinned continuations plugin can prompt recognized agents",
       "audit": "— / —; pending",
       "variants": [
@@ -913,6 +927,15 @@
           "scope": "Home Manager package",
           "declarations": [
             "home/options/programs/herdr.nix"
+          ]
+        },
+        {
+          "name": "herdr",
+          "path": "/nix/store/p75nz7w6sn7nxy65mp9qf1c4b40avb24-herdr-0.9.5",
+          "version": "0.9.5",
+          "scope": "Sway terminal launcher",
+          "declarations": [
+            "home/options/xdg.nix"
           ]
         }
       ]
@@ -949,6 +972,41 @@
           "path": "/nix/store/jrqxi4jg8iyaj0wsb6pvay92dgnfjmha-home-configuration-reference-manpage",
           "version": "unknown",
           "scope": "home"
+        }
+      ]
+    },
+    {
+      "id": "package/keyd",
+      "maintenance": {
+        "repository": "https://github.com/rvaiya/keyd",
+        "monthlyPrCounts": "0 / 5",
+        "monthlyIssuesCounts": "4 / 4",
+        "monthlyHealthScore": 0.07763284066280256,
+        "monthlyHealthTier": "Single-metric active",
+        "yearlyPrCounts": "12 / 29",
+        "yearlyIssuesCounts": "41 / 100",
+        "yearlyHealthScore": 0.9014876152009277,
+        "status": "Assessed",
+        "asOf": "2026-12-16T13:01:23Z"
+      },
+      "priority": 0,
+      "version": "2.6.0",
+      "location": "nixos/options/keyd.nix",
+      "contexts": "Stable nixpkgs keyboard remapping daemon with physical input and uinput access",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "keyd",
+          "path": "/nix/store/9799k5bx95l2nx942rhlmk1yknrv2na8-keyd-2.6.0",
+          "version": "2.6.0",
+          "scope": "NixOS keyd service",
+          "declarations": [
+            "nixos/options/keyd.nix"
+          ],
+          "source": {
+            "url": "https://github.com/rvaiya/keyd/tree/v2.6.0",
+            "hash": "sha256-l7yjGpicX1ly4UwF7gcOTaaHPRnxVUMwZkH70NDLL5M="
+          }
         }
       ]
     },
@@ -2243,25 +2301,34 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "0.49.1",
-      "location": "home/options/env.nix, home/options/programs/kitty.nix, ",
+      "version": "0.51.1",
+      "location": "home/options/env.nix, home/options/programs/kitty.nix, home/options/xdg.nix",
       "contexts": "declaration: kitty, home",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "kitty",
-          "path": "/nix/store/akycp4lqk3hkyg3chwf7jwc14x7vd3d8-kitty-0.49.1",
-          "version": "0.49.1",
+          "path": "/nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1",
+          "version": "0.51.1",
           "scope": "home"
         },
         {
           "name": "kitty",
-          "path": "/nix/store/akycp4lqk3hkyg3chwf7jwc14x7vd3d8-kitty-0.49.1",
-          "version": "0.49.1",
+          "path": "/nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1",
+          "version": "0.51.1",
           "scope": "declaration: kitty",
           "declarations": [
             "home/options/env.nix",
             "home/options/programs/kitty.nix"
+          ]
+        },
+        {
+          "name": "kitty",
+          "path": "/nix/store/qrwd19dnm0yyyl0x0bk0xrzh8y5kw4rl-kitty-0.51.1",
+          "version": "0.51.1",
+          "scope": "Sway terminal launcher",
+          "declarations": [
+            "home/options/xdg.nix"
           ]
         }
       ]
@@ -2969,7 +3036,7 @@
       },
       "priority": 1,
       "version": "1.12",
-      "location": "home/options/services/swayidle.nix, nixos/modules/desktop.nix, ",
+      "location": "home/options/services/swayidle.nix, nixos/modules/desktop.nix, home/options/xdg.nix",
       "contexts": "declaration: sway, system/fonts",
       "audit": "— / —; pending",
       "variants": [
@@ -2995,6 +3062,15 @@
           "scope": "declaration: sway",
           "declarations": [
             "home/options/services/swayidle.nix"
+          ]
+        },
+        {
+          "name": "sway",
+          "path": "/nix/store/yspr0inkndcy6h6d8m4xqvcd20r0van7-sway-1.12",
+          "version": "1.12",
+          "scope": "Sway terminal launcher",
+          "declarations": [
+            "home/options/xdg.nix"
           ]
         }
       ]
@@ -3786,10 +3862,20 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:ca2cd219404f358a5ea2e30d2b9313caae7ec56a497db54af6a6de0211834494",
+      "version": "sha256:8d2619de59d4eb51fdbf46c8ebdacaad236482885d9ffe8063d5893163864639",
       "location": "home/options/xdg.nix",
-      "contexts": "local XDG configuration; Awww autostart and desktop database activation use network-isolated executables",
-      "audit": "— / —; pending"
+      "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, and network-isolated Awww autostart and desktop database activation",
+      "audit": "— / —; pending",
+      "sources": [
+        {
+          "path": "home/files/config/sway/config",
+          "sha256": "4965d86e1c85eaa6cb9b49ebf4f8adf736cb61046956e6474b1eec4760b0b38f"
+        },
+        {
+          "path": "home/files/libexec/launch-kitty.nu",
+          "sha256": "e5e4515dcc8e2a10d8a5f22b24e1961143c626b09a434cc72f39c8b4482ec95d"
+        }
+      ]
     },
     {
       "id": "module/lib/render-template.nix",
@@ -8157,19 +8243,33 @@
     {
       "id": "package/util-linux",
       "priority": 2,
-      "version": "2.42.3",
-      "location": "",
-      "contexts": "retired audit queue process lock selection",
-      "audit": "— / —; retired 2026-12-07",
+      "version": "2.42.4",
+      "location": "home/options/xdg.nix",
+      "contexts": "Stable nixpkgs flock serializes Sway terminal launches",
+      "audit": "— / —; pending",
       "variants": [
         {
           "name": "util-linux",
-          "path": "/nix/store/0bmapmnznzaxgx76jhzbznhlwq738g03-util-linux-2.42.3-bin",
-          "version": "2.42.3",
-          "scope": "historical audit queue selection",
-          "declarations": []
+          "path": "/nix/store/2ifqxac9bqngg0i6xvg5cd6817imi0q5-util-linux-2.42.4-bin",
+          "version": "2.42.4",
+          "scope": "Sway terminal launcher",
+          "declarations": [
+            "home/options/xdg.nix"
+          ]
         }
-      ]
+      ],
+      "maintenance": {
+        "repository": "https://github.com/util-linux/util-linux",
+        "monthlyPrCounts": "71 / 21",
+        "monthlyIssuesCounts": "18 / 7",
+        "monthlyHealthScore": 1.366364020885769,
+        "monthlyHealthTier": "Dual-active",
+        "yearlyPrCounts": "719 / 47",
+        "yearlyIssuesCounts": "170 / 50",
+        "yearlyHealthScore": 1.651790816454946,
+        "status": "Assessed",
+        "asOf": "2026-12-16T13:01:23Z"
+      }
     },
     {
       "id": "package/vimv",
@@ -9579,7 +9679,7 @@
     },
     {
       "path": "home/files/config/nvim/lua/editor.lua",
-      "sha256": "05dce91cd221a357d9a7387bf2864b7a4c7b4b3ba96b58bec4a4781530c33b7f"
+      "sha256": "2a2dc88a378daaad26b39363c44a6ca0e14f8f5ce71df24c7cec0579033325d1"
     },
     {
       "path": "home/files/config/nvim/lua/neotree_sort.lua",
@@ -9635,7 +9735,7 @@
     },
     {
       "path": "home/files/config/sway/config",
-      "sha256": "6338e444ea447ee6fd68176417cb29fb2558b7ef3080768d26e82c29798efb37"
+      "sha256": "4965d86e1c85eaa6cb9b49ebf4f8adf736cb61046956e6474b1eec4760b0b38f"
     },
     {
       "path": "home/files/config/wired/wired.ron",
@@ -9692,6 +9792,10 @@
     {
       "path": "home/files/libexec/launch-codex.nu",
       "sha256": "ed9c7c3722ac20b60504e077a7368bffdddefe9bf4ceb42b63e8dc2a8bb9f2aa"
+    },
+    {
+      "path": "home/files/libexec/launch-kitty.nu",
+      "sha256": "e5e4515dcc8e2a10d8a5f22b24e1961143c626b09a434cc72f39c8b4482ec95d"
     },
     {
       "path": "home/files/libexec/nvidia-settings.nu",
@@ -9764,6 +9868,10 @@
     {
       "path": "nixos/files/gitconfig",
       "sha256": "e061b5622b3d2db26067455766214ff02d2ef0e00b839536a8983e6863fa4c2d"
+    },
+    {
+      "path": "nixos/files/keyd/space-chords.conf",
+      "sha256": "4c9c6b597d5521e611b090923934020665ccc20be6e27079fbb162944ed0dc06"
     },
     {
       "path": "nixos/files/nvidia/50-limit-free-buffer-pool-in-wayland-compositors.json",
