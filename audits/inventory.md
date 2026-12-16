@@ -363,6 +363,10 @@ Public GitHub origin verification applies to repository workspaces.
 Agent launchers suppress release checks through their supported controls. The
 Crush package uses a local patch to skip its background CLI release check.
 
+Both the Ironbar user service and the Home Manager profile select the patched
+Ironbar 0.19.1 package. The patch preserves a replacement GDK monitor that
+arrives before Ironbar processes removal of the previous Wayland output.
+
 The shared agent instructions use a local, network-disabled command to format
 the per-prompt skills footer. The caller reports which skills it applied.
 

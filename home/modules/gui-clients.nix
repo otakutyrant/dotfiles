@@ -44,7 +44,7 @@ in
     pkgs.local.omasend # Trial LocalSend-compatible client; launch it only while LocalSend is stopped.
 
     # Wayland
-    pkgs.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
+    pkgs.local.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
     pkgs.swayidle # Idle timeout manager used by the Home Manager service.
     # Keep swaylock outside noNetwork: pam_unix needs setuid unix_chkpwd.
     pkgs.swaylock # Screen locker invoked by Sway key bindings and idle timeouts.

@@ -16,7 +16,7 @@
     };
 
     Service = {
-      ExecStart = "${pkgs.ironbar}/bin/ironbar";
+      ExecStart = "${pkgs.local.ironbar}/bin/ironbar";
       Restart = "always";
       RestartSec = 2;
     };

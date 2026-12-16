@@ -87,6 +87,18 @@ online during that scan.
   tree to remove. Kimi's local recipe remains necessary because it builds its
   native CLI from upstream source.
 
+### Ironbar resume investigation
+
+- Ironbar 0.19.1 has a local output-pairing patch. During a traced S3 resume,
+  Sway restored DP-1, DP-2, and DP-3. Ironbar kept its PID, but all three old
+  panel surfaces closed and no new output-bound panel surfaces were requested.
+  GDK announced the replacement monitors before the client handled the old
+  outputs' Wayland removal events. The patch preserves a pending GDK monitor
+  through that removal while still sending the disconnect event. The resume
+  restart remains until repeated physical tests pass with the patch and the hook
+  temporarily disabled. The private capture is in
+  `/tmp/dotfiles-ironbar-resume-trace.5TLvj4`.
+
 ### Backports and already-resolved items
 
 - `nixos/options/bluetooth.nix` backports an **already upstream** Linux `btusb`

@@ -53,6 +53,9 @@
         local = {
           blobmoji = final.callPackage ./home/pkgs/blobmoji.nix { };
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
+          ironbar = previous.ironbar.overrideAttrs (old: {
+            patches = (old.patches or [ ]) ++ [ ./home/pkgs/ironbar-resume-monitor-pairing.patch ];
+          });
           # Keep Kimi's Node.js and pnpm build inputs on the same pinned
           # unstable package set as the application derivation.
           kimi-code = unstablePackages.callPackage ./home/pkgs/kimi-code.nix { };

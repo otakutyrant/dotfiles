@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:ebde3188e0ffc31ee3ba12443594447584236d3c626ccbe629d948b229540f2a",
+      "version": "sha256:e44d04fb82a9ae4918ce28f631ae0c15a0a57d0dc5982b50339bd9b30d2d7179",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -1689,7 +1689,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:b7bed1e032bc6289176992f0137526dfde65f2830b86d2c83d3604e936554532",
+      "version": "sha256:2a10a9984b6474fd9aa059fbe2e9a904ddcafdbdc5c4043cb879f86284868410",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients, including mpvpaper, use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
@@ -1769,7 +1769,7 @@
     {
       "id": "module/home/options/services/ironbar.nix",
       "priority": 1,
-      "version": "sha256:8a0f5a282b79a05936ed9362134160bb65fa018f11ae8f000cd30faadd9a39dc",
+      "version": "sha256:9b2be84bd328147bf9575e99f1e3dc9fd56d5ed26d4fe550d4b1439bf60735c3",
       "location": "home/options/services/ironbar.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -2275,26 +2275,45 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "0.19.0",
-      "location": "home/modules/gui-clients.nix, home/options/services/ironbar.nix, ",
-      "contexts": "declaration: ironbar, home",
+      "version": "0.19.1 + output pairing patch",
+      "location": "flake.nix; home/modules/gui-clients.nix; home/options/services/ironbar.nix; home/pkgs/ironbar-resume-monitor-pairing.patch",
+      "contexts": "declaration: local.ironbar, home",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "ironbar",
-          "path": "/nix/store/0a974n6szl4avpz2yzidikca75rhjqg2-ironbar-0.19.0",
-          "version": "0.19.0",
-          "scope": "home"
+          "path": "/nix/store/bpk14i0qbvra1h1s7hpfyhy32fd4ngl0-ironbar-0.19.1",
+          "version": "0.19.1",
+          "scope": "home",
+          "patches": [
+            {
+              "path": "home/pkgs/ironbar-resume-monitor-pairing.patch",
+              "sha256": "933a6775762af71b2c215d21246236ebcb419fdf876f264d62d12feb39d3dfc8"
+            }
+          ]
         },
         {
           "name": "ironbar",
-          "path": "/nix/store/0a974n6szl4avpz2yzidikca75rhjqg2-ironbar-0.19.0",
-          "version": "0.19.0",
-          "scope": "declaration: ironbar",
+          "path": "/nix/store/bpk14i0qbvra1h1s7hpfyhy32fd4ngl0-ironbar-0.19.1",
+          "version": "0.19.1",
+          "scope": "declaration: local.ironbar",
           "declarations": [
+            "flake.nix",
             "home/modules/gui-clients.nix",
             "home/options/services/ironbar.nix"
+          ],
+          "patches": [
+            {
+              "path": "home/pkgs/ironbar-resume-monitor-pairing.patch",
+              "sha256": "933a6775762af71b2c215d21246236ebcb419fdf876f264d62d12feb39d3dfc8"
+            }
           ]
+        }
+      ],
+      "patches": [
+        {
+          "path": "home/pkgs/ironbar-resume-monitor-pairing.patch",
+          "sha256": "933a6775762af71b2c215d21246236ebcb419fdf876f264d62d12feb39d3dfc8"
         }
       ]
     },

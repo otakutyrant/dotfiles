@@ -1,0 +1,47 @@
+--- a/src/clients/outputs.rs
++++ b/src/clients/outputs.rs
+@@ -40,10 +40,18 @@
+ }
+ 
+ impl MonitorProxy {
+-    fn disconnect(&mut self) -> &mut Self {
+-        self.state = InternalMonitorState::Disconnected;
++    fn disconnect(&mut self, tx: &Sender<MonitorEvent>) {
++        // GTK can announce the replacement monitor before the Wayland
++        // listener handles destruction of the old output.
++        if !matches!(self.state, InternalMonitorState::GdkConnected(_)) {
++            self.state = InternalMonitorState::Disconnected;
++        }
+ 
+-        self
++        info!("Monitor {} disconnected", self.connector);
++        tx.send_expect(MonitorEvent {
++            connector: self.connector.clone(),
++            state: MonitorState::Disconnected,
++        });
+     }
+ 
+     fn connect_wayland(&mut self, wl_monitor: &OutputInfo) -> &mut Self {
+@@ -70,13 +78,6 @@
+ 
+     fn maybe_send(&self, tx: &Sender<MonitorEvent>) {
+         match &self.state {
+-            InternalMonitorState::Disconnected => {
+-                info!("Monitor {} disconnected", self.connector);
+-                tx.send_expect(MonitorEvent {
+-                    connector: self.connector.clone(),
+-                    state: MonitorState::Disconnected,
+-                });
+-            }
+             InternalMonitorState::BothConnected(wl_output, gdk_output) => {
+                 info!("Monitor {} connected", self.connector);
+                 tx.send_expect(MonitorEvent {
+@@ -136,7 +137,7 @@
+                                 entry.connect_wayland(&event.output).maybe_send(&output_tx);
+                             }
+                             wayland::OutputEventType::Destroyed => {
+-                                entry.disconnect().maybe_send(&output_tx);
++                                entry.disconnect(&output_tx);
+                             }
+                             wayland::OutputEventType::Update => {}
+                         }
