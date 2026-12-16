@@ -190,7 +190,7 @@
       "priority": 0,
       "version": "sha256:f51c1181fc5cab58b535a0803740810080db209c334b79c74c125cfdec1bede9",
       "location": "home/options/programs/herdr.nix",
-      "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs and panes, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
+      "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs, panes, and scrollback, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
       "plugin": "otakutyrant/herdr-continuations@ca4b17ba0d557caff438471081175e6ea5a54526; version 0.4.0; Python command and manifest",
       "managedPlugin": "senna-lang/herdr-agent-usage@962a7fe3ffa9e77e1a5814ecfd15b0348e20007c (upstream v0.5.31 Kimi quota collector; Herdr build hook compiles bin/usagebar)",
       "pluginArtifacts": {
@@ -9747,7 +9747,7 @@
     },
     {
       "path": "home/files/herdr/config.toml",
-      "sha256": "e7f7da718d7ec1de5743577655a94d39f41dc44189537064e0dd618db775ef54"
+      "sha256": "42a4e5d3fe8b7d211e64ab7e4ec5809d900cb04b6872d7336b7aef13cd49d9d5"
     },
     {
       "path": "home/files/herdr/usagebar-config.toml",

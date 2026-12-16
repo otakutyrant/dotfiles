@@ -112,7 +112,7 @@ Prefer tools and bindings that reuse familiar Vim habits across everyday tasks:
 | Yazi           | `h/j/k/l` navigation, `gg`/`G` for first/last entry, `Ctrl+u`/`Ctrl+d` for half-page movement, and yank/paste operations |
 | mpv            | `y` yanks the current subtitle to the clipboard                                                                          |
 | vimv           | Batch renaming through a Neovim-based editing workflow                                                                   |
-| Sway and Herdr | Modifier plus `h/j/k/l` for directional focus                                                                            |
+| Sway and Herdr | Vim-style `h/j/k/l` for directional focus                                                                                |
 
 [Yazi's keymap](home/options/programs/yazi.nix) also provides `dd` to cut files,
 `y` to copy, and `p` to paste. The [mpv bindings](home/options/programs/mpv.nix)
@@ -131,14 +131,14 @@ manages editor windows and tabpages.
 | Herdr  | `Alt`          | `Alt+1` … `Alt+9`: tabs           | `Alt+q` closes the pane |
 | Neovim | `Space` leader | `Space`, then `1` … `0`: tabpages | `Space`, then `q`       |
 
-Sway and Herdr use their modifier with `h/j/k/l` to move focus. In Sway,
-`Super+s` and `Super+v` select split orientation. `Super+-` and `Super+|`
-arrange containers vertically and horizontally, and `Super+t` selects a tabbed
-layout.
+In Sway, `Super+h/j/k/l` moves focus, and `Super+s` and `Super+v` select split
+orientation. `Super+-` and `Super+|` arrange containers vertically and
+horizontally, and `Super+t` selects a tabbed layout.
 
 In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
-and `Alt+n` opens a tab. Press `Alt+Space`, release it, then press `?` to see
-all active bindings.
+and `Alt+n` opens a tab. `Alt+h` opens the focused pane's scrollback in Neovim.
+Use `Alt+j/k/l` for down, up, and right. Press `Alt+Space` and then `h` to move
+left, or `Alt+Space` and then `?` to see all active bindings.
 
 In Neovim Normal mode, hold `Space` for at least 150 ms, then press `h/j/k/l` to
 move focus, `n` to open a tabpage, `s/v` to split, or `q` to close. Tapping
