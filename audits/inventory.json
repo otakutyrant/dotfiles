@@ -9579,7 +9579,7 @@
     },
     {
       "path": "home/files/config/nvim/lua/editor.lua",
-      "sha256": "8fe00bdd82eeab710d60b9b4c8f4ee88a020667051191da67f4421a3309d8de8"
+      "sha256": "05dce91cd221a357d9a7387bf2864b7a4c7b4b3ba96b58bec4a4781530c33b7f"
     },
     {
       "path": "home/files/config/nvim/lua/neotree_sort.lua",

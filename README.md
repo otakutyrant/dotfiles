@@ -129,7 +129,7 @@ and tabs, and Neovim manages files and tabpages.
 | ------ | -------------- | --------------------------------- | ----------------------- |
 | Sway   | `Super`        | `Super+1` … `Super+0`: workspaces | `Super+q`               |
 | Herdr  | `Alt`          | `Alt+1` … `Alt+9`: tabs           | `Alt+q` closes the pane |
-| Neovim | `Space` leader | `Space+1` … `Space+0`: tabpages   | `Space+q`               |
+| Neovim | `Space` leader | `Space`, then `1` … `0`: tabpages | `Space`, then `q`       |
 
 Sway and Herdr use their modifier with `h/j/k/l` to move focus. In Sway,
 `Super+s` and `Super+v` select split orientation. `Super+-` and `Super+|`
@@ -139,6 +139,9 @@ layout.
 In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
 and `Alt+n` opens a tab. Press `Alt+Space`, release it, then press `?` to see
 all active bindings.
+
+In Neovim Normal mode, press `Space`, then `h/j/k/l` to move focus or `n` to
+open a tabpage.
 
 `Super+Shift+l` locks the screen while keeping the Sway session and running
 applications open.

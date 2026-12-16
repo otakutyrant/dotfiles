@@ -174,6 +174,12 @@ vim.keymap.set(
 
 vim.keymap.set(
     "n",
+    "<leader>n",
+    "<Cmd>tabnew<CR>",
+    { desc = "Open a new tabpage" }
+)
+vim.keymap.set(
+    "n",
     "<leader>1",
     "1gt<cr>",
     { desc = "🛠️ Jump to the first tabpage." }
