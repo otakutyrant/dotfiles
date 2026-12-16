@@ -40,9 +40,12 @@ As you are a main agent, when I delegate some tasks to you. You may run
 
 - For sandboxed work in `/tmp` or in one of my public repositories, start the
   trusted launcher at the root of a standalone clone. The launcher must verify
-  that the clone’s `origin` points to a public GitHub repository.
-- So sandboxed agents are forbid to access my own private repositories. Only
-  luna, terra, sol can operate my own private repositories.
+  that the clone’s `origin` points to a public GitHub repository. It loads the
+  classic `public-pr` PAT (`public_repo`) from GNOME Keyring and passes it to
+  the sandbox as `GH_TOKEN`.
+- Use trusted host Codex (`luna`, `terra`, or `sol`) for my private GitHub
+  repositories. The host `gh` wrapper loads the fine-grained `private-repos` PAT
+  from GNOME Keyring for GitHub CLI and HTTPS Git.
 - Public repositories that are forked as my own should always use sandboxed
   agents unless I prompt otherwise explicitly.
 - luna is enough to do a simple and paritial coding work, especially editing
