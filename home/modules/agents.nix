@@ -88,8 +88,12 @@ let
   relativeRoot = "agents/skills";
   sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
   entries = builtins.readDir tyrantSkills;
+  # Temporarily disable this skill until the decision is revisited.
   names = builtins.filter (
-    name: entries.${name} == "directory" && builtins.pathExists "${tyrantSkills}/${name}/SKILL.md"
+    name:
+    name != "english-writing-teacher"
+    && entries.${name} == "directory"
+    && builtins.pathExists "${tyrantSkills}/${name}/SKILL.md"
   ) (builtins.attrNames entries);
   # Link complete skill directories so clients can resolve supporting assets.
   discoveryLinks =
