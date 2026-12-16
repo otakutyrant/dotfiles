@@ -1,8 +1,8 @@
 # NixOS 26.11 temporary-solution inventory — 2026-12-02, supplemented 2026-12-11
 
-This is a source inventory, not an upstream submission or a claim that a patch
-will be accepted. It covers the current flake, `home/`, `nixos/`, and `lib/`
-declarations. No upstream issue, pull request, or package was modified.
+This report covers workarounds in the flake, `home/`, `nixos/`, and `lib/`
+declarations. The elimination queue tracks local removals, upstream submissions,
+packaging, and release blockers.
 
 The 2026-12-10 supplement scans every tracked source comment (`#`, `--`, `//`)
 and classifies the comments that justify local code by an upstream limitation,
@@ -113,13 +113,164 @@ online during that scan.
   inventory; no upstream submission is needed for a workaround that is no longer
   selected.
 
-## Suggested first batch
+## Elimination queue
 
-1. **`nwg-notifications`** — configurable summary lines and a theming fix;
-   removes the local patch.
-2. **`wdotool` workspace-version bug** — small upstream fix; unlocks nixpkgs
-   packaging.
-3. **nixpkgs version bumps** — wayshot, codex, Nushell plugins, and `libass`
-   libunibreak.
-4. **Herdr and Kimi** — finish the pending PR, make `--version` non-interactive,
-   honor the account shell, and honor `CODEX_HOME`.
+The order is a rough estimate from the reported symptoms and proposed fixes. Run
+at most two sandboxed workers concurrently, using different agents on different
+tasks. Mark a task abandoned and skip it on subsequent passes when upstream
+policy or a maintainer decision rules out the proposed change. Record the
+evidence and retain the entry for reference. Review pending pull requests first.
+After merge, check the applicable package channel or flake input, update the
+dotfiles pin if needed, verify the behavior, and remove the workaround and its
+entries. Keep independently verifiable workarounds separate even when they
+concern the same package.
+
+On 2026-12-17, public GitHub status checks confirmed that the Wayshot, libass,
+wdotool fix and packaging, nmrs-gui, NVIDIA Settings, nwg-notifications
+dependency, and LocalSend tray PRs linked below remain open and unmerged.
+
+1. **Wayshot update and Nushell completion** — awaiting nixpkgs merge.
+   [PR #600200](https://github.com/NixOS/nixpkgs/pull/600200) is open as of
+   2026-12-15. Head `a884ab301` guards completion installation with
+   `completionsSupport`, and the reviewer approved after that change. The
+   DeepSeek session was closed after confirming the approval.
+2. **libass Unicode line breaking** — awaiting nixpkgs merge.
+   [PR #600841](https://github.com/NixOS/nixpkgs/pull/600841) targets `staging`.
+   The author replied to the review, and the current head contains the requested
+   `lib.enableFeature` change. There was no new review as of 2026-12-15. The
+   duplicate DeepSeek session was closed.
+3. **RTL8821CE Bluetooth backport** — awaiting a stable kernel with the fix. On
+   2026-12-15, DeepSeek found that the pinned 26.11 kernel (6.18.65) and the
+   channel kernel (6.18.67) both lack the device ID. The fix is in
+   [Linux mainline](https://github.com/torvalds/linux/commit/ac043b566ac3e7e27a58a6c9a3411e59466a0658).
+   Keep the backport until a suitable stable kernel ships the fix and firmware
+   loading is verified on the adapter.
+4. **wdotool workspace version parsing** — upstream
+   [PR #72](https://github.com/cushycush/wdotool/pull/72) is open with no review
+   comments as of 2026-12-15.
+5. **Blobmoji** — awaiting human review of the nixpkgs draft. DeepSeek found the
+   existing `noto-fonts-emoji-blob-bin` package and prepared commit `38d09e166`
+   in `/tmp/nixpkgs-deepseek-20261215-blobmoji` to update it to 17r1. The build
+   and reproducibility check passed, and the installed font matches the local
+   dotfiles font byte for byte. This changes the font family exposed by the
+   existing nixpkgs package from Blobmoji to Noto Color Emoji. See
+   [nixpkgs issue #579923](https://github.com/NixOS/nixpkgs/issues/579923) and
+   the
+   [nixpkgs contribution policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+6. **wkeys** — awaiting human review of local nixpkgs draft `da9ff69ba` in
+   `/tmp/nixpkgs-deepseek-20261215-wkeys`. DeepSeek resumed through Herdr and
+   finished the sandboxed build, CLI checks, and `nixpkgs-vet`. A live Wayland
+   compositor check remains outstanding.
+7. **Herdr Kimi version probe** — abandoned under Herdr's implementation PR
+   policy.
+8. **Herdr default login shell** — abandoned under the same policy.
+9. **Agent Usage Codex account path** — abandoned. Luna confirmed that the
+   implicit profile deliberately ignores process-local `CODEX_HOME` because
+   Herdr's plugin action may see a different environment and attribute the wrong
+   account. Keep the explicit profile, which is the upstream-supported
+   configuration for a non-default account path.
+   [Upstream regression test](https://github.com/senna-lang/herdr-agent-usage/blob/9eddd08e28fd3f9d63f28adbe3e9a2717fa61c68/internal/providers/codex/profile_test.go#L26-L39).
+10. **NVIDIA Settings XDG path** — awaiting upstream merge. Luna found
+    [PR #107](https://github.com/NVIDIA/nvidia-settings/pull/107) for the
+    default XDG path. It was open on 2026-12-16. Keep the `--config` wrapper
+    until a packaged release supports the path and legacy discovery is verified.
+11. **nwg-notifications summary line count** — waiting for the upstream
+    [dependency PR #98](https://github.com/jasonherald/nwg-notifications/pull/98)
+    to merge. DeepSeek verified that the dependency-only update passes
+    `make lint`. The feature and documentation commits `36c3d63` and `d180df6`
+    remain in `/tmp/nwg-notifications-deepseek-20261216-summary-lines`. They
+    passed 121 unit tests and Clippy. After the dependency PR merges, rebase the
+    feature, rerun `make lint`, and submit it upstream.
+12. **WaySip** — awaiting human review of local nixpkgs draft `38ee9ad2b` in
+    `/tmp/nixpkgs-kimi-20261216-waysip`. The earlier
+    [PR #512624](https://github.com/NixOS/nixpkgs/pull/512624) closed without
+    merge. Kimi built version 0.7.0, passed package and CLI tests, and verified
+    connection to headless Sway. Interactive selection and the maintainer entry
+    remain review items.
+13. **wdotool packaging** — nixpkgs
+    [PR #559597](https://github.com/NixOS/nixpkgs/pull/559597) is open for
+    version 0.5.3 and builds the Rust workspace directly. It is an existing
+    contribution by another author.
+14. **nmrs** — nixpkgs packaging. Check whether the open
+    [nmrs-gui PR #601343](https://github.com/NixOS/nixpkgs/pull/601343) can
+    replace the local recipe.
+15. **OxiMedia** — nixpkgs packaging.
+16. **Home Manager executable selection** — diagnosed by DeepSeek in
+    `/tmp/dotfiles-deepseek-20261216-home-manager-cli`. The pinned module adds
+    its CLI only outside integrated submodule mode, so the toggle alone would
+    remove the installed CLI from the NixOS configuration. Both current modes
+    use the older nixpkgs CLI. Explicitly selecting
+    `config.programs.home-manager.package` would align the CLI with the flake
+    source while preserving an installed CLI in both modes. Verify its
+    standalone command behavior and both real outputs before adopting it.
+    [Pinned module](https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/home-manager.nix#L29-L41)
+    ·
+    [upstream issue #3211](https://github.com/nix-community/home-manager/issues/3211).
+17. **Sway portal preference** — local removal prepared in `0160e17` on
+    `fix/sway-portal-default`. Pinned NixOS evaluation retains the wlroots
+    ScreenCast and Screenshot routes and the Rofi picker. `nur check` and Home
+    Manager activation passed. Integration and live screen sharing verification
+    are pending.
+18. **Home Manager desktop MIME cache** — activation ordering and cache
+    ownership.
+19. **WaySip overlapping window selection** — upstream region selection.
+20. **nwg-notifications action label contrast** — GTK theme behavior.
+21. **Omasend immutable installation updater control** — abandoned.
+22. **NSH release LTO setting for the Omasend build** — abandoned.
+23. **rqbit CLI submission** — upstream support for a running server.
+24. **Tailwind `@theme` in cssls** — language service compatibility.
+25. **NixOS PostgreSQL custom database ownership** — module option and
+    migration.
+26. **ReGreet layout** — upstream layout configuration.
+27. **Prisma packaged engine discovery** — upstream or nixpkgs integration.
+28. **Home Manager/Neovim bytecode invalidation** — store timestamps and cache
+    behavior.
+29. **Ironbar output-pairing patch** — local workaround, awaiting maintainer
+    approval to submit a PR in
+    [Ironbar #1741](https://github.com/JakeStanger/ironbar/issues/1741). The
+    issue was open with no maintainer reply on 2026-12-17. Dots traced the
+    output lifecycle and DeepSeek tested headless recovery in
+    `/tmp/dotfiles-deepseek-20261216-ironbar-headless`. Codex reproduced the
+    failure with protocol logging and implemented and validated the local patch
+    in `/tmp/dotfiles-codex-20261216-ironbar-resume`. The restart hook was
+    removed after three successful physical S3 cycles. After maintainer
+    approval, prepare the upstream PR. Keep the local patch through upstream
+    merge and packaging. Remove it when the selected package includes the fix
+    and physical resume passes without the local patch.
+30. **OBS Wayland keyboard crash** — isolate the reproducer before submission.
+31. **LocalSend policy-controlled setting** — upstream configuration interface.
+32. **Rime static configuration and mutable dictionaries** — upstream or module
+    support for keeping the two separate.
+33. **WeChat FHS cursor theme** — nixpkgs wrapper and app verification.
+34. **Omasend and NSH out-of-tree builds** — abandoned.
+35. **Home Manager XDG session variables** — cross-module behavior.
+36. **NixOS launcher session variables** — session and PAM behavior.
+37. **Cargo, Rustup, Go, and other tool dotdirs** — check each tool's upstream
+    support and remove its environment override individually when verified.
+38. **Zhongdou Sans** — optional packaging pending redistribution terms and a
+    stable release.
+39. **LocalSend tray icon contrast** — local backport. Wait for
+    [PR #3879](https://github.com/localsend/localsend/pull/3879) to ship in the
+    pinned package, then verify the tray icon on the light panel.
+
+### Herdr implementation PRs
+
+On 2026-12-15, Herdr's contribution rules limited implementation PRs to verified
+maintainers and approved contributors and specified automatic closure for other
+implementation PRs. The submitting account, `otakutyrant`, was absent from both
+published lists. This ends the plan to submit implementation PRs for the Kimi
+probe and login-shell tasks.
+[Contribution rules](https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/CONTRIBUTING.md)
+·
+[Approved contributors](https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/.github/APPROVED_CONTRIBUTORS)
+·
+[Maintainers](https://github.com/herdrdev/herdr/blob/fc0f99a5c54e40e60270c4f91c20ebaef03bb924/.github/MAINTAINERS)
+
+### Omasend abandonment
+
+On 2026-12-15, the owner of these dotfiles decided to drop Omasend and abandon
+its upstream workaround tasks. The Omasend maintainer closed the tray-mode PR
+and limited external contributions to bug, security, and performance fixes. The
+local removal was tested on `chore/retire-workarounds` in `4d929dd`. That
+removal is still separate from the changes on `master`.
+[Omasend PR #59 maintainer response](https://github.com/huacnlee/omasend/pull/59#issuecomment-7720826925)
