@@ -136,22 +136,19 @@ orientation. `Super+-` and `Super+|` arrange containers vertically and
 horizontally, and `Super+t` selects a tabbed layout.
 
 In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
-and `Alt+n` opens a tab. `Alt+h` opens the focused pane's scrollback in `page`
-with terminal colors. Use `Alt+j/k/l` for down, up, and right. Press `Alt+Space`
-and then `h` to move left, or `Alt+Space` and then `?` to see all active
-bindings.
+and `Alt+n` opens a tab. `Alt+h/j/k/l` moves focus, and `Alt+Shift+h` opens the
+focused pane's scrollback in `page` with terminal colors. Press `Alt+Space` and
+then `?` to see all active bindings.
 
-In Neovim Normal mode, hold `Space` for at least 150 ms, then press `h/j/k/l` to
-move focus, `n` to open a tabpage, `s/v` to split, or `q` to close. Tapping
-`Space` still starts the sequential leader shortcuts.
+In Neovim Normal mode, tap `Space`, then press `h/j/k/l` to move focus, `n` to
+open a tabpage, `s/v` to split, or `q` to close.
 
 `Super+Shift+l` locks the screen while keeping the Sway session and running
 applications open.
 
 The authoritative bindings live in the
 [Sway configuration](home/files/config/sway/config),
-[Herdr configuration](home/files/herdr/config.toml),
-[NixOS Space chords](nixos/files/keyd/space-chords.conf), and
+[Herdr configuration](home/files/herdr/config.toml), and
 [Neovim configuration](home/files/config/nvim).
 
 ## Repository structure

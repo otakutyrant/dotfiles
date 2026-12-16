@@ -366,6 +366,7 @@ Crush package uses a local patch to skip its background CLI release check.
 The shared agent instructions use a local, network-disabled command to format
 the per-prompt skills footer. The caller reports which skills it applied.
 
-The NixOS keyd service owns the Space tap/hold layer and uses local input
-devices and Unix IPC. The Home Manager XDG option owns Sway's first-window Herdr
-launcher, which uses `flock` and Sway IPC to serialize terminal launches.
+The NixOS keyd service and its Space tap/hold layer were retired after the remap
+interfered with ordinary Space input. The Home Manager XDG option owns Sway's
+first-window Herdr launcher, which uses `flock` and Sway IPC to serialize
+terminal launches.

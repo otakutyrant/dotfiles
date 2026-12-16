@@ -31,12 +31,12 @@
     "excludeRetired": true,
     "currentEligibleByType": {
       "definitions": 15,
-      "options": 42,
-      "declaredPackages": 168
+      "options": 41,
+      "declaredPackages": 167
     },
-    "currentEligibleCount": 229,
+    "currentEligibleCount": 227,
     "currentContextOnlyCount": 131,
-    "retiredCount": 38
+    "retiredCount": 40
   },
   "lockSha256": "00de2455f723119517c98eff4eb5cf2adf9410f320328e7574a7a1ed2065277d",
   "releaseContext": {
@@ -201,7 +201,7 @@
       "sources": [
         {
           "path": "home/files/herdr/config.toml",
-          "sha256": "586caa9098d760478519f7eb84a8e2a0e44e3676acd830fdd5afd26a13d6645d"
+          "sha256": "689824a610dc9af5ffdad817cbd3de1f2d5f312efb6f2bf6e1c636073be602c4"
         },
         {
           "path": "home/files/libexec/herdr-scrollback.nu",
@@ -321,13 +321,14 @@
       "version": "sha256:63f7b9ae08eba6626301aa23cb176aaa9baa33f8e9847d948267dd7a42c951cf",
       "location": "nixos/options/keyd.nix",
       "contexts": "NixOS keyd service, physical keyboard tap/hold Space layer, local Unix IPC, and input and uinput device access",
-      "audit": "— / —; pending",
+      "audit": "— / —; retired 2026-12-16 (Space tap/hold remapping removed; prior status: pending)",
       "sources": [
         {
           "path": "nixos/files/keyd/space-chords.conf",
           "sha256": "4c9c6b597d5521e611b090923934020665ccc20be6e27079fbb162944ed0dc06"
         }
-      ]
+      ],
+      "retired": "2026-12-16"
     },
     {
       "id": "module/nixos/options/networking.nix",
@@ -1003,7 +1004,7 @@
       "version": "2.6.0",
       "location": "nixos/options/keyd.nix",
       "contexts": "Stable nixpkgs keyboard remapping daemon with physical input and uinput access",
-      "audit": "— / —; pending",
+      "audit": "— / —; retired 2026-12-16 (Space tap/hold remapping removed; prior status: pending)",
       "variants": [
         {
           "name": "keyd",
@@ -1018,7 +1019,8 @@
             "hash": "sha256-l7yjGpicX1ly4UwF7gcOTaaHPRnxVUMwZkH70NDLL5M="
           }
         }
-      ]
+      ],
+      "retired": "2026-12-16"
     },
     {
       "id": "package/kimi-code",
@@ -9690,7 +9692,7 @@
     },
     {
       "path": "home/files/config/nvim/lua/editor.lua",
-      "sha256": "2a2dc88a378daaad26b39363c44a6ca0e14f8f5ce71df24c7cec0579033325d1"
+      "sha256": "05dce91cd221a357d9a7387bf2864b7a4c7b4b3ba96b58bec4a4781530c33b7f"
     },
     {
       "path": "home/files/config/nvim/lua/neotree_sort.lua",
@@ -9758,7 +9760,7 @@
     },
     {
       "path": "home/files/herdr/config.toml",
-      "sha256": "586caa9098d760478519f7eb84a8e2a0e44e3676acd830fdd5afd26a13d6645d"
+      "sha256": "689824a610dc9af5ffdad817cbd3de1f2d5f312efb6f2bf6e1c636073be602c4"
     },
     {
       "path": "home/files/herdr/usagebar-config.toml",
@@ -9885,10 +9887,6 @@
       "sha256": "e061b5622b3d2db26067455766214ff02d2ef0e00b839536a8983e6863fa4c2d"
     },
     {
-      "path": "nixos/files/keyd/space-chords.conf",
-      "sha256": "4c9c6b597d5521e611b090923934020665ccc20be6e27079fbb162944ed0dc06"
-    },
-    {
       "path": "nixos/files/nvidia/50-limit-free-buffer-pool-in-wayland-compositors.json",
       "sha256": "ded0cdbb3520d7f15597ec530eb7de9440aa3585dedf5cedec715babc4b9b68c"
     }
@@ -9976,6 +9974,12 @@
       "retired": "2026-12-14",
       "successor": "home/modules/agents.nix",
       "reason": "Coding-agent launch commands and policy consolidated in the agents module."
+    },
+    {
+      "path": "nixos/files/keyd/space-chords.conf",
+      "sha256": "4c9c6b597d5521e611b090923934020665ccc20be6e27079fbb162944ed0dc06",
+      "retired": "2026-12-16",
+      "reason": "Space tap/hold remapping removed"
     }
   ]
 }
