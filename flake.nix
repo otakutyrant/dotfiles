@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Keep the shared skill collection reproducible through a pinned Git revision.
-    tyrant-skills.url = "git+https://github.com/otakutyrant/tyrant-skills?ref=xdg-shared-skills";
+    tyrant-skills.url = "git+https://github.com/otakutyrant/tyrant-skills?ref=main";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       # Flake input keyword: `follows` makes Home Manager reuse this flake's
