@@ -65,23 +65,15 @@ collection and watches aligned with extensionless launchers and template owners.
 
 ## GitHub credentials and agent routing
 
-Use trusted host Codex (`luna`, `terra`, or `sol`) for work requiring access to
-the user's private GitHub repositories. The
-[host `gh` wrapper](home/files/libexec/gh.nu) reads the fine-grained PAT from
-GNOME Keyring (`service github`, `role private-repos`) on each invocation and
-passes it as `GH_TOKEN` to GitHub CLI. [Host Git](home/options/programs/git.nix)
-uses the same wrapper for GitHub and Gist HTTPS authentication.
+- Use trusted host Codex (`luna`, `terra`, or `sol`) for private repository
+  work. The [host `gh` wrapper](home/files/libexec/gh.nu) loads the fine-grained
+  `private-repos` PAT from GNOME Keyring for GitHub CLI and HTTPS Git.
 
-Use the [sandboxed agent launchers](home/files/libexec/launch-agent.nu) for
-public GitHub contributions. Start each session at the root of a dedicated
-standalone clone with its own `.git` directory. The
-[sandbox](home/files/libexec/sandbox.nu) reads the classic PAT with
-`public_repo` from GNOME Keyring (`service github`, `role public-pr`) and uses
-it to verify that `origin` identifies a public GitHub repository. Bubblewrap
-clears the host environment and sets `GH_TOKEN` to the public PAT for the agent
-and its children. In the sandbox, GitHub HTTPS authentication uses
-`gh auth git-credential` with that token. The same credential boundary applies
-to Codex when launched through `sandbox --verify-public`.
+- Use sandboxed agents for public contributions. Start at the root of a
+  dedicated standalone clone. The [launcher](home/files/libexec/sandbox.nu)
+  verifies the public GitHub origin and injects the classic `public-pr` PAT
+  (`public_repo`) from GNOME Keyring as `GH_TOKEN`. This also applies to Codex
+  launched through `sandbox --verify-public`.
 
 ## Panoptor topology
 
