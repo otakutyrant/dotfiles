@@ -136,9 +136,10 @@ orientation. `Super+-` and `Super+|` arrange containers vertically and
 horizontally, and `Super+t` selects a tabbed layout.
 
 In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
-and `Alt+n` opens a tab. `Alt+h` opens the focused pane's scrollback in Neovim.
-Use `Alt+j/k/l` for down, up, and right. Press `Alt+Space` and then `h` to move
-left, or `Alt+Space` and then `?` to see all active bindings.
+and `Alt+n` opens a tab. `Alt+h` opens the focused pane's scrollback in `page`
+with terminal colors. Use `Alt+j/k/l` for down, up, and right. Press `Alt+Space`
+and then `h` to move left, or `Alt+Space` and then `?` to see all active
+bindings.
 
 In Neovim Normal mode, hold `Space` for at least 150 ms, then press `h/j/k/l` to
 move focus, `n` to open a tabpage, `s/v` to split, or `q` to close. Tapping

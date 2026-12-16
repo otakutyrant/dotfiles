@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:fd6936fc5e682eb7f9573cb87901a5e979954899a7ba879bc8f25c7370ff4a8a",
+      "version": "sha256:ebde3188e0ffc31ee3ba12443594447584236d3c626ccbe629d948b229540f2a",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -188,16 +188,26 @@
     {
       "id": "module/home/options/programs/herdr.nix",
       "priority": 0,
-      "version": "sha256:f51c1181fc5cab58b535a0803740810080db209c334b79c74c125cfdec1bede9",
+      "version": "sha256:87eb18f7db60379bf028e5861325e080ee7c0a7012ca15afb58aad0991a6f901",
       "location": "home/options/programs/herdr.nix",
-      "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs, panes, and scrollback, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
+      "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs, panes, and ANSI scrollback rendered through Page, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
       "plugin": "otakutyrant/herdr-continuations@ca4b17ba0d557caff438471081175e6ea5a54526; version 0.4.0; Python command and manifest",
       "managedPlugin": "senna-lang/herdr-agent-usage@962a7fe3ffa9e77e1a5814ecfd15b0348e20007c (upstream v0.5.31 Kimi quota collector; Herdr build hook compiles bin/usagebar)",
       "pluginArtifacts": {
         "continue.py": "sha256:82d70c40e6182010053f8d6d624a8d25b0cfc3cf788d98438721033406adbbc5",
         "herdr-plugin.toml": "sha256:bdec117808ce363ac571688be05da541ffbca9f59c9b0bcdde19f71ccde93bc4"
       },
-      "audit": "— / —; pending"
+      "audit": "— / —; pending",
+      "sources": [
+        {
+          "path": "home/files/herdr/config.toml",
+          "sha256": "586caa9098d760478519f7eb84a8e2a0e44e3676acd830fdd5afd26a13d6645d"
+        },
+        {
+          "path": "home/files/libexec/herdr-scrollback.nu",
+          "sha256": "5df1d304275e5001796a1793ab3250a90e707d93717d9de3380a84adc452d9e1"
+        }
+      ]
     },
     {
       "id": "module/home/options/programs/kimi.nix",
@@ -7035,23 +7045,24 @@
       },
       "priority": 2,
       "version": "4.6.3",
-      "location": "home/modules/cli-utilities.nix, ",
-      "contexts": "declaration: page, home",
+      "location": "home/modules/cli-utilities.nix, home/options/programs/herdr.nix",
+      "contexts": "Neovim pager selected for the user profile and Herdr ANSI scrollback",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "page",
-          "path": "/nix/store/4y06cpnwk1jsh8b3yk411pqqs330m26r-page-4.6.3",
+          "path": "/nix/store/z41xv5b2k3ryvhjvbfqry3g7xbf09dwb-page-4.6.3",
           "version": "4.6.3",
           "scope": "home"
         },
         {
           "name": "page",
-          "path": "/nix/store/4y06cpnwk1jsh8b3yk411pqqs330m26r-page-4.6.3",
+          "path": "/nix/store/z41xv5b2k3ryvhjvbfqry3g7xbf09dwb-page-4.6.3",
           "version": "4.6.3",
           "scope": "declaration: page",
           "declarations": [
-            "home/modules/cli-utilities.nix"
+            "home/modules/cli-utilities.nix",
+            "home/options/programs/herdr.nix"
           ]
         }
       ]
@@ -9747,7 +9758,7 @@
     },
     {
       "path": "home/files/herdr/config.toml",
-      "sha256": "42a4e5d3fe8b7d211e64ab7e4ec5809d900cb04b6872d7336b7aef13cd49d9d5"
+      "sha256": "586caa9098d760478519f7eb84a8e2a0e44e3676acd830fdd5afd26a13d6645d"
     },
     {
       "path": "home/files/herdr/usagebar-config.toml",
@@ -9780,6 +9791,10 @@
     {
       "path": "home/files/libexec/gpu_status.nu",
       "sha256": "0559674ddc3a1d2d4e81abe74e15c51aea2eae94a2b578728b99dd874e8fe92c"
+    },
+    {
+      "path": "home/files/libexec/herdr-scrollback.nu",
+      "sha256": "5df1d304275e5001796a1793ab3250a90e707d93717d9de3380a84adc452d9e1"
     },
     {
       "path": "home/files/libexec/image_resize_daemon.nu",

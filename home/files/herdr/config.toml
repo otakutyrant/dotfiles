@@ -9,7 +9,6 @@ default_shell = "@nushell@"
 prefix = "alt+space"
 new_tab = ["alt+n", "prefix+c"]
 switch_tab = ["alt+1..9", "prefix+1..9"]
-edit_scrollback = ["alt+h", "prefix+e"]
 focus_pane_left = "prefix+h"
 focus_pane_down = ["alt+j", "prefix+j"]
 focus_pane_up = ["alt+k", "prefix+k"]
@@ -17,6 +16,14 @@ focus_pane_right = ["alt+l", "prefix+l"]
 split_horizontal = ["alt+s", "prefix+minus"]
 split_vertical = ["alt+v", "prefix+v"]
 close_pane = ["alt+q", "prefix+x"]
+
+[[keys.command]]
+key = "alt+h"
+type = "popup"
+width = "95%"
+height = "95%"
+description = "Browse pane scrollback in color"
+command = "@nushell@ --no-config-file @scrollbackScript@"
 
 # Agent Usage publishes these tokens for every open agent pane.
 [ui.sidebar.agents]

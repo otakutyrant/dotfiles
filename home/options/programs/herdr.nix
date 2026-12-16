@@ -13,7 +13,12 @@ let
   pluginRegistry = "${config.xdg.configHome}/herdr/plugins.json";
   herdrConfig = "${config.xdg.configHome}/herdr/config.toml";
   usagebarConfig = "${config.xdg.configHome}/herdr/plugins/config/usagebar/config.toml";
+  scrollbackScript = pkgs.replaceVars ../../files/libexec/herdr-scrollback.nu {
+    inherit herdr;
+    page = "${pkgs.page}/bin/page";
+  };
   herdrConfigSource = pkgs.replaceVars ../../files/herdr/config.toml {
+    inherit scrollbackScript;
     nushell = "${pkgs.nushell}/bin/nu";
   };
   usagebarConfigSource = pkgs.replaceVars ../../files/herdr/usagebar-config.toml {
@@ -30,6 +35,7 @@ in
 
   xdg.configFile."herdr/config.toml".source = herdrConfigSource;
   xdg.configFile."herdr/plugins/config/usagebar/config.toml".source = usagebarConfigSource;
+  xdg.configFile."herdr/scrollback.nu".source = scrollbackScript;
 
   # Migrate only the exact live files applied before Home Manager owned them.
   # Changed user files remain in place so activation reports a conflict.

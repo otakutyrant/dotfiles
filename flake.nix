@@ -133,6 +133,10 @@
               name = "launch-kitty.nu";
               path = homeConfig.home.file.".local/libexec/launch-kitty.nu".source;
             }
+            {
+              name = "herdr-scrollback.nu";
+              path = homeConfig.xdg.configFile."herdr/scrollback.nu".source;
+            }
           ];
       };
 
