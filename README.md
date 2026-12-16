@@ -24,7 +24,7 @@ releases.
   desktop.
 - **Vim-style controls across applications.** Carry familiar navigation,
   editing, and yank operations from Neovim into paging, file management, media
-  playback, and batch renaming, with related focus bindings in Sway and Kitty.
+  playback, and batch renaming, with related focus bindings in Sway and Herdr.
 - **Clear ownership.** Separate system configuration, user configuration, shared
   helpers, local packages, and raw files. Focused modules and deterministic
   discovery keep the structure navigable as it grows.
@@ -112,7 +112,7 @@ Prefer tools and bindings that reuse familiar Vim habits across everyday tasks:
 | Yazi           | `h/j/k/l` navigation, `gg`/`G` for first/last entry, `Ctrl+u`/`Ctrl+d` for half-page movement, and yank/paste operations |
 | mpv            | `y` yanks the current subtitle to the clipboard                                                                          |
 | vimv           | Batch renaming through a Neovim-based editing workflow                                                                   |
-| Sway and Kitty | Modifier plus `h/j/k/l` for directional window focus                                                                     |
+| Sway and Herdr | Modifier plus `h/j/k/l` for directional focus                                                                            |
 
 [Yazi's keymap](home/options/programs/yazi.nix) also provides `dd` to cut files,
 `y` to copy, and `p` to paste. The [mpv bindings](home/options/programs/mpv.nix)
@@ -122,25 +122,23 @@ navigation and editing habits.
 
 ### Keyboard hierarchy
 
-Sway manages GUI clients, Kitty manages terminal windows, Herdr manages agent
-panes and tabs, and Neovim manages files and tabpages. Each layer has a distinct
-modifier:
+Sway manages GUI clients, Kitty hosts the terminal, Herdr manages terminal panes
+and tabs, and Neovim manages files and tabpages.
 
-| Layer  | Modifier        | Numbered destination              | Close                    |
-| ------ | --------------- | --------------------------------- | ------------------------ |
-| Sway   | `Super`         | `Super+1` … `Super+0`: workspaces | `Super+q`                |
-| Kitty  | `Alt`           | `Alt+1` … `Alt+0`: tabs           | `Alt+q`                  |
-| Herdr  | `Ctrl+W` prefix | `Ctrl+W`, then `1` … `9`: tabs    | `Ctrl+W`, then `x`: pane |
-| Neovim | `Space` leader  | `Space+1` … `Space+0`: tabpages   | `Space+q`                |
+| Layer  | Modifier       | Numbered destination              | Close                   |
+| ------ | -------------- | --------------------------------- | ----------------------- |
+| Sway   | `Super`        | `Super+1` … `Super+0`: workspaces | `Super+q`               |
+| Herdr  | `Alt`          | `Alt+1` … `Alt+9`: tabs           | `Alt+q` closes the pane |
+| Neovim | `Space` leader | `Space+1` … `Space+0`: tabpages   | `Space+q`               |
 
-Sway and Kitty use their modifier with `h/j/k/l` to move focus. In Sway,
-`Super+s` and `Super+v` select split orientation; `Super+-` and `Super+|`
+Sway and Herdr use their modifier with `h/j/k/l` to move focus. In Sway,
+`Super+s` and `Super+v` select split orientation. `Super+-` and `Super+|`
 arrange containers vertically and horizontally, and `Super+t` selects a tabbed
-layout. Kitty uses `Alt+s` and `Alt+v` to launch horizontal and vertical splits,
-with `Alt+n` for a new tab.
+layout.
 
-In Herdr, press `Ctrl+W`, release it, then press `h/j/k/l` to move between
-panes. The same prefix followed by `?` shows all active bindings.
+In Herdr, `Alt+s` splits the pane horizontally, `Alt+v` splits it vertically,
+and `Alt+n` opens a tab. Press `Alt+Space`, release it, then press `?` to see
+all active bindings.
 
 `Super+Shift+l` locks the screen while keeping the Sway session and running
 applications open.

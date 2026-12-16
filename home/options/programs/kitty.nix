@@ -11,28 +11,6 @@
       "ctrl+v" = "send_text all \\x16";
       # Keep an explicit clipboard-paste shortcut for terminal applications.
       "ctrl+shift+v" = "paste_from_clipboard";
-      "alt+v" = "launch --location=vsplit --cwd=current";
-      "alt+s" = "launch --location=hsplit --cwd=current";
-      "alt+h" = "neighboring_window left";
-      "alt+j" = "neighboring_window down";
-      "alt+k" = "neighboring_window up";
-      "alt+l" = "neighboring_window right";
-      "alt+q" = "close_window";
-      "alt+minus" = "goto_layout vertical";
-      # `alt+bar` does not work here, so keep the literal bar mapping that the
-      # previous kitty.conf used.
-      "alt+|" = "goto_layout horizontal";
-      "alt+1" = "goto_tab 1";
-      "alt+2" = "goto_tab 2";
-      "alt+3" = "goto_tab 3";
-      "alt+4" = "goto_tab 4";
-      "alt+5" = "goto_tab 5";
-      "alt+6" = "goto_tab 6";
-      "alt+7" = "goto_tab 7";
-      "alt+8" = "goto_tab 8";
-      "alt+9" = "goto_tab 9";
-      "alt+0" = "goto_tab 10";
-      "alt+n" = "new_tab";
     };
     settings = {
       enabled_layouts = "splits, horizontal, vertical, grid";

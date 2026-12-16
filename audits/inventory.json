@@ -190,7 +190,7 @@
       "priority": 0,
       "version": "sha256:f51c1181fc5cab58b535a0803740810080db209c334b79c74c125cfdec1bede9",
       "location": "home/options/programs/herdr.nix",
-      "contexts": "Herdr TUI with an explicit Nushell pane executable, Ctrl+W prefix and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
+      "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs and panes, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
       "plugin": "otakutyrant/herdr-continuations@ca4b17ba0d557caff438471081175e6ea5a54526; version 0.4.0; Python command and manifest",
       "managedPlugin": "senna-lang/herdr-agent-usage@962a7fe3ffa9e77e1a5814ecfd15b0348e20007c (upstream v0.5.31 Kimi quota collector; Herdr build hook compiles bin/usagebar)",
       "pluginArtifacts": {
@@ -1643,9 +1643,9 @@
     {
       "id": "module/home/options/programs/kitty.nix",
       "priority": 1,
-      "version": "sha256:64193647d79e4c21dba8718ac3e9efc9fb2f6e935612433727f71507fcd0ffdf",
+      "version": "sha256:5e41bb676b28809e83e0b6c5d48b5f6ae3a10691f6169acc8fdefe90aa85baa2",
       "location": "home/options/programs/kitty.nix",
-      "contexts": "local module/helper",
+      "contexts": "Kitty terminal with clipboard and scrollback pager configuration and remote control enabled",
       "audit": "— / —; pending"
     },
     {
@@ -9647,7 +9647,7 @@
     },
     {
       "path": "home/files/herdr/config.toml",
-      "sha256": "41400c78ae90a1cc220ef4c89f42429455a87cd8cf3cdcd2feb1dc807c1a6067"
+      "sha256": "e7f7da718d7ec1de5743577655a94d39f41dc44189537064e0dd618db775ef54"
     },
     {
       "path": "home/files/herdr/usagebar-config.toml",
