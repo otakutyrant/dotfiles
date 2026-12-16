@@ -40,7 +40,12 @@
       };
       # Expose repository-local packages under `pkgs.local` without replacing
       # similarly named packages from nixpkgs, such as GNU Tree.
-      localPackagesOverlay = final: _previous: {
+      localPackagesOverlay = final: previous: {
+        # Backport the colored Linux tray icon until the pinned package includes it.
+        # https://github.com/localsend/localsend/pull/3879
+        localsend = previous.localsend.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ [ ./home/pkgs/localsend-tray-contrast.patch ];
+        });
         # Make the secondary package set available through the ordinary `pkgs`
         # argument instead of passing a separate module argument everywhere.
         unstable = unstablePackages;

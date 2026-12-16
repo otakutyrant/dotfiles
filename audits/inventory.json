@@ -2360,21 +2360,24 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "1.17.0",
-      "location": "home/options/services/localsend.nix; nixos/modules/desktop.nix",
-      "contexts": "declaration: localsend, system/fonts",
+      "version": "1.18.0",
+      "location": "flake.nix; home/pkgs/localsend-tray-contrast.patch; home/options/services/localsend.nix; nixos/modules/desktop.nix",
+      "contexts": "Stable nixpkgs LocalSend with the tray contrast backport, selected by the NixOS desktop and Home Manager service",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "localsend",
-          "path": "/nix/store/jcj67kmj44cam16dx1h6plfzdgvmq0y1-localsend-1.17.0",
-          "version": "1.17.0",
-          "scope": "system/fonts"
+          "path": "/nix/store/rvqslwi4cby4527nz7y18z530b64lx3i-localsend-1.18.0",
+          "version": "1.18.0",
+          "scope": "NixOS programs.localsend",
+          "declarations": [
+            "nixos/modules/desktop.nix"
+          ]
         },
         {
           "name": "localsend",
-          "path": "/nix/store/jcj67kmj44cam16dx1h6plfzdgvmq0y1-localsend-1.17.0",
-          "version": "1.17.0",
+          "path": "/nix/store/rvqslwi4cby4527nz7y18z530b64lx3i-localsend-1.18.0",
+          "version": "1.18.0",
           "scope": "declaration: localsend",
           "declarations": [
             "home/options/services/localsend.nix"

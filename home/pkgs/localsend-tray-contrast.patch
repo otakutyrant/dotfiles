@@ -1,0 +1,14 @@
+Backport the Linux tray contrast fix for LocalSend 1.18.0.
+Upstream: https://github.com/localsend/localsend/pull/3879
+
+--- a/lib/util/native/tray_helper.dart
++++ b/lib/util/native/tray_helper.dart
+@@ -33,7 +33,7 @@
+         // Icon for Flatpak, which must exist in /app/share/icons/hicolor/*x*/apps.
+         icon = 'org.localsend.localsend_app-tray';
+       } else {
+-        icon = Assets.img.logo32White.path;
++        icon = Assets.img.logo32.path;
+       }
+       _logger.info('Using "$icon" as path of system tray icon');
+       await tm.trayManager.setIcon(icon);
