@@ -1801,7 +1801,7 @@
     {
       "id": "module/home/options/services/swayidle.nix",
       "priority": 1,
-      "version": "sha256:624d3c150f8acd78d2299a356683d7519ebdc7d4ca153bdc2f2243e260077591",
+      "version": "sha256:12c53130b7aaef83eef066daf91e5aafe4c05bf002e7d6ff85a7da2ce03711f0",
       "location": "home/options/services/swayidle.nix",
       "contexts": "Swayidle invokes unwrapped Swaylock for idle locking so pam_unix can use setuid unix_chkpwd",
       "audit": "— / —; pending"
