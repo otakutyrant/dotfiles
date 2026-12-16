@@ -63,18 +63,6 @@ derivations. Nushell checks inspect these rendered files statically, without
 executing session code or discovering private shell configuration. Keep source
 collection and watches aligned with extensionless launchers and template owners.
 
-## GitHub credentials and agent routing
-
-- Use trusted host Codex (`luna`, `terra`, or `sol`) for private repository
-  work. The [host `gh` wrapper](home/files/libexec/gh.nu) loads the fine-grained
-  `private-repos` PAT from GNOME Keyring for GitHub CLI and HTTPS Git.
-
-- Use sandboxed agents for public contributions. Start at the root of a
-  dedicated standalone clone. The [launcher](home/files/libexec/sandbox.nu)
-  verifies the public GitHub origin and injects the classic `public-pr` PAT
-  (`public_repo`) from GNOME Keyring as `GH_TOKEN`. This also applies to Codex
-  launched through `sandbox --verify-public`.
-
 ## Panoptor topology
 
 Read the Panoptor portion of `nurfile` and `process-compose.yaml` before
