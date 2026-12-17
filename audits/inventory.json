@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:b58f3bc9464657368aafc35fbb26d81ae67db0a12ffc95760874fce16b80b294",
+      "version": "sha256:db9d251906e6c58d746e9e4f2a2b70012a0a510dcb1886a471eabe8f07057a24",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -9042,9 +9042,9 @@
     {
       "id": "definition/home/pkgs/zhongdou-sans.nix",
       "priority": 3,
-      "version": "sha256:60a623a6301aeff172f9e97a086058aaeca08b3b96d57ed9a815257916fdeddd",
+      "version": "sha256:935ebf1f0388a25d5c7bf3f86ae26bc3531e858f716d58715939bcf66988ff5f",
       "location": "home/pkgs/zhongdou-sans.nix",
-      "contexts": "local derivation; selection recorded in package rows",
+      "contexts": "dormant release recipe for v3.001; installs the upstream OFL 1.1 notice",
       "audit": "— / —; pending"
     },
     {

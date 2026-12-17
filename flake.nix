@@ -11,8 +11,7 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # #WORKAROUND: Build Zhongdou Sans from its external Git checkout while nixpkgs lacks it.
     # Date: 2026-12-18
-    # Status: Pending
-    # Packaging is optional and depends on confirmed redistribution terms and a stable release.
+    # Status: https://github.com/otakutyrant/Zhongdou-Sans/releases/tag/v3.001 The release recipe produces the same font bytes as the selected input and includes the OFL 1.1 notice. Get human review before any nixpkgs submission. Keep the external Git input.
     # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
     # so the lock records the tested source revision instead of an opaque path
     # snapshot.

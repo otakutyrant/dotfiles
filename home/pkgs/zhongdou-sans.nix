@@ -27,6 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # character set, OpenType behavior, metrics, and family metadata.
     python tools/build_font.py fonts/variable/ZhudouSansVF.ttf ZhongdouSansVF.ttf
     install -Dm444 ZhongdouSansVF.ttf "$out/share/fonts/truetype/ZhongdouSansVF.ttf"
+    install -Dm444 LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"
     runHook postInstall
   '';
 

@@ -273,8 +273,9 @@ local Kimi Code recipe pins upstream CLI 2.9.0 at
 `914549ff404ade6c8ff5d55ad23c8d9c4fbf3e58`; earlier 2.8.1 reviews remain
 historical and do not cover this source and dependency identity.
 `local.zhongdou-sans` selects an external flake package whose `nixpkgs` input
-follows stable. The dormant `home/pkgs/zhongdou-sans.nix` recipe is not
-selected. Options can also use unstable packages, so each option audit must
+follows stable. The dormant `home/pkgs/zhongdou-sans.nix` release recipe builds
+the same font bytes from v3.001 and installs the upstream OFL 1.1 notice.
+Options can also use unstable packages, so each option audit must
 record its own supplying package sets and package versions. An option without a
 package version uses its content and owned-artifact digests. A local recipe's
 version string containing `unstable` does not by itself mean the recipe uses the
