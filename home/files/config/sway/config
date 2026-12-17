@@ -190,7 +190,7 @@ bindsym $mod+Shift+l exec swaylock -f
 bindsym $mod+p exec --no-startup-id clipcat-menu insert && wdotool key --clearmodifiers ctrl+v
 # #WORKAROUND: Consume PrintScreen on press to prevent Fcitx5 from repeating the key.
 # Date: 2026-12-18
-# Status: Pending
+# Status: Pending. The current binding prevents the known key repeat. Reproduce the press/release sequence with Fcitx active on Sway before moving it back to release or filing a report.
 # Consume PrintScreen on key-down. A release binding lets Fcitx5 see the press
 # but not the release, causing its virtual keyboard to repeat the key.
 # Close the lock fd in the child so wl-copy cannot keep it after the selector.

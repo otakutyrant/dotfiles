@@ -57,7 +57,7 @@ in
 
     # #WORKAROUND: Expose the cursor theme directory to sandboxed GUI clients such as WeChat.
     # Date: 2026-12-18
-    # Status: Pinned WeChat is 4.1.13.29. Compare cursor theme and size in both FHS Wayland and XWayland launches with XCURSOR_PATH unset before removing the export.
+    # Status: Pending. Pinned WeChat is 4.1.13.29. Compare cursor theme and size in both FHS Wayland and XWayland launches with XCURSOR_PATH unset before removing the export.
     # Sandboxed GUI packages such as WeChat cannot discover Nix-store cursor
     # themes through their FHS filesystem. Expose the selected cursor directory so
     # they use the configured 24px cursor instead of a large fallback cursor.
@@ -65,7 +65,7 @@ in
 
     # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.
     # Date: 2026-12-18
-    # Status: Go 1.27.4 already uses XDG_CONFIG_HOME for GOENV. Its remaining defaults differ from the selected data and cache paths. Check equivalent paths before removing further exports.
+    # Status: Pending. Go 1.27.4 already uses XDG_CONFIG_HOME for GOENV. Its remaining defaults differ from the selected data and cache paths. Check equivalent paths before removing further exports.
     # Keep tool state and caches under XDG locations instead of each tool's
     # default top-level dotdir.
     CARGO_HOME = "${config.xdg.dataHome}/cargo";

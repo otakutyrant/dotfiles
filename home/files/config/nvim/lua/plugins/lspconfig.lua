@@ -107,7 +107,7 @@ vim.lsp.enable("html")
 -- CSS
 -- #WORKAROUND: Leave cssls disabled because it mishandles Tailwind's @theme rules.
 -- Date: 2026-12-18
--- Status: Pending
+-- Status: https://github.com/tailwindlabs/tailwindcss/discussions/13205 The pinned CSS server emits unknownAtRules for @theme. Test Tailwind custom data with normal CSS diagnostics before enabling cssls.
 -- Re-enable CSS language service after it handles these rules correctly.
 -- cssls from vscode cannot handle @theme from tailwindcss well.
 -- There is stylelint, but I have no time to try it.

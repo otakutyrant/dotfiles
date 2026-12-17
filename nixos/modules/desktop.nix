@@ -27,7 +27,7 @@ in
     enable = true;
     # #WORKAROUND: Patch ReGreet's GTK layout because its settings and CSS cannot move widgets.
     # Date: 2026-12-18
-    # Status: Pending
+    # Status: https://github.com/rharish101/ReGreet/pull/73 The previous layout-related PR closed unmerged. Pinned ReGreet 0.5.0 still needs the patch for the chosen column; wait for an equivalent supported layout option.
     # Keep the patch until an upstream layout option can produce the same left column.
     # ReGreet's settings and CSS can style widgets but cannot move them. This
     # patch changes only the GTK widget layout: it places the clock, login form,
@@ -219,7 +219,7 @@ in
     ];
     # #WORKAROUND: Pass an absolute Rofi path to the wlroots screencast picker.
     # Date: 2026-12-18
-    # Status: Pending
+    # Status: https://github.com/nix-community/home-manager/issues/9680 The upstream default chooser depends on the service PATH. Keep the explicit Rofi path until a live ScreenCast request can use a packaged picker without it.
     # The portal service's PATH excludes the Home Manager profile. Give it an
     # explicit picker so PipeWire clients can request a monitor selection.
     wlr.settings.screencast = {
@@ -229,7 +229,7 @@ in
     config.common.default = [ "gtk" ];
     # #WORKAROUND: Force wlroots before GTK for Sway screen sharing.
     # Date: 2026-12-18
-    # Status: Pending. Removal was prepared in 0160e17; integration and live screen sharing remain unverified.
+    # Status: Pending. The pinned Sway module routes ScreenCast and Screenshot to wlr explicitly. Removal in 0160e17 preserves those routes in evaluation. Keep the override until a live Sway screen share verifies the prepared change.
     # Override Sway's GTK-only default so screen sharing uses wlroots first.
     config.sway.default = lib.mkForce [
       "wlr"

@@ -15,7 +15,7 @@
 
   # #WORKAROUND: Clear cached Neovim bytecode when fixed Nix store timestamps can make it look current.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: https://github.com/neovim/neovim/blob/v0.12.6/runtime/lua/vim/loader.lua Reproduced stale bytecode across same-size, same-mtime edits on 0.12.6. Keep clearing entries until the loader can distinguish those generations.
   # Clear compiled Lua entries during activation because fixed Nix store mtimes
   # can make stale bytecode appear current.
   #

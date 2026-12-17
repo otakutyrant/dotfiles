@@ -9,7 +9,7 @@ let
   preferencesFile = "${config.xdg.dataHome}/org.localsend.localsend_app/shared_preferences.json";
   # #WORKAROUND: Merge the managed LocalSend preference into its writable identity and settings file.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: Pending. The merge preserves unrelated mutable settings and is idempotent in a fixture. Keep it until LocalSend provides a separate policy input for minimize-to-tray.
   # LocalSend owns mutable state in this JSON file, including its generated
   # identity. Merge the one policy-controlled preference instead of replacing
   # the complete file with a read-only Home Manager link.

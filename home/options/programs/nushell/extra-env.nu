@@ -5,7 +5,7 @@ $env.PATH = (@sessionPath@ | append $env.PATH | uniq)
 
 # #WORKAROUND: Use the packaged Prisma schema engine when it is on the Nushell PATH.
 # Date: 2026-12-18
-# Status: Pending
+# Status: Pending. The pinned nixpkgs Prisma CLI wraps schema-engine, but project-local Prisma can bypass that wrapper. Verify the project entry points and engine versions before removing the PATH fallback.
 # Prisma's downloaded schema engine is not reliable on NixOS.
 let schema_engine = (which schema-engine | get path)
 if (($schema_engine | length) > 0) {

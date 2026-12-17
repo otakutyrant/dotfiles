@@ -275,10 +275,10 @@ historical and do not cover this source and dependency identity.
 `local.zhongdou-sans` selects an external flake package whose `nixpkgs` input
 follows stable. The dormant `home/pkgs/zhongdou-sans.nix` release recipe builds
 the same font bytes from v3.001 and installs the upstream OFL 1.1 notice.
-Options can also use unstable packages, so each option audit must
-record its own supplying package sets and package versions. An option without a
-package version uses its content and owned-artifact digests. A local recipe's
-version string containing `unstable` does not by itself mean the recipe uses the
+Options can also use unstable packages, so each option audit must record its own
+supplying package sets and package versions. An option without a package version
+uses its content and owned-artifact digests. A local recipe's version string
+containing `unstable` does not by itself mean the recipe uses the
 `nixos-unstable` package set.
 
 [inventory.json](inventory.json) records full module/definition SHA-256 digests,

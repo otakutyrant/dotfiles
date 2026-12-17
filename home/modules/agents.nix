@@ -17,7 +17,7 @@ let
     name = "codex-with-faster-scrolling";
     # #WORKAROUND: Preserve Codex version metadata so Home Manager applies the modern XDG config.
     # Date: 2026-12-18
-    # Status: Pending
+    # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix The pinned module uses the package version to select TOML and CODEX_HOME. Keep forwarding it until the wrapper inherits version metadata automatically.
     # Home Manager uses the package version to distinguish modern TOML Codex
     # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
     # it across the wrapper or home.preferXdgDirectories silently has no effect.
@@ -66,7 +66,7 @@ let
       "true";
   # #WORKAROUND: Patch out Crush's CLI release check while upstream lacks an opt-out.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: https://github.com/charmbracelet/crush/pull/3849 The opt-out PR is open. Pinned 0.104.0 still starts the release check. Replace the patch when the packaged CLI exposes the opt-out.
   # Crush's CLI release check has no upstream opt-out. Provider catalog
   # refreshes have their own setting and are unrelated to the CLI release.
   crush = pkgs.unstable.crush.overrideAttrs (previous: {

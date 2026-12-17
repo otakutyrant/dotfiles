@@ -14,7 +14,7 @@ let
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
   # #WORKAROUND: Send magnet downloads through rqbit's HTTP API after removal of the submit CLI.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: https://github.com/ikatson/rqbit#add-torrent-through-http-api Pinned 9.1.0 exposes stateless download in CLI help and documents HTTP submission. Keep the bridge until a client command can target the existing server.
   # Retire this bridge when a supported CLI can submit to the running server.
   # rqbit 9 no longer has a CLI option for submitting downloads to a running
   # server, so bridge desktop magnet links to its HTTP API. Keep the source
@@ -74,7 +74,7 @@ in
 
   # #WORKAROUND: Force the user Fcitx Classic UI config so stale settings cannot override the vertical list.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: Pending. Fcitx still gives the user Classic UI file precedence. Keep the managed file until a supported migration can preserve the vertical list with existing user settings.
   # Fcitx gives ~/.config precedence over the system-wide configuration from
   # NixOS. Manage the Classic UI preferences here so a stale configtool file
   # cannot restore the wide horizontal candidate row across monitor edges.
@@ -134,7 +134,7 @@ in
 
   # #WORKAROUND: Refresh GTK's per-user MIME cache after Home Manager links desktop entries.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: Pending. An isolated GIO test found the magnet handler only after rebuilding the per-user MIME cache. Keep the refresh until Home Manager updates that cache after linking entries.
   # Desktop files under ~/.local/share are linked after Home Manager builds its
   # package profile, so refresh the per-user cache once those links are in
   # place. GTK's application chooser otherwise keeps an older mimeinfo.cache
@@ -146,7 +146,7 @@ in
 
   # #WORKAROUND: Replace only static Rime config files so activation preserves generated dictionaries.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: Pending. Keep managing only the four static files. Verify a supported separate config path preserves customizations and generated dictionaries before dropping the individual links.
   # Rime stores static configuration beside generated databases. Force only
   # these paths so activation does not replace mutable user dictionaries.
   xdg.dataFile."fcitx5/rime/default.custom.yaml" = {
