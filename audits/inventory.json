@@ -38,7 +38,7 @@
     "currentContextOnlyCount": 131,
     "retiredCount": 40
   },
-  "lockSha256": "1db7343309a0bf98ff5c31b593a55ff1354a645373a9cb01c83d86de4f670b95",
+  "lockSha256": "eee74dab0941663f894d5aa1fc6c3048b7b0639dc4d779b1092ff82bc4a3a0a3",
   "releaseContext": {
     "setOn": "2026-12-01",
     "hostNixOSRelease": "nixos-26.11",
@@ -1665,7 +1665,7 @@
     {
       "id": "input/tyrant-skills",
       "priority": 1,
-      "version": "03000ceb86cffc1c27107c022dff2b5608c403f0",
+      "version": "0efb88c1117119382eba09cf83bd959c33ea57e3",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
       "audit": "— / —; pending"

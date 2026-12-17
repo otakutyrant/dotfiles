@@ -144,11 +144,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797405556,
-        "narHash": "sha256-KNkIhArajPaNshNjnPuQbgMEOr3XpGR+HNr5deb1Jas=",
+        "lastModified": 1797525167,
+        "narHash": "sha256-tBK3KwC2sSIDH6/TamPa8UqaBRG6jn+p7fbV0LMYpto=",
         "ref": "main",
-        "rev": "03000ceb86cffc1c27107c022dff2b5608c403f0",
-        "revCount": 76,
+        "rev": "0efb88c1117119382eba09cf83bd959c33ea57e3",
+        "revCount": 77,
         "type": "git",
         "url": "https://github.com/otakutyrant/tyrant-skills"
       },
