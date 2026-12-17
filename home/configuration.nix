@@ -18,6 +18,9 @@ in
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";
+  # #WORKAROUND: Export XDG variables separately because the Home Manager preference is module-specific.
+  # Date: 2026-12-18
+  # Status: Pending
   # This is a preference consumed only by Home Manager modules that explicitly
   # support it, such as the Codex and npm modules; it is not a global XDG mode
   # and does not export the XDG base-directory variables. env.nix exports those

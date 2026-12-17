@@ -4,6 +4,10 @@ def visible-window-boxes [node: record] {
 
     # Floating windows must come first because WaySip picks the first matching
     # rectangle, and a floating window can overlap a tiled one.
+    # #WORKAROUND: List floating windows first because WaySip selects the first overlapping region.
+    # Date: 2026-12-18
+    # Status: Pending
+    # Remove the ordering when WaySip can select the intended overlapping window itself.
     let floating = try { $node.floating_nodes } catch { [] }
     let tiled = try { $node.nodes } catch { [] }
     let own = try {

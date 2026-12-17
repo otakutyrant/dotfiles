@@ -12,6 +12,10 @@ let
   # fills in package executables and evaluated XDG paths while building the
   # profile, avoiding hardcoded default locations in deployed configuration.
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
+  # #WORKAROUND: Send magnet downloads through rqbit's HTTP API after removal of the submit CLI.
+  # Date: 2026-12-18
+  # Status: Pending
+  # Retire this bridge when a supported CLI can submit to the running server.
   # rqbit 9 no longer has a CLI option for submitting downloads to a running
   # server, so bridge desktop magnet links to its HTTP API. Keep the source
   # template out of PATH and substitute only immutable package paths.
@@ -68,6 +72,9 @@ in
     recursive = true;
   };
 
+  # #WORKAROUND: Force the user Fcitx Classic UI config so stale settings cannot override the vertical list.
+  # Date: 2026-12-18
+  # Status: Pending
   # Fcitx gives ~/.config precedence over the system-wide configuration from
   # NixOS. Manage the Classic UI preferences here so a stale configtool file
   # cannot restore the wide horizontal candidate row across monitor edges.
@@ -125,6 +132,9 @@ in
       };
   xdg.dataFile."applications/sleep.desktop".source = ../files/applications/sleep.desktop;
 
+  # #WORKAROUND: Refresh GTK's per-user MIME cache after Home Manager links desktop entries.
+  # Date: 2026-12-18
+  # Status: Pending
   # Desktop files under ~/.local/share are linked after Home Manager builds its
   # package profile, so refresh the per-user cache once those links are in
   # place. GTK's application chooser otherwise keeps an older mimeinfo.cache
@@ -134,6 +144,9 @@ in
     run ${noNetwork pkgs.desktop-file-utils}/bin/update-desktop-database ${lib.escapeShellArg "${config.xdg.dataHome}/applications"}
   '';
 
+  # #WORKAROUND: Replace only static Rime config files so activation preserves generated dictionaries.
+  # Date: 2026-12-18
+  # Status: Pending
   # Rime stores static configuration beside generated databases. Force only
   # these paths so activation does not replace mutable user dictionaries.
   xdg.dataFile."fcitx5/rime/default.custom.yaml" = {

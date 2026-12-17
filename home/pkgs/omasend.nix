@@ -54,6 +54,9 @@ rustPlatform.buildRustPackage {
     hash = "sha256-VY8pP51sF2cZ6LnPGNZGHvAx2WwMVdeRQ+2Upg214Fc=";
   };
 
+  # #WORKAROUND: Disable Omasend's updater for immutable Nix store installs.
+  # Date: 2026-12-18
+  # Status: Permanent. Upstream work was abandoned. Local retirement was tested in 4d929dd.
   # Home Manager owns upgrades; suppress upstream's release polling and
   # in-app binary replacement for this immutable Nix store installation.
   patches = [ ./omasend-disable-updater.patch ];
@@ -82,6 +85,10 @@ rustPlatform.buildRustPackage {
     xdg-desktop-portal
   ];
 
+  # #WORKAROUND: Stage a checkout-shaped NSH toolchain and both vendor graphs for Omasend.
+  # Date: 2026-12-18
+  # Status: Permanent. Upstream work was abandoned. Keep until the local Omasend retirement is integrated.
+  # NSH resolves its source relative to the executable and modifies the build's vendor copy.
   # no-bash-allow: Nix stdenv uses its shell interface to prepare the pinned TSX bundle.
   preBuild = ''
     export NSH_HOME="$TMPDIR/nsh"

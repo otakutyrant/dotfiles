@@ -6,6 +6,9 @@
 
 let
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
+  # #WORKAROUND: Pin Wayshot for the BGR888 stride fix and install its Nushell completion.
+  # Date: 2026-12-17
+  # Status: https://github.com/NixOS/nixpkgs/pull/600200 Open on 2026-12-17; wait until the selected package includes both.
   # Keep the released BGR888 stride fix and Nushell completion until both are
   # available from the pinned nixpkgs package.
   wayshot = pkgs.wayshot.overrideAttrs (previous: {
@@ -29,6 +32,13 @@ in
   home.packages = [
     config.programs.kitty.package # GPU-accelerated terminal emulator.
     pkgs.rofi # Wayland application launcher and dmenu-compatible picker.
+    # #WORKAROUND: Use local WPS Writer XWayland launchers with IBus to reach Fcitx5 on Sway.
+    # Date: 2026-12-18
+    # Status: Pending
+    # The user-local Writer and Prometheus launchers select IBus and enable its
+    # portal. Retest without the Qt input module override when WPS ships native
+    # Wayland text input. Direct Fcitx5 also worked in independent window mode.
+    # Verify focus changes before adopting integrated mode.
     pkgs.wpsoffice-cn
     (noNetwork pkgs.local.wkeys) # On-screen Wayland keyboard, Rust-powered.
     pkgs.wechat

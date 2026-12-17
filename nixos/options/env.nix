@@ -1,6 +1,9 @@
 { ... }:
 
 {
+  # #WORKAROUND: Set the PAM session environment so launchers and Sway receive XIM settings.
+  # Date: 2026-12-18
+  # Status: Pending
   # Both greetd and systemd-user read the PAM environment before starting their
   # independent process trees. Setting only environment.variables reaches the
   # profile-loaded Sway session but leaves launcher services without XIM.

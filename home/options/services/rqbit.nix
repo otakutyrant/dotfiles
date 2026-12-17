@@ -18,6 +18,9 @@ in
     };
     Service = {
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p ${home}/Downloads";
+      # #WORKAROUND: Use real bootstrap addresses and bind rqbit to Wi-Fi because Clash disrupts DHT UDP.
+      # Date: 2026-12-18
+      # Status: Pending
       # Clash's fake-IP DNS maps the default DHT bootstrap hostnames into
       # 198.18.0.0/16, where rqbit cannot complete its UDP bootstrap. Use the
       # bootstrap servers' real IPv4 addresses. Bind rqbit to the physical

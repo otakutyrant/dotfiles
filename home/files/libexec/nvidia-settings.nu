@@ -1,5 +1,8 @@
 #!/usr/bin/env nu
 
+# #WORKAROUND: Pass an explicit NVIDIA Settings XDG config path.
+# Date: 2026-12-17
+# Status: https://github.com/NVIDIA/nvidia-settings/pull/107 Open on 2026-12-17; verify the released default and legacy discovery.
 # Run NVIDIA Settings with an explicit XDG configuration path because the
 # application otherwise hardcodes ~/.nvidia-settings-rc.
 # Use the system executable to stay paired with the active NVIDIA driver.

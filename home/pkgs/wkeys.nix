@@ -8,6 +8,9 @@
   libxkbcommon,
 }:
 
+# #WORKAROUND: Package wkeys locally while the pinned nixpkgs lacks it.
+# Date: 2026-12-15
+# Status: Pending. Draft da9ff69ba passed build and CLI checks; live compositor testing remains.
 # wkeys is not packaged in the pinned nixpkgs release, so build its Rust GTK
 # application from a fixed upstream revision. Keep Cargo's full workspace
 # available for dependency resolution but only install the wkeys application.

@@ -2,6 +2,10 @@
 
 let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
+  # #WORKAROUND: Run OBS through XWayland to avoid its Sway keyboard modifier crash.
+  # Date: 2026-12-18
+  # Status: Pending
+  # Retest native Wayland keyboard input, including the Safe Mode reproducer.
   # OBS 32.1.2 crashes in its Wayland keyboard modifier handler under Sway,
   # including in Safe Mode, so force its Qt platform to XWayland.
   obsStudio = pkgs.obs-studio.overrideAttrs (previous: {

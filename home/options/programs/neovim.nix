@@ -13,6 +13,9 @@
     recursive = true;
   };
 
+  # #WORKAROUND: Clear cached Neovim bytecode when fixed Nix store timestamps can make it look current.
+  # Date: 2026-12-18
+  # Status: Pending
   # Clear compiled Lua entries during activation because fixed Nix store mtimes
   # can make stale bytecode appear current.
   #

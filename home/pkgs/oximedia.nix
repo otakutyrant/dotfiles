@@ -4,6 +4,9 @@
   fetchCrate,
 }:
 
+# #WORKAROUND: Package OxiMedia's CLI locally while the pinned nixpkgs lacks it.
+# Date: 2026-12-18
+# Status: Pending
 # OxiMedia publishes a dedicated CLI crate whose executable is named
 # `oximedia`; packaging that crate avoids building unrelated workspace tools.
 rustPlatform.buildRustPackage {
@@ -23,6 +26,9 @@ rustPlatform.buildRustPackage {
     "--bin"
     "oximedia"
   ];
+  # #WORKAROUND: Lower OxiMedia's release optimization level to avoid an LLVM compiler crash.
+  # Date: 2026-12-18
+  # Status: Pending
   # Avoid LLVM's crashing high-optimization machine pass on this crate.
   CARGO_PROFILE_RELEASE_OPT_LEVEL = "1";
   doCheck = false;

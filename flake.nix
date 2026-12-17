@@ -9,6 +9,10 @@
     # versions longer. Review each stable package once per audited identity,
     # and re-audit when an urgent security update changes that identity.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # #WORKAROUND: Build Zhongdou Sans from its external Git checkout while nixpkgs lacks it.
+    # Date: 2026-12-18
+    # Status: Pending
+    # Packaging is optional and depends on confirmed redistribution terms and a stable release.
     # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
     # so the lock records the tested source revision instead of an opaque path
     # snapshot.
@@ -41,6 +45,9 @@
       # Expose repository-local packages under `pkgs.local` without replacing
       # similarly named packages from nixpkgs, such as GNU Tree.
       localPackagesOverlay = final: previous: {
+        # #WORKAROUND: Backport LocalSend's colored tray icon for light panels.
+        # Date: 2026-12-17
+        # Status: https://github.com/localsend/localsend/pull/3879 Open on 2026-12-17; remove once the pinned package ships it.
         # Backport the colored Linux tray icon until the pinned package includes it.
         # https://github.com/localsend/localsend/pull/3879
         localsend = previous.localsend.overrideAttrs (old: {
@@ -53,6 +60,11 @@
         local = {
           blobmoji = final.callPackage ./home/pkgs/blobmoji.nix { };
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
+          # #WORKAROUND: Preserve pending Ironbar monitors when Wayland removes old outputs during S3 resume.
+          # Date: 2026-12-17
+          # Status: https://github.com/JakeStanger/ironbar/issues/1741 Open on 2026-12-17; awaiting maintainer response before submitting the patch.
+          # GDK can announce replacements before removal of the old outputs. Keep the
+          # patch until the pinned release passes physical resume without it.
           ironbar = previous.ironbar.overrideAttrs (old: {
             patches = (old.patches or [ ]) ++ [ ./home/pkgs/ironbar-resume-monitor-pairing.patch ];
           });

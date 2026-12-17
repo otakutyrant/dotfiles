@@ -24,6 +24,9 @@ in
     # Keep the existing session-variable loading behavior across the 26.11
     # default change; this module supplies its own environment variables.
     loadSessionVariables = false;
+    # #WORKAROUND: Keep shell-formatted XDG_DATA_DIRS out of Nushell to prevent Neovim E79.
+    # Date: 2026-12-18
+    # Status: Pending
     # Do not pass XDG_DATA_DIRS through this option. Home Manager's value may
     # contain POSIX shell syntax that Nushell would keep literally, which makes
     # Neovim build a broken runtimepath and print E79 wildcard errors.

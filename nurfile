@@ -4,6 +4,13 @@
 # nu-lint-ignore-file: dont_mix_different_effects, missing_output_type
 # nu-lint-ignore-file: print_and_return_data, unhandled_external_error
 
+use tasks/list_comments.nu list-comments
+
+# List labeled source comments and their locations.
+export def "nur comments list" [...categories: string]: nothing -> table {
+    list-comments ...$categories
+}
+
 def checked-files [extension: string] {
     ^git ls-files --cached --others --exclude-standard
     | lines

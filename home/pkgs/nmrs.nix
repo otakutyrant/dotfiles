@@ -14,6 +14,9 @@
   libadwaita,
 }:
 
+# #WORKAROUND: Package nmrs-gui locally while the pinned nixpkgs lacks it.
+# Date: 2026-12-17
+# Status: https://github.com/NixOS/nixpkgs/pull/601343 Open on 2026-12-17; check whether its package can replace this recipe.
 # nmrs-gui is not packaged in the pinned nixpkgs release. Build the upstream
 # GTK4 application from a fixed revision so it remains reproducible locally.
 rustPlatform.buildRustPackage {

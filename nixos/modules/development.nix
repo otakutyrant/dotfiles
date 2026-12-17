@@ -24,6 +24,9 @@
     ];
   };
 
+  # #WORKAROUND: Assign ownership of both project databases after PostgreSQL startup.
+  # Date: 2026-12-18
+  # Status: Pending
   # The NixOS ownership helper only handles the role's same-name database, so
   # repair ownership of the two custom project databases on every start.
   systemd.services.postgresql.postStart = ''

@@ -15,6 +15,9 @@ let
   # to automatic review within the workspace-write sandbox.
   codexWithFasterScrolling = pkgs.symlinkJoin {
     name = "codex-with-faster-scrolling";
+    # #WORKAROUND: Preserve Codex version metadata so Home Manager applies the modern XDG config.
+    # Date: 2026-12-18
+    # Status: Pending
     # Home Manager uses the package version to distinguish modern TOML Codex
     # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
     # it across the wrapper or home.preferXdgDirectories silently has no effect.
@@ -61,6 +64,9 @@ let
   antigravity =
     withoutReleaseCheck pkgs.unstable.antigravity-cli "agy" "AGY_CLI_DISABLE_AUTO_UPDATE"
       "true";
+  # #WORKAROUND: Patch out Crush's CLI release check while upstream lacks an opt-out.
+  # Date: 2026-12-18
+  # Status: Pending
   # Crush's CLI release check has no upstream opt-out. Provider catalog
   # refreshes have their own setting and are unrelated to the CLI release.
   crush = pkgs.unstable.crush.overrideAttrs (previous: {
@@ -233,6 +239,9 @@ in
     CRUSH_SKILLS_DIR = sharedRoot;
   };
 
+  # #WORKAROUND: Run Herdr's install-time Kimi probe against the native binary instead of the checkout-gated launcher.
+  # Date: 2026-12-15
+  # Status: Permanent. The upstream probe change was abandoned under Herdr's contribution policy.
   # Herdr probes the native Kimi binary during installation. The user-facing
   # launcher requires a verified public checkout even for native CLI flags.
   # no-bash-allow: Home Manager activation uses Herdr's shell installer interface.

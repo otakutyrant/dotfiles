@@ -4,6 +4,9 @@ let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
 in
 {
+  # #WORKAROUND: Restart the notification daemon if a Wayland output reset ends it during resume.
+  # Date: 2026-12-18
+  # Status: Pending
   # The notification daemon is a background Wayland client. Supervise it so a
   # compositor/output reset during resume cannot leave notifications disabled.
   systemd.user.services.nwg-notifications = {

@@ -2,8 +2,9 @@
 [ui]
 sidebar_windows = "all"
 
-# Codex stores its sessions under the XDG configuration home. Without an
-# explicit profile, Agent Usage reads the legacy ~/.codex account instead.
+# Use Agent Usage's explicit profile for the XDG Codex account. The implicit
+# profile intentionally ignores process-local CODEX_HOME to avoid misattribution.
+# https://github.com/senna-lang/herdr-agent-usage/blob/9eddd08e28fd3f9d63f28adbe3e9a2717fa61c68/internal/providers/codex/profile_test.go
 [[codex.profiles]]
 id = "codex"
 codex_home = "@codexHome@"

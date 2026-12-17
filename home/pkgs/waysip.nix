@@ -7,6 +7,9 @@
   pango,
 }:
 
+# #WORKAROUND: Package WaySip locally while the pinned nixpkgs lacks it.
+# Date: 2026-12-16
+# Status: https://github.com/NixOS/nixpkgs/pull/512624 Closed without merge. Draft 38ee9ad2b needs review and interactive selection testing.
 # Package the Rust Wayland selector because it is not yet available in the
 # pinned nixpkgs release. Its combined mode replaces Slurp for screenshots.
 rustPlatform.buildRustPackage rec {

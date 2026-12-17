@@ -3,6 +3,9 @@
 # making graphical applications depend on an interactive shell running first.
 $env.PATH = (@sessionPath@ | append $env.PATH | uniq)
 
+# #WORKAROUND: Use the packaged Prisma schema engine when it is on the Nushell PATH.
+# Date: 2026-12-18
+# Status: Pending
 # Prisma's downloaded schema engine is not reliable on NixOS.
 let schema_engine = (which schema-engine | get path)
 if (($schema_engine | length) > 0) {

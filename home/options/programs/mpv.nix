@@ -12,6 +12,9 @@
   programs.mpv = {
     enable = true;
     package = pkgs.mpv.override {
+      # #WORKAROUND: Enable libunibreak in mpv's libass to wrap long Chinese subtitles.
+      # Date: 2026-12-17
+      # Status: https://github.com/NixOS/nixpkgs/pull/600841 Open on 2026-12-17; remove when the pinned libass has Unicode line breaking.
       # mpv depends on libass which is not built with libunibreak, so override
       # that dependency for this package.
       mpv-unwrapped = pkgs.mpv-unwrapped.override {

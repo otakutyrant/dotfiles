@@ -62,11 +62,17 @@ in
     TERMINFO = "";
     TERMINFO_DIRS = "${pkgs.kitty}/lib/kitty/terminfo";
 
+    # #WORKAROUND: Expose the cursor theme directory to sandboxed GUI clients such as WeChat.
+    # Date: 2026-12-18
+    # Status: Pending
     # Sandboxed GUI packages such as WeChat cannot discover Nix-store cursor
     # themes through their FHS filesystem. Expose the selected cursor directory so
     # they use the configured 24px cursor instead of a large fallback cursor.
     XCURSOR_PATH = "${config.home.pointerCursor.package}/share/icons";
 
+    # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.
+    # Date: 2026-12-18
+    # Status: Pending
     # Keep tool state and caches under XDG locations instead of each tool's
     # default top-level dotdir.
     CARGO_HOME = "${XDG_DATA_HOME}/cargo";
@@ -124,6 +130,9 @@ in
     };
   };
 
+  # #WORKAROUND: Create Bash's XDG history directory because Bash cannot create the parent.
+  # Date: 2026-12-18
+  # Status: Pending
   # Bash cannot create HISTFILE's parent itself. Managing a sentinel keeps the
   # state directory available without treating mutable history as Nix data.
   xdg.stateFile."bash/.keep".text = "";

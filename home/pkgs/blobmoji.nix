@@ -8,6 +8,9 @@ stdenvNoCC.mkDerivation {
   pname = "blobmoji";
   version = "unstable-2025-09-29";
 
+  # #WORKAROUND: Package Blobmoji locally while the pinned nixpkgs lacks the selected glyphs.
+  # Date: 2026-12-15
+  # Status: https://github.com/NixOS/nixpkgs/issues/579923 Local draft 38d09e166 awaits review; it changes the exposed font family.
   # Blobmoji is not packaged by this nixpkgs revision. Pin the upstream commit
   # so a rebuild cannot silently change the emoji glyphs it installs.
   src = fetchFromGitHub {

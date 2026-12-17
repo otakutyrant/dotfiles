@@ -103,6 +103,9 @@ in
     fi
   '';
 
+  # #WORKAROUND: Poll for due continuations because Herdr emits no event on quota reset.
+  # Date: 2026-12-18
+  # Status: Pending
   # Quota resets do not generate an agent event. The status hook arms a wall;
   # this timer delivers only due, unsent continuations while Herdr is open.
   systemd.user.services.herdr-continuations = {

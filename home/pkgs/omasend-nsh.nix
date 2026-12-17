@@ -26,6 +26,9 @@ rustPlatform.buildRustPackage {
     "-p"
     "nsh-cli"
   ];
+  # #WORKAROUND: Build the bundling-only NSH CLI in debug mode to avoid expensive upstream release LTO.
+  # Date: 2026-12-18
+  # Status: Permanent. Upstream work was abandoned. Remove with the Omasend trial.
   # This CLI runs only while the Omasend derivation bundles TSX, so a debug
   # build avoids the upstream workspace's expensive release LTO.
   cargoBuildType = "debug";
