@@ -164,12 +164,9 @@ artifact. Reconciliation against the locked stable nixpkgs revision found that
 the current declaration selects 20260801. The 20250501 report remains linked as
 historical evidence; 20260801 is pending its own audit.
 
-The Omasend GUI trial adds one declared network client and two local package
-definitions: Omasend and its pinned Native Shell build tool. The current counts
-are 231 eligible, 131 context only, and 25 retired. The 2026-12-03 Codex report
-covers the older `6063a12` source only; the patched `8a40955` package is pending
-its own audit. The local package patch suppresses Omasend's release polling and
-update UI; Home Manager owns upgrades of this immutable-store build.
+The Omasend GUI trial and its dedicated Native Shell build tool were retired on
+2026-12-18. The 2026-12-03 Codex report for Omasend source `6063a12` remains
+linked in the inventory.
 
 The audio option no longer enables PipeWire's deprecated global JACK library
 path. No repository-managed JACK client currently requires the `pw-jack`

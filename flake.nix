@@ -61,8 +61,8 @@
           blobmoji = final.callPackage ./home/pkgs/blobmoji.nix { };
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
           # #WORKAROUND: Preserve pending Ironbar monitors when Wayland removes old outputs during S3 resume.
-          # Date: 2026-12-17
-          # Status: https://github.com/JakeStanger/ironbar/issues/1741 Open on 2026-12-17; awaiting maintainer response before submitting the patch.
+          # Date: 2026-12-18
+          # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under the AI policy. The owner committed to reviewing the patch first. Keep the backport through review, packaging, and a physical S3 retest.
           # GDK can announce replacements before removal of the old outputs. Keep the
           # patch until the pinned release passes physical resume without it.
           ironbar = previous.ironbar.overrideAttrs (old: {
@@ -72,10 +72,6 @@
           # unstable package set as the application derivation.
           kimi-code = unstablePackages.callPackage ./home/pkgs/kimi-code.nix { };
           nmrs = final.callPackage ./home/pkgs/nmrs.nix { };
-          omasend-nsh = final.callPackage ./home/pkgs/omasend-nsh.nix { };
-          omasend = final.callPackage ./home/pkgs/omasend.nix {
-            nshCli = final.local.omasend-nsh;
-          };
           nur = final.callPackage ./home/pkgs/nur.nix { };
           nutstore = final.callPackage ./home/pkgs/nutstore.nix { };
           oximedia = final.callPackage ./home/pkgs/oximedia.nix { };
@@ -107,11 +103,7 @@
       };
     in
     {
-      # Expose the trial package for a focused build before Home Manager activation.
       packages.${system} = {
-        omasend = developmentPackages.local.omasend;
-        omasend-nsh = developmentPackages.local.omasend-nsh;
-
         # Validate the same rendered scripts Home Manager installs. This output
         # builds templates only; it does not activate or execute session code.
         workflow-templates =

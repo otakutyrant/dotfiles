@@ -30,13 +30,13 @@
     ],
     "excludeRetired": true,
     "currentEligibleByType": {
-      "definitions": 15,
+      "definitions": 13,
       "options": 41,
-      "declaredPackages": 167
+      "declaredPackages": 166
     },
-    "currentEligibleCount": 227,
+    "currentEligibleCount": 224,
     "currentContextOnlyCount": 131,
-    "retiredCount": 40
+    "retiredCount": 43
   },
   "lockSha256": "eee74dab0941663f894d5aa1fc6c3048b7b0639dc4d779b1092ff82bc4a3a0a3",
   "releaseContext": {
@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:e44d04fb82a9ae4918ce28f631ae0c15a0a57d0dc5982b50339bd9b30d2d7179",
+      "version": "sha256:b58f3bc9464657368aafc35fbb26d81ae67db0a12ffc95760874fce16b80b294",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -1538,7 +1538,8 @@
       "version": "sha256:6eb24ddaec5ee168d663bc629fc37775451688ee16434b4e5d445edaadcf1014",
       "location": "home/pkgs/omasend-nsh.nix",
       "contexts": "local build-tool derivation for Omasend; pinned longbridge/nsh source 7d701ea67e3d523094f681d453b73b5f7d87a5c8",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-18 (Omasend trial removed)",
+      "retired": "2026-12-18"
     },
     {
       "id": "definition/home/pkgs/omasend.nix",
@@ -1546,7 +1547,8 @@
       "version": "sha256:46cf431c9ed15f5c4785436903314db2244e9158681980f2b1e647587fe31ad8",
       "location": "home/pkgs/omasend.nix",
       "contexts": "local network GUI derivation; selection recorded in package/omasend; pins source 8a40955fc3dec47d0ec215c4ecd7e2344b1b0fcc; disables updater with home/pkgs/omasend-disable-updater.patch sha256:a3abf6ebaabbe16a32aa0617afe16efc640df219099f9d898e579d8f1c188c9f",
-      "audit": "— / —; pending"
+      "audit": "— / —; pending; retired 2026-12-18 (Omasend trial removed)",
+      "retired": "2026-12-18"
     },
     {
       "id": "definition/home/pkgs/wdotool.nix",
@@ -1689,7 +1691,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:2a10a9984b6474fd9aa059fbe2e9a904ddcafdbdc5c4043cb879f86284868410",
+      "version": "sha256:36c18a5440ebad5edf3d1af1e1fd9f05eb81965efc2d9700ad56f41dec5a479e",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients, including mpvpaper, use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
@@ -2689,7 +2691,7 @@
       "version": "0.5.0-unstable-2026-12-07",
       "location": "home/modules/gui-clients.nix; home/pkgs/omasend.nix",
       "contexts": "declaration: local.omasend, Home Manager GUI trial; upstream source 8a40955fc3dec47d0ec215c4ecd7e2344b1b0fcc packaged with stable nixpkgs and local updater-disable patch; upstream maintenance assessment pending",
-      "audit": "— / —; pending current revision",
+      "audit": "— / —; pending current revision; retired 2026-12-18 (Omasend trial removed)",
       "reports": [
         {
           "agent": "Codex",
@@ -2711,7 +2713,8 @@
             "home/pkgs/omasend.nix"
           ]
         }
-      ]
+      ],
+      "retired": "2026-12-18"
     },
     {
       "id": "package/ouch.yazi",

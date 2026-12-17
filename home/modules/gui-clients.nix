@@ -51,7 +51,6 @@ in
     (noNetwork pkgs.pinta) # Simple local image editor.
     pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
     pkgs.local.nmrs # GTK4 NetworkManager frontend.
-    pkgs.local.omasend # Trial LocalSend-compatible client; launch it only while LocalSend is stopped.
 
     # Wayland
     pkgs.local.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
