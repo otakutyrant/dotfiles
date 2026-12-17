@@ -62,10 +62,20 @@ online during that scan.
 - `home/files/config/sway/config:186` — returning to ReGreet while preserving
   the session would need custom session switching or a different display
   manager. `swaylock` is the deliberate trade-off; no upstream request.
-- `home/options/programs/default.nix:53` — OBS is forced through XWayland
-  because OBS 32.1.2 crashes in its Wayland keyboard modifier handler under
-  Sway, including in Safe Mode. A generic upstream report needs an isolated
-  reproducer first.
+- [OBS Studio](../home/options/programs/default.nix#L5) uses
+  `QT_QPA_PLATFORM=xcb` to run through XWayland. OBS 32.1.2 crashes in its
+  Wayland keyboard modifier handler under Sway, including in Safe Mode. Remove
+  the override after OBS passes keyboard input testing on Sway with its native
+  Wayland backend.
+- [WPS Office](../home/modules/gui-clients.nix#L32) 12.1.2.29183 ships without a
+  native Wayland backend. On Sway it runs through XWayland and needs an explicit
+  Qt input module to reach Fcitx5. In independent mode (`prome_independ`), both
+  `QT_IM_MODULE=fcitx` and `QT_IM_MODULE=ibus` with `IBUS_USE_PORTAL=1` let Rime
+  commit Chinese text. The local Writer menu entries use the IBus route.
+  Integrated mode can stop accepting input method events after focus changes.
+  When WPS ships native Wayland text input, retest with `QT_IM_MODULE` unset.
+  Retest focus changes in integrated mode before restoring that mode.
+  [Fcitx 5 setup for Sway](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#Sway)
 - `home/options/services/rqbit.nix:21` — Clash's fake-IP DNS maps the default
   DHT bootstrap hostnames into `198.18.0.0/16`. Using real IPv4 addresses and
   binding to the physical Wi-Fi interface is a local network policy.
