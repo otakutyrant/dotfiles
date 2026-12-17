@@ -29,7 +29,6 @@ let
     "GOBIN"
     "GOMODCACHE"
     "GOCACHE"
-    "GOENV"
     "TRITON_CACHE_DIR"
     "CODEX_HOME"
     "KIMI_CODE_HOME"
@@ -58,7 +57,7 @@ in
 
     # #WORKAROUND: Expose the cursor theme directory to sandboxed GUI clients such as WeChat.
     # Date: 2026-12-18
-    # Status: Pending
+    # Status: Pinned WeChat is 4.1.13.29. Compare cursor theme and size in both FHS Wayland and XWayland launches with XCURSOR_PATH unset before removing the export.
     # Sandboxed GUI packages such as WeChat cannot discover Nix-store cursor
     # themes through their FHS filesystem. Expose the selected cursor directory so
     # they use the configured 24px cursor instead of a large fallback cursor.
@@ -66,7 +65,7 @@ in
 
     # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.
     # Date: 2026-12-18
-    # Status: Pending
+    # Status: Go 1.27.4 already uses XDG_CONFIG_HOME for GOENV. Its remaining defaults differ from the selected data and cache paths. Check equivalent paths before removing further exports.
     # Keep tool state and caches under XDG locations instead of each tool's
     # default top-level dotdir.
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
@@ -80,7 +79,6 @@ in
     GOBIN = "${GOPATH}/bin";
     GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
     GOCACHE = "${config.xdg.cacheHome}/go/build";
-    GOENV = "${config.xdg.configHome}/go/env";
 
     # Bash is installed for Home Manager and is occasionally invoked manually.
     # Keep that fallback shell from recreating ~/.bash_history.
@@ -126,7 +124,7 @@ in
 
   # #WORKAROUND: Create Bash's XDG history directory because Bash cannot create the parent.
   # Date: 2026-12-18
-  # Status: Pending
+  # Status: Permanent. An isolated Bash history write fails with a missing parent and succeeds after creating it. Keep the managed parent for the chosen HISTFILE path.
   # Bash cannot create HISTFILE's parent itself. Managing a sentinel keeps the
   # state directory available without treating mutable history as Nix data.
   xdg.stateFile."bash/.keep".text = "";
