@@ -121,7 +121,7 @@
     {
       "id": "module/home/configuration.nix",
       "priority": 0,
-      "version": "sha256:b2500afd8f79bd73838f3f50a303a0690b83c45e0ca678b873e28eae5d376616",
+      "version": "sha256:f2366a73909f3916faaa5c9c2e2d5da589ef1fc38b5aa69934deffd83ab6709b",
       "location": "home/configuration.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab; completed; ledger.md#2026-11-13--modulehomeconfigurationnix"
@@ -1737,9 +1737,9 @@
     {
       "id": "module/home/options/programs/nushell/default.nix",
       "priority": 1,
-      "version": "sha256:8467760a7365ac943d80d92083c1700e1fbdee13d0fff6f6adb621a9be99c156",
+      "version": "sha256:ec95d95ffa79b69fbabf967568b465834f720dc42b4d559f1679b32a7b74338c",
       "location": "home/options/programs/nushell/default.nix",
-      "contexts": "Nushell startup and removal of inherited GH_TOKEN",
+      "contexts": "Home Manager session environment import and Nushell cleanup of inherited GH_TOKEN",
       "audit": "— / —; pending"
     },
     {
@@ -3796,10 +3796,10 @@
     {
       "id": "module/home/options/env.nix",
       "priority": 2,
-      "version": "sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871",
+      "version": "sha256:bf5bffdc37fbdbcc23436c733900bf3ae5292e562fa1d428e8e73e821b7bd5c7",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
-      "audit": "2026-12-10 / nixos-26.11, sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871; completed; ledger.md#opencode-module-home-options-env-eb613ee82cbf-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-10 / nixos-26.11, sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871; completed; ledger.md#opencode-module-home-options-env-eb613ee82cbf-started",
       "reports": [
         {
           "agent": "OpenCode",

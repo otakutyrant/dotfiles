@@ -5,11 +5,6 @@
 }:
 
 let
-  # Home Manager's POSIX session-variable value can contain shell expansions.
-  # Emit the evaluated session path as a Nushell list for programs that read it.
-  nushellEnvironmentVariables = config.home.sessionVariables // {
-    XDG_DATA_DIRS = config.home.sessionPath;
-  };
   # This template keeps the Nushell environment logic in Nushell while still
   # receiving Home Manager's evaluated session path as a Nushell list literal.
   nushellExtraEnv = pkgs.replaceVars ./extra-env.nu {
@@ -21,16 +16,8 @@ in
   programs.nushell = {
     enable = true;
     package = pkgs.nushell;
-    # Keep the existing session-variable loading behavior across the 26.11
-    # default change; this module supplies its own environment variables.
-    loadSessionVariables = false;
-    # #WORKAROUND: Keep shell-formatted XDG_DATA_DIRS out of Nushell to prevent Neovim E79.
-    # Date: 2026-12-18
-    # Status: Pending
-    # Do not pass XDG_DATA_DIRS through this option. Home Manager's value may
-    # contain POSIX shell syntax that Nushell would keep literally, which makes
-    # Neovim build a broken runtimepath and print E79 wildcard errors.
-    environmentVariables = nushellEnvironmentVariables;
+    # Home Manager expands its POSIX session variables before importing them.
+    loadSessionVariables = true;
     # Source focused Nushell files so this module only wires configuration
     # together instead of embedding substantial shell programs. `source-env`
     # carries environment changes back into Nushell's generated env file.

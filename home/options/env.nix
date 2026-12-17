@@ -45,12 +45,6 @@ in
   # values feed the login profile, user manager and Nushell; no shell has to
   # run first to repair the graphical environment.
   home.sessionVariables = desktopDefaults // rec {
-    # XDG base directories. Tool-specific variables below reuse these paths so
-    # applications store config, cache, data, and state in predictable places.
-    XDG_CONFIG_HOME = config.xdg.configHome;
-    XDG_CACHE_HOME = config.xdg.cacheHome;
-    XDG_DATA_HOME = config.xdg.dataHome;
-    XDG_STATE_HOME = config.xdg.stateHome;
     # Default command-line tools used by many programs, not just by Nushell.
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -75,22 +69,22 @@ in
     # Status: Pending
     # Keep tool state and caches under XDG locations instead of each tool's
     # default top-level dotdir.
-    CARGO_HOME = "${XDG_DATA_HOME}/cargo";
-    RUSTUP_HOME = "${XDG_DATA_HOME}/rustup";
-    TRITON_CACHE_DIR = "${XDG_CACHE_HOME}/triton";
+    CARGO_HOME = "${config.xdg.dataHome}/cargo";
+    RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
+    TRITON_CACHE_DIR = "${config.xdg.cacheHome}/triton";
 
     # Go's default GOPATH is ~/go. Keep installed tools and persistent Go state
     # under XDG data while treating downloaded modules and build objects as
     # caches with independent lifetimes.
-    GOPATH = "${XDG_DATA_HOME}/go";
+    GOPATH = "${config.xdg.dataHome}/go";
     GOBIN = "${GOPATH}/bin";
-    GOMODCACHE = "${XDG_CACHE_HOME}/go/mod";
-    GOCACHE = "${XDG_CACHE_HOME}/go/build";
-    GOENV = "${XDG_CONFIG_HOME}/go/env";
+    GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
+    GOCACHE = "${config.xdg.cacheHome}/go/build";
+    GOENV = "${config.xdg.configHome}/go/env";
 
     # Bash is installed for Home Manager and is occasionally invoked manually.
     # Keep that fallback shell from recreating ~/.bash_history.
-    HISTFILE = "${XDG_STATE_HOME}/bash/history";
+    HISTFILE = "${config.xdg.stateHome}/bash/history";
   };
 
   # The user manager is not a child of Sway. Its static environment must be

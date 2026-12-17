@@ -18,16 +18,9 @@ in
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";
-  # #WORKAROUND: Export XDG variables separately because the Home Manager preference is module-specific.
-  # Date: 2026-12-18
-  # Status: Pending
-  # This is a preference consumed only by Home Manager modules that explicitly
-  # support it, such as the Codex and npm modules; it is not a global XDG mode
-  # and does not export the XDG base-directory variables. env.nix exports those
-  # separately. Applications outside the supporting modules still need their
-  # own environment variable, command wrapper, or compatibility path, so this
-  # option alone cannot keep the home directory free of legacy dotfiles.
+  # Opt supporting modules such as Codex and npm into their XDG config paths.
   home.preferXdgDirectories = true;
+  xdg.enable = true;
 
   # Session PATH additions. These used to be added by Nushell startup files, but
   # they are useful to programs launched outside Nushell too.
