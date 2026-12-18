@@ -1691,7 +1691,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:36c18a5440ebad5edf3d1af1e1fd9f05eb81965efc2d9700ad56f41dec5a479e",
+      "version": "sha256:3cccb1ad7d42863b6dd933dd2c0ddbe077b8a5818fbeab949afacba507324af1",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients, including mpvpaper, use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
@@ -3899,9 +3899,9 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:eae68c7c81334f3a09297ab3bfe2d2c31055e2d2ee2a0711c97fbe145689a8e4",
+      "version": "sha256:0703a3ed62b0a78d8de681c9a6c92c32e9963871342067dceb727c6c348aa0b7",
       "location": "home/options/xdg.nix",
-      "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, and network-isolated Awww autostart and profile-built rqbit MIME registration",
+      "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, network-isolated Awww autostart, profile-built rqbit MIME registration, and WPS Fcitx desktop entries",
       "audit": "— / —; pending",
       "sources": [
         {
@@ -4536,19 +4536,20 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "9.11",
-      "location": "home/options/services/rqbit.nix, home/options/services/swayidle.nix",
+      "version": "9.12",
+      "location": "home/options/services/rqbit.nix, home/options/services/swayidle.nix, home/options/xdg.nix",
       "contexts": "declaration: coreutils",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "coreutils",
-          "path": "/nix/store/bhv6xyvqw6gjs3j488gi1z6wdv18bdpa-coreutils-9.11",
-          "version": "9.11",
+          "path": "/nix/store/g57zg1bh6jvpzvzdpn0x6dlkcdfh55wm-coreutils-9.12",
+          "version": "9.12",
           "scope": "declaration: coreutils",
           "declarations": [
             "home/options/services/rqbit.nix",
-            "home/options/services/swayidle.nix"
+            "home/options/services/swayidle.nix",
+            "home/options/xdg.nix"
           ]
         }
       ]
@@ -4680,7 +4681,7 @@
       },
       "priority": 2,
       "version": "0.28",
-      "location": "flake.nix; home/modules/development.nix",
+      "location": "flake.nix; home/modules/development.nix; home/options/xdg.nix",
       "contexts": "declaration: desktop-file-utils, home",
       "audit": "— / —; pending",
       "variants": [
@@ -4697,7 +4698,8 @@
           "scope": "declaration: desktop-file-utils",
           "declarations": [
             "flake.nix",
-            "home/modules/development.nix"
+            "home/modules/development.nix",
+            "home/options/xdg.nix"
           ]
         }
       ]
@@ -8667,18 +8669,19 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "12.1.2.25882",
-      "location": "home/modules/gui-clients.nix",
+      "version": "12.1.2.29183",
+      "location": "home/modules/gui-clients.nix, home/options/xdg.nix",
       "contexts": "declaration: wpsoffice-cn",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "wpsoffice-cn",
-          "path": "/nix/store/i1ljwgzcaypj8mbymqmf65rqxzadlxhy-wpsoffice-cn-12.1.2.25882",
-          "version": "12.1.2.25882",
+          "path": "/nix/store/piqwlyqj8f53if8g9d57zssrhcbg2bys-wpsoffice-cn-12.1.2.29183",
+          "version": "12.1.2.29183",
           "scope": "declaration: wpsoffice-cn",
           "declarations": [
-            "home/modules/gui-clients.nix"
+            "home/modules/gui-clients.nix",
+            "home/options/xdg.nix"
           ]
         }
       ]

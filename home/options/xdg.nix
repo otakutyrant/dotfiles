@@ -32,17 +32,14 @@ let
     rqbitMagnetHandler = "${home}/.local/libexec/rqbit-magnet-handler";
     systemdRun = "${pkgs.systemd}/bin/systemd-run";
   };
-  # #WORKAROUND: Select the bundled Fcitx Qt input module for WPS Writer on XWayland.
+  # #WORKAROUND: Use WPS independent windows while fused-mode IME focus is unreliable.
   # Date: 2026-12-18
-  # Status: https://bbs.wps.cn/topic/104345 Fused-mode input focus remains inconsistent; https://bbs.wps.cn/topic/98111 requests native Wayland support.
-  # WPS 12.1.2.29183 selects Qt Compose without an override. The Fcitx
-  # recommendation for bundled Qt on Sway is https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#QT_IM_MODULE.
-  # In a private dual-output Sway/Fcitx session, the official Writer launcher
-  # with only QT_IM_MODULE=fcitx saved Rime's input before and after two focus
-  # cycles. The unmodified launcher saved only Latin input. Fused mode skipped
-  # all initial IME events with both IBus and Fcitx, then recovered on refocus.
-  # Respect the user's separate WPS window-mode preference and retest native
-  # text input after an upstream implementation ships.
+  # Status: https://bbs.wps.cn/topic/104345 Fused mode skipped initial IME events with both IBus and Fcitx, then recovered on refocus. https://bbs.wps.cn/topic/98111 requests native Wayland support.
+  # WPS stores the user's window-mode preference. Its bundled Qt selects
+  # Compose without an override, so select Fcitx for these two launchers as
+  # recommended for WPS on Sway: https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#QT_IM_MODULE.
+  # In private dual-output Sway, the single setting saved Rime input before
+  # and after two focus cycles; the unmodified launcher saved only Latin text.
   wpsDesktopEntries =
     # no-bash-allow: Nix stdenv requires this generated desktop-entry phase.
     pkgs.runCommand "wps-writer-fcitx-desktop-entries"
