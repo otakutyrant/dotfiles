@@ -32,9 +32,9 @@
     "currentEligibleByType": {
       "definitions": 13,
       "options": 41,
-      "declaredPackages": 166
+      "declaredPackages": 167
     },
-    "currentEligibleCount": 224,
+    "currentEligibleCount": 225,
     "currentContextOnlyCount": 131,
     "retiredCount": 43
   },
@@ -3899,9 +3899,9 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:8d2619de59d4eb51fdbf46c8ebdacaad236482885d9ffe8063d5893163864639",
+      "version": "sha256:eae68c7c81334f3a09297ab3bfe2d2c31055e2d2ee2a0711c97fbe145689a8e4",
       "location": "home/options/xdg.nix",
-      "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, and network-isolated Awww autostart and desktop database activation",
+      "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, and network-isolated Awww autostart and profile-built rqbit MIME registration",
       "audit": "— / —; pending",
       "sources": [
         {
@@ -4680,7 +4680,7 @@
       },
       "priority": 2,
       "version": "0.28",
-      "location": "flake.nix, home/modules/development.nix, home/options/xdg.nix, ",
+      "location": "flake.nix; home/modules/development.nix",
       "contexts": "declaration: desktop-file-utils, home",
       "audit": "— / —; pending",
       "variants": [
@@ -4697,8 +4697,7 @@
           "scope": "declaration: desktop-file-utils",
           "declarations": [
             "flake.nix",
-            "home/modules/development.nix",
-            "home/options/xdg.nix"
+            "home/modules/development.nix"
           ]
         }
       ]
@@ -9436,6 +9435,24 @@
           "scope": "home",
           "declarations": [
             "home/options/gtk.nix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "package/rqbit-desktop-entry",
+      "priority": 3,
+      "version": "sha256:db60dd4838649390f23815355edf2142273410896408507fc56b12b723ef3bdf",
+      "location": "home/options/xdg.nix",
+      "contexts": "generated desktop entry from repository-owned template; profile MIME cache registers the rqbit magnet handler",
+      "audit": "— / —; pending",
+      "variants": [
+        {
+          "name": "rqbit-desktop-entry",
+          "path": "/nix/store/3kms84f2ys2iygby2pixkwmpbizj0qcm-rqbit-desktop-entry",
+          "scope": "declaration: desktop entry",
+          "declarations": [
+            "home/options/xdg.nix"
           ]
         }
       ]

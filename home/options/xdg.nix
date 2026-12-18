@@ -30,6 +30,10 @@ let
     kitty = "${lib.getExe config.programs.kitty.package}";
     swaymsg = "${pkgs.sway}/bin/swaymsg";
   };
+  rqbitDesktopEntry = renderTemplate ../files/applications/rqbit.desktop {
+    rqbitMagnetHandler = "${home}/.local/libexec/rqbit-magnet-handler";
+    systemdRun = "${pkgs.systemd}/bin/systemd-run";
+  };
 in
 {
   # libexec holds helpers that are invoked by their owner rather than directly
@@ -107,14 +111,16 @@ in
         scratchpad = "${home}/Nutstore Files/Nutstore/scratchpad";
       };
 
-  # Register rqbit as the default handler for magnet links. It submits links to
-  # the persistent rqbit user service defined in the main Home Manager profile.
-  xdg.dataFile."applications/rqbit.desktop".source =
-    renderTemplate ../files/applications/rqbit.desktop
+  # Register the only MIME-bearing local desktop entry through the profile,
+  # whose XDG MIME module builds its desktop database together with the entry.
+  home.packages = [
+    (pkgs.linkFarm "rqbit-desktop-entry" [
       {
-        rqbitMagnetHandler = "${home}/.local/libexec/rqbit-magnet-handler";
-        systemdRun = "${pkgs.systemd}/bin/systemd-run";
-      };
+        name = "share/applications/rqbit.desktop";
+        path = rqbitDesktopEntry;
+      }
+    ])
+  ];
 
   xdg.dataFile."applications/poweroff.desktop".source = ../files/applications/poweroff.desktop;
   xdg.dataFile."applications/reboot.desktop".source = ../files/applications/reboot.desktop;
@@ -131,18 +137,6 @@ in
         screenshotDelay = "${home}/.local/libexec/screenshot_delay.nu";
       };
   xdg.dataFile."applications/sleep.desktop".source = ../files/applications/sleep.desktop;
-
-  # #WORKAROUND: Refresh GTK's per-user MIME cache after Home Manager links desktop entries.
-  # Date: 2026-12-18
-  # Status: Pending. An isolated GIO test found the magnet handler only after rebuilding the per-user MIME cache. Keep the refresh until Home Manager updates that cache after linking entries.
-  # Desktop files under ~/.local/share are linked after Home Manager builds its
-  # package profile, so refresh the per-user cache once those links are in
-  # place. GTK's application chooser otherwise keeps an older mimeinfo.cache
-  # and can report that no application supports a newly added URI scheme.
-  # no-bash-allow: Home Manager activation requires its shell DAG interface.
-  home.activation.updateUserDesktopDatabase = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    run ${noNetwork pkgs.desktop-file-utils}/bin/update-desktop-database ${lib.escapeShellArg "${config.xdg.dataHome}/applications"}
-  '';
 
   # #WORKAROUND: Replace only static Rime config files so activation preserves generated dictionaries.
   # Date: 2026-12-18
