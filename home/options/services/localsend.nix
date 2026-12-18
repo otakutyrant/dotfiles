@@ -9,7 +9,7 @@ let
   preferencesFile = "${config.xdg.dataHome}/org.localsend.localsend_app/shared_preferences.json";
   # #WORKAROUND: Merge the managed LocalSend preference into its writable identity and settings file.
   # Date: 2026-12-18
-  # Status: https://github.com/localsend/localsend/blob/main/CONTRIBUTING.md Pinned 1.18.0 and current 1.19.2 source read the mutable close-to-tray preference; --hidden only controls startup. The AI policy permits bug fixes, very small contributions or demonstrated expertise. Keep the idempotent merge until a separate policy input is supported.
+  # Status: https://github.com/localsend/localsend/issues/3200 Open request to separate deployable settings from device identity and keys. Released 1.19.1 and main 1.19.2 retain mutable preferences; the pinned merge preserved synthetic identity and unrelated settings byte-idempotently. Wait for a supported separate tray policy input to ship.
   # LocalSend owns mutable state in this JSON file, including its generated
   # identity. Merge the one policy-controlled preference instead of replacing
   # the complete file with a read-only Home Manager link.

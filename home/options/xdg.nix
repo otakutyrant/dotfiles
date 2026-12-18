@@ -76,12 +76,13 @@ in
     recursive = true;
   };
 
-  # #WORKAROUND: Force the user Fcitx Classic UI config so stale settings cannot override the vertical list.
-  # Date: 2026-12-18
-  # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/i18n/input-method/fcitx5.nix Pinned Fcitx 5.1.23 returned the conflicting user value over the system value on private D-Bus; removing the user file and reloading exposed the system value. The ignoreUserConfig option disables dictionary loading/saving. Keep the narrowly forced file until an equivalent per-addon mechanism exists.
-  # Fcitx gives ~/.config precedence over the system-wide configuration from
-  # NixOS. Manage the Classic UI preferences here so a stale configtool file
-  # cannot restore the wide horizontal candidate row across monitor edges.
+  # Fcitx gives ~/.config precedence over the system-wide NixOS defaults.
+  # Own just the Classic UI file with Home Manager's supported force option
+  # so a stale configtool file cannot restore horizontal candidate rows.
+  # https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/lib/file-type.nix
+  # The Fcitx ignoreUserConfig option also disables user dictionary access.
+  # Fcitx 5.1.23 loaded the managed vertical layout after a private restart
+  # while preserving sibling user data.
   xdg.configFile."fcitx5/conf/classicui.conf" = {
     force = true;
     text = ''
@@ -138,11 +139,12 @@ in
       };
   xdg.dataFile."applications/sleep.desktop".source = ../files/applications/sleep.desktop;
 
-  # #WORKAROUND: Replace only static Rime config files so activation preserves generated dictionaries.
-  # Date: 2026-12-18
-  # Status: https://github.com/fcitx/fcitx5-rime/blob/5.1.16/src/rimeengine.cpp The pinned engine supplies one user_data_dir; Rime documents static customizations and generated dictionaries in it. Keep the four static links until a supported separate config path preserves mutable data.
-  # Rime stores static configuration beside generated databases. Force only
-  # these paths so activation does not replace mutable user dictionaries.
+  # Rime stores static customizations beside generated databases in the
+  # user_data_dir supplied by https://github.com/fcitx/fcitx5-rime/blob/5.1.16/src/rimeengine.cpp
+  # https://github.com/rime/home/wiki/UserData documents this shared directory.
+  # Own only the four static files so mutable dictionaries remain writable.
+  # With librime 1.17.0, replacing those paths and redeploying preserved
+  # a generated user database byte-for-byte and subsequent composition passed.
   xdg.dataFile."fcitx5/rime/default.custom.yaml" = {
     source = ../files/rime/default.custom.yaml;
     force = true;

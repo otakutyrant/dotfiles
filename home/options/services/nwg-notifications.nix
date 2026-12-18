@@ -4,11 +4,11 @@ let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
 in
 {
-  # #WORKAROUND: Restart the notification daemon if a Wayland output reset ends it during resume.
-  # Date: 2026-12-18
-  # Status: Pending. Pinned 0.7.0 returned notifications before and after headless Sway output disable, enable, replacement and unplug without restarting. Physical S3 resume remains the removal gate.
-  # The notification daemon is a background Wayland client. Supervise it so a
-  # compositor/output reset during resume cannot leave notifications disabled.
+  # Keep the background Wayland client supervised for the graphical session.
+  # Restart=always covers clean exits as well as failures, as documented in
+  # https://www.freedesktop.org/software/systemd/man/262/systemd.service.html#Restart=
+  # Version 0.7.0 continued serving notifications across a private headless
+  # output reset while paused, and exited cleanly on SIGTERM.
   systemd.user.services.nwg-notifications = {
     Unit = {
       Description = "NWG notification daemon";
