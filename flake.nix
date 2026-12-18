@@ -104,6 +104,40 @@
     in
     {
       packages.${system} = {
+        session-environment-fixtures =
+          let
+            configs = {
+              standalone = inputs.self.homeConfigurations.${username}.config;
+              integrated = inputs.self.nixosConfigurations.${hostname}.config.home-manager.users.${username};
+            };
+            fixtures = name: config: [
+              {
+                name = "${name}/env.nu";
+                path = config.home.file."${config.xdg.configHome}/nushell/env.nu".source;
+              }
+              {
+                name = "${name}/expected.json";
+                path = developmentPackages.writeText "${name}-session-environment.json" (
+                  builtins.toJSON {
+                    XDG_CONFIG_HOME = config.xdg.configHome;
+                    XDG_CACHE_HOME = config.xdg.cacheHome;
+                    XDG_DATA_HOME = config.xdg.dataHome;
+                    XDG_STATE_HOME = config.xdg.stateHome;
+                  }
+                );
+              }
+            ];
+          in
+          developmentPackages.linkFarm "dotfiles-session-environment-fixtures" (
+            inputs.nixpkgs.lib.concatLists (inputs.nixpkgs.lib.mapAttrsToList fixtures configs)
+            ++ [
+              {
+                name = "nvim";
+                path = "${developmentPackages.neovim-unwrapped}/bin/nvim";
+              }
+            ]
+          );
+
         # Validate the same rendered scripts Home Manager installs. This output
         # builds templates only; it does not activate or execute session code.
         workflow-templates =
