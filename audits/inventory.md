@@ -30,6 +30,10 @@ The wlroots screencast portal selects a network-isolated Rofi picker through its
 NixOS user service's executable search path. Home Manager also selects Rofi for
 application launching and clipboard menus.
 
+Both Home Manager modes select the CLI from the pinned Home Manager input.
+Standalone mode uses the native enable option, and integrated mode adds that
+module's CLI package explicitly.
+
 ## Current standalone audit queue
 
 The standing audit request, narrowed on 2026-11-26, covers currently declared

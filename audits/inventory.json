@@ -1699,7 +1699,7 @@
     {
       "id": "module/home/modules/home-manager.nix",
       "priority": 1,
-      "version": "sha256:8994ae28ab5a18900111b2f1be5d89732463277a9a05d95ef88512338d93a786",
+      "version": "sha256:62eb5e3215b62bd9481e3acd828b9409d5046c205f0e626952f01bba743d2c50",
       "location": "home/modules/home-manager.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -2240,22 +2240,22 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 1,
-      "version": "0-unstable-2026-04-24",
-      "location": "home/modules/home-manager.nix, ",
-      "contexts": "declaration: home-manager, home",
+      "version": "26.11-pre",
+      "location": "home/modules/home-manager.nix",
+      "contexts": "declaration: pinned Home Manager input 475da2fb56cd614867ca5609822d0423463df245; native standalone option and explicit integrated package",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "home-manager",
-          "path": "/nix/store/w4l7zfh7yvxb99mribsk2zj09zq7q4zn-home-manager-0-unstable-2026-04-24",
-          "version": "0-unstable-2026-04-24",
-          "scope": "home"
+          "path": "/nix/store/1q409fqrykq7vpwn4nmii69r52nr490z-home-manager",
+          "version": "26.11-pre",
+          "scope": "standalone Home Manager"
         },
         {
           "name": "home-manager",
-          "path": "/nix/store/w4l7zfh7yvxb99mribsk2zj09zq7q4zn-home-manager-0-unstable-2026-04-24",
-          "version": "0-unstable-2026-04-24",
-          "scope": "declaration: home-manager",
+          "path": "/nix/store/skw5d32acld9ghfsc8g4nabfyc8xjrmv-home-manager",
+          "version": "26.11-pre",
+          "scope": "integrated Home Manager",
           "declarations": [
             "home/modules/home-manager.nix"
           ]
