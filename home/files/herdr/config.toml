@@ -1,11 +1,8 @@
 onboarding = false
 
 [terminal]
-# #WORKAROUND: Set Herdr's default shell explicitly when server SHELL does not match the account.
-# Date: 2026-12-15
-# Status: Permanent. Herdr restricts implementation PRs to maintainers and approved contributors; the owner is not listed. See https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md#pull-request-policy.
-# Herdr uses the server's inherited SHELL for new panes; that value can be Bash
-# even though the account's interactive shell is Nushell.
+# Select Nushell for new panes independently of the server's inherited SHELL.
+# https://github.com/herdrdev/herdr/blob/v0.9.5/docs/preview/website/src/content/docs/configuration.mdx#L67-L76
 default_shell = "@nushell@"
 
 [keys]
