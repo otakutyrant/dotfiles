@@ -61,7 +61,7 @@
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
           # #WORKAROUND: Preserve pending Ironbar monitors when Wayland removes old outputs during S3 resume.
           # Date: 2026-12-18
-          # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under https://github.com/JakeStanger/ironbar/blob/master/CONTRIBUTING.md#ai-policy. The owner committed to reviewing first. Review commits fc00b4573 and 9e4bf3967 apply to upstream 0e2c997. The focused GLib/broadcast regression passed on pinned 0.19.1. No-default-features build passed but existing IPC-dependent tests fail to compile without IPC. Obtain genuine review, hand-written submission prose, upstream checks, packaging and physical S3 retest.
+          # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under https://github.com/JakeStanger/ironbar/blob/master/CONTRIBUTING.md#ai-policy. The owner committed to reviewing first. Private review head d71cc6aea on upstream 0e2c997 includes the fix, regression and equivalent Clippy correction. Upstream formatting, no-default-features build, strict default Clippy and focused regression all pass. Obtain genuine review and hand-written submission prose before publication, then package and physically retest S3.
           # GDK can announce replacements before removal of the old outputs. Keep the
           # patch until the pinned release passes physical resume without it.
           ironbar = previous.ironbar.overrideAttrs (old: {
