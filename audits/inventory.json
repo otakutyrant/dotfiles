@@ -3933,7 +3933,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:7de4798b02c74b7191275a5aa3966c506cfd2ed3a90360e4479c3285f9d95db4",
+      "version": "sha256:8fd988193fd121a8da66027f5c82d1212682eef36aae4f18f95fd2496f860e0c",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending",

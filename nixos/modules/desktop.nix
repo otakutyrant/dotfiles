@@ -209,6 +209,9 @@ in
   # Zeitgeist logs desktop activity for applications that query recent usage.
   services.zeitgeist.enable = true;
 
+  # Supply the packaged picker through the portal unit's executable search path.
+  systemd.user.services.xdg-desktop-portal-wlr.path = [ (noNetwork pkgs.rofi) ];
+
   xdg.portal = {
     # xdg-desktop-portal exposes the D-Bus API and routes requests to backends.
     enable = true;
@@ -217,23 +220,10 @@ in
       # The wlroots backend handles Sway screen sharing and screenshots.
       xdg-desktop-portal-wlr
     ];
-    # #WORKAROUND: Pass an absolute Rofi path to the wlroots screencast picker.
-    # Date: 2026-12-18
-    # Status: https://github.com/nix-community/home-manager/issues/9680 The upstream default chooser depends on the service PATH. Keep the explicit Rofi path until a live ScreenCast request can use a packaged picker without it.
-    # The portal service's PATH excludes the Home Manager profile. Give it an
-    # explicit picker so PipeWire clients can request a monitor selection.
     wlr.settings.screencast = {
       chooser_type = "dmenu";
-      chooser_cmd = "${noNetwork pkgs.rofi}/bin/rofi -dmenu -p 'Select a source to share'";
+      chooser_cmd = "rofi -dmenu -p 'Select a source to share'";
     };
     config.common.default = [ "gtk" ];
-    # #WORKAROUND: Force wlroots before GTK for Sway screen sharing.
-    # Date: 2026-12-18
-    # Status: Pending. The pinned Sway module routes ScreenCast and Screenshot to wlr explicitly. Removal in 0160e17 preserves those routes in evaluation. Keep the override until a live Sway screen share verifies the prepared change.
-    # Override Sway's GTK-only default so screen sharing uses wlroots first.
-    config.sway.default = lib.mkForce [
-      "wlr"
-      "gtk"
-    ];
   };
 }
