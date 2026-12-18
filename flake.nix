@@ -11,7 +11,8 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # #WORKAROUND: Build Zhongdou Sans from its external Git checkout while nixpkgs lacks it.
     # Date: 2026-12-18
-    # Status: https://github.com/NixOS/nixpkgs/pull/575190 Owner closed the earlier PR without merge. Reuse it after genuine review. Rebased recipe 30a9e695d on 417f3dae7 (maintainer d2f48ca20) builds with the upstream install check and produces the exact selected font bytes plus the OFL notice. Keep the external Git input until packaging ships.
+    # Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of 30a9e695d and maintainer commit d2f48ca20, confirmation of maintainership, and human-written submission prose. The exact patch applies to master 2aba0900f; the stable-pin build passed the upstream install check and matched the selected font bytes plus OFL notice.
+    # Earlier PR https://github.com/NixOS/nixpkgs/pull/575190 remains closed without merge. Reuse the reviewed contribution rather than duplicate it.
     # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
     # so the lock records the tested source revision instead of an opaque path
     # snapshot.

@@ -9,7 +9,8 @@
 
 # #WORKAROUND: Package WaySip locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
-# Status: https://github.com/NixOS/nixpkgs/pull/512624 Author closed without merge. Exact draft rebased as 918e54b0a on 417f3dae7. Rebuilt on the stable pin. Private Sway output selection returned 800x600 and drag returned the expected 200x200 region. Review code and maintainer willingness under https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy before submission.
+# Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of 918e54b0a, confirmation of id3v1669's willingness to maintain the package or another consenting maintainer, and human-written submission prose. Patch applies to master 2aba0900f; stable-pin build and private Sway output/drag tests passed.
+# https://github.com/NixOS/nixpkgs/pull/512624 remains closed without merge. The previous author listed themselves as maintainer.
 # Package the Rust Wayland selector because it is not yet available in the
 # pinned nixpkgs release. Its combined mode replaces Slurp for screenshots.
 rustPlatform.buildRustPackage rec {
