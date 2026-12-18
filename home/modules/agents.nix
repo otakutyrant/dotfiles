@@ -17,7 +17,7 @@ let
     name = "codex-with-faster-scrolling";
     # #WORKAROUND: Preserve Codex version metadata so Home Manager applies the modern XDG config.
     # Date: 2026-12-18
-    # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix The pinned module uses the package version to select TOML and CODEX_HOME. Keep forwarding it until the wrapper inherits version metadata automatically.
+    # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix Both configurations evaluate Codex 0.172.0 with CODEX_HOME under XDG config. Removing version metadata makes lib.getVersion return an empty string. Keep forwarding it.
     # Home Manager uses the package version to distinguish modern TOML Codex
     # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
     # it across the wrapper or home.preferXdgDirectories silently has no effect.
@@ -241,7 +241,7 @@ in
 
   # #WORKAROUND: Run Herdr's install-time Kimi probe against the native binary instead of the checkout-gated launcher.
   # Date: 2026-12-15
-  # Status: Permanent. The upstream probe change was abandoned under Herdr's contribution policy.
+  # Status: Permanent. Herdr restricts implementation PRs to maintainers and approved contributors; the owner is not listed. See https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md#pull-request-policy.
   # Herdr probes the native Kimi binary during installation. The user-facing
   # launcher requires a verified public checkout even for native CLI flags.
   # no-bash-allow: Home Manager activation uses Herdr's shell installer interface.

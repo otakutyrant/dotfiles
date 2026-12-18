@@ -6,7 +6,7 @@ def visible-window-boxes [node: record] {
     # rectangle, and a floating window can overlap a tiled one.
     # #WORKAROUND: List floating windows first because WaySip selects the first overlapping region.
     # Date: 2026-12-18
-    # Status: Pending. The selector receives rectangles without focus or stacking metadata. Test overlap selection on a live compositor and keep the floating-first order until selection is equivalent.
+    # Status: https://github.com/waycrate/waysip/blob/b234585439de04d762ad93018088629f91bdb665/libwaysip/src/dispatch.rs Pinned 0.7.0 selected the first overlapping rectangle in both orders in a private headless Sway test. Keep floating-first until the selector receives stacking information.
     # Remove the ordering when WaySip can select the intended overlapping window itself.
     let floating = try { $node.floating_nodes } catch { [] }
     let tiled = try { $node.nodes } catch { [] }

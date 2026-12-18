@@ -14,7 +14,7 @@ let
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
   # #WORKAROUND: Send magnet downloads through rqbit's HTTP API after removal of the submit CLI.
   # Date: 2026-12-18
-  # Status: https://github.com/ikatson/rqbit#add-torrent-through-http-api Pinned 9.1.0 exposes stateless download in CLI help and documents HTTP submission. Keep the bridge until a client command can target the existing server.
+  # Status: https://github.com/ikatson/rqbit/pull/403 The upstream change intentionally removed implicit server submission after #402. Pinned 9.1.0 downloaded a synthetic magnet through POST /torrents from an isolated local peer. Keep the bridge until a supported explicit server client is available.
   # Retire this bridge when a supported CLI can submit to the running server.
   # rqbit 9 no longer has a CLI option for submitting downloads to a running
   # server, so bridge desktop magnet links to its HTTP API. Keep the source
@@ -78,7 +78,7 @@ in
 
   # #WORKAROUND: Force the user Fcitx Classic UI config so stale settings cannot override the vertical list.
   # Date: 2026-12-18
-  # Status: Pending. Fcitx still gives the user Classic UI file precedence. Keep the managed file until a supported migration can preserve the vertical list with existing user settings.
+  # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/i18n/input-method/fcitx5.nix Pinned Fcitx 5.1.23 returned the conflicting user value over the system value on private D-Bus; removing the user file and reloading exposed the system value. The ignoreUserConfig option disables dictionary loading/saving. Keep the narrowly forced file until an equivalent per-addon mechanism exists.
   # Fcitx gives ~/.config precedence over the system-wide configuration from
   # NixOS. Manage the Classic UI preferences here so a stale configtool file
   # cannot restore the wide horizontal candidate row across monitor edges.
@@ -140,7 +140,7 @@ in
 
   # #WORKAROUND: Replace only static Rime config files so activation preserves generated dictionaries.
   # Date: 2026-12-18
-  # Status: Pending. Keep managing only the four static files. Verify a supported separate config path preserves customizations and generated dictionaries before dropping the individual links.
+  # Status: https://github.com/fcitx/fcitx5-rime/blob/5.1.16/src/rimeengine.cpp The pinned engine supplies one user_data_dir; Rime documents static customizations and generated dictionaries in it. Keep the four static links until a supported separate config path preserves mutable data.
   # Rime stores static configuration beside generated databases. Force only
   # these paths so activation does not replace mutable user dictionaries.
   xdg.dataFile."fcitx5/rime/default.custom.yaml" = {

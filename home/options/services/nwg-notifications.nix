@@ -6,7 +6,7 @@ in
 {
   # #WORKAROUND: Restart the notification daemon if a Wayland output reset ends it during resume.
   # Date: 2026-12-18
-  # Status: Pending. Pinned nwg-notifications is 0.7.0. A live suspend/resume test must show that it survives the Wayland output reset before removing supervision.
+  # Status: Pending. Pinned 0.7.0 returned notifications before and after headless Sway output disable, enable, replacement and unplug without restarting. Physical S3 resume remains the removal gate.
   # The notification daemon is a background Wayland client. Supervise it so a
   # compositor/output reset during resume cannot leave notifications disabled.
   systemd.user.services.nwg-notifications = {

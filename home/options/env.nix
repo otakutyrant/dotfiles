@@ -56,10 +56,9 @@ in
 
     # #WORKAROUND: Expose the cursor theme directory to sandboxed GUI clients such as WeChat.
     # Date: 2026-12-18
-    # Status: Pending. Pinned WeChat is 4.1.13.29. Compare cursor theme and size in both FHS Wayland and XWayland launches with XCURSOR_PATH unset before removing the export.
-    # Sandboxed GUI packages such as WeChat cannot discover Nix-store cursor
-    # themes through their FHS filesystem. Expose the selected cursor directory so
-    # they use the configured 24px cursor instead of a large fallback cursor.
+    # Status: Pending. Pinned WeChat 4.1.13.29 now launches its native binary directly. In private network-isolated Wayland its unset-path run opened 141 Bibata cursor files through XDG data. The XWayland and explicit-path runs did not complete the visual comparison; verify cursor size and both backends before removing the export.
+    # Expose the selected cursor directory for GUI clients that fail to resolve
+    # the XDG theme and otherwise use a large fallback cursor.
     XCURSOR_PATH = "${config.home.pointerCursor.package}/share/icons";
 
     # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.

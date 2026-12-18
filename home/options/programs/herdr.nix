@@ -105,7 +105,7 @@ in
 
   # #WORKAROUND: Poll for due continuations because Herdr emits no event on quota reset.
   # Date: 2026-12-18
-  # Status: https://github.com/herdrdev/herdr/blob/v0.9.5/CONTRIBUTING.md Pinned Herdr 0.9.5 has no quota-reset event. Keep the timer until a supported due-time hook can drive the continuation; implementation submissions are restricted.
+  # Status: https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md#pull-request-policy Pinned 0.9.5 has no quota-reset event. Keep the timer until a supported due-time hook exists; implementation PRs are restricted to maintainers and approved contributors.
   # Quota resets do not generate an agent event. The status hook arms a wall;
   # this timer delivers only due, unsent continuations while Herdr is open.
   systemd.user.services.herdr-continuations = {

@@ -27,7 +27,7 @@ in
     enable = true;
     # #WORKAROUND: Patch ReGreet's GTK layout because its settings and CSS cannot move widgets.
     # Date: 2026-12-18
-    # Status: https://github.com/rharish101/ReGreet/pull/73 The previous layout-related PR closed unmerged. Pinned ReGreet 0.5.0 still needs the patch for the chosen column; wait for an equivalent supported layout option.
+    # Status: https://github.com/rharish101/ReGreet/issues/180 New feature request for an optional left-aligned composition. Pinned 0.5.0 and current main lack the option; the patched demo mapped on private headless Sway. Keep the patch until an equivalent layout ships.
     # Keep the patch until an upstream layout option can produce the same left column.
     # ReGreet's settings and CSS can style widgets but cannot move them. This
     # patch changes only the GTK widget layout: it places the clock, login form,
