@@ -54,18 +54,13 @@ in
     TERMINFO = "";
     TERMINFO_DIRS = "${pkgs.kitty}/lib/kitty/terminfo";
 
-    # #WORKAROUND: Expose the cursor theme directory to sandboxed GUI clients such as WeChat.
-    # Date: 2026-12-18
-    # Status: Pending. Pinned WeChat 4.1.13.29 now launches its native binary directly. In private network-isolated Wayland its unset-path run opened 141 Bibata cursor files through XDG data. The XWayland and explicit-path runs did not complete the visual comparison; verify cursor size and both backends before removing the export.
-    # Expose the selected cursor directory for GUI clients that fail to resolve
-    # the XDG theme and otherwise use a large fallback cursor.
+    # Xcursor supports an explicit icon search path. Point to the selected
+    # theme package so lookup is independent of the default icon directories.
     XCURSOR_PATH = "${config.home.pointerCursor.package}/share/icons";
 
-    # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.
-    # Date: 2026-12-18
-    # Status: Pending. Go 1.27.4 uses XDG_CONFIG_HOME for GOENV and GOPATH/bin for GOBIN. Both redundant exports are removed. The remaining defaults differ from the chosen data and cache paths.
-    # Keep tool state and caches under XDG locations instead of each tool's
-    # default top-level dotdir.
+    # Cargo and Rustup support explicit homes for installed tools and state.
+    # Triton supports an independent cache directory. Select their XDG paths
+    # through these documented environment variables.
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
     RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
     TRITON_CACHE_DIR = "${config.xdg.cacheHome}/triton";
@@ -119,11 +114,8 @@ in
     };
   };
 
-  # #WORKAROUND: Create Bash's XDG history directory because Bash cannot create the parent.
-  # Date: 2026-12-18
-  # Status: Permanent. An isolated Bash history write fails with a missing parent and succeeds after creating it. Keep the managed parent for the chosen HISTFILE path.
-  # Bash cannot create HISTFILE's parent itself. Managing a sentinel keeps the
-  # state directory available without treating mutable history as Nix data.
+  # Bash history is mutable XDG state. Provision the chosen HISTFILE parent
+  # with a managed sentinel so Bash can create and update its own history file.
   xdg.stateFile."bash/.keep".text = "";
   # XAUTHORITY is selected before the graphical session starts, so its parent
   # must already exist rather than relying on an X11 client to create it.
