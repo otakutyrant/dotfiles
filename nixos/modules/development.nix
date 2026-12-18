@@ -24,12 +24,12 @@
     ];
   };
 
-  # #WORKAROUND: Assign ownership of both project databases after PostgreSQL startup.
-  # Date: 2026-12-18
-  # Status: https://github.com/NixOS/nixpkgs/pull/339195 The candidate OWNER option is open. An isolated PostgreSQL 17.12 cluster reproduced ownership remaining with the creator for both custom databases; the existing ALTER statements succeeded twice. Retest existing database migration when the option ships.
-  # The NixOS ownership helper only handles the role's same-name database, so
-  # repair ownership of the two custom project databases on every start.
-  systemd.services.postgresql.postStart = ''
+  # The pinned NixOS module runs ensureDatabases and ensureUsers in
+  # postgresql-setup. Manage the existing project database owners after that
+  # service has created both databases and the role, using the documented
+  # idempotent migration hook.
+  # https://github.com/NixOS/nixpkgs/blob/8ffbc60b79e394393670d18a3c9a6b3d72aac6eb/nixos/modules/services/databases/postgresql.md#L90-L102
+  systemd.services.postgresql-setup.postStart = ''
     psql --dbname postgres --command 'ALTER DATABASE "ci_development" OWNER TO "${username}";'
     psql --dbname postgres --command 'ALTER DATABASE "ci_test" OWNER TO "${username}";'
   '';
