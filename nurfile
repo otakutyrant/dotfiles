@@ -471,6 +471,22 @@ export def "nur test-rqbit-magnet-handler" [] {
     }
 }
 
+# Test default DHT bootstrap using the configured rqbit interface and live network.
+# This contacts public bootstrap nodes, owns temporary state and adds no torrents.
+export def "nur test-rqbit-dht" [] {
+    let result = (
+        ^nix build --no-update-lock-file --no-link .#homeConfigurations.otakutyrant.pkgs.rqbit
+        | complete
+    )
+    ensure-success $result "rqbit DHT test dependency"
+    let service = (
+        ^nix eval --no-update-lock-file --json .#homeConfigurations.otakutyrant.config.systemd.user.services.rqbit.Service.ExecStart
+        | complete
+    )
+    ensure-success $service "rqbit DHT test configuration"
+    ^python3 -B tasks/test_rqbit_dht.py ($service.stdout | from json | first)
+}
+
 # Check the native XDG session exports and warm/cold Nushell startup.
 export def "nur test-session-environment" [] {
     ^nu --no-config-file tasks/test_session_environment.nu

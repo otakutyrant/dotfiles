@@ -1795,7 +1795,7 @@
     {
       "id": "module/home/options/services/rqbit.nix",
       "priority": 1,
-      "version": "sha256:3e0198c7bda77b1f7218e3a34b9e0c71b71af168060a4e9cf86e37de1e618d49",
+      "version": "sha256:938ff39366e618b6d8a2c87bde6f78b1ccb2d10660dc9bccc167dfe44545a8f6",
       "location": "home/options/services/rqbit.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
