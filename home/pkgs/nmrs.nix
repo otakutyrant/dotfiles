@@ -16,7 +16,7 @@
 
 # #WORKAROUND: Package nmrs-gui locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
-# Status: https://github.com/NixOS/nixpkgs/pull/601343 Open at 2.3.0. Both pins lack nmrs-gui. The GPUI PR recipe builds on the stable pin with 40 tests passed. Private Sway demo renders and read-only NetworkManager --status returns valid JSON. Confirm actual connection and tray behavior when the new recipe ships.
+# Status: https://github.com/NixOS/nixpkgs/pull/601343 Open at 2.3.0, head 8809c509. Both pins lack nmrs-gui. The stable-pin recipe passed 40 tests; private Sway demo registered a StatusNotifierItem, toggled a mock Wi-Fi profile off and on through DBusMenu, and opened its window from the tray. Wait for packaging to ship, then verify actual connections.
 # nmrs-gui is not packaged in the pinned nixpkgs release. Build the upstream
 # GTK4 application from a fixed revision so it remains reproducible locally.
 rustPlatform.buildRustPackage {
