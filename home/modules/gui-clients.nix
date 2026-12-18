@@ -34,7 +34,7 @@ in
     pkgs.rofi # Wayland application launcher and dmenu-compatible picker.
     # #WORKAROUND: Use local WPS Writer XWayland launchers with IBus to reach Fcitx5 on Sway.
     # Date: 2026-12-18
-    # Status: Pending. Pinned WPS is 12.1.2.29183. The verified Writer path uses the IBus portal. Retest composition and focus on Sway before changing Writer or Prometheus launchers.
+    # Status: Pending. Pinned WPS 12.1.2.29183 bundles qxcb and qskia platform plugins but no Wayland plugin, plus both IBus and Fcitx input-context plugins. Writer's IBus path was verified. Retest composition and integrated-window focus before changing either launcher.
     # The user-local Writer and Prometheus launchers select IBus and enable its
     # portal. Retest without the Qt input module override when WPS ships native
     # Wayland text input. Direct Fcitx5 also worked in independent window mode.
