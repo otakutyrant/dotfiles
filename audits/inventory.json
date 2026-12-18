@@ -1667,7 +1667,7 @@
     {
       "id": "input/tyrant-skills",
       "priority": 1,
-      "version": "c4887dc3a57a868be7288f14998bdaf3bac6dea7",
+      "version": "b509731f1e14a92f2fbdafd958f23905763f2c46",
       "location": "flake.nix / flake.lock",
       "contexts": "flake input, including transitive inputs",
       "audit": "— / —; pending"
