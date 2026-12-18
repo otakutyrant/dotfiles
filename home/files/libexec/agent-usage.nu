@@ -54,7 +54,7 @@ def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<re
     let latest = if ($retried | is-empty) { $providers } else { $retried }
     # #WORKAROUND: Use manual Kimi startup as a fallback when headless quota refresh fails.
     # Date: 2026-12-18
-    # Status: https://github.com/MoonshotAI/kimi-code/issues/4392 The usage command and its PR #4373 are open. Keep the fallback until the pinned CLI provides machine-readable quota and distinguishes login failures.
+    # Status: https://github.com/MoonshotAI/kimi-code/issues/4392 The usage command and PR #4373 remain open. Pinned 2.9.0 and released 2.10.1 lack a registered usage subcommand. Agent-usages reported auth renewal failure. Retest machine-readable quota and exit codes when the CLI PR ships.
     # Remove the manual startup fallback after switching to the headless usage
     # command from https://github.com/MoonshotAI/kimi-code/pull/4373.
     let note = if $refresh.exit_code != 2 and ($latest | any {|provider| kimi-token-expiring $provider }) {

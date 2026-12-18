@@ -66,7 +66,7 @@ let
       "true";
   # #WORKAROUND: Patch out Crush's CLI release check while upstream lacks an opt-out.
   # Date: 2026-12-18
-  # Status: https://github.com/charmbracelet/crush/pull/3849 The opt-out PR is open. Pinned 0.104.0 still starts the release check. Replace the patch when the packaged CLI exposes the opt-out.
+  # Status: https://github.com/charmbracelet/crush/pull/3849 Open. Pinned 0.104.0 and released 1.1.0 still start checkForUpdates in app.go. Wait for a packaged opt-out and test with the release check disabled.
   # Crush's CLI release check has no upstream opt-out. Provider catalog
   # refreshes have their own setting and are unrelated to the CLI release.
   crush = pkgs.unstable.crush.overrideAttrs (previous: {
