@@ -2,7 +2,7 @@
 
 {
   programs.zoxide = {
-    enable = true; # Smarter directory-jumping tool.
+    enable = true;
     enableNushellIntegration = true;
   };
 }

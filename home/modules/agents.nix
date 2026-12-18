@@ -7,24 +7,21 @@
 }:
 
 let
-  # Intentionally use unstable for bleeding-edge Codex releases and features.
   inherit (pkgs.unstable) codex;
 
-  # Keep Codex's mutable config.toml under Codex's control while applying
-  # repository-owned CLI defaults to every invocation. Route eligible prompts
-  # to automatic review within the workspace-write sandbox.
+  # DECLARATION: Leave config.toml writable and enforce shared sandbox and
+  # review defaults at launch.
   codexWithFasterScrolling = pkgs.symlinkJoin {
     name = "codex-with-faster-scrolling";
-    # Forward package version metadata through symlinkJoin so Home Manager
-    # selects the modern TOML client and enables CODEX_HOME with XDG directories.
+    # KNOWLEDGE: Forward package version metadata through symlinkJoin so Home
+    # Manager selects the modern TOML client and enables CODEX_HOME with XDG
+    # directories.
     # https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix
     inherit (codex) version;
     paths = [ codex ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
-    # Sequential audits prepare dedicated checkouts under ~/tmp. The trusted
-    # Projects under ~/Projects are user-owned or explicitly trusted and need
-    # direct edits from Codex sessions opened in dotfiles. The outer sandbox still
-    # enforces a separate Bubblewrap boundary for untrusted repositories.
+    # DECLARATION: Allow trusted Codex sessions to edit Projects and use
+    # ~/tmp for scratch checkouts. Untrusted work runs inside Bubblewrap.
     # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
     postBuild = ''
       wrapProgram $out/bin/codex \
@@ -37,8 +34,9 @@ let
 
     '';
   };
-  # Nix owns agent releases, including when these executables are invoked
-  # directly from the profile or from a launcher that clears the environment.
+  # DECLARATION: Nix owns agent releases, including when these executables
+  # are invoked directly from the profile or from a launcher that clears the
+  # environment.
   withoutReleaseCheck =
     package: executable: variable: value:
     pkgs.symlinkJoin {
@@ -64,8 +62,8 @@ let
   # #WORKAROUND: Patch out Crush's CLI release check while upstream lacks an opt-out.
   # Date: 2026-12-18
   # Status: https://github.com/charmbracelet/crush/pull/3849 Open. Released 1.1.0 still starts checkForUpdates. An isolated 0.104.0 startup with the proposed CRUSH_DISABLE_UPDATE_CHECK=1 contacted the GitHub proxy; the patched build did not. Retest the opt-out after it ships.
-  # Crush's CLI release check has no upstream opt-out. Provider catalog
-  # refreshes have their own setting and are unrelated to the CLI release.
+  # KNOWLEDGE: Provider catalog refresh settings do not control CLI release
+  # checks.
   crush = pkgs.unstable.crush.overrideAttrs (previous: {
     patches = (previous.patches or [ ]) ++ [ ../files/patches/crush-no-release-check.patch ];
   });
@@ -91,14 +89,16 @@ let
   relativeRoot = "agents/skills";
   sharedRoot = "${config.xdg.dataHome}/${relativeRoot}";
   entries = builtins.readDir tyrantSkills;
-  # Temporarily disable this skill until the decision is revisited.
+  # DECLARATION: Keep english-writing-teacher disabled until explicitly
+  # reconsidered.
   names = builtins.filter (
     name:
     name != "english-writing-teacher"
     && entries.${name} == "directory"
     && builtins.pathExists "${tyrantSkills}/${name}/SKILL.md"
   ) (builtins.attrNames entries);
-  # Link complete skill directories so clients can resolve supporting assets.
+  # KNOWLEDGE: Link complete skill directories so clients can resolve
+  # supporting assets.
   discoveryLinks =
     root:
     lib.genAttrs (map (name: "${root}/${name}") names) (target: {
@@ -199,8 +199,9 @@ in
       "antigravity/sandbox/config/AGENTS.md".source = ../files/AGENTS.md;
     };
 
-  # Antigravity saves workspace trust in settings.json and can replace the file.
-  # Seed the provider default after link cleanup, leaving existing settings writable.
+  # KNOWLEDGE: Antigravity saves workspace trust in settings.json and can
+  # replace the file. Seed the provider default after link cleanup, leaving
+  # existing settings writable.
   # no-bash-allow: Home Manager activation requires its shell DAG interface.
   home.activation.importAntigravityConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     for settings in ${
@@ -218,7 +219,8 @@ in
       fi
     done
 
-    # Other Gemini applications still use the original shared config directory.
+    # KNOWLEDGE: Other Gemini applications still use the original shared
+    # config directory.
     if [ ! -e ${lib.escapeShellArg "${antigravityState}/.shared-config-imported"} ]; then
       if [ -d ${lib.escapeShellArg "${antigravityLegacy}/config"} ]; then
         run ${pkgs.coreutils}/bin/cp -a --update=none -- \
@@ -236,8 +238,9 @@ in
     CRUSH_SKILLS_DIR = sharedRoot;
   };
 
-  # Select the native Kimi executable for Herdr's install-time version probe.
-  # The interactive launcher requires a verified public checkout for all flags.
+  # KNOWLEDGE: Select the native Kimi executable for Herdr's install-time
+  # version probe. The interactive launcher requires a verified public
+  # checkout for all flags.
   # https://github.com/herdrdev/herdr/blob/v0.9.5/src/integration/version.rs#L10-L19
   # no-bash-allow: Home Manager activation uses Herdr's shell installer interface.
   home.activation.installHerdrKimiIntegration = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
@@ -282,7 +285,7 @@ in
       }
     ) codexLaunchers
     // {
-      # Keep project routing outside the global Codex context.
+      # DECLARATION: Keep project routing outside the global Codex context.
       "Projects/AGENTS.md" = {
         source = ../files/Projects/AGENTS.md;
         force = true;
@@ -323,15 +326,16 @@ in
       };
     };
 
-  # Codex reads this context as its global behavior prompt.
+  # EXPLANATION: Codex reads this context as its global behavior prompt.
   programs.codex = {
     enable = true;
     package = codexWithFasterScrolling;
     context = builtins.readFile ../files/AGENTS.md;
   };
 
-  # The former rule files were copied into Codex's mutable config directory.
-  # Archive only those two files after the rules module has been retired.
+  # KNOWLEDGE: The former rule files were copied into Codex's mutable config
+  # directory. Archive only those two files after the rules module has been
+  # retired.
   # no-bash-allow: Home Manager activation requires its shell DAG interface.
   home.activation.retireCodexRules = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     run ${pkgs.nushell}/bin/nu --no-config-file ${../files/libexec/retire_codex_rules.nu} \
@@ -339,12 +343,10 @@ in
       ${lib.escapeShellArg "${config.xdg.stateHome}/codex/rule-backups"}
   '';
 
-  # General diagnostics and file utilities for Codex-driven development.
   home.packages = [
     ((pkgs.chatgpt.override { codex = null; }).overrideAttrs (previous: {
-      # Desktop launchers bypass shell session variables; provide explicit defaults
-      # so the GUI shares CODEX_HOME with the CLI and retains the legacy Codex Electron profile
-      # from CODEX_ELECTRON_USER_DATA_PATH.
+      # KNOWLEDGE: Pin both paths for desktop launches so the GUI shares CLI
+      # state and keeps its legacy Electron profile.
       # no-bash-allow: Nix stdenv runs the wrapper phase through its shell interface.
       postFixup = ''
         gappsWrapperArgs+=(--set CODEX_SPARKLE_ENABLED false)
@@ -352,16 +354,15 @@ in
         gappsWrapperArgs+=(--set-default CODEX_ELECTRON_USER_DATA_PATH ${lib.escapeShellArg "${config.xdg.configHome}/Codex"})
       ''
       + (previous.postFixup or "");
-    })) # ChatGPT desktop app unified with Codex CLI state and legacy Electron profile.
-    # Intentionally use unstable for bleeding-edge OpenCode releases and features.
+    }))
     opencode
     crush
     pi
     antigravity
 
-    pkgs.strace # Codex uses strace to diagnose process and system-call behavior.
-    pkgs.rsync # Codex uses rsync for efficient, metadata-aware file synchronization.
-    pkgs.lsof # Codex uses lsof to identify processes that hold files or sockets.
-    pkgs.iproute2 # Codex uses the iproute2 `ss` command to inspect network sockets.
+    pkgs.strace
+    pkgs.rsync
+    pkgs.lsof
+    pkgs.iproute2
   ];
 }

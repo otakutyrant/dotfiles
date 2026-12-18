@@ -18,9 +18,8 @@ def --wrapped main [
 
     mkdir "@cacheDirectory@"
 
-    # Antigravity resolves .gemini relative to HOME even with XDG variables
-    # set. Remap that subtree while preserving HOME for Git and project tools.
-    # This mount namespace redirects paths only.
+    # KNOWLEDGE: Antigravity resolves .gemini under HOME. Remap only that
+    # subtree so Git and project tools retain their home directory.
     const gemini = "@legacyDirectory@"
     exec "@bwrap@" --dev-bind / / --bind "@stateDirectory@" $gemini --bind "@sharedConfig@" ($gemini | path join config) --bind "@cacheDirectory@" ($gemini | path join antigravity-cli cache) -- "@agy@" ...$args
 }

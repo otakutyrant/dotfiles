@@ -1,5 +1,5 @@
-# Ironbar replaces swaybar and the old i3status-rust process. Keep a workspace
-# bar on each output, with the system tray and detailed status on the main one.
+# DECLARATION: Show workspaces on every output and reserve the tray and GPU
+# status for DP-3.
 
 [monitors.DP-3]
 position = "bottom"
@@ -19,24 +19,18 @@ format = [
   "  󰋊 {disk_free#G@/:.1} GB",
   "  󰓢 {net_down@Mihomo:.1} / {net_up@Mihomo:.1} Mb/s  ",
 ]
-# Keep bandwidth readings responsive while the other system metrics use their
-# five-second defaults.
+# DECLARATION: Refresh bandwidth every second on all outputs while leaving
+# other metrics at their defaults.
 interval = { networks = 1 }
 
 [[monitors.DP-3.end]]
 type = "script"
-# GTK collapses leading spaces in script output, so style this named widget with
-# a left margin to keep a visible gap after the preceding network status.
 name = "gpu-status"
 cmd = "nu @gpuStatus@"
 interval = 5000
 
-# The Pro 2 battery level was meant to appear in Ironbar so it could be charged
-# before it died unexpectedly during play. That widget could not get a reliable
-# reading in X mode over Bluetooth: xpadneo recognized HID battery report 0x04
-# but received no value or power_supply node. HIDIOCGINPUT(0x04) returned EIO
-# and BlueZ logged a GET_REPORT timeout. S mode exposed a level, but caused
-# excessive rumble and trigger issues.
+# KNOWLEDGE: In Bluetooth X mode the Pro 2 reports no battery value through
+# xpadneo. Switching to S mode breaks rumble and triggers.
 
 [[monitors.DP-3.end]]
 type = "clock"
@@ -54,8 +48,7 @@ on_click = "!@dynamicWallpaper@"
 
 [[monitors.DP-3.end]]
 type = "tray"
-# Keep each application's original tray icon instead of allowing the configured
-# GTK icon theme to replace it with a themed alternative.
+# DECLARATION: Keep the tray icons supplied by applications.
 prefer_theme_icons = false
 
 [monitors.DP-1]
@@ -75,8 +68,6 @@ format = [
   "  󰍛 {memory_percent:.1}%",
   "  󰓢 {net_down@Mihomo:.1} / {net_up@Mihomo:.1} Mb/s  ",
 ]
-# Keep bandwidth readings responsive while the other system metrics use their
-# five-second defaults.
 interval = { networks = 1 }
 
 [[monitors.DP-1.end]]
@@ -100,8 +91,6 @@ format = [
   "  󰍛 {memory_percent:.1}%",
   "  󰓢 {net_down@Mihomo:.1} / {net_up@Mihomo:.1} Mb/s  ",
 ]
-# Keep bandwidth readings responsive while the other system metrics use their
-# five-second defaults.
 interval = { networks = 1 }
 
 [[monitors.DP-2.end]]

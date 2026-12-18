@@ -9,8 +9,6 @@ let
   # #WORKAROUND: Pin Wayshot for the BGR888 stride fix and install its Nushell completion.
   # Date: 2026-12-18
   # Status: https://github.com/NixOS/nixpkgs/pull/600200 Open with approvals from id3v1669 and Guelakais. Its actual 1.7.1 recipe builds against the stable pin with completions enabled and disabled, and the enabled build installs a byte-identical generated Nushell completion. Master and current unstable contain https://github.com/NixOS/nixpkgs/commit/a7a3bbd26eb36423b4b3a202f31ddd39193240ee for the version update, superseding the conflicting https://github.com/NixOS/nixpkgs/pull/586575. Both locked pins and current stable still select 1.6.0. Keep the override until the chosen pin includes both fixes.
-  # Keep the released BGR888 stride fix and Nushell completion until both are
-  # available from the pinned nixpkgs package.
   wayshot = pkgs.wayshot.overrideAttrs (previous: {
     version = "1.7.1";
     src = pkgs.fetchFromGitHub {
@@ -28,45 +26,45 @@ let
   });
 in
 {
-  # GUI applications that do not belong to the GNOME client group.
   home.packages = [
-    config.programs.kitty.package # GPU-accelerated terminal emulator.
-    pkgs.rofi # Wayland application launcher and dmenu-compatible picker.
+    config.programs.kitty.package
+    pkgs.rofi
     pkgs.wpsoffice-cn
-    (noNetwork pkgs.local.wkeys) # On-screen Wayland keyboard, Rust-powered.
+    (noNetwork pkgs.local.wkeys)
     pkgs.wechat
-    pkgs.ticktick # Time management client.
-    pkgs.typora # Markdown editor and reader; includes its desktop entry.
+    pkgs.ticktick
+    pkgs.typora
     pkgs.qt6Packages.fcitx5-configtool
-    pkgs.local.nutstore # Sync client.
-    (noNetwork pkgs.waytrogen) # Wallpaper chooser, Rust-powered.
-    (noNetwork pkgs.pwvucontrol) # Graphical mixer for PipeWire, Rust-powered.
-    (noNetwork pkgs.pinta) # Simple local image editor.
-    pkgs.networkmanagerapplet # NetworkManager tray applet and its nm-signal icons.
-    pkgs.local.nmrs # GTK4 NetworkManager frontend.
+    pkgs.local.nutstore
+    (noNetwork pkgs.waytrogen)
+    (noNetwork pkgs.pwvucontrol)
+    (noNetwork pkgs.pinta)
+    # EXPLANATION: The applet package also supplies nm-signal icons.
+    pkgs.networkmanagerapplet
+    pkgs.local.nmrs
 
     # Wayland
-    pkgs.local.ironbar # GTK4 panel; sliding tray submenus rely on Sway 1.12.
-    pkgs.swayidle # Idle timeout manager used by the Home Manager service.
-    # Keep swaylock outside noNetwork: pam_unix needs setuid unix_chkpwd.
-    pkgs.swaylock # Screen locker invoked by Sway key bindings and idle timeouts.
+    pkgs.local.ironbar
+    pkgs.swayidle
+    # KNOWLEDGE: Keep swaylock outside noNetwork: pam_unix needs setuid
+    # unix_chkpwd.
+    pkgs.swaylock
     (noNetwork wayshot)
-    # Rust selector used for click-to-monitor and drag-to-region screenshots.
     (noNetwork pkgs.local.waysip)
-    # Provides wl-copy/wl-paste and wl-clip, which is similar to xclip on Wayland.
     (noNetwork pkgs.wl-clipboard-rs)
-    # Used to send Ctrl+V after selecting a Clipcat item from the menu.
+    # EXPLANATION: Used to send Ctrl+V after selecting a Clipcat item from
+    # the menu.
     (noNetwork pkgs.local.wdotool)
-    (noNetwork pkgs.awww) # Rust wallpaper daemon used by Waytrogen.
-    (noNetwork pkgs.mpvpaper) # Video wallpaper renderer used by dynamic-wallpaper.
-    (noNetwork pkgs.local.nwg-notifications) # Patched notification daemon with readable action buttons.
+    (noNetwork pkgs.awww)
+    (noNetwork pkgs.mpvpaper)
+    (noNetwork pkgs.local.nwg-notifications)
 
     # GNOME
-    pkgs.nautilus # File manager.
-    pkgs.file-roller # GUI archiver.
-    pkgs.baobab # Disk analyser.
-    pkgs.gnome-system-monitor # System monitor.
-    pkgs.gnome-text-editor # GUI editor.
-    pkgs.papers # Document viewer.
+    pkgs.nautilus
+    pkgs.file-roller
+    pkgs.baobab
+    pkgs.gnome-system-monitor
+    pkgs.gnome-text-editor
+    pkgs.papers
   ];
 }

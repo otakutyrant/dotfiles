@@ -18,7 +18,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   dontUnpack = true;
 
-  # This packages upstream's dedicated archive directly; it is not a nixpkgs workaround.
   # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
   installPhase = ''
     runHook preInstall

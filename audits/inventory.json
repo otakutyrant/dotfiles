@@ -97,7 +97,7 @@
     {
       "id": "definition/home/pkgs/kimi-code.nix",
       "priority": 0,
-      "version": "sha256:c75eb2254056f99b9b2de6a7ea2ea5dfeedb85955285abc864893ca121283bdd",
+      "version": "sha256:594a9ec7496520ff242a4b32e504befaecda3f7808d555106754499d929b5551",
       "location": "home/pkgs/kimi-code.nix",
       "contexts": "local derivation; selection recorded in package rows",
       "audit": "— / —; pending re-audit (Kimi Code 2.9.0 source, dependencies, and managed OAuth command patch); prior 2026-11-12 / sha256:919a71fe62a3a4b84acffdfa60c6bbcd8c7dc9b2e739f684edc036c1bd07cd00; critical-found (lockfile advisories, reachability unverified); ledger.md#2026-11-12--definitionhomepkgskimi-codenix"
@@ -113,7 +113,7 @@
     {
       "id": "module/flake.nix",
       "priority": 0,
-      "version": "sha256:db9d251906e6c58d746e9e4f2a2b70012a0a510dcb1886a471eabe8f07057a24",
+      "version": "sha256:f88166dbbec1c593bf3f0edb5d3a0b055d463de99d396e07c17d31f047104057",
       "location": "flake.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-13 / sha256:5e5916480d26ff734b51cb978ca12241ae3b14a594a851a24c9faadfce59000d; completed; ledger.md#2026-11-13--moduleflakenix"
@@ -121,7 +121,7 @@
     {
       "id": "module/home/configuration.nix",
       "priority": 0,
-      "version": "sha256:f2366a73909f3916faaa5c9c2e2d5da589ef1fc38b5aa69934deffd83ab6709b",
+      "version": "sha256:e4e571b4f9f6d904aeae243e3830375361f4d0bc9de1190be7c66b75bf272beb",
       "location": "home/configuration.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:29a50e8296cc423c3125e85ffdd89768725bc50ba0054982a079b40175674bab; completed; ledger.md#2026-11-13--modulehomeconfigurationnix"
@@ -129,7 +129,7 @@
     {
       "id": "module/home/modules/agents.nix",
       "priority": 0,
-      "version": "sha256:39bb965d7e28e5fdd4ddfb9e8f0ce39ee4ceb65f068d9494394ce3e078dabed3",
+      "version": "sha256:a329e048dd843c54a07f25f18bf4168ab6211511b040d21892c8614554471da7",
       "location": "home/modules/agents.nix",
       "contexts": "Coding-agent packages and XDG discovery, public GitHub verification, Bubblewrap launchers, managed default models, parallel quota reporting with native non-interactive Kimi credential renewal, and OpenCode daily-limit status",
       "audit": "— / —; pending"
@@ -171,10 +171,10 @@
     {
       "id": "module/home/options/programs/direnv.nix",
       "priority": 0,
-      "version": "sha256:431505f0d9484673646602b58001e7510299ce7affb248a75a171a4e1f04ca70",
+      "version": "sha256:049430b07d63ad146ee71bfe782a8d7d647b4d54966ad4e332e053ec1c5c263d",
       "location": "home/options/programs/direnv.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-14 / sha256:431505f0d9484673646602b58001e7510299ce7affb248a75a171a4e1f04ca70; completed; ledger.md#2026-11-14--modulehomeoptionsprogramsdirenvnix"
+      "audit": "— / —; pending re-audit; prior 2026-11-14 / sha256:431505f0d9484673646602b58001e7510299ce7affb248a75a171a4e1f04ca70; completed; ledger.md#2026-11-14--modulehomeoptionsprogramsdirenvnix"
     },
     {
       "id": "module/home/options/programs/grok.nix",
@@ -188,7 +188,7 @@
     {
       "id": "module/home/options/programs/herdr.nix",
       "priority": 0,
-      "version": "sha256:87eb18f7db60379bf028e5861325e080ee7c0a7012ca15afb58aad0991a6f901",
+      "version": "sha256:70627c15aa7598ed770862adad98eeaf074d43d47b60be56518f47d733a0cbea",
       "location": "home/options/programs/herdr.nix",
       "contexts": "Herdr TUI with an explicit Nushell pane executable, direct Alt shortcuts for tabs, panes, and ANSI scrollback rendered through Page, an Alt+Space prefix, and Agent Usage sidebar config with an explicit XDG Codex profile, commit-pinned GitHub continuation plugin installation, pinned upstream Agent Usage installation and Go build hook, periodic user timer, and separate stable nixpkgs herdr-core runtime for the iOS companion app",
       "plugin": "otakutyrant/herdr-continuations@ca4b17ba0d557caff438471081175e6ea5a54526; version 0.4.0; Python command and manifest",
@@ -248,7 +248,7 @@
     {
       "id": "module/home/options/scripts.nix",
       "priority": 0,
-      "version": "sha256:ba85c44ea0bcbb995d77eadd87f071394c63515527afe08de8695c69bf5457d4",
+      "version": "sha256:4f45c3f7d369e57c2db24c856d0f53afaf65eb28e2f876d0d44845e262a4db5a",
       "location": "home/options/scripts.nix",
       "contexts": "Home Manager script installation, including on-demand host GitHub credentials and the dynamic wallpaper toggle",
       "audit": "— / —; pending re-audit (dynamic wallpaper command installation); prior 2026-11-14 / sha256:989cb22e2a379e67b8cd929c00ea43f7b7a1fe55ef66bf5f02d7147d946ec005; completed; ledger.md#2026-11-14--modulehomeoptionsscriptsnix"
@@ -272,7 +272,7 @@
     {
       "id": "module/lib/no-network.nix",
       "priority": 0,
-      "version": "sha256:f67d981d89483ce1e6e481c926246c479fdbe9ffdb397ecc7683bb5295976931",
+      "version": "sha256:bbe1e55f72fc3d0b532b27d82972086490def020de0642d517dc7444e7694ace",
       "location": "lib/no-network.nix",
       "contexts": "local helper; Bubblewrap network namespace boundary for selected command packages, including store-absolute desktop launches",
       "audit": "— / —; pending"
@@ -288,10 +288,10 @@
     {
       "id": "module/nixos/configuration.nix",
       "priority": 0,
-      "version": "sha256:282d3cc73fd02479b3a6e6b715ff3aa77a7c8c178ffb26c7b9c9c1ae569db33b",
+      "version": "sha256:f6eda4be163bf421fcdeca10bd543e20796d2d7e511fde341e56b040716d621f",
       "location": "nixos/configuration.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-17 / sha256:282d3cc73fd02479b3a6e6b715ff3aa77a7c8c178ffb26c7b9c9c1ae569db33b; partial; ledger.md#2026-11-17--modulenixosconfigurationnix"
+      "audit": "— / —; pending re-audit; prior 2026-11-17 / sha256:282d3cc73fd02479b3a6e6b715ff3aa77a7c8c178ffb26c7b9c9c1ae569db33b; partial; ledger.md#2026-11-17--modulenixosconfigurationnix"
     },
     {
       "id": "module/nixos/hardware-configuration.nix",
@@ -304,10 +304,10 @@
     {
       "id": "module/nixos/options/boot.nix",
       "priority": 0,
-      "version": "sha256:bbda4eadf11c803b3b28dd85b6501fb06b96995165bbe420372bbd8253a69f5d",
+      "version": "sha256:54f47cefaec6560ebde904189f1788554feae16aef82698977c4976cb23b9eee",
       "location": "nixos/options/boot.nix",
       "contexts": "local module/helper; win11 one-shot chainload launcher for the auto-detected Windows Boot Manager",
-      "audit": "— / —; pending re-audit for sha256:bbda4eadf11c803b3b28dd85b6501fb06b96995165bbe420372bbd8253a69f5d; prior 2026-11-26 / sha256:87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6; completed for static and evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsbootnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsbootnix",
+      "audit": "— / —; pending re-audit for sha256:54f47cefaec6560ebde904189f1788554feae16aef82698977c4976cb23b9eee; prior 2026-11-26 / sha256:87391a7305543d92a8a4640a3f72a7eec07b08adb56da82e570b67fe308d26a6; completed for static and evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsbootnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsbootnix",
       "sources": [
         {
           "path": "nixos/files/boot/win11.nu",
@@ -333,7 +333,7 @@
     {
       "id": "module/nixos/options/networking.nix",
       "priority": 0,
-      "version": "sha256:efe1c32d3b372e371525815bb383716dc5bc7beea76724874dbd402bef8f80f2",
+      "version": "sha256:c52f242982279f2146e54550302ef41d9b6345cec4e04903c485fd8c04b17684",
       "location": "nixos/options/networking.nix",
       "contexts": "NixOS networking and Wi-Fi-only firewall allowances for SSH and LocalSend",
       "audit": "— / —; pending re-audit (Wi-Fi SSH allowance added); prior 2026-12-03 / nixos-26.11, sha256:75f1669260b583d1dda7b45445fd08de3a875033ae4c29a56f98d946379aed8d; partial, generated firewall verified, live rules unverified; ledger.md#2026-12-03--modulenixosoptionsnetworkingnix-on-nixos-2611; prior 26.05 partial with high finding and remediation ledger.md#2026-11-29--localsend-firewall-remediation; prior ledger.md#2026-11-26--modulenixosoptionsnetworkingnix-continuation"
@@ -341,15 +341,15 @@
     {
       "id": "module/nixos/options/nix.nix",
       "priority": 0,
-      "version": "sha256:7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc",
+      "version": "sha256:21edb72ae691e8dea191db205a3170a844a0167194f8fe6ef1196306d12cb2a4",
       "location": "nixos/options/nix.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-26 / sha256:7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc; completed for evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsnixnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsnixnix"
+      "audit": "— / —; pending re-audit; prior 2026-11-26 / sha256:7ca9d09aec02f675b42027f26d7c22e42478d0aab4cfce0df57b51610966cccc; completed for evaluated configuration scope; ledger.md#2026-11-26--modulenixosoptionsnixnix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionsnixnix"
     },
     {
       "id": "module/nixos/options/security.nix",
       "priority": 0,
-      "version": "sha256:7f0081965575dff48fbc3f2291f4541caa56b293dfbff1093143a12c145fdae6",
+      "version": "sha256:83ab569bb6e3cdf7be9730c979f03e6382a84acceefffee0991cdd9a8d273b1a",
       "location": "nixos/options/security.nix",
       "contexts": "Systemd run0 and polkit privilege elevation, system-wide pre-push hook, PAM, controller udev rules, and virtual-input group",
       "audit": "— / —; pending re-audit; prior 2026-11-27 / sha256:0ea06542750e91d25e63c6b6bb49d0aaeb10ee9f330e438263a37877c1f70cb6; partial, high finding (same uinput grant as wdotool); ledger.md#2026-11-26--modulenixosoptionssecuritynix-continuation; prior 2026-11-17 partial ledger.md#2026-11-17--modulenixosoptionssecuritynix"
@@ -357,7 +357,7 @@
     {
       "id": "module/nixos/options/ssh.nix",
       "priority": 0,
-      "version": "sha256:bb66abb5f2533c75f96e76c9757a2392886bbea94da10785f13761ee56332afc",
+      "version": "sha256:74947a0fea3a8534230ac56ab49532942a9450fbadab315801e510f510ba9a32",
       "location": "nixos/options/ssh.nix",
       "contexts": "NixOS OpenSSH server for the owner only; public-key authentication, no root login, and Wi-Fi-scoped firewall opening",
       "audit": "— / —; pending"
@@ -365,10 +365,10 @@
     {
       "id": "module/nixos/options/users.nix",
       "priority": 0,
-      "version": "sha256:ff96869a363fd21cf96156f00301333dfa13763f4a0aee3da5a13d85b27d58f5",
+      "version": "sha256:92f0b48e0c67ab67239c15fac60aa92adef204e227e7b5d0ada33ba38fe577f0",
       "location": "nixos/options/users.nix",
       "contexts": "local module/helper",
-      "audit": "2026-11-17 / sha256:ff96869a363fd21cf96156f00301333dfa13763f4a0aee3da5a13d85b27d58f5; critical-found; ledger.md#2026-11-17--modulenixosoptionsusersnix"
+      "audit": "— / —; pending re-audit; prior 2026-11-17 / sha256:ff96869a363fd21cf96156f00301333dfa13763f4a0aee3da5a13d85b27d58f5; critical-found; ledger.md#2026-11-17--modulenixosoptionsusersnix"
     },
     {
       "id": "package/accountsservice",
@@ -1553,18 +1553,18 @@
     {
       "id": "definition/home/pkgs/wdotool.nix",
       "priority": 1,
-      "version": "sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6",
+      "version": "sha256:fccac78c79f0ee98c757c0aa8c97fa8c6d4fbaf3384a603c5605f6345bc1d1e5",
       "location": "home/pkgs/wdotool.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-11-29 / nixos-26.05, sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6; completed static definition scope, prior high finding retained; ledger.md#2026-11-29--definitionhomepkgswdotoolnix-continuation"
+      "audit": "— / —; pending re-audit; prior 2026-11-29 / nixos-26.05, sha256:5e7506e242380acaeb02e98188520c45ba51aaa5d9707f3c617cdffaf19f3fc6; completed static definition scope, prior high finding retained; ledger.md#2026-11-29--definitionhomepkgswdotoolnix-continuation"
     },
     {
       "id": "definition/home/pkgs/wkeys.nix",
       "priority": 1,
-      "version": "sha256:e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e",
+      "version": "sha256:c3b31a904a087c7e2b4986c2b9fcd98c793fae8b8b4fa251d155f5ac82e81b42",
       "location": "home/pkgs/wkeys.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-11-21 / sha256:e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e; completed with build dependency high advisories; ledger.md#2026-11-21--definitionhomepkgswkeysnix-resumed"
+      "audit": "— / —; pending re-audit; prior 2026-11-21 / sha256:e0e71480f1871f5b6a02e1362815517c8624b726b266dd2a38cd1a3cf19bd50e; completed with build dependency high advisories; ledger.md#2026-11-21--definitionhomepkgswkeysnix-resumed"
     },
     {
       "id": "definition/home/pkgs/wl-clipboard-rs.nix",
@@ -1683,7 +1683,7 @@
     {
       "id": "module/home/modules/development.nix",
       "priority": 1,
-      "version": "sha256:4ed41ab695c1daec2f21dc1bf68d68543aeb4be8967a0f4d41a30da037a0600b",
+      "version": "sha256:f6908439b0ff1bf58f6fe9b0c1392a0145a58951d98b19580d4f98862d55f484",
       "location": "home/modules/development.nix",
       "contexts": "local module/helper; selected local static analysis and language server commands use private network namespaces; schema-downloading servers retain network access",
       "audit": "— / —; pending"
@@ -1691,7 +1691,7 @@
     {
       "id": "module/home/modules/gui-clients.nix",
       "priority": 1,
-      "version": "sha256:3cccb1ad7d42863b6dd933dd2c0ddbe077b8a5818fbeab949afacba507324af1",
+      "version": "sha256:108af0647f7f3ac198eb19ce65a8700a07b465ef9ec7f06b25c9bd63916f15c5",
       "location": "home/modules/gui-clients.nix",
       "contexts": "local module/helper; selected Wayland utilities and desktop clients, including mpvpaper, use private network namespaces; Qt IME overrides removed",
       "audit": "— / —; pending"
@@ -1699,7 +1699,7 @@
     {
       "id": "module/home/modules/home-manager.nix",
       "priority": 1,
-      "version": "sha256:62eb5e3215b62bd9481e3acd828b9409d5046c205f0e626952f01bba743d2c50",
+      "version": "sha256:046cb25124cd69681151522826cca1483a3c43ba2dac696302fca32d2ef54dc7",
       "location": "home/modules/home-manager.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1707,7 +1707,7 @@
     {
       "id": "module/home/options/programs/git.nix",
       "priority": 1,
-      "version": "sha256:c8633455d7dc1a5fd63c383b71ebcb6e99378e347b6ee6680fd4e63b69afe2ff",
+      "version": "sha256:70f210fe01fd6e05fd28da444de1ee9df0d399a1ff9120e5836ce44cf225d6f6",
       "location": "home/options/programs/git.nix",
       "contexts": "Host Git settings with URL-scoped helpers using the on-demand host GitHub CLI wrapper",
       "audit": "— / —; pending"
@@ -1715,7 +1715,7 @@
     {
       "id": "module/home/options/programs/kitty.nix",
       "priority": 1,
-      "version": "sha256:5e41bb676b28809e83e0b6c5d48b5f6ae3a10691f6169acc8fdefe90aa85baa2",
+      "version": "sha256:63e49bee456a0129fec47c53bb98180623bb5f91baf3517f136aae0ed79c7c61",
       "location": "home/options/programs/kitty.nix",
       "contexts": "Kitty terminal with clipboard and scrollback pager configuration and remote control enabled",
       "audit": "— / —; pending"
@@ -1723,7 +1723,7 @@
     {
       "id": "module/home/options/programs/neovim.nix",
       "priority": 1,
-      "version": "sha256:a5b542b26f6993618302c99ddba583c22ee7f3fb7a75eb60761a3e0c9bd6e9f1",
+      "version": "sha256:1331d058d57339af15ac23b33c630af1ce3c371e5c3e0f643a3f641b758cefd6",
       "location": "home/options/programs/neovim.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1731,7 +1731,7 @@
     {
       "id": "module/home/options/programs/npm.nix",
       "priority": 1,
-      "version": "sha256:52225ef9a76a678ccb1a568e98f998d1c27e52540ea9764563090abdcf07a6c5",
+      "version": "sha256:37da09d2aee607718838850120d4ec1f8c0b201375aa05697748601c24693ff5",
       "location": "home/options/programs/npm.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1739,7 +1739,7 @@
     {
       "id": "module/home/options/programs/nushell/default.nix",
       "priority": 1,
-      "version": "sha256:ec95d95ffa79b69fbabf967568b465834f720dc42b4d559f1679b32a7b74338c",
+      "version": "sha256:6f3b680221ae60c8903d3cabb726247db7105580829710ab5f7b92be2b0dcf2d",
       "location": "home/options/programs/nushell/default.nix",
       "contexts": "Home Manager session environment import and Nushell cleanup of inherited GH_TOKEN",
       "audit": "— / —; pending"
@@ -1755,7 +1755,7 @@
     {
       "id": "module/home/options/programs/yazi.nix",
       "priority": 1,
-      "version": "sha256:8bdd6add325ed7f827e57c1434469bc715ecc35779fc6ec4964a7824762762a1",
+      "version": "sha256:b9000bd0fa30101527497545050f87e38d2ed829f166b9a14b9fd52488e1c40f",
       "location": "home/options/programs/yazi.nix",
       "contexts": "Yazi configuration and network-isolated Ouch preview command",
       "audit": "— / —; pending"
@@ -1763,7 +1763,7 @@
     {
       "id": "module/home/options/services/clipcat.nix",
       "priority": 1,
-      "version": "sha256:37ba48c8c5be72a6fac8d9d7d113dfa1ba1f58a01c5a2110c309959ae598dff8",
+      "version": "sha256:7c1f108277e70d034af382e885df99f883ea1122e764999859809f982929ba15",
       "location": "home/options/services/clipcat.nix",
       "contexts": "Clipcat service selects the network-isolated package",
       "audit": "— / —; pending"
@@ -1771,7 +1771,7 @@
     {
       "id": "module/home/options/services/ironbar.nix",
       "priority": 1,
-      "version": "sha256:9b2be84bd328147bf9575e99f1e3dc9fd56d5ed26d4fe550d4b1439bf60735c3",
+      "version": "sha256:e600072e1d65b7e34f01509d3ce46f5a5622aa2423219ef86073497f959cfe76",
       "location": "home/options/services/ironbar.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1779,7 +1779,7 @@
     {
       "id": "module/home/options/services/localsend.nix",
       "priority": 1,
-      "version": "sha256:be598e9781440ce130eb616ad032251856b1f7b674fb36d13e2ad31c5cd3ce19",
+      "version": "sha256:dcd5c807b136ca574df729468906a71baad82299c6cf1d4c258284309d60b3f9",
       "location": "home/options/services/localsend.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1787,7 +1787,7 @@
     {
       "id": "module/home/options/services/network-manager-applet.nix",
       "priority": 1,
-      "version": "sha256:2de08156c47cbedc18f972b093e0f9110a66f3efb0c3d7dc50b598af4510f258",
+      "version": "sha256:6709f7c73e2d8b17121b2be606a93a1b49745ef971f1e29fd807511e46db2470",
       "location": "home/options/services/network-manager-applet.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1795,7 +1795,7 @@
     {
       "id": "module/home/options/services/rqbit.nix",
       "priority": 1,
-      "version": "sha256:938ff39366e618b6d8a2c87bde6f78b1ccb2d10660dc9bccc167dfe44545a8f6",
+      "version": "sha256:f890c8a02e44f468199b7428be104537dc5698eff1e583cc7ce00a5ff26d53da",
       "location": "home/options/services/rqbit.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1803,7 +1803,7 @@
     {
       "id": "module/home/options/services/swayidle.nix",
       "priority": 1,
-      "version": "sha256:12c53130b7aaef83eef066daf91e5aafe4c05bf002e7d6ff85a7da2ce03711f0",
+      "version": "sha256:cc2783a18d94baccc9f5f6cbc50f35c674c522d19e11e93539ee0b269589edd7",
       "location": "home/options/services/swayidle.nix",
       "contexts": "Swayidle invokes unwrapped Swaylock for idle locking so pam_unix can use setuid unix_chkpwd",
       "audit": "— / —; pending"
@@ -1819,7 +1819,7 @@
     {
       "id": "module/nixos/modules/development.nix",
       "priority": 1,
-      "version": "sha256:45f74c928c72024cdcef499e23432f5e6b90bae3c60d32722bf04f28b9fbd0ec",
+      "version": "sha256:c1816ca71b6359650c1e3e085b51f9b4cac39971095b46a4499bc4297816998e",
       "location": "nixos/modules/development.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1827,7 +1827,7 @@
     {
       "id": "module/nixos/options/audio.nix",
       "priority": 1,
-      "version": "sha256:97dc6c034a05aa6c8d5ecb690cc994f1ff68d42714d62b81f9d7ca4a43b84f79",
+      "version": "sha256:68a421c6c4adb3464567d2fd4bbd87c9fffa80df589fe5f0d09673617453f320",
       "location": "nixos/options/audio.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1835,7 +1835,7 @@
     {
       "id": "module/nixos/options/bluetooth.nix",
       "priority": 1,
-      "version": "sha256:780e82a5bcd724f3fd1bdf4eba77478dd6335e5d7072bd9024dde8692fe8f5dd",
+      "version": "sha256:352560bb5b238d217304cfb1e30057cfe788fcd366d5ee0bc297ca2e23e6c5d7",
       "location": "nixos/options/bluetooth.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1843,7 +1843,7 @@
     {
       "id": "module/nixos/options/graphics.nix",
       "priority": 1,
-      "version": "sha256:6a3799224cdf2b73095012578bbc51dff736d0b550773f9fb62f5e17d108b678",
+      "version": "sha256:9cc71ff90929ef871f53fc0749f4a4186ebb580862b4278c547715c37d7a35d1",
       "location": "nixos/options/graphics.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1851,7 +1851,7 @@
     {
       "id": "module/nixos/options/nvidia.nix",
       "priority": 1,
-      "version": "sha256:b7b918ec44a1e94615f1ec0cd9de5cff564065b156b106d10c7703e5275ee193",
+      "version": "sha256:66bfa3034b985d9112967511de1f2a291e9d8f80f0312c591e782019f3d12722",
       "location": "nixos/options/nvidia.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -1859,7 +1859,7 @@
     {
       "id": "module/nixos/options/storage.nix",
       "priority": 1,
-      "version": "sha256:4ff777f768887df9e3c1b458739f4359ffacd6fd89284ad5f342d6b4deed56fa",
+      "version": "sha256:38a1c0c76c507120281144d5c711d0e259792b7b5933ac0a678aa9d3785287aa",
       "location": "nixos/options/storage.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3637,10 +3637,10 @@
     {
       "id": "definition/home/pkgs/imageflow.nix",
       "priority": 2,
-      "version": "sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8",
+      "version": "sha256:f522f4ae6a15570e9add95983e0f2707eeebb7f403a34b6286420cd7ef7208f1",
       "location": "home/pkgs/imageflow.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-09 / nixos-26.11, sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8; completed by Kimi Code CLI; ledger.md#kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-09 / nixos-26.11, sha256:68dfef650f561bde0e13f52f364b91746b448620785c23265f6177d681e196a8; completed by Kimi Code CLI; ledger.md#kimi-definition-home-pkgs-imageflow-1781f1ac09c6-started",
       "reports": [
         {
           "agent": "Kimi Code CLI",
@@ -3657,10 +3657,10 @@
     {
       "id": "definition/home/pkgs/nmrs.nix",
       "priority": 2,
-      "version": "sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6",
+      "version": "sha256:8e66e5b5532520ad9b35cb25a8a9d4e83c3a9c2cb0d69f63319e825b306dc46b",
       "location": "home/pkgs/nmrs.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-07 / nixos-26.11, sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-07 / nixos-26.11, sha256:e04f77f194a5bf91e6bb2958e7705ae414bbf8d57e12b5d22f6cb2e3dad33fa6; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nmrs-cbe4b08c4ba8-started",
       "reports": [
         {
           "agent": "OpenCode",
@@ -3686,10 +3686,10 @@
     {
       "id": "definition/home/pkgs/nur.nix",
       "priority": 2,
-      "version": "sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26",
+      "version": "sha256:3144f07b435f18c01fc4d39fe07542998ab8187b48ac6714ec080267f2d157c7",
       "location": "home/pkgs/nur.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-08 / nixos-26.11, sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nur-f7da8a7aaa2c-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-08 / nixos-26.11, sha256:d54727e620816797036ce3068080b0aa5d53cf18689bba0e976b906b9f722c26; completed by OpenCode; ledger.md#opencode-definition-home-pkgs-nur-f7da8a7aaa2c-started",
       "reports": [
         {
           "agent": "OpenCode",
@@ -3706,10 +3706,10 @@
     {
       "id": "definition/home/pkgs/nwg-notifications.nix",
       "priority": 2,
-      "version": "sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4",
+      "version": "sha256:d2f3bf4b34fe38c65002856c88bb1d44b74179957fbc63d1f7488273ef99a6ff",
       "location": "home/pkgs/nwg-notifications.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-09 / nixos-26.11, sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4; critical-found; ledger.md#opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-09 / nixos-26.11, sha256:abf6ec0c40acad0944226449d3d3dcf9bc5fab16a057a5519f6973390375d4f4; critical-found; ledger.md#opencode-definition-home-pkgs-nwg-notifications-f790c449f478-started",
       "reports": [
         {
           "agent": "OpenCode",
@@ -3726,7 +3726,7 @@
     {
       "id": "definition/home/pkgs/oximedia.nix",
       "priority": 2,
-      "version": "sha256:7567bb25a9f57a9e655f79feafd4fe29ad2e1fec56349b177adac81eb202633c",
+      "version": "sha256:ce52c413cee2cc6efd7b6b9a9d17e64703709ebe4176ed10087c9dcad8b88912",
       "location": "home/pkgs/oximedia.nix",
       "contexts": "local derivation; selection recorded in package rows",
       "audit": "— / —; pending; incomplete Kimi attempt dropped 2026-12-11 when the user paused audits"
@@ -3771,10 +3771,10 @@
     {
       "id": "definition/home/pkgs/waysip.nix",
       "priority": 2,
-      "version": "sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf",
+      "version": "sha256:d4cdb48c5e69b1a19f4ae8472af295a75876e396fb5fe6f97147bda761ebb7a3",
       "location": "home/pkgs/waysip.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-10 / nixos-26.11, sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf; completed; ledger.md#opencode-definition-home-pkgs-waysip-35a9ddc66915-started",
+      "audit": "— / —; pending re-audit; prior 2026-12-10 / nixos-26.11, sha256:acc67e41db0e082744bb79c11f8f286657b5c70f029417ef461a557b2a79dfbf; completed; ledger.md#opencode-definition-home-pkgs-waysip-35a9ddc66915-started",
       "reports": [
         {
           "agent": "OpenCode",
@@ -3791,7 +3791,7 @@
     {
       "id": "module/home/modules/cli-utilities.nix",
       "priority": 2,
-      "version": "sha256:115063998cd813291d8235a16f535c2dbc5feaa920dec46a568c922b94345238",
+      "version": "sha256:0cd9751025c21db94ac60fa08b899306e2bfa043862b52930d3a77ad5c543be1",
       "location": "home/modules/cli-utilities.nix",
       "contexts": "local module/helper; selected local file and Wayland commands wrapped with Bubblewrap network namespaces; includes network-isolated secret-tool",
       "audit": "— / —; pending"
@@ -3799,7 +3799,7 @@
     {
       "id": "module/home/options/env.nix",
       "priority": 2,
-      "version": "sha256:17c500fbc485a9742b89fe7b0ec38097103055e0f86ec346aedb9d13bd22ce0c",
+      "version": "sha256:6823f4298de17f1be86d33db2d4910b80702cd50c606a7533f012727ee1925f9",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-12-10 / nixos-26.11, sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871; completed; ledger.md#opencode-module-home-options-env-eb613ee82cbf-started",
@@ -3819,7 +3819,7 @@
     {
       "id": "module/home/options/gtk.nix",
       "priority": 2,
-      "version": "sha256:b3a0d54b936701c9be35885918ccd7ae8919e768e66d3f58564e8a6ecf0bd6ea",
+      "version": "sha256:d3cbd35495838885b057b145d8672ef07e8d38c00448cf4811acda567f52beba",
       "location": "home/options/gtk.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3827,7 +3827,7 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:934857fe0922740a69c574d6c5e90dd5a5aa750e3d8c5d37745fc57ebe69593b",
+      "version": "sha256:435cb56a49159742e594122206190318e549cac4fc201e37a4eaea8be1277a5c",
       "location": "home/options/programs/default.nix",
       "contexts": "Anki, Calibre, OBS, btop, and network-isolated fd and ripgrep program options",
       "audit": "— / —; pending"
@@ -3835,7 +3835,7 @@
     {
       "id": "module/home/options/programs/fzf.nix",
       "priority": 2,
-      "version": "sha256:7b60621f69b398963ed146c971475fcbbd2f5771f6e799000c69831db90829ce",
+      "version": "sha256:11b15fe4e8fba6cfc15fcca32cf307c5df72a2ab5da30287d97dd657821b6f9e",
       "location": "home/options/programs/fzf.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3843,7 +3843,7 @@
     {
       "id": "module/home/options/programs/mpv.nix",
       "priority": 2,
-      "version": "sha256:2b8a06f6953484a81fb9d74ac20991ea206ec1f241065f2453fe483a2220ef5a",
+      "version": "sha256:bc1993588f688f63d17b392e8f9a92f496be86b8aa4f5e77273fbfc134eb793b",
       "location": "home/options/programs/mpv.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3851,7 +3851,7 @@
     {
       "id": "module/home/options/programs/starship.nix",
       "priority": 2,
-      "version": "sha256:0a0e8c1ced5686d4f06b68799c4565231e18cd25fe169f56ab5fcf50a7e9bc42",
+      "version": "sha256:b5d39a67781f706103615adfa0cbcdd401c37659914e7d8c1eba4faa885cca3b",
       "location": "home/options/programs/starship.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3859,7 +3859,7 @@
     {
       "id": "module/home/options/programs/zoxide.nix",
       "priority": 2,
-      "version": "sha256:889cc0c9e85a7f9e0a56719fee2ca96e3ddd7dddd4fb738b66af1be5b3ad37b3",
+      "version": "sha256:6bad8c2d4036f8aff877073db0d555e378a6181b155a094faf12f27826404780",
       "location": "home/options/programs/zoxide.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3867,7 +3867,7 @@
     {
       "id": "module/home/options/services/default.nix",
       "priority": 2,
-      "version": "sha256:0cf014fedb150ddf41036215857c930ebf4e65954f3bf89a16f9221c61964776",
+      "version": "sha256:9ff247bafff705bf2868fff452198aef04a0c231ab239fa2ad095acae66c31e8",
       "location": "home/options/services/default.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3875,7 +3875,7 @@
     {
       "id": "module/home/options/services/image-resize-daemon.nix",
       "priority": 2,
-      "version": "sha256:bb8d1c61f7fbecffc9641279dde3ad9edb9a29445621bfe276ed304ea8a72e57",
+      "version": "sha256:856b20f9d98a05c0c68ead47c965d98d11a80cd3db41bff5d32694a473113f7e",
       "location": "home/options/services/image-resize-daemon.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3883,7 +3883,7 @@
     {
       "id": "module/home/options/services/nwg-notifications.nix",
       "priority": 2,
-      "version": "sha256:204e2b8aa58d603ff578f9c512a8e504f3627207521962868c7e6a279ec97259",
+      "version": "sha256:1c8c7df30f9bbc790e87e87b6511980b7821bb6c92a5a63fcacc5a9ef09e9501",
       "location": "home/options/services/nwg-notifications.nix",
       "contexts": "notification service launches the network-isolated daemon",
       "audit": "— / —; pending"
@@ -3899,18 +3899,18 @@
     {
       "id": "module/home/options/xdg.nix",
       "priority": 2,
-      "version": "sha256:0703a3ed62b0a78d8de681c9a6c92c32e9963871342067dceb727c6c348aa0b7",
+      "version": "sha256:99c05cf3a32f725a91fe3006fe8433e5b10814b211d1a7e39858fd9991c41190",
       "location": "home/options/xdg.nix",
       "contexts": "Local XDG configuration, serialized first-window Herdr launcher for Sway, network-isolated Awww autostart, profile-built rqbit MIME registration, and WPS Fcitx desktop entries",
       "audit": "— / —; pending",
       "sources": [
         {
           "path": "home/files/config/sway/config",
-          "sha256": "4965d86e1c85eaa6cb9b49ebf4f8adf736cb61046956e6474b1eec4760b0b38f"
+          "sha256": "0f1c4a83253254959e324ea69223ffa3a1d0b8c42f7ee36e35f9b453ad71dbcc"
         },
         {
           "path": "home/files/libexec/launch-kitty.nu",
-          "sha256": "e5e4515dcc8e2a10d8a5f22b24e1961143c626b09a434cc72f39c8b4482ec95d"
+          "sha256": "da86e0c979500b12e7aedae7dae8052cb95e4d6ea0302c41e8cd427946082351"
         }
       ]
     },
@@ -3925,7 +3925,7 @@
     {
       "id": "module/lib/session-environment.nix",
       "priority": 2,
-      "version": "sha256:f3893e1548ef08dee689a4284226d4bc61f31ed3a052bfae09ef9f434d203a9a",
+      "version": "sha256:0b7d783bcff29a75dbe85ac8633568fa97089130c2adad2d6baf30de7f5b32bf",
       "location": "lib/session-environment.nix",
       "contexts": "local module/helper; shared static desktop environment",
       "audit": "— / —; pending"
@@ -3933,7 +3933,7 @@
     {
       "id": "module/nixos/modules/desktop.nix",
       "priority": 2,
-      "version": "sha256:8fd988193fd121a8da66027f5c82d1212682eef36aae4f18f95fd2496f860e0c",
+      "version": "sha256:2726c9c51261b6e1126435179d24df431f1b568702f20aaea810c53515577ac6",
       "location": "nixos/modules/desktop.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending",
@@ -3944,11 +3944,11 @@
         },
         {
           "path": "nixos/files/greetd/regreet.css",
-          "sha256": "190974a1edbbacb0c027334744c6030f5c6fdcdbde35fe4194db00a155d00f09"
+          "sha256": "40ec58dcd54df8f7a9faacad0c0a500ebecaadc69c151d42425cdfac0a617df6"
         },
         {
           "path": "nixos/files/greetd/sway-config",
-          "sha256": "de2d12b5c0da38787c3290fa1ecf3e2af140eddf72ed2544554d68c5ccb2f90a"
+          "sha256": "83c014028e6c226196065831ae3eac09586bd635d3545ada585d20ca68c535c0"
         },
         {
           "path": "nixos/files/greetd/wallpaper.png",
@@ -3959,7 +3959,7 @@
     {
       "id": "module/nixos/options/env.nix",
       "priority": 2,
-      "version": "sha256:d045ea474ae3d17d7e69228695ba3bfbd98d693505371b059b0ac183781cc2a9",
+      "version": "sha256:ef7a74b6bf544db3d811eb8697e71d390950571b7ded7fafe0358733cadf1b07",
       "location": "nixos/options/env.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending"
@@ -3967,7 +3967,7 @@
     {
       "id": "module/nixos/options/system.nix",
       "priority": 2,
-      "version": "sha256:b74bf313dbafa2be36b003c1c2fea94aade1e111c649e0767f535cab72ccd266",
+      "version": "sha256:d98d6edf06836f4469bca4d702ca928b57c732a002e68ea0c4940d4b321ef7a3",
       "location": "nixos/options/system.nix",
       "contexts": "local module/helper; earlyoom uses systemd PrivateNetwork while retaining host process privileges",
       "audit": "— / —; pending"
@@ -9028,15 +9028,15 @@
     {
       "id": "definition/home/pkgs/blobmoji.nix",
       "priority": 3,
-      "version": "sha256:3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559",
+      "version": "sha256:83d0bbc823320a37809bbaf274e0a87813ec3b6fa8517be8aafcb76c7e32ae7d",
       "location": "home/pkgs/blobmoji.nix",
       "contexts": "local derivation; selection recorded in package rows",
-      "audit": "2026-12-03 / nixos-26.11, sha256:3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559; completed for local recipe and deployed font structure; ledger.md#2026-12-03--definitionhomepkgsblobmojinix-p3"
+      "audit": "— / —; pending re-audit; prior 2026-12-03 / nixos-26.11, sha256:3a5aac2593e73a79cab934a14da2e2d37bc3044e6706bacba39fc2bc854ef559; completed for local recipe and deployed font structure; ledger.md#2026-12-03--definitionhomepkgsblobmojinix-p3"
     },
     {
       "id": "definition/home/pkgs/sarasa-fixed-sc.nix",
       "priority": 3,
-      "version": "sha256:43a26adf162bf840293301a9cc4d95be77dda304cfdee4997790c4be68c3e2dd",
+      "version": "sha256:5a77e2d95b0859169832e6ac62c865529934c5d7a06fb5df2af6682c88299f95",
       "location": "home/pkgs/sarasa-fixed-sc.nix",
       "contexts": "local derivation; packages the upstream SarasaFixedSC-TTF v1.0.44 archive directly; selection recorded in package rows",
       "audit": "— / —; pending re-audit for the upstream SarasaFixedSC-TTF v1.0.44 archive and local recipe; prior 2026-12-03 / nixos-26.11, sha256:15f80513f064; completed for local recipe and installed font structure; ledger.md#2026-12-03--definitionhomepkgssarasa-fixed-scnix-p3"
@@ -9044,7 +9044,7 @@
     {
       "id": "definition/home/pkgs/zhongdou-sans.nix",
       "priority": 3,
-      "version": "sha256:935ebf1f0388a25d5c7bf3f86ae26bc3531e858f716d58715939bcf66988ff5f",
+      "version": "sha256:a7442db6d0731d51e75a330bb176f2c1503541fdae87e59298c3b51b7db4023d",
       "location": "home/pkgs/zhongdou-sans.nix",
       "contexts": "dormant release recipe for v3.001; installs the upstream OFL 1.1 notice",
       "audit": "— / —; pending"
@@ -9688,7 +9688,7 @@
     },
     {
       "path": "home/files/bin/page",
-      "sha256": "94539034af86aa0b956e363b12127adfc0b97bbbd824eef93974a0e56b0285aa"
+      "sha256": "275ee8f6b52ecdaaa492e0dfb6dcd4ad382f727da18ca5d1cb665eea6474f6cb"
     },
     {
       "path": "home/files/config/autostart/awww-daemon.desktop",
@@ -9700,23 +9700,23 @@
     },
     {
       "path": "home/files/config/clipcat/clipcat-menu.toml",
-      "sha256": "91b5ba35aedf30f27be2d56123fa9843e3b897baff8cb3762f92478b7f76de90"
+      "sha256": "47fa7397a5ebb5f40057023d915bd016ca21020c81c481722f169867ae9dee99"
     },
     {
       "path": "home/files/config/clipcat/clipcatctl.toml",
-      "sha256": "0b3bd34b5df098ff872f1b48e6dd6f817cf35753bb9a89596889015f10d6bf78"
+      "sha256": "3af55f961d9b9dcca097c3be915a6ded88a5c760d0a2cf4f95d07cd3465e3fbf"
     },
     {
       "path": "home/files/config/clipcat/clipcatd.toml",
-      "sha256": "f3c447dcb6199b9d35b2d7e9d958f2f3c4725f190a6d1d270a9c25a1aecaf466"
+      "sha256": "d64b7e6de5bc4b0f1451f3270459c1254272e6b60ae60c35f96ee142d6db0090"
     },
     {
       "path": "home/files/config/ironbar/config.toml",
-      "sha256": "7c63ff9f4a6bef4a2ccb8f5fb64c5f8018e9171b5c240f5401d2a363d9ddfee8"
+      "sha256": "61fe48ad1bb12d1dee9ed4bfde53b00591fae6b122d9490f87c1b965a2f2533d"
     },
     {
       "path": "home/files/config/ironbar/style.css",
-      "sha256": "e27a7d0989c4eb4c79340c1c4e19877432be4098bd150f6937fc35ed8674a8f6"
+      "sha256": "74d57686e6cc7c69e4468e72c489fb19961500837c16efce7c591559e01520d2"
     },
     {
       "path": "home/files/config/localsend/configure-preferences.nu",
@@ -9724,7 +9724,7 @@
     },
     {
       "path": "home/files/config/mimeapps.list",
-      "sha256": "1b31a5254cbf53f2e74f3955c3db127fcecc00eca7f2999f67fe8fdd3751a47d"
+      "sha256": "290a6c67dbd058375d89962a2dbbd31b6b32cb751aa4a1687f1afa3daab9ed7f"
     },
     {
       "path": "home/files/config/mpv/scripts/subtitle_cmds.lua",
@@ -9732,31 +9732,31 @@
     },
     {
       "path": "home/files/config/nvim/init.lua",
-      "sha256": "844d9385d32aeed948c90aa6d77f3aee2e7dfc0e653f9635b9212c1867b74ea6"
+      "sha256": "f5f24ee155f38dcdcb5774a77778d7e1e34d212a674662b59fec5417c622d8ca"
     },
     {
       "path": "home/files/config/nvim/lua/editor.lua",
-      "sha256": "05dce91cd221a357d9a7387bf2864b7a4c7b4b3ba96b58bec4a4781530c33b7f"
+      "sha256": "02c2e93194838778f7a10edd78ce5741e423f35862ce8dd9f39eac63f5008c09"
     },
     {
       "path": "home/files/config/nvim/lua/neotree_sort.lua",
-      "sha256": "957d452c25268d34235877fc75c278dc668944f4c0539c0fedeec29c255839d3"
+      "sha256": "5410a5015afc8d4afa59155ad6031494bfa6394e4bb871add198cf522ad069b0"
     },
     {
       "path": "home/files/config/nvim/lua/plugin_manager.lua",
-      "sha256": "eec283963e8ebfe1a3e1601f17e86fc4dbe9e704873aef4ea10d8db7dd555a40"
+      "sha256": "7db6e1d2b10e064ce19c09ac13c6141b5eca2c67890368589977af2efcfb0cdf"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/ai.lua",
-      "sha256": "d95d909366e8cd7f65c23ada0aed3e6b7ecb1980d7a10d9aebd63b5d01806d53"
+      "sha256": "4ad051b055dc022afeaa06e91ebf44a123977d41796f51b260b97783569e9056"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/completion.lua",
-      "sha256": "4e278f49cee5a541f69c41572767f0a87af8d67e23406ca3b730f76c1d8a7cfe"
+      "sha256": "01857f3aa2ee0fa8c791ebea06a4e3141cf32d487f22c4bef4bcceb02a2cef58"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/editing.lua",
-      "sha256": "295014638032ff77af027925557dc940a52cb4834673c55cee0e83e05364ea7e"
+      "sha256": "37b7a39635131eebc270e61785c6dd2b6e1c3a2233df9a394f58c26648f8f402"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/filetypes.lua",
@@ -9764,27 +9764,27 @@
     },
     {
       "path": "home/files/config/nvim/lua/plugins/library.lua",
-      "sha256": "59aec6dbc9ebac7065b0fe9145f239363beb21248a70b2a816643264fd653a13"
+      "sha256": "b9dd7350d6db1fee10e5e7a1cc5a4ae101f77db03b623e3f95711af10446ef81"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/lspconfig.lua",
-      "sha256": "101d3e83061d580ceafa735892bdf699c9b9e0ec02236fc0910bac74eef2f643"
+      "sha256": "d27a58527cc8ba9011f81d43a6dbf6b65533959496a79a9dc94f2b7d01d2c02c"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/search.lua",
-      "sha256": "9b79eb3696678c8a2e8575beed5d44f6c67bf70729490a9553bd052c8875669c"
+      "sha256": "3a283c7ed46e4d0f65c5a88a8cf243107b63c9eaa0c272067b56c3bb73606c52"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/themes.lua",
-      "sha256": "00be071110f202d33c850ddeda9b620220f18916240fc91fe79852d364dc448e"
+      "sha256": "f565e286c1fd99d3eeb391cc67da9c1131953ac12f6edfc534dce0e36f3582ee"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/treesitter.lua",
-      "sha256": "c00a4c5dde962fdd772f6bb75077a4fd68bbe6598eeaec47a4f7947941409db2"
+      "sha256": "b6e570138a7bdf734b67d0c8a7e5f4289f7923151da67258f201b6f554947cd7"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/ui.lua",
-      "sha256": "41ae237367538e78c3856cdf01413eba4ccfae39f7b8588812664a1f31e7b12a"
+      "sha256": "ce4176b92eaa191a4c40dc55a00ab53429be903995da32c1c4bd7a6012041110"
     },
     {
       "path": "home/files/config/nvim/spell/en.utf-8.add",
@@ -9796,11 +9796,11 @@
     },
     {
       "path": "home/files/config/sway/config",
-      "sha256": "4965d86e1c85eaa6cb9b49ebf4f8adf736cb61046956e6474b1eec4760b0b38f"
+      "sha256": "0f1c4a83253254959e324ea69223ffa3a1d0b8c42f7ee36e35f9b453ad71dbcc"
     },
     {
       "path": "home/files/config/wired/wired.ron",
-      "sha256": "1577f2755a59c57b8151aa853a72c0a1ca180e56062f753458da05e41cabc9d6"
+      "sha256": "09fdd2251501d6c43867636a30ec72a40a7c7e7a28fcf0a08e9cd2761ae0b1f5"
     },
     {
       "path": "home/files/herdr/command-usage.toml",
@@ -9816,11 +9816,11 @@
     },
     {
       "path": "home/files/libexec/agy.nu",
-      "sha256": "07167712b1569b5dce0c9aacc2c9b5f1600dd2d01db2dc02f33cd2d830f82044"
+      "sha256": "bce260f46f3819674c98bc0bba15326df5b1d5c41229c3d57020bd679afc1413"
     },
     {
       "path": "home/files/libexec/agent-usage.nu",
-      "sha256": "83270a131113b19562a88343ec5cf3c00ae9dcbfb76af328309d67f7808209f1"
+      "sha256": "613fddab02308539c979253f97f9fa1447687608c05855ae949588aeaefc0370"
     },
     {
       "path": "home/files/libexec/codeql.nu",
@@ -9832,7 +9832,7 @@
     },
     {
       "path": "home/files/libexec/dynamic_wallpaper.nu",
-      "sha256": "318f7452a539f343c21480a13ce80419e0dff66c31fe17c654f00012b91f3080"
+      "sha256": "a62f57c319ea7cab1372db9756c61ea2b7ceccbc82fc804cc7c0ecad28c09ad3"
     },
     {
       "path": "home/files/libexec/gh.nu",
@@ -9848,11 +9848,11 @@
     },
     {
       "path": "home/files/libexec/image_resize_daemon.nu",
-      "sha256": "2fbca1d79024265dec75c247e67e29bf20b41a28889ef88752516587512e3e2b"
+      "sha256": "acff204509ba2384d6fc6a858a6686cf49ce7de407e35cee52885c86238fe5b7"
     },
     {
       "path": "home/files/libexec/launch-agent.nu",
-      "sha256": "bf4d04e5e697f477dae13d5836d5cb18a3d677f17a09cd01a354948567340f98"
+      "sha256": "5ceb90e0183d2c943be7d20bf03f5c8c4c3fd9154c8d80ef6653252b7c2ee3b8"
     },
     {
       "path": "home/files/libexec/launch-codex.nu",
@@ -9860,11 +9860,11 @@
     },
     {
       "path": "home/files/libexec/launch-kitty.nu",
-      "sha256": "e5e4515dcc8e2a10d8a5f22b24e1961143c626b09a434cc72f39c8b4482ec95d"
+      "sha256": "da86e0c979500b12e7aedae7dae8052cb95e4d6ea0302c41e8cd427946082351"
     },
     {
       "path": "home/files/libexec/nvidia-settings.nu",
-      "sha256": "22a143be94e1a8d011b66c5270b058931ca248fec3a06f104e74fbeb074c92d0"
+      "sha256": "b9fcde6b9a3e690ed51c9704bc43d7001d6cb553b6ded7d4e81c61f8b1acfd0b"
     },
     {
       "path": "home/files/libexec/retire_codex_rules.nu",
@@ -9876,7 +9876,7 @@
     },
     {
       "path": "home/files/libexec/sandbox.nu",
-      "sha256": "2ae6da38ba81a9581c4ef3ccac5739680e3e21189b97f8f060ee1bc2e4d21749"
+      "sha256": "3578699da9df44d7c695864f093e4e59dafac57c88547397dee791aa0840c805"
     },
     {
       "path": "home/files/libexec/sandbox_bwrap.py",
@@ -9884,11 +9884,11 @@
     },
     {
       "path": "home/files/libexec/screenshot_delay.nu",
-      "sha256": "a9ece4a2a3caa55c13ecc042fdb2131a4a82c5c82b0771d257f367fc47fb2f63"
+      "sha256": "af932fa0a3c8b875af79b783f0673ddbbb772c2fd9016b12f0a4c5b87ab5f056"
     },
     {
       "path": "home/files/libexec/start-desktop-session.sh",
-      "sha256": "17c7d4a78ab0d632c0b1d66d4047576366663142c54c53671706a9360a881078"
+      "sha256": "2f48191fafb986e3c177f4794e035f71bbb87a472297b2320d4ee0a2b979381f"
     },
     {
       "path": "home/files/patches/crush-no-release-check.patch",
@@ -9900,11 +9900,11 @@
     },
     {
       "path": "home/files/rime/fcitx5.custom.yaml",
-      "sha256": "42a001a2b9606c7e2b96048f8fb037ff4978d1dbad61440d69a93a77da677383"
+      "sha256": "92d045a898cbf4ece0aed501db42d5fbb98fb5f0d7941c7208eedc140923fc2f"
     },
     {
       "path": "home/files/rime/terra_pinyin.custom.yaml",
-      "sha256": "5cd58a08b76cc3b3aa364a278b70d158d3af71261d7ebaa59c4f704e5dbe5452"
+      "sha256": "cb03f9f207caa72cbc87e435762ef73e98623c0be2c737607635b44234a4bc15"
     },
     {
       "path": "home/files/rime/terra_pinyin.extended.dict.yaml",
@@ -9912,15 +9912,15 @@
     },
     {
       "path": "home/files/session/profile",
-      "sha256": "176d2259b1096d378fcb4ba03d2070527dc4a0c80a10051f70ad8cd5e17d46cd"
+      "sha256": "eb1bb3fa244d9d49d2987bf2f8d3699c16a54a6a8cba02d4c9a9b3ee9a369e63"
     },
     {
       "path": "home/options/programs/nushell/extra-config.nu",
-      "sha256": "25c259ceffd9c5065a616bb0bb30fa664a9480c70fd7e9effacb1716bab50804"
+      "sha256": "220d4fd3136aa41df857a97de84c0840361c31d57e29cad51ff496d63d2a2508"
     },
     {
       "path": "home/options/programs/nushell/extra-env.nu",
-      "sha256": "a23a85e32ad1e809ac715c066e3f07441c1b15c686bd159fde8feb5d37b82c11"
+      "sha256": "cfc83794bb4bcf91dc0a0bb84ae132f22277e9723dff306cf38094970998b92e"
     },
     {
       "path": "nixos/files/boot/win11.nu",
@@ -9928,7 +9928,7 @@
     },
     {
       "path": "nixos/files/git-hooks/pre-push",
-      "sha256": "e1adf2ef51871ba457bc5b5c31d0ff0cec8c3b7113a9b6eb325e603629c42e16"
+      "sha256": "85c25709fd9cc6a0ad577a65519b9d7e4dd904bbd52ccc0e776e665f91283383"
     },
     {
       "path": "nixos/files/gitconfig",

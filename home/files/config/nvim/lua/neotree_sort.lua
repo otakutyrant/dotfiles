@@ -1,8 +1,5 @@
--- Sort neo-tree siblings by project and package dependencies.
--- Project dependencies come from dependency-cruiser and are topologically
--- ordered. Package dependencies mirror tyrant-rules: TypeScript packages use
--- index.*, Python packages use __init__.py, Nushell packages use mod.nu, and
--- @module-group members share one layer.
+-- Sort neo-tree siblings by dependency-cruiser project order and local
+-- @module and @module-group declarations in index.*, __init__.py or mod.nu.
 local M = {}
 
 local entry_names = {
@@ -83,7 +80,6 @@ local function topological_layers(dependencies, declared_layers)
 
     local function visit(layer)
         if states[layer] == "visiting" then
-            -- No ordering can put both sides of a cycle before each other.
             return false
         end
         if states[layer] == "visited" then
@@ -129,8 +125,9 @@ local function graph_layers(graph_body)
             break
         end
 
-        -- Older graphs map layers directly to dependency arrays. Newer graphs
-        -- wrap that array with metadata such as a human-readable description.
+        -- KNOWLEDGE: Older graphs map layers directly to dependency arrays.
+        -- Newer graphs wrap that array with metadata such as a human-readable
+        -- description.
         local value = graph_body:match("^(%b[])", value_start)
         local dependency_array = value
         if not value then
@@ -159,9 +156,10 @@ local function escape_pattern(text)
 end
 
 local function dependency_cruiser_project_layers(text)
-    -- The graph is the object passed to Object.entries when dependency-cruiser
-    -- expands it into its project-layer rules. Keeping this relationship
-    -- explicit avoids mistaking unrelated configuration objects for layers.
+    -- KNOWLEDGE: The graph is the object passed to Object.entries when
+    -- dependency-cruiser expands it into its project-layer rules. Keeping
+    -- this relationship explicit avoids mistaking unrelated configuration
+    -- objects for layers.
     local graph_name = text:match("Object%.entries%s*%(%s*([%a_$][%w_$]*)%s*%)")
     if not graph_name then
         return nil
@@ -211,8 +209,7 @@ local function read_project_sort_keys(directory)
         end
     end
 
-    -- Assign the configured order to the alphabetical slots already occupied
-    -- by configured layers. Unlisted siblings consequently never move.
+    -- DECLARATION: Leave unlisted siblings in their alphabetical slots.
     local alphabetical_slots = vim.deepcopy(present_layers)
     table.sort(alphabetical_slots)
     local sort_keys = {}
@@ -229,9 +226,8 @@ local function read_project_sort_keys(directory)
 end
 
 local function declared_name(tag_body)
-    -- Descriptions start after a whitespace-surrounded dash, as required by
-    -- enforce-package-layer-dependencies. A Nu comment may wrap the
-    -- description onto the next line, leaving its separator dash at line end.
+    -- KNOWLEDGE: Descriptions begin after a spaced dash. A Nushell
+    -- description can wrap immediately after the dash.
     local names = tag_body:match("^(.-)%s+%-%s+") or tag_body
     return vim.trim((names:gsub("%s+%-%s*$", "")))
 end
@@ -313,8 +309,8 @@ local function layer_for(name, spec)
         return spec.max_layer + 1
     end
 
-    -- tyrant-rules treats qualified index source files as entry-layer
-    -- siblings, for example index.benchmark.test.ts beside index.ts.
+    -- KNOWLEDGE: Qualified entry files such as index.benchmark.test.ts sort
+    -- with index.ts.
     local entry_prefix, entry_separator = source_prefix(spec.entry_name)
     local prefix, separator = source_prefix(name)
     if
@@ -331,8 +327,8 @@ local function layer_for(name, spec)
         return exact_layer
     end
 
-    -- Qualified sibling files inherit the longest declared source-file
-    -- prefix, matching tyrant-rules' optional prefix-inheritance behavior.
+    -- KNOWLEDGE: Qualified siblings inherit the longest matching source
+    -- prefix.
     if prefix then
         local inherited_layer
         local longest_match = 0
@@ -353,8 +349,8 @@ local function layer_for(name, spec)
         end
     end
 
-    -- A valid package declares every feature module, so remaining siblings
-    -- occupy the shared bottom layer. Non-module files stay alphabetized there.
+    -- EXPLANATION: Undeclared siblings share the bottom layer and sort
+    -- alphabetically.
     return 0
 end
 
@@ -362,7 +358,7 @@ end
 ---@param b table A neo-tree file item.
 ---@return boolean
 function M.sort(a, b)
-    -- neo-tree probes custom sorters with minimal synthetic items.
+    -- KNOWLEDGE: neo-tree probes custom sorters with minimal synthetic items.
     if type(a.path) ~= "string" or type(b.path) ~= "string" then
         return default_sort(a, b)
     end

@@ -56,8 +56,9 @@ symlinkJoin {
       exit 1
     fi
 
-    # Desktop entries with store-absolute Exec or TryExec paths otherwise
-    # bypass the profile wrappers when launched by the application menu.
+    # KNOWLEDGE: Desktop entries with store-absolute Exec or TryExec paths
+    # otherwise bypass the profile wrappers when launched by the application
+    # menu.
     if [[ -d "$out/share/applications" ]]; then
       for desktopEntry in "$out"/share/applications/*.desktop; do
         [[ -e "$desktopEntry" ]] || continue

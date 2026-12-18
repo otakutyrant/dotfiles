@@ -1,16 +1,13 @@
--- A file manager.
 local neo_tree = {
     "nvim-neo-tree/neo-tree.nvim",
     branch = "v3.x",
-    lazy = false, -- neo-tree will lazily load itself
+    -- KNOWLEDGE: neo-tree handles its own lazy loading.
+    lazy = false,
     ---@module "neo-tree"
     opts = {
-        -- Follow package layers declared by @module and @module-group in
-        -- index.* or __init__.py entry-file documentation.
         sort_function = require("neotree_sort").sort,
         event_handlers = {
             {
-                -- show numbers in neo-tree
                 event = "neo_tree_buffer_enter",
                 handler = function(_)
                     vim.cmd([[ setlocal number ]])
@@ -19,13 +16,9 @@ local neo_tree = {
             },
         },
         filesystem = {
-            -- Refresh automatically when files change on disk (e.g. git
-            -- add/commit from an external terminal).
             use_libuv_file_watcher = true,
         },
-        -- Custom command to stage the current node. This mirrors
-        -- neo-tree's built-in `git_add_file` but shows git errors instead of
-        -- failing silently, which helps with untracked-file edge cases.
+        -- DECLARATION: Surface Git staging errors even for untracked nodes.
         commands = {
             git_add_node = function(state)
                 local node = state.tree:get_node()
@@ -52,15 +45,14 @@ local neo_tree = {
             end,
         },
         window = {
-            -- Use telescope style mappings to split/vsplit
+            -- DECLARATION: Match Telescope's split shortcuts.
             mappings = {
                 ["<C-v>"] = "open_vsplit",
                 ["<C-s>"] = "open_split",
                 ["s"] = "noop",
                 ["S"] = "noop",
-                -- Scroll the tree without moving the cursor, like in normal
-                -- windows. Must be functions: neo-tree only accepts
-                -- registered command names or functions as mapping values.
+                -- KNOWLEDGE: neo-tree accepts functions or registered command
+                -- names here.
                 ["zz"] = function()
                     vim.cmd("normal! zz")
                 end,
@@ -70,14 +62,9 @@ local neo_tree = {
                 ["zb"] = function()
                     vim.cmd("normal! zb")
                 end,
-                -- Stage the current file/directory node (gitsigns keymaps do not
-                -- apply to neo-tree buffers, so use neo-tree's built-in git
-                -- command instead).
                 ["<leader>gb"] = "git_add_node",
-                -- Jump between files reported by `git status`. Folded
-                -- directories are expanded automatically so the target file
-                -- is visible. These shadow gitsigns' ]c/[c, but gitsigns maps
-                -- are buffer-local and not attached to neo-tree buffers.
+                -- KNOWLEDGE: These mappings share keys with gitsigns, which
+                -- only maps file buffers.
                 ["]c"] = "next_modified_file",
                 ["[c"] = "prev_modified_file",
             },
@@ -86,9 +73,8 @@ local neo_tree = {
     config = function(_, opts)
         require("neo-tree").setup(opts)
 
-        -- Refresh neo-tree when focus returns from an external terminal, or
-        -- when leaving an internal terminal, so git operations done outside
-        -- neo-tree are reflected without manual refresh.
+        -- KNOWLEDGE: External Git operations can change the index without
+        -- touching tree entries.
         vim.api.nvim_create_autocmd(
             { "FocusGained", "TermClose", "TermLeave" },
             {
@@ -108,16 +94,16 @@ local neo_tree = {
     end,
     keys = {
         {
-            "<F1>", -- this will overwrite its origin feature: neovim-help, but the later is useless anyway
+            -- DECLARATION: Reserve F1 for the file tree.
+            "<F1>",
             ":Neotree toggle<CR>",
             { desc = "🛠️ Toggle neo-tree." },
         },
     },
 }
 
--- Enhance statusline and inlay hint status.
-vim.api.nvim_set_hl(0, "LualineInlayOn", { fg = "#00ff00", bold = true }) -- Green and bold for "On"
-vim.api.nvim_set_hl(0, "LualineInlayOff", { fg = "#ff0000", bold = true }) -- Red and bold for "Off"
+vim.api.nvim_set_hl(0, "LualineInlayOn", { fg = "#00ff00", bold = true })
+vim.api.nvim_set_hl(0, "LualineInlayOff", { fg = "#ff0000", bold = true })
 local function inlay_hint_status()
     local status = vim.lsp.inlay_hint.is_enabled() and " Inlay"
         or " Inlay"
@@ -137,38 +123,36 @@ local lualine = {
             lualine_c = {
                 {
                     "filename",
-                    path = 1, -- Show relative path from the current working directory.
+                    -- EXPLANATION: Display the path relative to the working
+                    -- directory.
+                    path = 1,
                     color = { fg = "black", bg = "#95cb82", gui = "bold" },
                 },
             },
             lualine_y = {
-                "%{get(g:, 'real_colors_name')}", -- show colorscheme
+                "%{get(g:, 'real_colors_name')}",
                 inlay_hint_status,
             },
         },
     },
 }
 
--- Make indents more obvious with vertical lines.
 local indentline = {
     "lukas-reineke/indent-blankline.nvim",
     opts = {},
-    main = "ibl", -- This is the official instruction.
+    main = "ibl",
 }
 
--- Show rainbow parentheses.
 local rainbow_delimiters = {
     "HiPhish/rainbow-delimiters.nvim",
 }
 
--- Provide icons.
 local nvim_web_devicons = {
     "nvim-tree/nvim-web-devicons",
     opts = {},
     lazy = true,
 }
 
--- Show available keybindings in a popup as you type.
 local whichkey = {
     "folke/which-key.nvim",
     event = "VeryLazy",
@@ -184,18 +168,15 @@ local whichkey = {
     },
 }
 
--- Adds signs to the sign column to indicate added, changed, and deleted lines.
 local gitsigns = {
     "lewis6991/gitsigns.nvim",
     opts = {
-        -- Attach to new files so stage_buffer can add them to the index.
+        -- KNOWLEDGE: Attach to new files so stage_buffer can add them to the
+        -- index.
         attach_to_untracked = true,
-        -- Keymaps for jumping between git hunks
         on_attach = function(bufnr)
             local gs = require("gitsigns")
 
-            -- Jump to next hunk
-            -- ]c in normal mode will jump to the next Git hunk
             vim.keymap.set(
                 "n",
                 "]c",
@@ -203,8 +184,6 @@ local gitsigns = {
                 { buffer = bufnr, desc = "Next git hunk" }
             )
 
-            -- Jump to previous hunk
-            -- [c in normal mode will jump to the previous Git hunk
             vim.keymap.set(
                 "n",
                 "[c",
@@ -212,12 +191,10 @@ local gitsigns = {
                 { buffer = bufnr, desc = "Previous git hunk" }
             )
 
-            -- Stage the entire buffer
             vim.keymap.set("n", "<leader>gb", function()
                 gs.stage_buffer()
             end, { buffer = bufnr, desc = "Git: Stage Buffer" })
 
-            -- Stage the current hunk
             vim.keymap.set("n", "<leader>gh", function()
                 gs.stage_hunk()
             end, { buffer = bufnr, desc = "Git: Stage Hunk" })

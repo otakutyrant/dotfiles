@@ -1,4 +1,3 @@
-# Package the Nur task runner for the user's Home Manager profile.
 {
   stdenvNoCC,
   fetchurl,

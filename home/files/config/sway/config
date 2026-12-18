@@ -1,98 +1,69 @@
-# Own session startup here instead of including NixOS's independent exec
-# directives: environment publication must finish before graphical services
-# start. Keep shutdown tied to Sway without restarting services on reload.
+# KNOWLEDGE: Publish the environment before starting graphical services.
+# Independent exec commands race, and exec_always repeats on reload.
 exec --no-startup-id "$HOME/.local/libexec/start-desktop-session"
 exec swaymsg -t subscribe '["shutdown"]' && systemctl --user stop sway-session.target
 
-# The compositor owns the pointer over desktop surfaces. Use the same theme
-# and size as GTK and wrapped clients such as WeChat.
+# DECLARATION: Match the desktop pointer to GTK and wrapped clients.
 seat * xcursor_theme @cursorTheme@ @cursorSize@
 
-# Set the win key as master key.
 set $mod Mod4
 
-# # UI
-
-# Window title colors. The five columns are border, title background, title
-# text, indicator, and child border. High contrast makes tabbed containers much
-# easier to scan when several browser windows share the same workspace.
+# EXPLANATION: Colors run from border to background, text, indicator and
+# child border.
 client.focused          #1f7a8c #1f7a8c #ffffff #bfdbf7 #1f7a8c
 client.focused_inactive #30343f #30343f #d8dee9 #6b7280 #30343f
 client.unfocused        #15171c #15171c #9ca3af #4b5563 #15171c
 client.urgent           #b00020 #b00020 #ffffff #ffb4ab #b00020
 client.placeholder      #15171c #15171c #9ca3af #4b5563 #15171c
 
-# # Windows management
-
-# Kill focused window with mod+q.
 bindsym $mod+q kill
 
-# Change focus with mod+hjkl.
 bindsym $mod+h focus left
 bindsym $mod+j focus down
 bindsym $mod+k focus up
 bindsym $mod+l focus right
 
-# Split in horizontal orientation with mod+s. Alias "s" as split.
 bindsym $mod+s split horizontal
-# Split in vertical orientation with mod+v.
 bindsym $mod+v split vertical
 
-# Enter fullscreen mode of the focused container with mod+f.
 bindsym $mod+f fullscreen toggle
 
-# Organize all windows in tabbed layout.
 bindsym $mod+t layout tabbed
-# Distribute all windows vertically with Win+-.
 bindsym $mod+minus layout splitv
-# Distribute all windows horizontally with Win+|.
 bindsym $mod+bar layout splith
 
-# Toggle tiling / floating with mod+shift+space.
 bindsym $mod+Shift+space floating toggle
 
-# Reload the configuration file.
 bindsym $mod+Shift+c reload
-# Exit i3 (logs you out of your X session)
 bindsym $mod+Shift+e exec "swaynag -t warning -m 'You pressed the exit shortcut. This will end your Wayland session.' -b 'Yes, exit Sway' 'swaymsg exit'"
 
-# Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
 
-# Move tiling windows via drag & drop by left-clicking into the title bar,
-# or left-clicking anywhere into the window while holding the floating modifier.
 tiling_drag enable
 
-# Forbid focus follow mouse. Then you can still focus in a video game even when
-# you scoll in web browser window.
+# DECLARATION: Keep keyboard focus in the game while scrolling a browser
+# window.
 focus_follows_mouse no
 
-# No border.
 default_border none
 default_floating_border pixel 1
 
-# Defalt container layout.
 workspace_layout tabbed
-# Match i3 by hiding the tab header when its tabbed/stacked container has only
-# one child. `none` keeps Sway from hiding borders at screen edges.
+# KNOWLEDGE: Match i3 by hiding the tab header when its tabbed/stacked
+# container has only one child. `none` keeps Sway from hiding borders at
+# screen edges.
 hide_edge_borders --i3 none
 
-# Constraining floating window size.
+# EXPLANATION: Constraining floating window size.
 # https://github.com/derf/feh/issues/219#issuecomment-173817516
 floating_minimum_size 10 x 10
 floating_maximum_size -1 x -1
 
-# Set some arbitrary commands for specific windows.
-# Make Google Chrome DevTools do not float again.
 for_window [title="^DevTools"] floating disable
 for_window [window_role="pop-up"] floating enable
 for_window [window_role="task_dialog"] floating enable
 
-# # Workspace management
-
-# Define names for default workspaces for which we configure key bindings later on.
-# We use variables to avoid repeating the names in multiple places.
-# Use compact Chinese workspace labels that Sarasa Fixed SC renders directly.
+# DECLARATION: Use single Chinese characters available in Sarasa Fixed SC.
 set $ws1 "甲"
 set $ws2 "乙"
 set $ws3 "丙"
@@ -104,7 +75,6 @@ set $ws8 "辛"
 set $ws9 "壬"
 set $ws10 "癸"
 
-# Switch to workspace with mod+number.
 bindsym $mod+1 workspace $ws1
 bindsym $mod+2 workspace $ws2
 bindsym $mod+3 workspace $ws3
@@ -116,7 +86,6 @@ bindsym $mod+8 workspace $ws8
 bindsym $mod+9 workspace $ws9
 bindsym $mod+0 workspace $ws10
 
-# Move focused container to workspace with mod+shift+number.
 bindsym $mod+Shift+1 move container to workspace $ws1
 bindsym $mod+Shift+2 move container to workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3
@@ -128,26 +97,21 @@ bindsym $mod+Shift+8 move container to workspace $ws8
 bindsym $mod+Shift+9 move container to workspace $ws9
 bindsym $mod+Shift+0 move container to workspace $ws10
 
-# resize window (you can also use the mouse for that)
 mode "resize" {
-        # These bindings trigger as soon as you enter the resize mode
 
-        # Pressing left will shrink the window’s width.
-        # Pressing right will grow the window’s width.
-        # Pressing up will shrink the window’s height.
-        # Pressing down will grow the window’s height.
+        # EXPLANATION: The first four keycodes correspond to H, J, K and L.
         bindcode 44 resize shrink width 10 px or 10 ppt
         bindcode 45 resize grow height 10 px or 10 ppt
         bindcode 46 resize shrink height 10 px or 10 ppt
         bindcode 47 resize grow width 10 px or 10 ppt
 
-        # same bindings, but for the arrow keys
+        # EXPLANATION: Arrow keys mirror the same directions.
         bindcode 113 resize shrink width 10 px or 10 ppt
         bindcode 116 resize grow height 10 px or 10 ppt
         bindcode 111 resize shrink height 10 px or 10 ppt
         bindcode 114 resize grow width 10 px or 10 ppt
 
-        # back to normal: Enter or Escape or $mod+r
+        # EXPLANATION: Enter, Escape and Mod+R leave resize mode.
         bindcode 36 mode "default"
         bindcode 9 mode "default"
         bindcode $mod+27 mode "default"
@@ -155,7 +119,6 @@ mode "resize" {
 
 bindcode $mod+27 mode "resize"
 
-# Automatically putting workspaces on specific screens.
 workspace $ws1 output DP-3
 workspace $ws2 output DP-2
 workspace $ws3 output DP-1
@@ -166,55 +129,39 @@ workspace $ws7 output DP-3
 workspace $ws8 output DP-2
 workspace $ws9 output DP-1
 
-# Automatically back-and-forth when switching to the current workspace
-# For instance: Assume you are on workspace "1: www" and switch to "2: IM"
-# using mod+2 because somebody sent you a message. You don’t need to remember
-# where you came from now, you can just press $mod+2 again to switch back to "1: www".
 workspace_auto_back_and_forth yes
-
-# # Additional keymaps
 
 bindsym --no-repeat $mod+Return exec @flock@ "$XDG_RUNTIME_DIR/sway-launch-kitty.lock" @nu@ --no-config-file "@launchKitty@"
 
-# Start Nautilus with mod+n.
 bindsym $mod+n exec nautilus
-# Start a browser with mod+c.
 bindsym $mod+c exec google-chrome-stable
-# Open the desktop application menu with mod+d.
 bindsym $mod+d exec --no-startup-id rofi -show drun
-# Keep Swaylock so authentication preserves the session and running applications.
-# Returning to ReGreet while preserving this session would require custom session
-# switching or a different display manager; that complexity is not wanted here.
+# DECLARATION: Lock the existing session without returning to the greeter.
 bindsym $mod+Shift+l exec swaylock -f
-# Open Clipcat history, then send Ctrl+V when the menu command succeeds.
 bindsym $mod+p exec --no-startup-id clipcat-menu insert && wdotool key --clearmodifiers ctrl+v
 # #WORKAROUND: Consume PrintScreen on press to prevent Fcitx5 from repeating the key.
 # Date: 2026-12-18
 # Status: https://github.com/swaywm/sway/pull/9256#issuecomment-7830064248 PR open, review required; the exact tested head 43cd9dd remains unmerged. Pinned/latest Sway 1.12 with Fcitx 5.1.23 reproduced 8 repeats and no release; cherry-pick 2859b53 restored 1 press, 1 release and 0 repeats. Keep key-down until the selected release includes the fix.
-# Consume PrintScreen on key-down. A release binding lets Fcitx5 see the press
-# but not the release, causing its virtual keyboard to repeat the key.
-# Close the lock fd in the child so wl-copy cannot keep it after the selector.
+# KNOWLEDGE: Close the lock descriptor in the child so wl-copy cannot hold it
+# open.
 bindcode --no-repeat 107 exec --no-startup-id flock -n -o "$XDG_RUNTIME_DIR/screenshot-select-v2.lock" nu "$HOME/.local/libexec/screenshot_delay.nu"
-# Select a visible window with Shift+PrintScreen, then save and copy its screenshot.
+# EXPLANATION: Shift+PrintScreen selects a visible window.
 bindcode --no-repeat Shift+107 exec --no-startup-id flock -n -o "$XDG_RUNTIME_DIR/screenshot-select-v2.lock" nu "$HOME/.local/libexec/screenshot_delay.nu" --window
 
-# # Startups
-
-# Keep the three-display layout in Sway so it also applies when outputs reconnect.
-# Sway's 270-degree transform preserves the old XRandR left rotation.
+# DECLARATION: Reapply the portrait layout whenever displays reconnect.
 output DP-2 mode 1920x1080 position 0 0 transform 270
 output DP-3 mode 2560x1440 position 1080 480
 output DP-1 mode 1920x1080 position 3640 0 transform 270
 
-# Keep fullscreen apps from triggering the idle lock or display power-off.
+# DECLARATION: Keep fullscreen applications from triggering idle lock or
+# display power-off.
 for_window [app_id=".*"] inhibit_idle fullscreen
 for_window [class=".*"] inhibit_idle fullscreen
 
-# # Scratchpad
-# Because conventional $mod+minus is occupied. Use the up-right key of HHKB,
-# grave instead. Shift+grave types `~`, which is used to swap letter case in
-# Vim, analogous to its assignment here.
+# DECLARATION: Use grave for the scratchpad because Mod+minus selects
+# vertical layout.
 bindsym $mod+grave scratchpad show
 bindsym $mod+Shift+grave move scratchpad
-# Title matching works for both native Wayland and XWayland clients.
+# KNOWLEDGE: Title matching works for both native Wayland and XWayland
+# clients.
 for_window [title="^scratchpad$"] move scratchpad

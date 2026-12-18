@@ -11,9 +11,8 @@
 # #WORKAROUND: Package wkeys locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
 # Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of 06ad2a7c6, acceptance by nanoyaki or another consenting maintainer, and human-written submission prose. Patch applies to master 2aba0900f; stable-pin build, private Sway startup, key press/release and IPC close passed. Current open/closed title search found no candidate.
-# wkeys is not packaged in the pinned nixpkgs release, so build its Rust GTK
-# application from a fixed upstream revision. Keep Cargo's full workspace
-# available for dependency resolution but only install the wkeys application.
+# KNOWLEDGE: Cargo needs the full workspace for resolution even when
+# installing only wkeys.
 rustPlatform.buildRustPackage {
   pname = "wkeys";
   version = "0.1.2-unstable-2026-02-16";

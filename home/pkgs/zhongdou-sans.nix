@@ -9,8 +9,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "zhongdou-sans";
   version = "3.001";
 
-  # Pin the formal upstream release so this profile uses the same source and
-  # embedded font version as the downloadable Zhongdou Sans artifact.
   src = fetchFromGitHub {
     owner = "otakutyrant";
     repo = "Zhongdou-Sans";
@@ -23,8 +21,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.
   installPhase = ''
     runHook preInstall
-    # Upstream's deterministic FontTools build applies Zhongdou's focused
-    # character set, OpenType behavior, metrics, and family metadata.
     python tools/build_font.py fonts/variable/ZhudouSansVF.ttf ZhongdouSansVF.ttf
     install -Dm444 ZhongdouSansVF.ttf "$out/share/fonts/truetype/ZhongdouSansVF.ttf"
     install -Dm444 LICENSE "$out/share/licenses/${finalAttrs.pname}/LICENSE"

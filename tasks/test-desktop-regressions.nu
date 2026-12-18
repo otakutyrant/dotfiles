@@ -32,7 +32,7 @@ def "main config" [] {
         ^nix build --no-update-lock-file --no-link ...$config.pickerOutputs
         | complete
     ) 'Portal service PATH build' | ignore
-    # Resolve the configured executable against the service's own PATH.
+    # KNOWLEDGE: The interactive PATH can hide a missing portal dependency.
     let resolved = if ($picker | path type) == file {
         [$picker]
     } else {
@@ -231,7 +231,8 @@ def "main database" [] {
       users = builtins.map (u: u.name) c.services.postgresql.ensureUsers;
     }'
     assert ('ci_development' in $config.databases and 'ci_test' in $config.databases)
-    # The migration must run after database setup, not as the server's postStart.
+    # KNOWLEDGE: The migration must run after database setup, not as the
+    # server's postStart.
     assert (not ($config.earlyHook | str contains 'ALTER DATABASE "ci_development"'))
     checked (
         ^nix build --no-update-lock-file --no-link '.#nixosConfigurations.nixos.config.services.postgresql.package'
@@ -265,7 +266,6 @@ def "main database" [] {
         } {
             hide-env --ignore-errors PGSERVICE PGSERVICEFILE PGHOSTADDR PGPASSWORD PGPASSFILE PGOPTIONS PGTARGETSESSIONATTRS
             for user in $config.users {
-                # Quote the names from evaluated configuration as SQL identifiers.
                 let quoted = $user | str replace --all '"' '""'
                 checked (^$psql -X --set ON_ERROR_STOP=1 --command $'CREATE ROLE "($quoted)"' | complete) 'Create configured role' | ignore
             }
@@ -275,7 +275,8 @@ def "main database" [] {
             let query = "SELECT datname,pg_get_userbyid(datdba) FROM pg_database WHERE datname IN ('ci_development','ci_test') ORDER BY datname"
             let before = checked (^$psql -XAt --set ON_ERROR_STOP=1 --command $query | complete) 'Read initial database ownership' | lines
             assert equal $before ['ci_development|postgres' 'ci_test|postgres']
-            # Run the exact evaluated migration's commands, which are also valid Nushell.
+            # KNOWLEDGE: Run the exact evaluated migration's commands, which
+            # are also valid Nushell.
             for _ in 1..2 {
                 # nu-lint-ignore: redundant_nu_subprocess
                 checked (^nu --no-config-file -c $config.migration | complete) 'Run the post-setup migration' | ignore

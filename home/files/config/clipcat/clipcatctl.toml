@@ -1,6 +1,6 @@
 server_endpoint = "/run/user/1000/clipcat/grpc.sock"
 preview_length = 100
-# Match the daemon's 40 MiB image limit.
+# KNOWLEDGE: Match the daemon's 40 MiB image limit.
 grpc_max_message_size = 41943040
 
 [log]

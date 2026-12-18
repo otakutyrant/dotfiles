@@ -15,8 +15,6 @@
   curl,
 }:
 
-# Use Imageflow's upstream Linux x86_64 release bundle. It contains the
-# `imageflow_tool` CLI and any companion shared library files from that build.
 stdenvNoCC.mkDerivation rec {
   pname = "imageflow";
   version = "2.3.1-rc01";
@@ -42,8 +40,9 @@ stdenvNoCC.mkDerivation rec {
 
   dontBuild = true;
 
-  # The release archive has files at its root and a `headers/` directory;
-  # select the archive root instead of Nix's default first directory.
+  # KNOWLEDGE: The release archive has files at its root and a `headers/`
+  # directory; select the archive root instead of Nix's default first
+  # directory.
   sourceRoot = ".";
 
   # no-bash-allow: Nix stdenv runs this build or wrapper phase through its shell interface.

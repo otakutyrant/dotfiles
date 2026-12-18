@@ -8,8 +8,8 @@
   gtk4-layer-shell,
 }:
 
-# Build the Rust notification daemon from a fixed crates.io release. GTK's
-# wrapper supplies the GSettings and icon paths needed outside a full desktop.
+# KNOWLEDGE: GTK's wrapper supplies GSettings and icon paths outside a full
+# desktop.
 rustPlatform.buildRustPackage {
   pname = "nwg-notifications";
   version = "0.7.0";
@@ -25,9 +25,8 @@ rustPlatform.buildRustPackage {
   # #WORKAROUND: Patch nwg-notifications for multiline summaries and readable action labels.
   # Date: 2026-12-18
   # Status: https://github.com/jasonherald/nwg-notifications/pull/98 Open at 5812981, approving review required; main still locks serde_json 1.0.151. Default-1 review 8dd6db7 plus #98 at 96ff475 passed full lint and 6 D-Bus integration tests. Private Adwaita/Sway rendering showed one wrapped line by default and three readable lines with the option, with the latter screenshot identical to the local patch. Rebase and retest after #98 merges.
-  # Track label contrast separately from the summary-line change.
-  # Upstream limits titles to one line and GTK themes can wash out action
-  # labels. Fix both in the package so no per-user theme file is needed.
+  # KNOWLEDGE: Summary wrapping and action label contrast need separate
+  # fixes.
   patches = [ ./nwg-notifications-popup.patch ];
 
   nativeBuildInputs = [

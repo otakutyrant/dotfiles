@@ -4,10 +4,11 @@
   programs.npm = {
     enable = true;
     settings = {
-      # Keep npm's otherwise ~/.npm cache under XDG_CACHE_HOME. Enabling
-      # home.preferXdgDirectories moves the user npmrc to ~/.config/npm/npmrc.
+      # KNOWLEDGE: home.preferXdgDirectories moves npmrc. The cache needs its
+      # own setting.
       cache = "${config.xdg.cacheHome}/npm";
-      # Use the USTC registry mirror for faster package metadata and downloads.
+      # DECLARATION: Use the USTC registry mirror for faster package metadata
+      # and downloads.
       registry = "https://npmreg.proxy.ustclug.org/";
     };
   };

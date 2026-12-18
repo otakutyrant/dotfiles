@@ -2,9 +2,8 @@
 # no-bash-script-allow: Approved POSIX desktop-session entry sources the shared login environment.
 set -eu
 
-# A single ordered entry owns session startup. Separate Sway exec directives
-# race: graphical services can start before their display environment arrives.
-# Load only the declared public environment, never the interactive shell state.
+# KNOWLEDGE: Separate Sway exec directives race with publication of the
+# display environment. Source only the public login environment here.
 . "@environmentFile@"
 @dbusUpdate@ --systemd @environmentNames@ PATH DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP
 @systemctl@ --user start sway-session.target

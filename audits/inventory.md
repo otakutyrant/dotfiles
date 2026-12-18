@@ -296,6 +296,10 @@ updates. For an entity that has never been audited, replace its old version and
 identity with the latest values without recording interim changes. Keep audited
 identities and results in the ledger and reports.
 
+File digests include comments. A comment-only edit changes the recorded file
+identity even when the evaluated settings stay the same. Prior reports remain
+attached to the bytes reviewed at the time.
+
 Each JSON entity records audit date, audited identity, and coverage status. A
 dash means no audit is recorded. See [ledger.md](ledger.md) for the evidence and
 completion requirements.

@@ -8,15 +8,10 @@
 let
   home = config.home.homeDirectory;
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
-  # Raw templates keep application-native syntax out of Nix. The shared helper
-  # fills in package executables and evaluated XDG paths while building the
-  # profile, avoiding hardcoded default locations in deployed configuration.
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
-  # rqbit's stateful server documents POST /torrents for magnet submission.
-  # https://github.com/ikatson/rqbit/blob/v9.1.0/README.md#add-torrent-through-http-api
-  # The desktop handler starts the service and uses this supported API; the
-  # download CLI is intentionally stateless (https://github.com/ikatson/rqbit/pull/403).
-  # Keep the source template out of PATH and substitute immutable package paths.
+  # KNOWLEDGE: The download CLI is stateless. Submit magnets to the
+  # persistent server through POST /torrents
+  # (https://github.com/ikatson/rqbit/pull/403).
   rqbitMagnetHandler = renderTemplate ../files/libexec/rqbit_magnet_handler.nu {
     curl = "${pkgs.curl}/bin/curl";
     notifySend = "${pkgs.libnotify}/bin/notify-send";
@@ -35,11 +30,8 @@ let
   # #WORKAROUND: Use WPS independent windows while fused-mode IME focus is unreliable.
   # Date: 2026-12-18
   # Status: https://bbs.wps.cn/topic/104345 Fused mode skipped initial IME events with both IBus and Fcitx, then recovered on refocus. https://bbs.wps.cn/topic/98111 requests native Wayland support.
-  # WPS stores the user's window-mode preference. Its bundled Qt selects
-  # Compose without an override, so select Fcitx for these two launchers as
-  # recommended for WPS on Sway: https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#QT_IM_MODULE.
-  # In private dual-output Sway, the single setting saved Rime input before
-  # and after two focus cycles; the unmodified launcher saved only Latin text.
+  # KNOWLEDGE: WPS saves window mode separately. Its bundled Qt defaults to
+  # Compose, so both Writer launchers must select Fcitx for Rime input.
   wpsDesktopEntries =
     # no-bash-allow: Nix stdenv requires this generated desktop-entry phase.
     pkgs.runCommand "wps-writer-fcitx-desktop-entries"
@@ -56,8 +48,6 @@ let
       '';
 in
 {
-  # libexec holds helpers that are invoked by their owner rather than directly
-  # from an interactive shell, so these files do not need to be on PATH.
   home.file.".local/libexec/rqbit-magnet-handler" = {
     source = rqbitMagnetHandler;
     executable = true;
@@ -65,9 +55,7 @@ in
   home.file.".local/libexec/screenshot_delay.nu".source = ../files/libexec/screenshot_delay.nu;
   home.file.".local/libexec/launch-kitty.nu".source = launchKitty;
 
-  # Clipcat has separate configuration files for its clipboard daemon and
-  # clients. Keep their Unix socket paths in sync so the menu and CLI can talk
-  # to the daemon started by Sway.
+  # KNOWLEDGE: The menu, CLI and daemon must use the same Unix socket.
   xdg.configFile."clipcat/clipcatd.toml".source =
     renderTemplate ../files/config/clipcat/clipcatd.toml
       {
@@ -76,8 +64,6 @@ in
   xdg.configFile."clipcat/clipcatctl.toml".source = ../files/config/clipcat/clipcatctl.toml;
   xdg.configFile."clipcat/clipcat-menu.toml".source = ../files/config/clipcat/clipcat-menu.toml;
 
-  # Source desktop-environment files that do not have a more focused Home
-  # Manager option while retaining their standard XDG locations.
   xdg.configFile."mimeapps.list".source = ../files/config/mimeapps.list;
   xdg.configFile."sway/config".source = renderTemplate ../files/config/sway/config {
     cursorTheme = config.home.pointerCursor.name;
@@ -96,13 +82,8 @@ in
     recursive = true;
   };
 
-  # Fcitx gives ~/.config precedence over the system-wide NixOS defaults.
-  # Own just the Classic UI file with Home Manager's supported force option
-  # so a stale configtool file cannot restore horizontal candidate rows.
-  # https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/lib/file-type.nix
-  # The Fcitx ignoreUserConfig option also disables user dictionary access.
-  # Fcitx 5.1.23 loaded the managed vertical layout after a private restart
-  # while preserving sibling user data.
+  # KNOWLEDGE: User settings override system defaults. Force only the Classic
+  # UI file because ignoreUserConfig also disables user dictionaries.
   xdg.configFile."fcitx5/conf/classicui.conf" = {
     force = true;
     text = ''
@@ -112,10 +93,8 @@ in
     '';
   };
 
-  # Start programs through XDG autostart when they have no Home Manager or
-  # NixOS service option. Start awww once so it restores its per-monitor cache;
-  # Waytrogen 1.0.1 can rewrite its saved wallpaper list to empty on login.
-  # The editor entry keeps opening the configured scratchpad file.
+  # KNOWLEDGE: Start awww directly to restore its per-monitor cache.
+  # Waytrogen 1.0.1 can empty its saved wallpaper list on login.
   xdg.autostart = {
     enable = true;
     entries = [ "${pkgs.wechat}/share/applications/wechat.desktop" ];
@@ -132,8 +111,8 @@ in
         scratchpad = "${home}/Nutstore Files/Nutstore/scratchpad";
       };
 
-  # Register rqbit through the profile, whose XDG MIME module builds its
-  # desktop database together with the entry.
+  # KNOWLEDGE: Register rqbit through the profile, whose XDG MIME module
+  # builds its desktop database together with the entry.
   home.packages = [
     (pkgs.linkFarm "rqbit-desktop-entry" [
       {
@@ -163,12 +142,8 @@ in
   xdg.dataFile."applications/wps-office-prometheus.desktop".source =
     "${wpsDesktopEntries}/wps-office-prometheus.desktop";
 
-  # Rime stores static customizations beside generated databases in the
-  # user_data_dir supplied by https://github.com/fcitx/fcitx5-rime/blob/5.1.16/src/rimeengine.cpp
-  # https://github.com/rime/home/wiki/UserData documents this shared directory.
-  # Own only the four static files so mutable dictionaries remain writable.
-  # With librime 1.17.0, replacing those paths and redeploying preserved
-  # a generated user database byte-for-byte and subsequent composition passed.
+  # KNOWLEDGE: Rime stores generated databases beside static customizations.
+  # Manage individual files so user dictionaries stay writable.
   xdg.dataFile."fcitx5/rime/default.custom.yaml" = {
     source = ../files/rime/default.custom.yaml;
     force = true;
@@ -186,9 +161,9 @@ in
     force = true;
   };
 
-  # Manage and create the default user directories consumed by applications.
   xdg.userDirs.enable = true;
   xdg.userDirs.createDirectories = true;
-  # xdg-user-dirs may create this file before Home Manager manages it.
+  # KNOWLEDGE: xdg-user-dirs may create this file before Home Manager manages
+  # it.
   xdg.configFile."user-dirs.dirs".force = true;
 }

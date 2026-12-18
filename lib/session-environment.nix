@@ -6,8 +6,9 @@
 */
 { cacheHome, stateHome }:
 {
-  # X11/XWayland clients need XIM even when native Wayland input is enabled.
-  # PAM must supply this before systemd-user starts; shell exports are too late.
+  # KNOWLEDGE: X11/XWayland clients need XIM even when native Wayland input
+  # is enabled. PAM must supply this before systemd-user starts; shell
+  # exports are too late.
   XMODIFIERS = "@im=fcitx";
   SDL_IM_MODULE = "fcitx";
   XCOMPOSECACHE = "${cacheHome}/X11/compose";

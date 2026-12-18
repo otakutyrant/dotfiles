@@ -22,8 +22,8 @@ def kimi-token-expiring [provider: record]: nothing -> bool {
     ]
 }
 
-# Kimi owns renewal and serializes it with other clients. Older collectors
-# label an expiring access token as a login failure.
+# KNOWLEDGE: Kimi owns renewal and serializes it with other clients. Older
+# collectors label an expiring access token as a login failure.
 def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<record> {
     let providers = (collect-provider-quotas $plugin kimi $config_dir)
     let needs_auth = ($providers | any {|provider|
@@ -55,8 +55,6 @@ def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<re
     # #WORKAROUND: Use manual Kimi startup as a fallback when headless quota refresh fails.
     # Date: 2026-12-18
     # Status: https://github.com/MoonshotAI/kimi-code/issues/4392 The usage command and PR #4373 remain open. Pinned 2.9.0 and released 2.10.1 lack a registered usage subcommand. Isolated 2.9.0 renewal returns 2 without login; five collector cases verify the fallback is confined to unresolved expiring credentials. Retest machine-readable quota and exit codes when the CLI PR ships.
-    # Remove the manual startup fallback after switching to the headless usage
-    # command from https://github.com/MoonshotAI/kimi-code/pull/4373.
     let note = if $refresh.exit_code != 2 and ($latest | any {|provider| kimi-token-expiring $provider }) {
         $"($outcome.note). Run `kimi`, leave it idle for 10 seconds to allow it to refresh the access token, then exit. Run `agent-usages` again to confirm your quota."
     } else { $outcome.note }
@@ -65,8 +63,8 @@ def collect-kimi-quotas [plugin: record, config_dir: string]: nothing -> list<re
     ]
 }
 
-# A stale Kimi credential can delay its own result. Other providers collect
-# concurrently with its refresh and retry.
+# KNOWLEDGE: A stale Kimi credential can delay its own result. Other
+# providers collect concurrently with its refresh and retry.
 def quotas [] {
     let plugins = try { open "@registry@" } catch { return [] }
     let plugin = (
@@ -87,12 +85,14 @@ def quotas [] {
     | flatten
 }
 
-# The collector reports epoch seconds in UTC; show the reset in local time.
+# KNOWLEDGE: The collector returns UTC epoch seconds. Display resets in local
+# time.
 def reset-at [seconds: int] {
     $seconds * (1sec | into int) | into datetime | date to-timezone local | format date '%F %T %Z'
 }
 
-# Keep fractional remaining percentages when the provider supplies them.
+# DECLARATION: Keep fractional remaining percentages when the provider
+# supplies them.
 def percent [value: number] {
     let rounded = $value | into float | math round --precision 2
     if $rounded == ($rounded | math floor) {

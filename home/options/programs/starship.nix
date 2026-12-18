@@ -5,13 +5,12 @@
 }:
 
 let
-  # Sarasa Fixed SC includes the Powerline glyphs used by this prompt.
+  # KNOWLEDGE: Sarasa Fixed SC includes the Powerline glyphs used by this
+  # prompt.
   leftCap = "";
   rightCap = "";
 in
 {
-  # Starship replaces Nushell's plain built-in prompt with a context-aware
-  # prompt that shows Git, language runtimes, command status, and duration.
   programs.starship = {
     enable = true;
     package = pkgs.starship;

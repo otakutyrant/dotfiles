@@ -1,15 +1,11 @@
--- A highly extendable fuzzy finder over lists.
 local telescope = {
     "nvim-telescope/telescope.nvim",
     dependencies = {
-        -- An fzf extension for telescope, writen in C.
         { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
     config = function()
-        -- Get fzf loaded and working with telescope.
         require("telescope").load_extension("fzf")
     end,
-    -- The official recommended keymaps for telescope.
     keys = {
         {
             "<leader>ff",
@@ -48,7 +44,6 @@ local telescope = {
         },
     },
 }
--- Highlight and number the result when you use f or F to search a char.
 local fFHighlight = {
     "kevinhwang91/nvim-fFHighlight",
     opts = {},

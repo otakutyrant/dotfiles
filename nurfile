@@ -1,6 +1,5 @@
 #!/usr/bin/env nu
 
-# Keep this manageable task catalog in one file; Process Compose owns watches.
 # nu-lint-ignore-file: dont_mix_different_effects, missing_output_type
 # nu-lint-ignore-file: print_and_return_data, unhandled_external_error
 
@@ -49,8 +48,9 @@ def html-files [] {
 
 def formatted-nu-files [] {
 
-    # The list placeholder is not valid source; check Home Manager's rendered
-    # result instead. Other templates retain parseable command/path strings.
+    # KNOWLEDGE: The list placeholder is not valid source; check Home
+    # Manager's rendered result instead. Other templates retain parseable
+    # command/path strings.
     nu-files | where {|path| $path != "home/options/programs/nushell/extra-env.nu" }
 }
 
@@ -130,7 +130,7 @@ export def "nur format-lua" [] {
 
 # Format checked-in Nushell files with the pinned upstream nufmt release.
 export def "nur format-nushell" [] {
-    # Preserve the managed checker's exact canonical bytes.
+    # KNOWLEDGE: Preserve the managed checker's exact canonical bytes.
     let files = formatted-nu-files | where {|file| $file != "tasks/no_bash.nu" }
     if ($files | is-not-empty) {
         ^nufmt --shebang ...$files
@@ -224,8 +224,6 @@ export def "nur lint" [] {
 
 # Evaluate both supported Nix configuration outputs.
 export def "nur typecheck-nix" [] {
-    # Nix has no separate type checker. Evaluating the derivation paths checks
-    # flake evaluation plus the NixOS and Home Manager module types.
     let nixos = (
         ^nix eval --no-update-lock-file --raw ".#nixosConfigurations.nixos.config.system.build.toplevel.drvPath"
         | complete
@@ -250,8 +248,9 @@ export def "nur typecheck-nushell" [] {
         check-nu-source $file
     }
     let result = (
-        # Panoptor evaluates module types concurrently; avoid contending for
-        # the same SQLite evaluation-cache database in the template role.
+        # KNOWLEDGE: Panoptor evaluates module types concurrently; avoid
+        # contending for the same SQLite evaluation-cache database in the
+        # template role.
         ^nix build --option eval-cache false --no-update-lock-file --no-link --print-out-paths .#workflow-templates
         | complete
     )
@@ -525,7 +524,6 @@ export def "nur verify" [] {
     nur architecture
     nur check-shell
     nur validate-data
-    # The repository-checks Panoptor role owns HTML template edits.
     nur lint-html
     nur test
 }
@@ -547,7 +545,6 @@ export def "nur inventory" [--output: path, --no-open] {
     } catch {|failure|
         error make {msg: $"Could not read audit inventory: ($failure.msg)"}
     }
-    # Validate the source before creating a page that appears authoritative.
     let parsed = try {
         $inventory | from json
     } catch {|failure|
@@ -1144,7 +1141,8 @@ def nixpkgs-assessment-source [target: string]: nothing -> record {
           );
         }
     '
-    # ensure-success checks the captured exit code and preserves Nix diagnostics.
+    # KNOWLEDGE: ensure-success checks the captured exit code and preserves
+    # Nix diagnostics.
     # nu-lint-ignore: check_complete_exit_code
     let result = with-env {DOTFILES_ASSESS_NIXPKGS_ATTRIBUTE: $attribute} {
         ^nix eval --json --impure --read-only --option allow-import-from-derivation false --expr $expression | complete
@@ -1433,7 +1431,8 @@ def process-state [role: string]: nothing -> string {
             help: "Run `nur panoptor list`."
         }
     }
-    # The pinned nu-lint parser still recognizes the pre-0.114 spelling.
+    # KNOWLEDGE: The pinned nu-lint parser still recognizes the pre-0.114
+    # spelling.
     $process.status? | default unknown | into string | str downcase
 }
 

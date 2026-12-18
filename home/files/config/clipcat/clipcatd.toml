@@ -22,8 +22,8 @@ filter_text_min_length = 1
 filter_text_max_length = 20000000
 denied_text_regex_patterns = []
 capture_image = true
-# Clipcat silently drops decoded images larger than this limit. A full
-# 4720x1920 RGBA screenshot needs about 34.6 MiB, so allow 40 MiB.
+# KNOWLEDGE: Clipcat silently drops decoded images larger than this limit. A
+# full 4720x1920 RGBA screenshot needs about 34.6 MiB, so allow 40 MiB.
 filter_image_max_size = 41943040
 
 [grpc]

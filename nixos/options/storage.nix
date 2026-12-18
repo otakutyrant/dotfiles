@@ -1,8 +1,8 @@
 { username, ... }:
 
 {
-  # Mount the Windows-compatible shared partition without blocking boot when
-  # the device is unavailable.
+  # DECLARATION: Mount the Windows-compatible shared partition without
+  # blocking boot when the device is unavailable.
   fileSystems."/run/media/${username}/Shared" = {
     device = "/dev/disk/by-uuid/6FB7-A952";
     fsType = "exfat";
@@ -16,7 +16,8 @@
     ];
   };
 
-  # Use compressed RAM first, then a disk-backed fallback for large builds.
+  # DECLARATION: Use compressed RAM first, then a disk-backed fallback for
+  # large builds.
   zramSwap = {
     enable = true;
     memoryPercent = 50;
@@ -24,7 +25,8 @@
   swapDevices = [
     {
       device = "/swapfile";
-      # NixOS expresses swap-file size in MiB, so this creates 32 GiB.
+      # KNOWLEDGE: NixOS expresses swap-file size in MiB, so this creates 32
+      # GiB.
       size = 32768;
     }
   ];

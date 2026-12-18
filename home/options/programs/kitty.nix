@@ -5,11 +5,10 @@
     enable = true;
     package = pkgs.kitty;
     keybindings = {
-      # Send Ctrl+V to terminal applications. Pasting clipboard contents
-      # directly into neo-tree tries to edit its read-only buffer and causes
-      # Vim E21; neo-tree uses Ctrl+V for opening a vertical split.
+      # KNOWLEDGE: Passing Ctrl+V through lets neo-tree open a vertical
+      # split. Direct paste attempts to edit a read-only buffer and raises
+      # E21.
       "ctrl+v" = "send_text all \\x16";
-      # Keep an explicit clipboard-paste shortcut for terminal applications.
       "ctrl+shift+v" = "paste_from_clipboard";
     };
     settings = {
@@ -19,13 +18,11 @@
       tab_title_template = "{index} : {title}";
       background_opacity = "0.8";
       allow_remote_control = "yes";
-      # Keep the cursor blinking forever instead of stopping after the default
-      # 15 seconds of inactivity, so the cursor stays obvious at a glance.
+      # DECLARATION: Keep the cursor blinking even after long periods of
+      # inactivity.
       cursor_stop_blinking_after = "0";
-      # Use a bright cyan cursor so it stands out clearly against dark backgrounds.
       cursor = "#00ffff";
       cursor_text_color = "background";
-      # Blink faster than the default 0.5s so the cursor draws more attention.
       cursor_blink_interval = "0.5";
     };
   };

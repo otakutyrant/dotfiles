@@ -69,7 +69,8 @@ processes:
         - path: .
           include: ["*.nu", "*.nix", "flake.lock", "nurfile"]
           exclude: [".direnv/**"]
-        # The default recursive excludes prune directories named bin.
+        # KNOWLEDGE: The default recursive excludes prune directories named
+        # bin.
         - path: home/files/bin
         - path: nixos/files/git-hooks
 

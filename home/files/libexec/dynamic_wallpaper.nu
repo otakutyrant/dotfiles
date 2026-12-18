@@ -80,10 +80,10 @@ def main []: nothing -> nothing {
         "--property=KillMode=control-group"
         "--property=TimeoutStopSec=5s"
         "--"
-        # systemd-run treats the substituted executable and following values as the service command.
+        # KNOWLEDGE: Keep mpvpaper's flags after systemd-run's option boundary.
         @mpvpaper@
-        # Keep mpvpaper in the foreground so systemd can supervise and stop it.
-        # Use bottom above background-layer swaybg, but beneath normal windows.
+        # KNOWLEDGE: Keep mpvpaper in the foreground for systemd supervision.
+        # The bottom layer sits above swaybg and below normal windows.
         "-l", "bottom"
         "-p"
         "-o"

@@ -1,16 +1,19 @@
 { username, ... }:
 
 {
-  # nix-ld allows prebuilt development tools that expect a conventional Linux
-  # dynamic linker to run without adding Nix itself to the system packages.
+  # EXPLANATION: nix-ld allows prebuilt development tools that expect a
+  # conventional Linux dynamic linker to run without adding Nix itself to the
+  # system packages.
   programs.nix-ld.enable = true;
   virtualisation.docker.enable = true;
 
   services.postgresql = {
     enable = true;
-    # Prisma resets these project schemas, so the normal user must own them.
+    # KNOWLEDGE: Prisma resets these project schemas, so the normal user must
+    # own them.
     ensureDatabases = [
-      # ensureDBOwnership requires a database with the same name as the role.
+      # KNOWLEDGE: ensureDBOwnership requires a database with the same name
+      # as the role.
       username
       "ci_development"
       "ci_test"
@@ -24,10 +27,10 @@
     ];
   };
 
-  # The pinned NixOS module runs ensureDatabases and ensureUsers in
-  # postgresql-setup. Manage the existing project database owners after that
-  # service has created both databases and the role, using the documented
-  # idempotent migration hook.
+  # KNOWLEDGE: The pinned NixOS module runs ensureDatabases and ensureUsers
+  # in postgresql-setup. Manage the existing project database owners after
+  # that service has created both databases and the role, using the
+  # documented idempotent migration hook.
   # https://github.com/NixOS/nixpkgs/blob/8ffbc60b79e394393670d18a3c9a6b3d72aac6eb/nixos/modules/services/databases/postgresql.md#L90-L102
   systemd.services.postgresql-setup.postStart = ''
     psql --dbname postgres --command 'ALTER DATABASE "ci_development" OWNER TO "${username}";'

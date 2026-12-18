@@ -1,6 +1,4 @@
-# Fcitx5-rime frontend specific options.
-# Make Rime default to ASCII (English) mode in kitty.
-# Program name = WM class (X11) / app id (Wayland), e.g. check with xprop.
+# KNOWLEDGE: Rime keys applications by WM class on X11 and app ID on Wayland.
 patch:
   app_options:
     kitty:

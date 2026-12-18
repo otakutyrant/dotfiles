@@ -1,10 +1,8 @@
-/* Use a solid white panel behind every Ironbar widget. */
 #bar {
   background-color: #ffffff;
 }
 
-/* Tray items are GTK buttons by default. Remove their button chrome so their
- * icons sit directly on the white panel. */
+/* DECLARATION: Keep tray icons flush with the white panel. */
 .tray .item,
 .tray .item:hover {
   border: none;
@@ -14,13 +12,14 @@
   box-shadow: none;
 }
 
-/* Script labels discard leading spaces, so add a real gap before GPU status. */
+/* KNOWLEDGE: Script labels discard leading spaces, so use a margin for the
+ * gap. */
 #gpu-status {
   margin-left: 8px;
 }
 
-/* The named custom widget wraps its button, so clear both GTK nodes and their
- * hover/pressed states to keep the W control flush with the panel. */
+/* KNOWLEDGE: GTK applies button states inside the named widget. Clear both
+ * backgrounds. */
 #dynamic-wallpaper-toggle,
 #dynamic-wallpaper-toggle:focus,
 #dynamic-wallpaper-toggle:hover,
@@ -39,7 +38,6 @@
   box-shadow: none;
 }
 
-/* Keep unfocused workspace labels readable on the white panel. */
 .workspaces .item {
   min-width: 28px;
   margin: 4px;
@@ -52,8 +50,7 @@
   box-shadow: none;
 }
 
-/* GTK label widgets do not consistently inherit the button's foreground
- * color, so set Ironbar's textual workspace icon explicitly. */
+/* KNOWLEDGE: GTK labels can ignore their parent button's foreground color. */
 .workspaces .item label,
 .workspaces .item .text-icon {
   color: #000000;
@@ -68,7 +65,6 @@
   color: #000000;
 }
 
-/* Use an inverted color pair to identify the keyboard-active workspace. */
 .workspaces .item.focused {
   color: #ffffff;
   background-image: none;
@@ -95,8 +91,7 @@
   background-color: #000000;
 }
 
-/* The clock is a button because it can open a calendar. Remove GTK's button
- * chrome so it aligns visually with the plain system-information labels. */
+/* KNOWLEDGE: The calendar makes the clock a GTK button with its own padding. */
 .clock {
   margin: 0;
   padding: 0 12px 0 4px;

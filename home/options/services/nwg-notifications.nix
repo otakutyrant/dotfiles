@@ -4,11 +4,8 @@ let
   noNetwork = pkgs.callPackage ../../../lib/no-network.nix { };
 in
 {
-  # Keep the background Wayland client supervised for the graphical session.
-  # Restart=always covers clean exits as well as failures, as documented in
-  # https://www.freedesktop.org/software/systemd/man/262/systemd.service.html#Restart=
-  # Version 0.7.0 continued serving notifications across a private headless
-  # output reset while paused, and exited cleanly on SIGTERM.
+  # DECLARATION: Supervise the notification daemon for the full graphical
+  # session, including clean exits after output changes.
   systemd.user.services.nwg-notifications = {
     Unit = {
       Description = "NWG notification daemon";

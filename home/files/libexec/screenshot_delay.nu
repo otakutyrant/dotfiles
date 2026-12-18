@@ -2,11 +2,11 @@
 
 def visible-window-boxes [node: record, is_floating: bool = false]: nothing -> list<record<floating: bool, geometry: string>> {
 
-    # WaySip's region input is ordered by selection priority: it selects the
-    # first rectangle containing the pointer.
+    # KNOWLEDGE: WaySip's region input is ordered by selection priority: it
+    # selects the first rectangle containing the pointer.
     # https://github.com/waycrate/waysip/blob/b234585439de04d762ad93018088629f91bdb665/libwaysip/src/dispatch.rs#L418-L429
-    # Sway raises a floating container by moving it to the end of its floating
-    # list, so visit that list from frontmost to backmost.
+    # Sway raises a floating container by moving it to the end of its
+    # floating list, so visit that list from frontmost to backmost.
     # https://github.com/swaywm/sway/blob/88869399f421d9180dd8b6ed0b5a1f4a3585d252/sway/tree/container.c#L1625-L1637
     let floating = try {
         $node.floating_nodes | reverse
@@ -51,16 +51,18 @@ def main [
     mkdir $dir | ignore
     let file = $dir | path join $"(date now | format date '%Y-%m-%d_%H-%M-%S').png"
     if $full_screen {
-        # Wayshot's actionable notification forks a listener that retains
-        # Nushell's stdout pipe, so keep this wrapper's capture noninteractive.
+        # KNOWLEDGE: Wayshot's actionable notification forks a listener that
+        # retains Nushell's stdout pipe, so keep this wrapper's capture
+        # noninteractive.
         ^wayshot --silent $file
     } else {
         let geometry = try {
             if $window {
                 let tree = ^swaymsg -t get_tree -r | from json
                 let regions = visible-window-boxes $tree
-                # Floating regions precede tiled ones, even across output
-                # workspaces, while retaining Sway's order within each list.
+                # DECLARATION: Floating regions precede tiled ones, even
+                # across output workspaces, while retaining Sway's order
+                # within each list.
                 let boxes = $regions
                 | where floating
                 | append ($regions | where not floating)
@@ -70,21 +72,23 @@ def main [
                 }
                 $boxes | str join (char newline) | ^waysip -r
             } else {
-                # Combined mode captures an output with one click or an
-                # arbitrary region by dragging.
+                # EXPLANATION: Combined mode captures an output with one
+                # click or an arbitrary region by dragging.
                 ^waysip -d -o
             }
         } catch {
             exit 0
         }
         try {
-            # Wayshot 1.7 uses -G for a supplied geometry; -g now opens its
-            # interactive selector and would ignore WaySip's chosen region.
+            # KNOWLEDGE: Wayshot 1.7 uses -G for a supplied geometry; -g now
+            # opens its interactive selector and would ignore WaySip's chosen
+            # region.
             ^wayshot --silent $file -G $geometry
         } catch {
             exit 0
         }
     }
-    # Pipe the PNG bytes; Nushell treats `< $file` as literal arguments.
+    # KNOWLEDGE: Pipe the PNG bytes; Nushell treats `< $file` as literal
+    # arguments.
     open --raw $file | ^wl-copy --type image/png
 }

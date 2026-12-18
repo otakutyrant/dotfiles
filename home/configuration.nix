@@ -8,22 +8,20 @@
 
 let
   home = config.home.homeDirectory;
-  # Share recursive module discovery with the NixOS configuration.
   importModules = import ../lib/import-modules.nix { inherit lib; };
 in
 {
-  # Evaluate every category module and focused option module as one profile.
   imports = importModules ./modules ++ importModules ./options;
 
   home.username = username;
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "26.05";
-  # Opt supporting modules such as Codex and npm into their XDG config paths.
+  # KNOWLEDGE: Only modules that honor this preference switch to XDG paths.
   home.preferXdgDirectories = true;
   xdg.enable = true;
 
-  # Session PATH additions. These used to be added by Nushell startup files, but
-  # they are useful to programs launched outside Nushell too.
+  # DECLARATION: Desktop launchers need these paths even when Nushell never
+  # starts.
   home.sessionPath = [
     "${home}/.local/bin"
     "${config.home.profileDirectory}/bin"
@@ -31,9 +29,8 @@ in
     "${config.xdg.dataHome}/go/bin"
   ];
 
-  # Set an explicit cursor theme because Sway is not a full desktop environment.
-  # Xwayland clients inherit XCURSOR_THEME and XCURSOR_SIZE; avoid generating
-  # legacy ~/.Xresources and ~/.icons copies for the same theme.
+  # KNOWLEDGE: Sway has no desktop settings daemon. Xwayland clients inherit
+  # XCURSOR_THEME and XCURSOR_SIZE without legacy theme links.
   home.pointerCursor = {
     enable = true;
     package = pkgs.bibata-cursors;

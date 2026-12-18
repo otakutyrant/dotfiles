@@ -1,5 +1,4 @@
-/* The login column follows the Astronaut references. A light tint behind the
- * whole column keeps the artwork visible while grouping the login controls. */
+/* DECLARATION: Keep the artwork visible through the shared login column. */
 window {
   color: #c8ddfa;
   background-color: #101622;

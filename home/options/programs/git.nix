@@ -9,7 +9,6 @@ let
   githubHelper = "!${lib.escapeShellArg "${config.home.homeDirectory}/.local/bin/gh"} auth git-credential";
 in
 {
-  # User-wide Git settings. Home Manager renders this to ~/.config/git/config.
   programs.git = {
     enable = true;
     package = pkgs.git;
@@ -17,8 +16,9 @@ in
       alias = {
         c = "commit";
         d = "diff";
-        # Keep Difftastic opt-in: ordinary `git diff` remains available when a
-        # conventional patch is more useful than a syntax-aware review.
+        # DECLARATION: Keep Difftastic opt-in: ordinary `git diff` remains
+        # available when a conventional patch is more useful than a
+        # syntax-aware review.
         dft = "-c diff.external=difft diff";
         ds = "-c diff.external=difft show --ext-diff";
         dl = "-c diff.external=difft log -p --ext-diff";
@@ -26,7 +26,8 @@ in
         g = "log --name-only --graph --all --date=format-local:'%Y-%m-%d %H:%M:%S' --format='%C(auto)%h%d %cd %s'";
         l = "log --name-only";
       };
-      # Use the host wrapper even when Git runs outside interactive Nushell.
+      # DECLARATION: Use the host wrapper even when Git runs outside
+      # interactive Nushell.
       credential = {
         "https://github.com".helper = [
           ""

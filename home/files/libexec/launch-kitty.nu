@@ -35,8 +35,9 @@ def main []: nothing -> nothing {
     }
 
     ^"@swaymsg@" --quiet exec "@kitty@ -- @herdr@" | ignore
-    # Sway starts the child asynchronously. Keep the launch lock until IPC
-    # sees the new window so repeated presses agree on which window is first.
+    # KNOWLEDGE: Sway starts the child asynchronously. Keep the launch lock
+    # until IPC sees the new window so repeated presses agree on which window
+    # is first.
     for _ in 1..50 {
         if (kitty-is-open) {
             return

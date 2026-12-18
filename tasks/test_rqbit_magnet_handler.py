@@ -73,8 +73,8 @@ class MagnetHandlerTest(unittest.TestCase):
             "    sys.exit(5)\n",
         )
         notify = executable("notify-send", trace_command)
-        # Use real curl while redirecting the fixed service address to an ephemeral
-        # port. Reject unexpected endpoints before making any connection.
+        # DECLARATION: Exercise real curl without contacting the live service.
+        # Reject unexpected endpoints before connecting.
         curl_redirect = executable(
             "curl",
             "import os, sys\n"

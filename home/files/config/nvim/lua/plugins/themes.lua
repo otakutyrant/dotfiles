@@ -1,4 +1,5 @@
--- Keep Alabaster as the sole theme so startup appearance stays consistent.
+-- DECLARATION: Keep Alabaster as the sole theme so startup appearance stays
+-- consistent.
 return {
     {
         "https://git.sr.ht/~p00f/alabaster.nvim",
@@ -10,7 +11,8 @@ return {
 
             vim.api.nvim_create_autocmd("VimEnter", {
                 callback = function()
-                    -- Match strings to keep comments easy to distinguish.
+                    -- DECLARATION: Use the string foreground for comments to
+                    -- keep them legible.
                     local highlight = vim.api.nvim_get_hl(
                         0,
                         { name = "String", link = false }

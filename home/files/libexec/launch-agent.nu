@@ -36,8 +36,9 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
     let command = match $NAME {
         kimi => {
 
-            # Kimi applies the environment override to inference even when
-            # its saved configuration or resumed session has a different effort.
+            # KNOWLEDGE: Kimi applies the environment override to inference
+            # even when its saved configuration or resumed session has a
+            # different effort.
             let runner = [
                 "@env@"
                 "KIMI_CODE_NO_AUTO_UPDATE=1"
@@ -60,8 +61,9 @@ def launch [task: list<string>, args: list<string>, no_nix_daemon: bool] {
             }
         }
         deepseek => {
-            # OpenCode's TUI reads the model from configuration; only run
-            # accepts a model flag in the installed OpenCode release.
+            # KNOWLEDGE: OpenCode's TUI reads the model from configuration;
+            # only run accepts a model flag in the installed OpenCode
+            # release.
             let config = {
                 model: $MODEL
                 small_model: $MODEL

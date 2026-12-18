@@ -63,8 +63,8 @@ def --wrapped main [
     ...command_args: string
 ] {
     let repository = pwd | path expand
-    # /var/empty is the standalone smoke-test workspace. It has no Git
-    # metadata and is mounted read-only so test runs cannot populate it.
+    # KNOWLEDGE: /var/empty is the standalone smoke-test workspace. It has no
+    # Git metadata and is mounted read-only so test runs cannot populate it.
     let empty_workspace = $repository == "/var/empty"
     let slug = if $verify_public and not $empty_workspace { github-origin $repository }
     let workspace_mount = if $empty_workspace { "--ro-bind" } else { "--bind" }
@@ -87,9 +87,10 @@ def --wrapped main [
     let term = $env.TERM? | default "xterm-256color"
     mut agent_environment = []
 
-    # Interactive agents must retain the caller's controlling terminal. Refuse
-    # to do that on kernels where legacy TIOCSTI terminal-input injection is
-    # enabled; this host disables it globally with the modern kernel setting.
+    # KNOWLEDGE: Interactive agents must retain the caller's controlling
+    # terminal. Refuse to do that on kernels where legacy TIOCSTI
+    # terminal-input injection is enabled; this host disables it globally
+    # with the modern kernel setting.
     let legacy_tiocsti = open --raw /proc/sys/dev/tty/legacy_tiocsti | str trim
     if $legacy_tiocsti != "0" {
         error make {msg: "Interactive sandboxing requires dev.tty.legacy_tiocsti=0"}
@@ -109,27 +110,16 @@ def --wrapped main [
         error make {msg: "--antigravity supplies its own state paths"}
     }
 
-    # Bubblewrap starts with an empty mount namespace. Expose only immutable Nix
-    # packages, the selected agent state, and the current repository. Mount
-    # operations are ordered deliberately: private parent filesystems must be
-    # created before narrower host paths are mounted into them.
+    # KNOWLEDGE: Mount private parents before binding narrower host paths
+    # beneath them.
     mut arguments = [
-        # Isolate user, PID, IPC, UTS, cgroup, and mount namespaces. Retain the
-        # host network namespace so agents and package managers can reach the
-        # internet, localhost, and the LAN. Keep the controlling terminal for
-        # interactive shells; the TIOCSTI check above prevents input injection.
+        # DECLARATION: Retain host networking for internet, localhost and LAN
+        # access.
         "--unshare-all"
         "--share-net"
         "--die-with-parent"
-
-        # Nix store objects are immutable. Profiles provide stable command names
-        # whose symlinks resolve into the read-only store.
         "--ro-bind", "/nix/store"
         "/nix/store"
-
-        # Hide the real home first. These empty directories are private to this
-        # sandbox and disappear at exit; they satisfy XDG-aware tools without
-        # revealing the host's configuration, cache, data, or state.
         "--tmpfs", "/home"
         "--dir", $host_home
         "--dir", ($host_home | path join ".cache")
@@ -141,9 +131,8 @@ def --wrapped main [
         "--ro-bind", $user_profile
         $user_profile
 
-        # Give the agent fresh temporary and runtime filesystems. In particular,
-        # do not expose the host D-Bus, SSH/GPG agents, Wayland, Docker, Podman,
-        # or other Unix sockets normally found below /run, /tmp, and /var/tmp.
+        # DECLARATION: Keep host session sockets out of the sandbox,
+        # including D-Bus, SSH agents and container runtimes.
         "--tmpfs", "/tmp"
         "--tmpfs", "/run"
         "--dir", "/run/user"
@@ -151,15 +140,17 @@ def --wrapped main [
         "--ro-bind", "/run/current-system/sw"
         "/run/current-system/sw"
 
-        # Bind the workspace after the private /tmp so clones there remain visible.
+        # KNOWLEDGE: Bind the workspace after the private /tmp so clones
+        # there remain visible.
         $workspace_mount
         $repository
         $repository
 
-        # Some agent command runners invoke a fixed /bin/sh before they inspect
-        # the requested command or $SHELL. Keep Nushell as the advertised
-        # interactive shell, but provide this POSIX compatibility path so those
-        # runners can reach the system profile's immutable shell.
+        # KNOWLEDGE: Some agent command runners invoke a fixed /bin/sh before
+        # they inspect the requested command or $SHELL. Keep Nushell as the
+        # advertised interactive shell, but provide this POSIX compatibility
+        # path so those runners can reach the system profile's immutable
+        # shell.
         "--dir", "/bin"
         "--symlink", "/run/current-system/sw/bin/sh"
         # no-bash-allow: Agent subprocess runners require this POSIX compatibility symlink.
@@ -167,14 +158,8 @@ def --wrapped main [
         "--dir", "/var"
         "--symlink", "../tmp"
         "/var/tmp"
-
-        # Show only processes in the sandbox's PID namespace and construct a
-        # minimal device tree rather than forwarding host devices.
         "--proc", "/proc"
         "--dev", "/dev"
-
-        # Supply only the host identity, name-service, certificate, and Nix
-        # configuration files needed by ordinary command-line networking.
         "--dir", "/etc"
         "--dir", "/etc/ssl"
         "--dir", "/etc/ssl/certs"
@@ -206,8 +191,8 @@ def --wrapped main [
             error make {msg: $"Agent state directory does not exist: ($expanded_state)"}
         }
 
-        # Agent state contains authentication plus mutable session history. It
-        # is the only host-home content deliberately made visible and writable.
+        # DECLARATION: Limit writable host state to the selected agent and
+        # workspace.
         $arguments = $arguments | append ["--bind" $expanded_state $expanded_state]
 
         if $state_env != null {
@@ -221,8 +206,9 @@ def --wrapped main [
                     msg: $"Private state subdirectory does not exist: ($private_path)"
                 }
             }
-            # A tmpfs at this location prevents a sandboxed agent from reaching
-            # a socket belonging to an agent instance outside the sandbox.
+            # KNOWLEDGE: A tmpfs at this location prevents a sandboxed agent
+            # from reaching a socket belonging to an agent instance outside
+            # the sandbox.
             $arguments = $arguments | append ["--tmpfs" $private_path]
         }
     }
@@ -239,15 +225,13 @@ def --wrapped main [
         $xdg_state_home = $expanded_root | path join "state"
         mkdir $xdg_config_home $xdg_cache_home $xdg_data_home $xdg_state_home
 
-        # One writable XDG root keeps agent-managed data, cache, and state
-        # together without exposing unrelated host XDG directories.
         $arguments = $arguments | append ["--bind" $expanded_root $expanded_root]
     }
 
     if $antigravity {
 
-        # Keep Antigravity conversations and writable workspace trust separate
-        # from those used by the host invocation.
+        # DECLARATION: Keep Antigravity conversations and writable workspace
+        # trust separate from those used by the host invocation.
         let gemini_home = $host_home | path join .gemini
         mkdir "@antigravitySandboxCache@"
         $arguments = $arguments | append [
@@ -263,7 +247,8 @@ def --wrapped main [
     let host_data_home = $env.XDG_DATA_HOME? | default ($host_home | path join ".local/share")
     let shared_skills = $host_data_home | path join "agents/skills"
     if (($state_dir != null) or ($xdg_root != null) or $antigravity) and ($shared_skills | path exists) {
-        # Make XDG-backed skill links work without exposing the rest of host data.
+        # DECLARATION: Make XDG-backed skill links work without exposing the
+        # rest of host data.
         let target_skills = $xdg_data_home | path join "agents/skills"
         let target_agents = $xdg_data_home | path join "agents"
         if $xdg_root != null {
@@ -281,9 +266,9 @@ def --wrapped main [
         let target_opencode = $xdg_config_home | path join "opencode"
         mkdir $target_opencode
 
-        # OpenCode reads global instructions from its XDG configuration
-        # directory. Expose only the shared instruction file and skill links,
-        # not the rest of the host OpenCode configuration.
+        # KNOWLEDGE: OpenCode reads global instructions from its XDG
+        # configuration directory. Expose only the shared instruction file
+        # and skill links, not the rest of the host OpenCode configuration.
         let host_instructions = $opencode_host_config | path join "AGENTS.md"
         if ($host_instructions | path exists) {
             let target = $target_opencode | path join "AGENTS.md"
@@ -298,8 +283,9 @@ def --wrapped main [
         }
     }
 
-    # The credential handoff clears the host environment before applying these
-    # options. Keep host Git configuration and Secret Service access outside.
+    # DECLARATION: The credential handoff clears the host environment before
+    # applying these options. Keep host Git configuration and Secret Service
+    # access outside.
     $arguments = $arguments | append [
         "--setenv" "HOME"
         $host_home
@@ -358,10 +344,11 @@ def --wrapped main [
 
     if not $no_nix_daemon {
 
-        # The daemon protocol is designed for mutually untrusted local users,
-        # but a trusted Nix client has powers comparable to root. Read only the
-        # system configuration here: a user-level nix.conf cannot safely prove
-        # what privileges the host daemon grants to the connecting UID.
+        # KNOWLEDGE: The daemon protocol is designed for mutually untrusted
+        # local users, but a trusted Nix client has powers comparable to
+        # root. Read only the system configuration here: a user-level
+        # nix.conf cannot safely prove what privileges the host daemon grants
+        # to the connecting UID.
         let nix_config = (
             with-env {NIX_USER_CONF_FILES: "/dev/null"} { ^nix config show }
             | lines
@@ -394,11 +381,11 @@ def --wrapped main [
             print --stderr $"warning: the host Nix build sandbox is set to '($nix_build_sandbox)'"
         }
 
-        # Expose only the daemon socket, not the rest of /nix/var. The daemon
-        # can realize store paths but cannot reveal host-home files through its
-        # protocol. Malicious repositories can still consume persistent store
-        # space, CPU, network bandwidth, and build time; use --no-nix-daemon
-        # when those capabilities are unnecessary.
+        # KNOWLEDGE: Expose only the daemon socket, not the rest of /nix/var.
+        # The daemon can realize store paths but cannot reveal host-home
+        # files through its protocol. Malicious repositories can still
+        # consume persistent store space, CPU, network bandwidth, and build
+        # time; use --no-nix-daemon when those capabilities are unnecessary.
         $arguments = $arguments | append [
             "--ro-bind" "/nix/var/nix/daemon-socket"
             "/nix/var/nix/daemon-socket"
@@ -407,8 +394,9 @@ def --wrapped main [
         ]
     }
 
-    # Give only the handoff process the token. Bubblewrap receives its setenv
-    # option over a file descriptor so the token stays out of the process list.
+    # KNOWLEDGE: Give only the handoff process the token. Bubblewrap receives
+    # its setenv option over a file descriptor so the token stays out of the
+    # process list.
     hide-env --ignore-errors GH_TOKEN GITHUB_TOKEN
     $env.DOTFILES_SANDBOX_GH_TOKEN = $github_token
     let gemini_keyring = if $antigravity {

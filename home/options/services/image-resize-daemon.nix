@@ -4,12 +4,9 @@ let
   home = config.home.homeDirectory;
 in
 {
-  # libexec is for private service helpers that should not appear on PATH.
   home.file.".local/libexec/image_resize_daemon.nu".source =
     ../../files/libexec/image_resize_daemon.nu;
 
-  # Continuously upscale newly created images that are too small for normal
-  # viewing while keeping the daemon tied to the user's default target.
   systemd.user.services.image-resize-daemon = {
     Unit = {
       Description = "Upscale small images under ${home}";

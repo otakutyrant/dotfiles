@@ -1,32 +1,24 @@
 {
   description = "otakutyrant dotfiles for NixOS and Home Manager";
 
-  # Inputs are pinned in flake.lock so rebuilds remain reproducible.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    # Track the latest releases of rapidly evolving AI agents and their clients
-    # through unstable. Prefer stable for other packages to retain audited
-    # versions longer. Review each stable package once per audited identity,
-    # and re-audit when an urgent security update changes that identity.
+    # DECLARATION: Prefer stable to retain audited package identities. Track
+    # fast-moving agents and their clients on unstable.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # #WORKAROUND: Build Zhongdou Sans from its external Git checkout while nixpkgs lacks it.
     # Date: 2026-12-18
     # Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of 30a9e695d and maintainer commit d2f48ca20, confirmation of maintainership, and human-written submission prose. The exact patch applies to master 2aba0900f; the stable-pin build passed the upstream install check and matched the selected font bytes plus OFL notice.
-    # Earlier PR https://github.com/NixOS/nixpkgs/pull/575190 remains closed without merge. Reuse the reviewed contribution rather than duplicate it.
-    # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
-    # so the lock records the tested source revision instead of an opaque path
-    # snapshot.
+    # KNOWLEDGE: Git records the tested font revision in flake.lock. Earlier
+    # submission https://github.com/NixOS/nixpkgs/pull/575190 closed without
+    # merge.
     zhongdou-sans = {
       url = "git+file:///home/otakutyrant/Projects/Zhongdou-Sans";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # Keep the shared skill collection reproducible through a pinned Git revision.
     tyrant-skills.url = "git+https://github.com/otakutyrant/tyrant-skills?ref=main";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
-      # Flake input keyword: `follows` makes Home Manager reuse this flake's
-      # `nixpkgs` input instead of bringing a separate nixpkgs revision.
-      # home-manager depends on nixpkgs so we reuse aforementioned nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -37,24 +29,18 @@
       system = "x86_64-linux";
       username = "otakutyrant";
       hostname = "nixos";
-      # Selected tools are only available or fresh enough in the unstable channel.
       unstablePackages = import inputs.nixpkgs-unstable {
         inherit system;
         config.allowUnfree = true;
       };
-      # Expose repository-local packages under `pkgs.local` without replacing
-      # similarly named packages from nixpkgs, such as GNU Tree.
+      # KNOWLEDGE: The local namespace keeps Treer distinct from GNU Tree.
       localPackagesOverlay = final: previous: {
         # #WORKAROUND: Backport LocalSend's colored tray icon for light panels.
         # Date: 2026-12-18
         # Status: https://github.com/localsend/localsend/pull/3879 Open. The pinned package remains 1.18.0 and released 1.19.1 still uses the white icon in its Linux tray helper. Wait for the colored-icon change to ship in the selected package and retest the light-panel tray.
-        # Backport the colored Linux tray icon until the pinned package includes it.
-        # https://github.com/localsend/localsend/pull/3879
         localsend = previous.localsend.overrideAttrs (old: {
           patches = (old.patches or [ ]) ++ [ ./home/pkgs/localsend-tray-contrast.patch ];
         });
-        # Make the secondary package set available through the ordinary `pkgs`
-        # argument instead of passing a separate module argument everywhere.
         unstable = unstablePackages;
 
         local = {
@@ -63,13 +49,13 @@
           # #WORKAROUND: Preserve pending Ironbar monitors when Wayland removes old outputs during S3 resume.
           # Date: 2026-12-18
           # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under https://github.com/JakeStanger/ironbar/blob/master/CONTRIBUTING.md#ai-policy. The owner committed to reviewing first. Private review head d71cc6aea on upstream 0e2c997 includes the fix, regression and equivalent Clippy correction. Upstream formatting, no-default-features build, strict default Clippy and focused regression all pass. Obtain genuine review and hand-written submission prose before publication, then package and physically retest S3.
-          # GDK can announce replacements before removal of the old outputs. Keep the
-          # patch until the pinned release passes physical resume without it.
+          # KNOWLEDGE: GDK can announce replacements before removing the old
+          # outputs.
           ironbar = previous.ironbar.overrideAttrs (old: {
             patches = (old.patches or [ ]) ++ [ ./home/pkgs/ironbar-resume-monitor-pairing.patch ];
           });
-          # Keep Kimi's Node.js and pnpm build inputs on the same pinned
-          # unstable package set as the application derivation.
+          # DECLARATION: Keep Kimi's Node.js and pnpm build inputs on the
+          # same pinned unstable package set as the application derivation.
           kimi-code = unstablePackages.callPackage ./home/pkgs/kimi-code.nix { };
           nmrs = final.callPackage ./home/pkgs/nmrs.nix { };
           nur = final.callPackage ./home/pkgs/nur.nix { };
@@ -80,23 +66,21 @@
           waysip = final.callPackage ./home/pkgs/waysip.nix { };
           wdotool = final.callPackage ./home/pkgs/wdotool.nix { };
           wkeys = final.callPackage ./home/pkgs/wkeys.nix { };
-          # This temporary input replaces home/pkgs/zhongdou-sans.nix until the
-          # package is available directly as pkgs.zhongdou-sans in nixpkgs.
           zhongdou-sans = inputs.zhongdou-sans.packages.${system}.default;
 
           nwg-notifications = final.callPackage ./home/pkgs/nwg-notifications.nix { };
         };
       };
-      # Keep repository tooling separate from the installed Home Manager
-      # profile so a checkout can run its checks through `nix develop`.
+      # DECLARATION: Keep development tools independent of the installed user
+      # profile.
       developmentPackages = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
         overlays = [ localPackagesOverlay ];
       };
-      # Panoptor requires Process Compose 1.122.0 for native file watching.
+      # KNOWLEDGE: Panoptor requires Process Compose 1.122.0 for native file
+      # watching.
       panoptorProcessCompose = developmentPackages.process-compose;
-      # These arguments are needed by the shared Home Manager module.
       homeSpecialArgs = {
         inherit username;
         tyrantSkills = inputs.tyrant-skills;
@@ -171,7 +155,8 @@
             ]
           );
 
-        # Exercise the actual desktop files selected by both Home Manager modes.
+        # EXPLANATION: Exercise the actual desktop files selected by both
+        # Home Manager modes.
         wps-desktop-entry-fixtures =
           let
             entries = [
@@ -215,14 +200,16 @@
             ]
           );
 
-        # Validate the same rendered scripts Home Manager installs. This output
-        # builds templates only; it does not activate or execute session code.
+        # EXPLANATION: Validate the same rendered scripts Home Manager
+        # installs. This output builds templates only; it does not activate
+        # or execute session code.
         workflow-templates =
           let
             homeConfig = inputs.self.homeConfigurations.${username}.config;
             extraEnvText = homeConfig.programs.nushell.extraEnv;
-            # builtins.match drops the store-path context, which let linkFarm
-            # create a dangling symlink instead of realizing this template.
+            # KNOWLEDGE: builtins.match drops the store-path context, which
+            # let linkFarm create a dangling symlink instead of realizing
+            # this template.
             extraEnv = inputs.nixpkgs.lib.addContextFrom extraEnvText (
               builtins.elemAt (builtins.match "source-env (.*)" extraEnvText) 0
             );
@@ -311,7 +298,8 @@
       };
 
       homeConfigurations.${username} = inputs.home-manager.lib.homeManagerConfiguration {
-        # Standalone Home Manager needs unfree packages for this user profile.
+        # EXPLANATION: Standalone Home Manager needs unfree packages for this
+        # user profile.
         pkgs = import inputs.nixpkgs {
           inherit system;
           config.allowUnfree = true;

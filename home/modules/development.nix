@@ -4,10 +4,8 @@ let
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
 in
 {
-  # Editors, language tooling, compilers, and developer services. Within each
-  # language, list compilers or interpreters, runtimes, package managers,
-  # decluttering tools, linters, type checkers, formatters, testers, then
-  # language servers. Project test runners stay with their uv or pnpm manifests.
+  # DECLARATION: Group tools by language, from runtimes through language
+  # servers. Run project tests through their uv or pnpm manifests.
   home.packages = [
     ## Editor
     pkgs.neovim
@@ -15,75 +13,78 @@ in
 
     ## Database
     pkgs.postgresql
-    pkgs.prisma-engines # Provides Prisma schema-engine for NixOS.
-    pkgs.prisma-language-server # May delegate to a project Prisma CLI.
+    pkgs.prisma-engines
+    # KNOWLEDGE: The server can delegate to a project Prisma CLI.
+    pkgs.prisma-language-server
 
     ## Python
-    pkgs.python3 # Python interpreter and runtime.
-    pkgs.uv # Package manager.
-    (noNetwork pkgs.python3Packages.vulture) # Finds unused Python code.
-    (noNetwork pkgs.ruff) # Python linter, formatter, and diagnostic language server.
-    (noNetwork pkgs.basedpyright) # Python type checker and language server.
-    # Project pytest versions run through uv.
+    pkgs.python3
+    pkgs.uv
+    (noNetwork pkgs.python3Packages.vulture)
+    (noNetwork pkgs.ruff)
+    (noNetwork pkgs.basedpyright)
 
     ## TypeScript
-    (noNetwork pkgs.typescript) # TypeScript compiler and type checker.
-    pkgs.nodejs # JavaScript runtime for TypeScript tooling.
-    pkgs.pnpm # NPM package manager.
-    (noNetwork pkgs.oxlint) # JavaScript and TypeScript linter; also serves Neovim diagnostics.
-    pkgs.prettier # Shared formatter for TypeScript, JavaScript, and web formats.
-    # Project Vitest versions run through pnpm.
+    (noNetwork pkgs.typescript)
+    pkgs.nodejs
+    pkgs.pnpm
+    (noNetwork pkgs.oxlint)
+    pkgs.prettier
     (noNetwork pkgs.typescript-language-server)
-    pkgs.vscode-langservers-extracted # JSON schemas can be loaded over HTTP.
+    # KNOWLEDGE: These servers fetch JSON schemas over HTTP.
+    pkgs.vscode-langservers-extracted
     (noNetwork pkgs.tailwindcss-language-server)
 
     ## Rust
-    pkgs.rustup # Rust toolchain manager; provides rustc, Clippy, rustfmt, Cargo test, and rust-analyzer proxies.
+    # KNOWLEDGE: Rustup supplies proxies for Cargo, Clippy, rustfmt and
+    # rust-analyzer.
+    pkgs.rustup
 
     ## C/C++
-    pkgs.gcc # Provides `cc` for tools that expect a compiler on PATH.
+    pkgs.gcc
 
     ## Shell
-    (noNetwork pkgs.shellcheck) # Linter for the remaining POSIX desktop-session script.
-    (noNetwork pkgs.shfmt) # Formatter for maintained sh and Bash scripts.
+    (noNetwork pkgs.shellcheck)
+    (noNetwork pkgs.shfmt)
 
     ## Lua
-    pkgs.lua # Lua interpreter and runtime.
-    (noNetwork pkgs.selene) # Lua linter.
-    pkgs.stylua # Lua formatter.
-    (noNetwork pkgs.lua-language-server) # Lua editor diagnostics and completion.
+    pkgs.lua
+    (noNetwork pkgs.selene)
+    pkgs.stylua
+    (noNetwork pkgs.lua-language-server)
 
-    ## Nix, note that installing Nix causes conflicts, so it is not included here.
-    (noNetwork pkgs.deadnix) # Finds unused Nix bindings and arguments for decluttering.
-    (noNetwork pkgs.statix) # Linter for suspicious or non-idiomatic Nix expressions.
-    (noNetwork pkgs.nixfmt) # Nix formatter.
-    pkgs.nixd # Nix language server.
+    # KNOWLEDGE: Installing Nix here conflicts with the system installation.
+    (noNetwork pkgs.deadnix)
+    (noNetwork pkgs.statix)
+    (noNetwork pkgs.nixfmt)
+    pkgs.nixd
 
     ## Nushell
-    pkgs.nushell # Interpreter also selected by programs.nushell.
-    (noNetwork pkgs.nu-lint) # Nushell linter for style and unused code.
-    (noNetwork pkgs.nufmt) # Nushell formatter.
+    pkgs.nushell
+    (noNetwork pkgs.nu-lint)
+    (noNetwork pkgs.nufmt)
 
     ## YAML
-    (noNetwork pkgs.yamllint) # YAML linter.
-    pkgs.prettier # Formats YAML and the other web formats configured in Neovim.
-    pkgs.yaml-language-server # SchemaStore catalogs and schemas can be downloaded.
+    (noNetwork pkgs.yamllint)
+    pkgs.prettier
+    # KNOWLEDGE: SchemaStore catalogs and schemas require network access.
+    pkgs.yaml-language-server
 
     ## TOML
-    (noNetwork pkgs.taplo) # TOML linter, formatter, and language server in one package.
+    (noNetwork pkgs.taplo)
 
     ## Workflow and desktop files
-    (noNetwork pkgs.actionlint) # Linter for GitHub Actions workflows.
-    (noNetwork pkgs.desktop-file-utils) # Provides desktop-file-validate for launcher entries.
+    (noNetwork pkgs.actionlint)
+    (noNetwork pkgs.desktop-file-utils)
 
     ## Code review
-    (noNetwork pkgs.difftastic) # Provides difft for syntax-aware diffs.
+    (noNetwork pkgs.difftastic)
 
     ## SAST
-    pkgs.codeql # Static analysis for source-code security reviews.
+    pkgs.codeql
 
-    ## Command sandbox
-    # sandbox constructs a minimal filesystem view for untrusted projects.
+    # EXPLANATION: Bubblewrap provides the sandbox launcher's mount
+    # isolation.
     pkgs.bubblewrap
   ];
 }

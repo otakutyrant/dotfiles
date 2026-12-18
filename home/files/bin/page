@@ -4,7 +4,8 @@
 # contains the complete output.
 def --wrapped main [...args: string] {
     let wrapper = $env.HOME | path join ".local/bin/page" | path expand
-    # Skip this wrapper because ~/.local/bin comes before the real `page` in PATH.
+    # KNOWLEDGE: Skip this wrapper because ~/.local/bin comes before the real
+    # `page` in PATH.
     let real_page = (
         $env.PATH
         | each {|dir| $dir | path join "page" }
@@ -17,7 +18,6 @@ def --wrapped main [...args: string] {
         return
     }
 
-    # Collect piped input before starting the pager's interactive UI.
     let input = open --raw /dev/stdin | collect
     $input | ^$real_page ...$args
 }

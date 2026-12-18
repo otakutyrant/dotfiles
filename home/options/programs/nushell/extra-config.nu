@@ -1,5 +1,5 @@
-# Nushell is case-insensitive in environment variables, and if I set http_proxy
-# and https_proxy, Nushell will discard HTTP_PROXY and HTTPS_PROXY.
+# KNOWLEDGE: Nushell treats environment names case-insensitively. Lowercase
+# proxy names would displace their uppercase equivalents.
 def --env envproxy [] {
     $env.http_proxy = "http://127.0.0.1:7890"
     $env.https_proxy = "http://127.0.0.1:7890"
@@ -107,8 +107,9 @@ def git-push-subdirs [directory?: path, --dry-run] {
                 return {path: $path, result: failed, detail: "Could not read upstream configuration"}
             }
 
-            # Specify one branch so push.default and remote push refspecs cannot
-            # publish additional branches. Ordinary pushes retain Git's checks.
+            # KNOWLEDGE: Specify one branch so push.default and remote push
+            # refspecs cannot publish additional branches. Ordinary pushes
+            # retain Git's checks.
             let options = if $dry_run { [--dry-run] } else { [] }
             let pushed = (^git -C $path push ...$options -- ($remote.stdout | str trim) $"HEAD:($target.stdout | str trim)" | complete)
             {

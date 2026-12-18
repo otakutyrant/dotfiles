@@ -1,10 +1,10 @@
 local plenary = {
-    "nvim-lua/plenary.nvim", -- The primary library in Neovim community.
+    "nvim-lua/plenary.nvim",
     lazy = true,
 }
 
 local nui = {
-    "MunifTanjim/nui.nvim", -- UI Component Library for Neovim.
+    "MunifTanjim/nui.nvim",
     lazy = true,
 }
 

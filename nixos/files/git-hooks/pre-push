@@ -1,7 +1,7 @@
 #!/run/current-system/sw/bin/nu
 
-# Guard main and master even in repositories without server-side rulesets.
-# This is a local tripwire: Git can skip hooks with --no-verify or a config override.
+# KNOWLEDGE: This local guard can be bypassed with --no-verify or a Git
+# configuration override. Only server-side rules can enforce branch protection.
 for update in (/run/current-system/sw/bin/cat | lines) {
     let fields = $update | split row ' '
     if ($fields | length) != 4 {
@@ -25,9 +25,8 @@ for update in (/run/current-system/sw/bin/cat | lines) {
         continue
     }
 
-    # An unavailable remote commit is treated as unsafe rather than guessed to
-    # be an ancestor; the hook never fetches or executes remote repository code.
-    # Keep Git external even if an interactive Nushell config defines a git alias.
+    # DECLARATION: Reject unknown ancestry without fetching the remote commit.
+    # KNOWLEDGE: ^git bypasses interactive Nushell aliases.
     # nu-lint-ignore: remove_hat_not_builtin
     let ancestry = (^git merge-base --is-ancestor $remote_oid $local_oid | complete)
     if $ancestry.exit_code != 0 {

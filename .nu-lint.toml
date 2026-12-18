@@ -1,6 +1,5 @@
-# nu-lint is intentionally scoped to stable correctness and ownership rules.
-# Its full experimental catalog currently emits hundreds of style suggestions
-# for command wrappers where external-process behavior is deliberate.
+# DECLARATION: Limit nu-lint to stable correctness and ownership checks.
+# Command wrappers deliberately delegate work to external processes.
 [groups]
 idioms = "off"
 parsing = "off"

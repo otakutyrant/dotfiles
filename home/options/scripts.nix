@@ -12,16 +12,14 @@ let
   };
 in
 {
-  # Install personal executable scripts explicitly instead of discovering an
-  # old Stow directory tree from the main Home Manager configuration.
   home.file.".local/bin" = {
     source = ../files/bin;
     recursive = true;
   };
 
-  # These launchers need evaluated paths; keep their source templates separate
-  # from scripts installed verbatim so no profile layout or XDG default leaks
-  # into the raw source.
+  # KNOWLEDGE: These launchers need evaluated paths; keep their source
+  # templates separate from scripts installed verbatim so no profile layout
+  # or XDG default leaks into the raw source.
   home.file.".local/bin/gh" = {
     source = pkgs.replaceVars ../files/libexec/gh.nu {
       inherit secretTool;

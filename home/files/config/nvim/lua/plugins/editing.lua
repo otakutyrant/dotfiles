@@ -1,21 +1,18 @@
--- Advanded comment support
 local comment = {
     "numToStr/Comment.nvim",
     opts = {},
     event = "VeryLazy",
 }
 
--- Enhance pairs editing.
 local surround = {
     "kylechui/nvim-surround",
     opts = {},
-    version = "*", -- Use for stability; omit to use `main` branch for the latest features.
+    version = "*",
     event = "VeryLazy",
 }
 
--- Route buffers to external formatters without encoding project style here.
--- Each formatter receives the file path and resolves configuration from the
--- project working tree when it supports project-local configuration.
+-- DECLARATION: Let project configuration determine formatting for each
+-- buffer.
 local conform = {
     "stevearc/conform.nvim",
     event = "BufWritePre",

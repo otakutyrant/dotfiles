@@ -7,6 +7,6 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
-  # PipeWire uses rtkit for low-latency real-time scheduling.
+  # KNOWLEDGE: PipeWire uses rtkit for low-latency real-time scheduling.
   security.rtkit.enable = true;
 }

@@ -80,9 +80,10 @@ def resize-image [path: string, target_short_side: int] {
     }
     let temp_path = (mktemp --tmpdir-path $parent --suffix $suffix $".($parsed.stem)-XXXXXX")
     let job_path = (mktemp --suffix .json image-resize-job-XXXXXX)
-    # Probe first so the resize can constrain the actual shorter axis. Imageflow's
-    # `larger_than` mode targets the longer axis for non-square images, which can
-    # leave the shorter side below the requested size.
+    # KNOWLEDGE: Probe first so the resize can constrain the actual shorter
+    # axis. Imageflow's `larger_than` mode targets the longer axis for
+    # non-square images, which can leave the shorter side below the requested
+    # size.
     let probe_job = {
         io: [
             {io_id: 0, direction: "in", io: "placeholder"}

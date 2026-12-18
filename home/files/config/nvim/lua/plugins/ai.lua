@@ -1,9 +1,10 @@
 local avante = {
     "yetone/avante.nvim",
     event = "VeryLazy",
-    version = false, -- Never set this value to "*"!
+    -- DECLARATION: Follow Avante's development branch instead of release
+    -- tags.
+    version = false,
     opts = {
-        -- provider = "gemini",
         provider = "openrouter",
         providers = {
             openrouter = {

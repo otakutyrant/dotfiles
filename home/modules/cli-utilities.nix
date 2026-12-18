@@ -8,48 +8,45 @@ let
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
 in
 {
-  # Small command-line and desktop integration utilities used across workflows.
   home.packages = [
-    config.programs.git.package # Distributed version control system.
-    pkgs.gh # GitHub client and Git credential helper.
-    (noNetwork pkgs.libsecret) # secret-tool talks to the local Secret Service.
-    pkgs.git-lfs # A Git extension for large files.
+    config.programs.git.package
+    pkgs.gh
+    # KNOWLEDGE: secret-tool reaches the local Secret Service over D-Bus.
+    (noNetwork pkgs.libsecret)
+    pkgs.git-lfs
 
-    config.programs.ssh.package # SSH client and related secure-shell utilities.
+    config.programs.ssh.package
 
-    (noNetwork pkgs.file) # Yazi uses this command to detect file types and MIME types.
-    (noNetwork pkgs.jq) # JSON processor for repository scripts and interactive queries.
+    # EXPLANATION: Yazi uses file for MIME detection.
+    (noNetwork pkgs.file)
+    (noNetwork pkgs.jq)
 
-    config.programs.direnv.package # Per-directory environment loader.
+    config.programs.direnv.package
 
-    # `openai-whisper` is accurate, but it brings a heavier Python stack and does not support GPU.
-    # `whisper-ctranslate2` can be fast, but its Python/CUDA dependency surface is larger.
-    # `whisperx` is useful for word timestamps and diarization, but it is overkill for normal SRT files.
-    # `whisper-cpp-vulkan` is a useful non-CUDA fallback, but CUDA is better for this NVIDIA machine.
+    # DECLARATION: Use CUDA on this NVIDIA host for SRT transcription without
+    # a separate Python stack.
     (pkgs.whisper-cpp.override {
       cudaSupport = true;
     })
 
-    # Rust-powered
-    config.programs.nushell.package # Shell.
-    config.programs.starship.package # Cross-shell command prompt.
-    pkgs.local.nur # Task runner.
-    pkgs.page # Pager, based on Neovim.
-    (noNetwork pkgs.ouch) # Archive compression and extraction, also used for Yazi previews.
-    (noNetwork pkgs.vimv) # Batch files renamer, based on Neovim.
-    (noNetwork pkgs.scc) # Source code lines counter.
-    (noNetwork pkgs.local.tree) # Treer, optimized for document comments.
-    (noNetwork pkgs.gnused) # Maintained stream editor for in-place text replacement.
-    pkgs.macchina # System information shower, an alternative to lsb-release.
-    (noNetwork pkgs.clipcat) # Clipboard manager with Wayland history support.
-    pkgs.rqbit # BitTorrent client.
+    config.programs.nushell.package
+    config.programs.starship.package
+    pkgs.local.nur
+    pkgs.page
+    # EXPLANATION: Yazi uses ouch for archive previews.
+    (noNetwork pkgs.ouch)
+    (noNetwork pkgs.vimv)
+    (noNetwork pkgs.scc)
+    (noNetwork pkgs.local.tree)
+    (noNetwork pkgs.gnused)
+    pkgs.macchina
+    (noNetwork pkgs.clipcat)
+    pkgs.rqbit
 
-    # Media tools, Rust-powered
-    pkgs.local.imageflow # Image tool, an alternative to ImageMagick.
-    pkgs.local.oximedia # Video converter, an alternative to ffmpeg or mediainfo.
-    (noNetwork pkgs.wiremix) # Rust terminal mixer for stream volumes, routing, and device profiles.
+    pkgs.local.imageflow
+    pkgs.local.oximedia
+    (noNetwork pkgs.wiremix)
 
-    # Miscellanea
-    pkgs.scowl # English words.
+    pkgs.scowl
   ];
 }

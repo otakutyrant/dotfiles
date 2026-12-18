@@ -12,12 +12,11 @@
 }:
 
 let
-  # Kimi Code's native executable requires Node.js 24.15.0 or newer.
+  # KNOWLEDGE: Kimi Code's native executable requires Node.js 24.15.0 or
+  # newer.
   nodejs-slim = nodejs-slim_24;
-  # Upstream targets pnpm 10; the current stable pnpm_10 receives security
-  # fixes without moving this build to the incompatible pnpm 12 default.
-  # Override pnpm's supported slim runtime argument to avoid its legacy
-  # `nodejs` compatibility warning during Home-Manager evaluation.
+  # KNOWLEDGE: Kimi targets pnpm 10. Pass nodejs-slim to avoid the deprecated
+  # nodejs argument.
   pnpm = pnpm_10.override { inherit nodejs-slim; };
   src = fetchFromGitHub {
     owner = "MoonshotAI";

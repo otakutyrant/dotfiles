@@ -32,8 +32,9 @@ def count_good_nodes(value):
 
 
 def successful_bootstraps(log):
-    # The original failure was "no successful lookups" from the bootstrap hosts.
-    # Good peer counts vary with the random node ID and the public DHT network.
+    # KNOWLEDGE: The original failure was "no successful lookups" from the
+    # bootstrap hosts. Good peer counts vary with the random node ID and the
+    # public DHT network.
     text = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(errors="replace"))
     return {
         name
