@@ -22,11 +22,16 @@ def "main config" [] {
       inherit (c.xdg.portal.config) sway;
       picker = c.xdg.portal.wlr.settings.screencast;
       pickerPath = c.systemd.user.services.xdg-desktop-portal-wlr.path;
+      pickerOutputs = map (p: p.drvPath + "^" + p.outputName) c.systemd.user.services.xdg-desktop-portal-wlr.path;
     }'
     assert equal ($config.sway | get 'org.freedesktop.impl.portal.ScreenCast') wlr
     assert equal ($config.sway | get 'org.freedesktop.impl.portal.Screenshot') wlr
     assert equal $config.picker.chooser_type dmenu
     let picker = $config.picker.chooser_cmd | split row ' ' | first
+    checked (
+        ^nix build --no-update-lock-file --no-link ...$config.pickerOutputs
+        | complete
+    ) 'Portal service PATH build' | ignore
     # Resolve the configured executable against the service's own PATH.
     let resolved = if ($picker | path type) == file {
         [$picker]
@@ -53,6 +58,10 @@ def "main mime" [] {
         ^nix build --no-update-lock-file --no-link --print-out-paths '.#homeConfigurations.otakutyrant.config.home.path'
         | complete
     ) 'Home Manager profile build' | str trim
+    checked (
+        ^nix build --no-update-lock-file --no-link '.#homeConfigurations.otakutyrant.pkgs.glib.bin'
+        | complete
+    ) 'GIO build' | ignore
     let glib = eval-config '.#homeConfigurations.otakutyrant' 'h: h.pkgs.glib.bin.outPath'
     let gio = $glib | path join bin gio
     let directory = ^mktemp --directory | str trim
@@ -177,6 +186,10 @@ def "main screenshot" [] {
 
 # Exercise the real CSS language server in a private Neovim configuration.
 def "main css" [] {
+    checked (
+        ^nix build --no-update-lock-file --no-link '.#homeConfigurations.otakutyrant.pkgs.neovim' '.#homeConfigurations.otakutyrant.pkgs.vscode-langservers-extracted'
+        | complete
+    ) 'Neovim and CSS language server build' | ignore
     let tools = eval-config '.#homeConfigurations.otakutyrant' 'h: { nvim = h.pkgs.neovim.outPath; cssls = h.pkgs.vscode-langservers-extracted.outPath; }'
     let nvim = $tools.nvim | path join bin nvim
     let cssls = $tools.cssls | path join bin vscode-css-language-server
@@ -220,6 +233,10 @@ def "main database" [] {
     assert ('ci_development' in $config.databases and 'ci_test' in $config.databases)
     # The migration must run after database setup, not as the server's postStart.
     assert (not ($config.earlyHook | str contains 'ALTER DATABASE "ci_development"'))
+    checked (
+        ^nix build --no-update-lock-file --no-link '.#nixosConfigurations.nixos.config.services.postgresql.package'
+        | complete
+    ) 'PostgreSQL build' | ignore
     let bin = $config.package | path join bin
     let initdb = $bin | path join initdb
     let pg_ctl = $bin | path join pg_ctl
