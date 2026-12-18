@@ -16,7 +16,14 @@ def test-startup [fixtures: path, directory: path]: nothing -> nothing {
         let actual = $env | select XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_DATA_DIRS
         let inherited = $env.FIXTURE_SHARE | path join nvim/site/session-environment-fixture
         let lookup = ("lua if vim.fn.globpath(vim.o.runtimepath, 'session-environment-fixture') ~= " + ($inherited | to json --raw) + " then vim.cmd.cquit() end")
-        let result = (^$env.FIXTURE_NVIM --headless -u NONE -i NONE -n --cmd $lookup +qa | complete)
+        let result = with-env {
+            XDG_CONFIG_HOME: ($env.HOME | path join config)
+            XDG_CACHE_HOME: ($env.HOME | path join cache)
+            XDG_DATA_HOME: ($env.HOME | path join data)
+            XDG_STATE_HOME: ($env.HOME | path join state)
+        } {
+            ^$env.FIXTURE_NVIM --headless -u NONE -i NONE -n --cmd $lookup +qa | complete
+        }
         if $result.exit_code != 0 or ($result.stderr | str contains "E79:") or ($result.stderr | str contains "Error detected") {
             error make {msg: $"Neovim runtime lookup failed, exit code ($result.exit_code): ($result.stderr)"}
         }

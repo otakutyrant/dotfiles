@@ -1,6 +1,7 @@
 """Exercise the rendered magnet-handler entrypoint against a local HTTP fixture."""
 
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -48,7 +49,7 @@ class MagnetHandlerTest(unittest.TestCase):
 
     def check_handler(self, directory, port, requests, response):
         nu = shutil.which("nu")
-        curl = shutil.which("curl")
+        curl = os.environ.get("DOTFILES_TEST_CURL") or shutil.which("curl")
         self.assertIsNotNone(nu)
         self.assertIsNotNone(curl)
         commands = directory / "commands.jsonl"

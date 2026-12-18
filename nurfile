@@ -458,11 +458,44 @@ export def "nur test-nushell-diagnostics" [] {
     }
 }
 
+# Exercise the magnet handler with the pinned curl and a private HTTP endpoint.
+export def "nur test-rqbit-magnet-handler" [] {
+    let result = (
+        ^nix build --no-update-lock-file --no-link --print-out-paths .#homeConfigurations.otakutyrant.pkgs.curl.bin
+        | complete
+    )
+    ensure-success $result "rqbit magnet-handler test dependency"
+    let curl = $result.stdout | str trim | path join "bin" "curl"
+    with-env {DOTFILES_TEST_CURL: $curl} {
+        ^python3 -B tasks/test_rqbit_magnet_handler.py
+    }
+}
+
+# Check the native XDG session exports and warm/cold Nushell startup.
+export def "nur test-session-environment" [] {
+    ^nu --no-config-file tasks/test_session_environment.nu
+}
+
+# Check screenshot selection with deterministic compositor and capture fixtures.
+export def "nur test-screenshot-selection" [] {
+    ^nu --no-config-file tasks/test-desktop-regressions.nu screenshot
+}
+
+# Exercise native desktop interfaces, pinned packages and a private database.
+# These integration checks may build the full Home Manager profile.
+export def "nur test-desktop-integration" [] {
+    ^nu --no-config-file tasks/test-desktop-regressions.nu
+    ^nu --no-config-file tasks/test-obs-wayland.nu
+}
+
 # Run all deterministic repository tests.
 export def "nur test" [] {
     nur test-architecture
     nur test-nushell-diagnostics
     nur test-sandbox-shell
+    nur test-rqbit-magnet-handler
+    nur test-session-environment
+    nur test-screenshot-selection
 }
 
 # Run repository structure, raw-data, and deterministic fixture checks.

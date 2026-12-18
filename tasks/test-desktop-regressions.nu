@@ -280,8 +280,7 @@ def "main database" [] {
                 # nu-lint-ignore: redundant_nu_subprocess
                 checked (^nu --no-config-file -c $config.migration | complete) 'Run the post-setup migration' | ignore
                 let after = checked (^$psql -XAt --set ON_ERROR_STOP=1 --command $query | complete) 'Read migrated database ownership' | lines
-                let owners = $after | each {|row| $row | split row '|' | last }
-                assert (($owners | uniq | length) == 1 and ($owners | first) in $config.users)
+                assert equal $after ['ci_development|otakutyrant' 'ci_test|otakutyrant']
             }
         }
     } catch {|failure|
