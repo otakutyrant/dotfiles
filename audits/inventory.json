@@ -3827,7 +3827,7 @@
     {
       "id": "module/home/options/programs/default.nix",
       "priority": 2,
-      "version": "sha256:04e7ca8b2e4bbeb1ed91f8f4f7cc339da381a9026701bc8f9d543ee89420aed0",
+      "version": "sha256:934857fe0922740a69c574d6c5e90dd5a5aa750e3d8c5d37745fc57ebe69593b",
       "location": "home/options/programs/default.nix",
       "contexts": "Anki, Calibre, OBS, btop, and network-isolated fd and ripgrep program options",
       "audit": "— / —; pending"
@@ -6911,16 +6911,16 @@
         "asOf": "2026-11-29T20:08:13Z"
       },
       "priority": 2,
-      "version": "32.1.2",
+      "version": "32.2.2",
       "location": "home/options/programs/default.nix",
-      "contexts": "declaration: obs-studio",
+      "contexts": "native Wayland OBS from pinned nixpkgs",
       "audit": "— / —; pending",
       "variants": [
         {
           "name": "obs-studio",
-          "path": "/nix/store/kg7hjy9kf4plglvvpqazmvwh61grjnyi-obs-studio-32.1.2",
-          "version": "32.1.2",
-          "scope": "declaration: obs-studio",
+          "path": "/nix/store/13x5n0by17hpm1701jaczrlg2596kk50-obs-studio-32.2.2",
+          "version": "32.2.2",
+          "scope": "native Wayland OBS from pinned nixpkgs",
           "declarations": [
             "home/options/programs/default.nix"
           ]
