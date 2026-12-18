@@ -5,8 +5,8 @@ $env.PATH = (@sessionPath@ | append $env.PATH | uniq)
 
 # #WORKAROUND: Use the packaged Prisma schema engine when it is on the Nushell PATH.
 # Date: 2026-12-18
-# Status: Pending. The pinned schema-engine is available, but project-local Prisma can bypass the nixpkgs CLI wrapper. Preserve the project's explicit engine selection before falling back to PATH.
-# Prisma's downloaded schema engine is not reliable on NixOS.
+# Status: https://github.com/prisma/orm/pull/30440 Merged into v7 after stable 7.10.1. A synthetic npm-local 7.10.1 migration required the pinned or explicitly selected engine; preview 7.11.0-dev.18 auto-selected its checksum-verified Debian OpenSSL 3 engine and generated the same SQL without the override. Retain the fallback until the fix ships in a stable release and passes the same test.
+# Prisma's stable npm CLI lacks precompiled NixOS schema engines.
 if ($env.PRISMA_SCHEMA_ENGINE_BINARY? | is-empty) {
     let schema_engine = (which schema-engine | get path)
     if (($schema_engine | length) > 0) {
