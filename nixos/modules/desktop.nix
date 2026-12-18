@@ -27,12 +27,13 @@ in
     enable = true;
     # #WORKAROUND: Patch ReGreet's GTK layout because its settings do not support a shared left column.
     # Date: 2026-12-18
-    # Status: https://github.com/rharish101/ReGreet/issues/180 Open, no feedback; 0.5.0 and main 3190584 lack the layout option.
-    # ReGreet uses independent centered overlay children. GTK 4.24.1 accepts
-    # CSS margins and transforms, but rejects halign, valign, display, order,
-    # flex-direction and grid-row as unknown properties; styling cannot
-    # reparent those widgets into a shared column. The patched demo mapped on
-    # private headless Sway. Keep the patch until equivalent layout support ships.
+    # Status: https://github.com/rharish101/ReGreet/pull/181 Open; d36dd8e passes local upstream hooks and private headless Sway tests. CI action_required; await merge and release.
+    # ReGreet 0.5.0 uses independent centered overlay children. GTK 4.24.1
+    # CSS cannot reparent them. The candidate implements issue #180 with an
+    # opt-in shared column. Its default demo matches the unmodified main
+    # screenshot byte-for-byte.
+    # Keep the patch until the selected release supports the layout and the
+    # downstream clock, form and power styling has been verified.
     package = pkgs.regreet.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ ../files/greetd/regreet-layout.patch ];
     });
