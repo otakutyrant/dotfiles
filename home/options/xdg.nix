@@ -12,13 +12,11 @@ let
   # fills in package executables and evaluated XDG paths while building the
   # profile, avoiding hardcoded default locations in deployed configuration.
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
-  # #WORKAROUND: Send magnet downloads through rqbit's HTTP API after removal of the submit CLI.
-  # Date: 2026-12-18
-  # Status: https://github.com/ikatson/rqbit/pull/403 The upstream change intentionally removed implicit server submission after #402. Pinned 9.1.0 downloaded a synthetic magnet through POST /torrents from an isolated local peer. Keep the bridge until a supported explicit server client is available.
-  # Retire this bridge when a supported CLI can submit to the running server.
-  # rqbit 9 no longer has a CLI option for submitting downloads to a running
-  # server, so bridge desktop magnet links to its HTTP API. Keep the source
-  # template out of PATH and substitute only immutable package paths.
+  # rqbit's stateful server documents POST /torrents for magnet submission.
+  # https://github.com/ikatson/rqbit/blob/v9.1.0/README.md#add-torrent-through-http-api
+  # The desktop handler starts the service and uses this supported API; the
+  # download CLI is intentionally stateless (https://github.com/ikatson/rqbit/pull/403).
+  # Keep the source template out of PATH and substitute immutable package paths.
   rqbitMagnetHandler = renderTemplate ../files/libexec/rqbit_magnet_handler.nu {
     curl = "${pkgs.curl}/bin/curl";
     notifySend = "${pkgs.libnotify}/bin/notify-send";
