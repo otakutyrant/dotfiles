@@ -3726,7 +3726,7 @@
     {
       "id": "definition/home/pkgs/oximedia.nix",
       "priority": 2,
-      "version": "sha256:ce52c413cee2cc6efd7b6b9a9d17e64703709ebe4176ed10087c9dcad8b88912",
+      "version": "sha256:241448a569bbe8a55115ecab29777a23caba32d4fb3eb3248b46d021116a7d57",
       "location": "home/pkgs/oximedia.nix",
       "contexts": "local derivation; selection recorded in package rows",
       "audit": "— / —; pending; incomplete Kimi attempt dropped 2026-12-11 when the user paused audits"
@@ -7005,13 +7005,13 @@
       "variants": [
         {
           "name": "oximedia",
-          "path": "/nix/store/b1cgzqi6xiawa2fsfdx8w12bz0706g5b-oximedia-0.2.1",
+          "path": "/nix/store/mqg693flli0bw76skm87wz04hh9y7fyz-oximedia-0.2.1",
           "version": "0.2.1",
           "scope": "home"
         },
         {
           "name": "oximedia",
-          "path": "/nix/store/b1cgzqi6xiawa2fsfdx8w12bz0706g5b-oximedia-0.2.1",
+          "path": "/nix/store/mqg693flli0bw76skm87wz04hh9y7fyz-oximedia-0.2.1",
           "version": "0.2.1",
           "scope": "declaration: local.oximedia",
           "declarations": [

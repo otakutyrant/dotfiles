@@ -25,10 +25,6 @@ rustPlatform.buildRustPackage {
     "--bin"
     "oximedia"
   ];
-  # #EXCUSE: The local recipe skips upstream tests.
-  # Date: 2026-12-18
-  # Status: Check the released CLI crate's test dependencies and enable its runnable suite.
-  doCheck = false;
 
   meta = {
     description = "Pure Rust multimedia processing command-line tool";
