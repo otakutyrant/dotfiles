@@ -171,6 +171,50 @@
             ]
           );
 
+        # Exercise the actual desktop files selected by both Home Manager modes.
+        wps-desktop-entry-fixtures =
+          let
+            entries = [
+              "wps-office-wps.desktop"
+              "wps-office-prometheus.desktop"
+            ];
+            configs = {
+              standalone = inputs.self.homeConfigurations.${username}.config;
+              integrated = inputs.self.nixosConfigurations.${hostname}.config.home-manager.users.${username};
+            };
+            fixtures =
+              mode: config:
+              map (
+                name:
+                let
+                  desktop = config.xdg.dataFile."applications/${name}";
+                in
+                assert !desktop.force;
+                {
+                  name = "${mode}/${name}";
+                  path = desktop.source;
+                }
+              ) entries;
+          in
+          developmentPackages.linkFarm "dotfiles-wps-desktop-entry-fixtures" (
+            inputs.nixpkgs.lib.concatLists (inputs.nixpkgs.lib.mapAttrsToList fixtures configs)
+            ++ map (name: {
+              name = "upstream/${name}";
+              path = "${developmentPackages.wpsoffice-cn}/share/applications/${name}";
+            }) entries
+            ++ [
+              {
+                name = "executables.json";
+                path = developmentPackages.writeText "wps-desktop-executables.json" (
+                  builtins.toJSON {
+                    env = "${developmentPackages.coreutils}/bin/env";
+                    wps = "${developmentPackages.wpsoffice-cn}/bin/wps";
+                  }
+                );
+              }
+            ]
+          );
+
         # Validate the same rendered scripts Home Manager installs. This output
         # builds templates only; it does not activate or execute session code.
         workflow-templates =

@@ -32,13 +32,6 @@ in
   home.packages = [
     config.programs.kitty.package # GPU-accelerated terminal emulator.
     pkgs.rofi # Wayland application launcher and dmenu-compatible picker.
-    # #WORKAROUND: Use local WPS Writer XWayland launchers with IBus to reach Fcitx5 on Sway.
-    # Date: 2026-12-18
-    # Status: Pending. Pinned WPS 12.1.2.29183 loaded qxcb even with QT_QPA_PLATFORM=wayland, and loaded the IBus plugin on private Sway/Fcitx. Fresh Writer and Prometheus both opened a focused Software License Agreement and Privacy Policy dialog that blocked document testing. A user must review the agreement and verify document composition and focus across integrated and independent windows before changing the launchers.
-    # The user-local Writer and Prometheus launchers select IBus and enable its
-    # portal. Retest without the Qt input module override when WPS ships native
-    # Wayland text input. Direct Fcitx5 also worked in independent window mode.
-    # Verify focus changes before adopting integrated mode.
     pkgs.wpsoffice-cn
     (noNetwork pkgs.local.wkeys) # On-screen Wayland keyboard, Rust-powered.
     pkgs.wechat

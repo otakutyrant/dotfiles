@@ -492,6 +492,11 @@ export def "nur test-session-environment" [] {
     ^nu --no-config-file tasks/test_session_environment.nu
 }
 
+# Verify the generated WPS Writer desktop entries in both configuration modes.
+export def "nur test-wps-desktop-entries" [] {
+    ^nu --no-config-file tasks/test-wps-desktop-entries.nu
+}
+
 # Check screenshot selection with deterministic compositor and capture fixtures.
 export def "nur test-screenshot-selection" [] {
     ^nu --no-config-file tasks/test-desktop-regressions.nu screenshot
@@ -511,6 +516,7 @@ export def "nur test" [] {
     nur test-sandbox-shell
     nur test-rqbit-magnet-handler
     nur test-session-environment
+    nur test-wps-desktop-entries
     nur test-screenshot-selection
 }
 

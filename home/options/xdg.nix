@@ -32,6 +32,31 @@ let
     rqbitMagnetHandler = "${home}/.local/libexec/rqbit-magnet-handler";
     systemdRun = "${pkgs.systemd}/bin/systemd-run";
   };
+  # #WORKAROUND: Select the bundled Fcitx Qt input module for WPS Writer on XWayland.
+  # Date: 2026-12-18
+  # Status: https://bbs.wps.cn/topic/104345 Fused-mode input focus remains inconsistent; https://bbs.wps.cn/topic/98111 requests native Wayland support.
+  # WPS 12.1.2.29183 selects Qt Compose without an override. The Fcitx
+  # recommendation for bundled Qt on Sway is https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#QT_IM_MODULE.
+  # In a private dual-output Sway/Fcitx session, the official Writer launcher
+  # with only QT_IM_MODULE=fcitx saved Rime's input before and after two focus
+  # cycles. The unmodified launcher saved only Latin input. Fused mode skipped
+  # all initial IME events with both IBus and Fcitx, then recovered on refocus.
+  # Respect the user's separate WPS window-mode preference and retest native
+  # text input after an upstream implementation ships.
+  wpsDesktopEntries =
+    # no-bash-allow: Nix stdenv requires this generated desktop-entry phase.
+    pkgs.runCommand "wps-writer-fcitx-desktop-entries"
+      { nativeBuildInputs = [ pkgs.desktop-file-utils ]; }
+      ''
+        mkdir -p "$out"
+        substitute ${pkgs.wpsoffice-cn}/share/applications/wps-office-wps.desktop \
+          "$out/wps-office-wps.desktop" \
+          --replace-fail 'Exec=wps %U' 'Exec=${pkgs.coreutils}/bin/env QT_IM_MODULE=fcitx ${pkgs.wpsoffice-cn}/bin/wps %U'
+        substitute ${pkgs.wpsoffice-cn}/share/applications/wps-office-prometheus.desktop \
+          "$out/wps-office-prometheus.desktop" \
+          --replace-fail 'Exec=wps %F' 'Exec=${pkgs.coreutils}/bin/env QT_IM_MODULE=fcitx ${pkgs.wpsoffice-cn}/bin/wps %F'
+        desktop-file-validate "$out/wps-office-wps.desktop" "$out/wps-office-prometheus.desktop"
+      '';
 in
 {
   # libexec holds helpers that are invoked by their owner rather than directly
@@ -110,8 +135,8 @@ in
         scratchpad = "${home}/Nutstore Files/Nutstore/scratchpad";
       };
 
-  # Register the only MIME-bearing local desktop entry through the profile,
-  # whose XDG MIME module builds its desktop database together with the entry.
+  # Register rqbit through the profile, whose XDG MIME module builds its
+  # desktop database together with the entry.
   home.packages = [
     (pkgs.linkFarm "rqbit-desktop-entry" [
       {
@@ -136,6 +161,10 @@ in
         screenshotDelay = "${home}/.local/libexec/screenshot_delay.nu";
       };
   xdg.dataFile."applications/sleep.desktop".source = ../files/applications/sleep.desktop;
+  xdg.dataFile."applications/wps-office-wps.desktop".source =
+    "${wpsDesktopEntries}/wps-office-wps.desktop";
+  xdg.dataFile."applications/wps-office-prometheus.desktop".source =
+    "${wpsDesktopEntries}/wps-office-prometheus.desktop";
 
   # Rime stores static customizations beside generated databases in the
   # user_data_dir supplied by https://github.com/fcitx/fcitx5-rime/blob/5.1.16/src/rimeengine.cpp
