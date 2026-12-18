@@ -26,7 +26,6 @@ let
     "CARGO_HOME"
     "RUSTUP_HOME"
     "GOPATH"
-    "GOBIN"
     "GOMODCACHE"
     "GOCACHE"
     "TRITON_CACHE_DIR"
@@ -43,7 +42,7 @@ in
   # Keep standalone Home Manager usable without the NixOS PAM module. The same
   # values feed the login profile, user manager and Nushell; no shell has to
   # run first to repair the graphical environment.
-  home.sessionVariables = desktopDefaults // rec {
+  home.sessionVariables = desktopDefaults // {
     # Default command-line tools used by many programs, not just by Nushell.
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -65,7 +64,7 @@ in
 
     # #WORKAROUND: Override Cargo, Rustup, Triton, and Go paths until they use the intended XDG locations.
     # Date: 2026-12-18
-    # Status: Pending. Go 1.27.4 already uses XDG_CONFIG_HOME for GOENV. Its remaining defaults differ from the selected data and cache paths. Check equivalent paths before removing further exports.
+    # Status: Pending. Go 1.27.4 uses XDG_CONFIG_HOME for GOENV and GOPATH/bin for GOBIN. Both redundant exports are removed. The remaining defaults differ from the chosen data and cache paths.
     # Keep tool state and caches under XDG locations instead of each tool's
     # default top-level dotdir.
     CARGO_HOME = "${config.xdg.dataHome}/cargo";
@@ -76,7 +75,6 @@ in
     # under XDG data while treating downloaded modules and build objects as
     # caches with independent lifetimes.
     GOPATH = "${config.xdg.dataHome}/go";
-    GOBIN = "${GOPATH}/bin";
     GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
     GOCACHE = "${config.xdg.cacheHome}/go/build";
 
