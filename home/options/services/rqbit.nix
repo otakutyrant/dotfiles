@@ -20,11 +20,15 @@ in
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p ${home}/Downloads";
       # #WORKAROUND: Use real bootstrap addresses and bind rqbit to Wi-Fi because Clash disrupts DHT UDP.
       # Date: 2026-12-18
-      # Status: Pending. Retain the working local network policy. Verify DHT bootstrap using the named servers and default routing with Clash active before dropping the real addresses or Wi-Fi binding.
-      # Clash's fake-IP DNS maps the default DHT bootstrap hostnames into
-      # 198.18.0.0/16, where rqbit cannot complete its UDP bootstrap. Use the
-      # bootstrap servers' real IPv4 addresses. Bind rqbit to the physical
-      # Wi-Fi interface so DHT UDP bypasses Clash's unreliable gVisor TUN path.
+      # Status: https://github.com/ikatson/rqbit/blob/v9.1.0/crates/dht/src/dht.rs#L997-L1018 Synthetic DNS/DHT test passed; verify actual Clash routing before changing the binding.
+      # In private rqbit 9.1.0 tests, both default names resolving to real
+      # addresses and explicit real addresses learned two Good DHT nodes with
+      # and without interface binding. Fake-IP answers reached UDP sinks (two
+      # drops, zero nodes) under both modes. Binding alone did not repair DNS.
+      # Keep the real bootstrap IPv4 addresses and physical Wi-Fi interface.
+      # The synthetic test cannot establish the live Clash TUN route or actual
+      # bootstrap reachability; test named servers with real DNS and then
+      # default routing in a separately authorized live or equivalent setup.
       # uTP is still experimental in rqbit, but enabling it allows metadata
       # discovery from peers that do not accept BitTorrent connections over TCP.
       ExecStart = builtins.concatStringsSep " " [
