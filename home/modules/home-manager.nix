@@ -8,9 +8,9 @@
 {
   # Core tools used by Home Manager itself and by the user's login environment.
   programs.home-manager.enable = true;
-  # #WORKAROUND: Install the Home Manager CLI explicitly in integrated configurations.
-  # Date: 2026-12-18
-  # Status: https://github.com/nix-community/home-manager/issues/3211 Standalone uses the native enable option. Integrated mode still needs the explicit entry; both select the CLI from the pinned Home Manager input.
+  # The Home Manager module installs its CLI only in standalone mode.
+  # Integrated profiles select the same read-only package option explicitly.
+  # https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/home-manager.nix
   home.packages = [
     pkgs.bash # Interactive fallback for occasional Bash commands.
   ]
