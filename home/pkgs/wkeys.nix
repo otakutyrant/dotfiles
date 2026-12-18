@@ -10,7 +10,7 @@
 
 # #WORKAROUND: Package wkeys locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
-# Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Both pins lack wkeys and open/closed Nixpkgs title search found no candidate. Draft rebased as 06ad2a7c6 on 417f3dae7. Rebuilt on the stable pin. Private Sway startup, key press/release delivery to wev, and IPC close passed. Obtain accountable human review and confirm maintainership before submission.
+# Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of 06ad2a7c6, acceptance by nanoyaki or another consenting maintainer, and human-written submission prose. Patch applies to master 2aba0900f; stable-pin build, private Sway startup, key press/release and IPC close passed. Current open/closed title search found no candidate.
 # wkeys is not packaged in the pinned nixpkgs release, so build its Rust GTK
 # application from a fixed upstream revision. Keep Cargo's full workspace
 # available for dependency resolution but only install the wkeys application.

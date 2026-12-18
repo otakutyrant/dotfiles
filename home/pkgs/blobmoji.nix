@@ -10,9 +10,10 @@ stdenvNoCC.mkDerivation {
 
   # #WORKAROUND: Package Blobmoji locally while the pinned nixpkgs lacks the selected glyphs.
   # Date: 2026-12-18
-  # Status: https://github.com/NixOS/nixpkgs/issues/579923 The 17r1 draft rebased as b7fa6be77 on 417f3dae7 produces the exact local font bytes and Noto Color Emoji family (1499 code points). Pinned 15.0 exposes Blobmoji and misses 14 local code points. The built 18r2 alternative 36463e799 has the same family and all 1499 code points plus 9. Human review must choose whether to preserve exact bytes or use the new release and address the family change for existing consumers.
-  # Blobmoji is not packaged by this nixpkgs revision. Pin the upstream commit
-  # so a rebuild cannot silently change the emoji glyphs it installs.
+  # Status: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy Await accountable human review of b7fa6be77 (17r1, exact local font bytes) or 36463e799 (18r2, nine additional cmap code points and different bytes), including the existing package's family-name change and human-written submission prose. Both patches apply to master 2aba0900f.
+  # The existing 15.0 package exposes Blobmoji and lacks 14 local cmap code points.
+  # The archive tracking issue https://github.com/NixOS/nixpkgs/issues/579923 remains open.
+  # Pin the selected commit to preserve its Noto Color Emoji family and glyphs.
   src = fetchFromGitHub {
     owner = "DavidBerdik";
     repo = "blobmoji-magisk";
