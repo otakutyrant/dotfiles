@@ -1,7 +1,26 @@
 #!/usr/bin/env nu
 
-def source-comments [file: path, ...selected: string]: nothing -> table {
-    let lines = try {
+def tracking-fields [lines: list<string>, item: record]: nothing -> record {
+    if not $item.tracked {
+        return {date: null, status: null}
+    }
+    let field_prefix = match $item.prefix {
+        '#' => '^\s*#\s*'
+        '--' => '^\s*--\s*'
+        _ if ($item.prefix | str starts-with //) => '^\s*//+\s*'
+        _ => '^\s*\*?\s*'
+    }
+    let date = ($lines | get --optional ($item.index + 1) | default ''
+        | parse --regex ($field_prefix + 'Date: (?<date>[0-9]{4}-[0-9]{2}-[0-9]{2})\s*$')
+        | get --optional 0.date)
+    let status = ($lines | get --optional ($item.index + 2) | default ''
+        | parse --regex ($field_prefix + 'Status:\s*(?<status>.*?)(?:\s*\*/)?\s*$')
+        | get --optional 0.status)
+    {date: $date, status: $status}
+}
+
+def source-lines [file: path]: nothing -> list<string> {
+    try {
         open --raw $file | lines
     } catch {|failure|
         error make {
@@ -12,6 +31,10 @@ def source-comments [file: path, ...selected: string]: nothing -> table {
             }
         }
     }
+}
+
+def source-comments [file: path, ...selected: string]: nothing -> table {
+    let lines = source-lines $file
     $lines | enumerate | each {|line|
         let header = ($line.item
             | parse --regex '^\s*(?<prefix>--|//+|/\*+|\*|#)\s*(?<marker>EXPLANATION|KNOWLEDGE|DECLARATION|#WORKAROUND|#EXCUSE):\s*(?<comment>.*?)(?:\s*\*/)?\s*$'
@@ -19,33 +42,22 @@ def source-comments [file: path, ...selected: string]: nothing -> table {
         if $header == null {
             return null
         }
-        let category = $header.marker | str replace '#' '' | str lowercase
+        let category = match $header.marker {
+            'EXPLANATION' => 'explanation'
+            'KNOWLEDGE' => 'knowledge'
+            'DECLARATION' => 'declaration'
+            '#WORKAROUND' => 'workaround'
+            '#EXCUSE' => 'excuse'
+            _ => { return null }
+        }
         let tracked = $category in [workaround excuse]
         if $category not-in $selected {
             return null
         }
 
-        let field_prefix = if $header.prefix == '#' {
-            '^\s*#\s*'
-        } else if $header.prefix == '--' {
-            '^\s*--\s*'
-        } else if ($header.prefix | str starts-with //) {
-            '^\s*//+\s*'
-        } else {
-            '^\s*\*?\s*'
-        }
-        let date_line = $lines | get --optional ($line.index + 1)
-        let status_line = $lines | get --optional ($line.index + 2)
-        let date = if ($tracked and $date_line != null) {
-            $date_line
-            | parse --regex ($field_prefix + 'Date: (?<date>[0-9]{4}-[0-9]{2}-[0-9]{2})\s*$')
-            | get --optional 0.date
-        }
-        let status = if ($tracked and $status_line != null) {
-            $status_line
-            | parse --regex ($field_prefix + 'Status:\s*(?<status>.*?)(?:\s*\*/)?\s*$')
-            | get --optional 0.status
-        }
+        let fields = tracking-fields $lines {index: $line.index, prefix: $header.prefix, tracked: $tracked}
+        let date = $fields.date
+        let status = $fields.status
         let order = if not $tracked { 0 } else if $date != null { 1 } else { 2 }
         {
             file: $file
