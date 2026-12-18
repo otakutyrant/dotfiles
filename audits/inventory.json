@@ -3799,7 +3799,7 @@
     {
       "id": "module/home/options/env.nix",
       "priority": 2,
-      "version": "sha256:ad2e7c39758bbb2b039f4195a75957e64052b30e2fb100cb355691d5ab45b4ab",
+      "version": "sha256:17c500fbc485a9742b89fe7b0ec38097103055e0f86ec346aedb9d13bd22ce0c",
       "location": "home/options/env.nix",
       "contexts": "local module/helper",
       "audit": "— / —; pending re-audit; prior 2026-12-10 / nixos-26.11, sha256:f8bfa34099775acb55490234fd797e3730a066c79b940134b43c279d43c6c871; completed; ledger.md#opencode-module-home-options-env-eb613ee82cbf-started",
@@ -9124,7 +9124,7 @@
       },
       "priority": 3,
       "version": "2.0.7",
-      "location": "home/configuration.nix, home/options/env.nix",
+      "location": "home/configuration.nix",
       "contexts": "declaration: bibata-cursors, home",
       "audit": "2026-12-03 / nixos-26.11, 2.0.7; partial; ledger.md#2026-12-03--packagebibata-cursors-p3",
       "variants": [
@@ -9140,8 +9140,7 @@
           "version": "2.0.7",
           "scope": "declaration: bibata-cursors",
           "declarations": [
-            "home/configuration.nix",
-            "home/options/env.nix"
+            "home/configuration.nix"
           ]
         }
       ]

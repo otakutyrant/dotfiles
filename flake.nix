@@ -123,8 +123,37 @@
                     XDG_CACHE_HOME = config.xdg.cacheHome;
                     XDG_DATA_HOME = config.xdg.dataHome;
                     XDG_STATE_HOME = config.xdg.stateHome;
+                    XCURSOR_PATH = "${config.xdg.dataHome}/icons:${config.home.profileDirectory}/share/icons";
+                    XCURSOR_THEME = config.home.pointerCursor.name;
+                    XCURSOR_SIZE = toString config.home.pointerCursor.size;
                   }
                 );
+              }
+              {
+                name = "${name}/desktop-environment.sh";
+                path = config.xdg.configFile."session/environment.sh".source;
+              }
+              {
+                name = "${name}/systemd-cursor.json";
+                path = developmentPackages.writeText "${name}-systemd-cursor.json" (
+                  builtins.toJSON (
+                    builtins.mapAttrs (_: toString) (
+                      builtins.intersectAttrs {
+                        XCURSOR_PATH = null;
+                        XCURSOR_THEME = null;
+                        XCURSOR_SIZE = null;
+                      } config.systemd.user.sessionVariables
+                    )
+                  )
+                );
+              }
+              {
+                name = "${name}/icons/default/index.theme";
+                path = config.xdg.dataFile."icons/default/index.theme".source;
+              }
+              {
+                name = "${name}/icons/${config.home.pointerCursor.name}";
+                path = config.xdg.dataFile."icons/${config.home.pointerCursor.name}".source;
               }
             ];
           in
@@ -134,6 +163,10 @@
               {
                 name = "nvim";
                 path = "${developmentPackages.neovim-unwrapped}/bin/nvim";
+              }
+              {
+                name = "libXcursor.so";
+                path = "${developmentPackages.libxcursor}/lib/libXcursor.so.1";
               }
             ]
           );

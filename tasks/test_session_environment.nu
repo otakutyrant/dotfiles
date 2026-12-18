@@ -13,7 +13,7 @@ def test-startup [fixtures: path, directory: path]: nothing -> nothing {
     let executable = which nu | get 0.path
     let path = $env.PATH | str join (char esep)
     let commands = r#'
-        let actual = $env | select XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_DATA_DIRS
+        let actual = $env | select XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_DATA_DIRS XCURSOR_PATH XCURSOR_THEME XCURSOR_SIZE
         let inherited = $env.FIXTURE_SHARE | path join nvim/site/session-environment-fixture
         let lookup = ("lua if vim.fn.globpath(vim.o.runtimepath, 'session-environment-fixture') ~= " + ($inherited | to json --raw) + " then vim.cmd.cquit() end")
         let result = with-env {
@@ -27,7 +27,7 @@ def test-startup [fixtures: path, directory: path]: nothing -> nothing {
         if $result.exit_code != 0 or ($result.stderr | str contains "E79:") or ($result.stderr | str contains "Error detected") {
             error make {msg: $"Neovim runtime lookup failed, exit code ($result.exit_code): ($result.stderr)"}
         }
-        let warm = (^$env.FIXTURE_NU --env-config $env.FIXTURE_ENV --config $env.FIXTURE_CONFIG --no-history -c "$env | select XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_DATA_DIRS | to json --raw" | from json)
+        let warm = (^$env.FIXTURE_NU --env-config $env.FIXTURE_ENV --config $env.FIXTURE_CONFIG --no-history -c "$env | select XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME XDG_DATA_DIRS XCURSOR_PATH XCURSOR_THEME XCURSOR_SIZE | to json --raw" | from json)
         {cold: $actual, warm: $warm} | to json --raw
     '#
     let output = (
@@ -36,11 +36,34 @@ def test-startup [fixtures: path, directory: path]: nothing -> nothing {
     )
     assert equal $output.exit_code 0 $output.stderr
     let result = $output.stdout | from json
-    assert equal ($result.cold | reject XDG_DATA_DIRS) $expected
+    assert equal ($result.cold | reject XDG_DATA_DIRS XCURSOR_PATH) ($expected | reject XCURSOR_PATH)
+    let cursor_paths = $expected.XCURSOR_PATH | split row (char esep)
+    assert equal (
+        $result.cold.XCURSOR_PATH
+        | split row (char esep)
+        | take ($cursor_paths | length)
+    ) $cursor_paths
     let data_dirs = $result.cold.XDG_DATA_DIRS | split row (char esep)
     assert ($inherited in $data_dirs) $"($mode) lost the inherited data directory"
     assert (not ($result.cold.XDG_DATA_DIRS | str contains '${')) $"($mode) imported unexpanded POSIX syntax"
     assert equal $result.warm $result.cold $"($mode) nested startup changed the XDG environment"
+
+    let cursor = $expected | select XCURSOR_PATH XCURSOR_THEME XCURSOR_SIZE
+    assert equal (open ($fixtures | path join systemd-cursor.json)) $cursor
+    let desktop = open --raw ($fixtures | path join desktop-environment.sh) | lines | each {|line| $line | str trim }
+    for value in ($cursor | transpose name value) {
+        assert ($"export ($value.name)=($value.value)" in $desktop) $"($mode) desktop login did not publish ($value.name)"
+    }
+    let default_theme = open --raw ($fixtures | path join icons default index.theme) | lines
+    assert ($"Inherits=($cursor.XCURSOR_THEME)" in $default_theme)
+    assert (
+        $fixtures
+        | path join icons $cursor.XCURSOR_THEME cursors left_ptr
+        | path exists
+    )
+    with-env {XCURSOR_PATH: ($fixtures | path join icons)} {
+        ^python3 -B tasks/test_cursor_theme.py ($fixtures | path dirname | path join libXcursor.so) $cursor.XCURSOR_THEME $cursor.XCURSOR_SIZE
+    }
 }
 
 def main [] {

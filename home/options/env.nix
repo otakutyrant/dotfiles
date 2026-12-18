@@ -17,7 +17,6 @@ let
     "XDG_CACHE_HOME"
     "XDG_DATA_HOME"
     "XDG_STATE_HOME"
-    "XCURSOR_PATH"
     "XCURSOR_THEME"
     "XCURSOR_SIZE"
     "EDITOR"
@@ -33,7 +32,9 @@ let
     "KIMI_CODE_HOME"
     "NPM_CONFIG_USERCONFIG"
   ];
-  desktopEnvironment = lib.getAttrs desktopNames config.home.sessionVariables;
+  desktopEnvironment = lib.getAttrs desktopNames config.home.sessionVariables // {
+    XCURSOR_PATH = lib.concatStringsSep ":" config.home.sessionSearchVariables.XCURSOR_PATH;
+  };
   sessionPath = lib.concatStringsSep ":" config.home.sessionPath;
   environmentFile = "${config.xdg.configHome}/session/environment.sh";
   renderTemplate = import ../../lib/render-template.nix { inherit pkgs; };
@@ -54,10 +55,6 @@ in
     TERMINFO = "";
     TERMINFO_DIRS = "${pkgs.kitty}/lib/kitty/terminfo";
 
-    # Xcursor supports an explicit icon search path. Point to the selected
-    # theme package so lookup is independent of the default icon directories.
-    XCURSOR_PATH = "${config.home.pointerCursor.package}/share/icons";
-
     # Cargo and Rustup support explicit homes for installed tools and state.
     # Triton supports an independent cache directory. Select their XDG paths
     # through these documented environment variables.
@@ -76,6 +73,11 @@ in
     # Keep that fallback shell from recreating ~/.bash_history.
     HISTFILE = "${config.xdg.stateHome}/bash/history";
   };
+
+  # Home Manager installs both the selected theme and default/index.theme in
+  # XDG data. Include that directory in its native cursor search path so
+  # applications requesting the default theme can resolve the configured one.
+  home.sessionSearchVariables.XCURSOR_PATH = lib.mkBefore [ "${config.xdg.dataHome}/icons" ];
 
   # The user manager is not a child of Sway. Its static environment must be
   # available before graphical-session.target starts any launcher services.
@@ -108,7 +110,7 @@ in
     executable = true;
     source = renderTemplate ../files/libexec/start-desktop-session.sh {
       inherit environmentFile;
-      environmentNames = lib.escapeShellArgs desktopNames;
+      environmentNames = lib.escapeShellArgs (builtins.attrNames desktopEnvironment);
       dbusUpdate = "${pkgs.dbus}/bin/dbus-update-activation-environment";
       systemctl = "${pkgs.systemd}/bin/systemctl";
     };
