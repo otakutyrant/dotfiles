@@ -14,7 +14,7 @@
     package = pkgs.mpv.override {
       # #WORKAROUND: Enable libunibreak in mpv's libass to wrap long Chinese subtitles.
       # Date: 2026-12-18
-      # Status: https://github.com/NixOS/nixpkgs/pull/600841 Open. Pinned libass 0.17.5 omits libunibreak, whereas the existing override links libunibreak.so.7. The PR recipe builds both feature settings on the stable pin. ASS_FEATURE_WRAP_UNICODE returns -1 when disabled and 0 when enabled. Retest Chinese wrapping when the enabled build reaches the pin.
+      # Status: https://github.com/NixOS/nixpkgs/pull/600841 Open on staging. The exact PR recipe builds with both feature settings on the stable pin. A synthetic CJK subtitle rendered through libass 0.17.5 forms three lines with Unicode wrapping enabled, versus one line for the pinned and disabled builds. ASS_FEATURE_WRAP_UNICODE returns 0 versus -1 respectively. Retest and remove the override when the enabled package reaches the selected pin.
       # mpv depends on libass which is not built with libunibreak, so override
       # that dependency for this package.
       mpv-unwrapped = pkgs.mpv-unwrapped.override {
