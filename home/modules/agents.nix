@@ -15,12 +15,9 @@ let
   # to automatic review within the workspace-write sandbox.
   codexWithFasterScrolling = pkgs.symlinkJoin {
     name = "codex-with-faster-scrolling";
-    # #WORKAROUND: Preserve Codex version metadata so Home Manager applies the modern XDG config.
-    # Date: 2026-12-18
-    # Status: https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix Both configurations evaluate Codex 0.172.0 with CODEX_HOME under XDG config. Removing version metadata makes lib.getVersion return an empty string. Keep forwarding it.
-    # Home Manager uses the package version to distinguish modern TOML Codex
-    # releases, which support CODEX_HOME, from the legacy YAML client. Preserve
-    # it across the wrapper or home.preferXdgDirectories silently has no effect.
+    # Forward package version metadata through symlinkJoin so Home Manager
+    # selects the modern TOML client and enables CODEX_HOME with XDG directories.
+    # https://github.com/nix-community/home-manager/blob/475da2fb56cd614867ca5609822d0423463df245/modules/programs/codex/default.nix
     inherit (codex) version;
     paths = [ codex ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -66,7 +63,7 @@ let
       "true";
   # #WORKAROUND: Patch out Crush's CLI release check while upstream lacks an opt-out.
   # Date: 2026-12-18
-  # Status: https://github.com/charmbracelet/crush/pull/3849 Open. Pinned 0.104.0 and released 1.1.0 still start checkForUpdates in app.go. Wait for a packaged opt-out and test with the release check disabled.
+  # Status: https://github.com/charmbracelet/crush/pull/3849 Open. Released 1.1.0 still starts checkForUpdates. An isolated 0.104.0 startup with the proposed CRUSH_DISABLE_UPDATE_CHECK=1 contacted the GitHub proxy; the patched build did not. Retest the opt-out after it ships.
   # Crush's CLI release check has no upstream opt-out. Provider catalog
   # refreshes have their own setting and are unrelated to the CLI release.
   crush = pkgs.unstable.crush.overrideAttrs (previous: {
@@ -239,11 +236,9 @@ in
     CRUSH_SKILLS_DIR = sharedRoot;
   };
 
-  # #WORKAROUND: Run Herdr's install-time Kimi probe against the native binary instead of the checkout-gated launcher.
-  # Date: 2026-12-15
-  # Status: Permanent. Herdr restricts implementation PRs to maintainers and approved contributors; the owner is not listed. See https://github.com/herdrdev/herdr/blob/master/CONTRIBUTING.md#pull-request-policy.
-  # Herdr probes the native Kimi binary during installation. The user-facing
-  # launcher requires a verified public checkout even for native CLI flags.
+  # Select the native Kimi executable for Herdr's install-time version probe.
+  # The interactive launcher requires a verified public checkout for all flags.
+  # https://github.com/herdrdev/herdr/blob/v0.9.5/src/integration/version.rs#L10-L19
   # no-bash-allow: Home Manager activation uses Herdr's shell installer interface.
   home.activation.installHerdrKimiIntegration = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     PATH=${lib.makeBinPath [ pkgs.local.kimi-code ]}:$PATH \
