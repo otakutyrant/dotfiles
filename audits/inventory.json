@@ -9749,7 +9749,7 @@
     },
     {
       "path": "home/files/config/nvim/lua/plugins/lspconfig.lua",
-      "sha256": "d7f9808b5fbb8ec65212b0f12872ea6aeb9eb1fb525c6dc276b2ee66f74da6c5"
+      "sha256": "101d3e83061d580ceafa735892bdf699c9b9e0ec02236fc0910bac74eef2f643"
     },
     {
       "path": "home/files/config/nvim/lua/plugins/search.lua",
@@ -9770,6 +9770,10 @@
     {
       "path": "home/files/config/nvim/spell/en.utf-8.add",
       "sha256": "be28d76f950f63662b99c8f83bec2cd477e360d5f2cd9b3aaf7c0d6ae15b97c4"
+    },
+    {
+      "path": "home/files/config/nvim/tailwind-css-data.json",
+      "sha256": "fa9a8d5616f6c738ee9935dd1fa25ba2afff77c1382e71e49e3145117b4e964b"
     },
     {
       "path": "home/files/config/sway/config",

@@ -105,12 +105,24 @@ vim.lsp.config("html", {
 vim.lsp.enable("html")
 
 -- CSS
--- #WORKAROUND: Leave cssls disabled because it mishandles Tailwind's @theme rules.
--- Date: 2026-12-18
--- Status: https://github.com/tailwindlabs/tailwindcss/discussions/13205 The pinned CSS server emits unknownAtRules for @theme. Test Tailwind custom data with normal CSS diagnostics before enabling cssls.
--- Re-enable CSS language service after it handles these rules correctly.
--- cssls from vscode cannot handle @theme from tailwindcss well.
--- There is stylelint, but I have no time to try it.
+vim.lsp.config("cssls", {
+    capabilities = capabilities,
+    settings = {
+        css = { validate = true },
+        scss = { validate = true },
+        less = { validate = true },
+    },
+    on_init = function(client)
+        -- CSS LS accepts its custom-data URI array as one notification argument.
+        local custom_data = vim.fn.stdpath("config")
+            .. "/tailwind-css-data.json"
+        client:notify(
+            "css/customDataChanged",
+            { { vim.uri_from_fname(custom_data) } }
+        )
+    end,
+})
+vim.lsp.enable("cssls")
 
 -- TailwindCSS
 -- ESLint also support CSS, but I do not use it so far.
