@@ -20,7 +20,8 @@ in
       ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p ${home}/Downloads";
       # #WORKAROUND: Use real bootstrap addresses and bind rqbit to Wi-Fi because Clash disrupts DHT UDP.
       # Date: 2026-12-18
-      # Status: https://github.com/ikatson/rqbit/blob/v9.1.0/crates/dht/src/dht.rs#L997-L1018 Synthetic DNS/DHT test passed; verify actual Clash routing before changing the binding.
+      # Status: Pending. Fake-IP DNS produced zero routing nodes in isolated tests. Verify named bootstrap hosts and unbound versus Wi-Fi-bound routing with Clash active in a separately authorized fresh DHT session.
+      # Source: https://github.com/ikatson/rqbit/blob/v9.1.0/crates/dht/src/dht.rs#L997-L1018
       # In private rqbit 9.1.0 tests, both default names resolving to real
       # addresses and explicit real addresses learned two Good DHT nodes with
       # and without interface binding. Fake-IP answers reached UDP sinks (two
