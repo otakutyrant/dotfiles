@@ -11,7 +11,7 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # #WORKAROUND: Build Zhongdou Sans from its external Git checkout while nixpkgs lacks it.
     # Date: 2026-12-18
-    # Status: https://github.com/otakutyrant/Zhongdou-Sans/releases/tag/v3.001 The release recipe produces the same font bytes as the selected input and includes the OFL 1.1 notice. Get human review before any nixpkgs submission. Keep the external Git input.
+    # Status: https://github.com/NixOS/nixpkgs/pull/575190 Owner closed the earlier PR without merge. Reuse it after genuine review. Rebased recipe 30a9e695d on 417f3dae7 (maintainer d2f48ca20) builds with the upstream install check and produces the exact selected font bytes plus the OFL notice. Keep the external Git input until packaging ships.
     # Until Zhongdou Sans lands in nixpkgs, build this machine's Git checkout
     # so the lock records the tested source revision instead of an opaque path
     # snapshot.
@@ -45,8 +45,8 @@
       # similarly named packages from nixpkgs, such as GNU Tree.
       localPackagesOverlay = final: previous: {
         # #WORKAROUND: Backport LocalSend's colored tray icon for light panels.
-        # Date: 2026-12-17
-        # Status: https://github.com/localsend/localsend/pull/3879 Open on 2026-12-17; remove once the pinned package ships it.
+        # Date: 2026-12-18
+        # Status: https://github.com/localsend/localsend/pull/3879 Open. The pinned package remains 1.18.0 and released 1.19.1 still uses the white icon in its Linux tray helper. Wait for the colored-icon change to ship in the selected package and retest the light-panel tray.
         # Backport the colored Linux tray icon until the pinned package includes it.
         # https://github.com/localsend/localsend/pull/3879
         localsend = previous.localsend.overrideAttrs (old: {
@@ -61,7 +61,7 @@
           imageflow = final.callPackage ./home/pkgs/imageflow.nix { };
           # #WORKAROUND: Preserve pending Ironbar monitors when Wayland removes old outputs during S3 resume.
           # Date: 2026-12-18
-          # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under the AI policy. The owner committed to reviewing the patch first. Keep the backport through review, packaging, and a physical S3 retest.
+          # Status: https://github.com/JakeStanger/ironbar/issues/1741#issuecomment-7777923191 Maintainer invited a PR under https://github.com/JakeStanger/ironbar/blob/master/CONTRIBUTING.md#ai-policy. The owner committed to reviewing first. Private review head d71cc6aea on upstream 0e2c997 includes the fix, regression and equivalent Clippy correction. Upstream formatting, no-default-features build, strict default Clippy and focused regression all pass. Obtain genuine review and hand-written submission prose before publication, then package and physically retest S3.
           # GDK can announce replacements before removal of the old outputs. Keep the
           # patch until the pinned release passes physical resume without it.
           ironbar = previous.ironbar.overrideAttrs (old: {

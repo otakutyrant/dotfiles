@@ -9,7 +9,7 @@
 
 # #WORKAROUND: Build the locked wdotool workspace directly because its flake cannot parse the workspace version.
 # Date: 2026-12-18
-# Status: https://github.com/cushycush/wdotool/pull/72 The flake fix is open. The existing nixpkgs PR https://github.com/NixOS/nixpkgs/pull/559597 also builds the Rust workspace directly. Recheck both paths when one ships.
+# Status: https://github.com/cushycush/wdotool/pull/72 Open. The existing Nixpkgs PR https://github.com/NixOS/nixpkgs/pull/559597 is also open. The Nixpkgs PR recipe builds on the stable pin with 50 tests passed, 8 ignored, and private Sway output enumeration and key delivery to wev passed. The local 0.5.3 recipe also realizes. Retest the replacement when either packaging path ships.
 # Packaging is tracked separately by https://github.com/NixOS/nixpkgs/pull/559597.
 # wdotool is not in the pinned nixpkgs release. Its upstream flake at this
 # revision has a workspace-version parsing bug, so package the same locked

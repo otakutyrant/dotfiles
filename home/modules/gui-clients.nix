@@ -7,8 +7,8 @@
 let
   noNetwork = pkgs.callPackage ../../lib/no-network.nix { };
   # #WORKAROUND: Pin Wayshot for the BGR888 stride fix and install its Nushell completion.
-  # Date: 2026-12-17
-  # Status: https://github.com/NixOS/nixpkgs/pull/600200 Open on 2026-12-17; wait until the selected package includes both.
+  # Date: 2026-12-18
+  # Status: https://github.com/NixOS/nixpkgs/pull/600200 Completion PR is open. The separate version update https://github.com/NixOS/nixpkgs/pull/586575 has requested changes and merge conflicts. Both pins still select 1.6.0. The override's 1.7.1 binary, Nushell completion, and a private Sway 800x600 PNG capture were verified. Wait for both changes to ship.
   # Keep the released BGR888 stride fix and Nushell completion until both are
   # available from the pinned nixpkgs package.
   wayshot = pkgs.wayshot.overrideAttrs (previous: {

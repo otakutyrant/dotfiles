@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage {
   cargoHash = "sha256-wOkPp3KY/8lRPK7Q3O07EBsGzS4YP7Mks+0pc2iMn8Q=";
 
   # #WORKAROUND: Patch nwg-notifications for multiline summaries and readable action labels.
-  # Date: 2026-12-17
-  # Status: https://github.com/jasonherald/nwg-notifications/pull/98 Dependency PR was open on 2026-12-17; rebase and retest the summary change after it merges.
+  # Date: 2026-12-18
+  # Status: https://github.com/jasonherald/nwg-notifications/pull/98 Open, review required. Current main fails required deny/audit on serde_json 1.0.151. Compatible default-1 summary and contrast review 8dd6db7 passes 121 unit tests. Combined branch 96ff475 with #98 passes full make lint and all 6 isolated D-Bus integration tests. Rebase and retest after dependency fix merges.
   # Track label contrast separately from the summary-line change.
   # Upstream limits titles to one line and GTK themes can wash out action
   # labels. Fix both in the package so no per-user theme file is needed.

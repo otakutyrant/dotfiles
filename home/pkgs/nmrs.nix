@@ -16,7 +16,7 @@
 
 # #WORKAROUND: Package nmrs-gui locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
-# Status: https://github.com/NixOS/nixpkgs/pull/601343 The open recipe packages 2.3.0 with GPUI. Compare NetworkManager integration and desktop behavior with the local GTK4 1.5.1 build when it ships.
+# Status: https://github.com/NixOS/nixpkgs/pull/601343 Open at 2.3.0. Both pins lack nmrs-gui. The GPUI PR recipe builds on the stable pin with 40 tests passed. Private Sway demo renders and read-only NetworkManager --status returns valid JSON. Confirm actual connection and tray behavior when the new recipe ships.
 # nmrs-gui is not packaged in the pinned nixpkgs release. Build the upstream
 # GTK4 application from a fixed revision so it remains reproducible locally.
 rustPlatform.buildRustPackage {

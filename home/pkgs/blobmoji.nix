@@ -10,7 +10,7 @@ stdenvNoCC.mkDerivation {
 
   # #WORKAROUND: Package Blobmoji locally while the pinned nixpkgs lacks the selected glyphs.
   # Date: 2026-12-18
-  # Status: https://github.com/NixOS/nixpkgs/issues/579923 The pinned package is still 15.0. Human review of draft 38d09e166 must resolve the exposed font family change before submission.
+  # Status: https://github.com/NixOS/nixpkgs/issues/579923 The 17r1 draft rebased as b7fa6be77 on 417f3dae7 produces the exact local font bytes and Noto Color Emoji family (1499 code points). Pinned 15.0 exposes Blobmoji and misses 14 local code points. The built 18r2 alternative 36463e799 has the same family and all 1499 code points plus 9. Human review must choose whether to preserve exact bytes or use the new release and address the family change for existing consumers.
   # Blobmoji is not packaged by this nixpkgs revision. Pin the upstream commit
   # so a rebuild cannot silently change the emoji glyphs it installs.
   src = fetchFromGitHub {

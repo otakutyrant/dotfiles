@@ -6,7 +6,7 @@
 
 # #WORKAROUND: Package OxiMedia's CLI locally while the pinned nixpkgs lacks it.
 # Date: 2026-12-18
-# Status: https://github.com/cool-japan/oximedia/releases/tag/v0.2.1 Both pins lack the package and the nixpkgs issue/PR search found no existing candidate. The pinned toolchain builds at standard release optimization. Get human review before submitting.
+# Status: https://github.com/cool-japan/oximedia/releases/tag/v0.2.1 Both pins lack the package. Open and closed Nixpkgs searches found no candidate. Review recipe 91f15f452 on 417f3dae7 uses the optimized package. The CLI reports 0.2.1 and probes a generated WAV successfully. Review the package recipe and maintainer responsibility under https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy before submission.
 # OxiMedia publishes a dedicated CLI crate whose executable is named
 # `oximedia`; packaging that crate avoids building unrelated workspace tools.
 rustPlatform.buildRustPackage {
