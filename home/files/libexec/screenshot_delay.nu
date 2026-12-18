@@ -1,19 +1,26 @@
 #!/usr/bin/env nu
 
-def visible-window-boxes [node: record] {
+def visible-window-boxes [node: record, is_floating: bool = false]: nothing -> list<record<floating: bool, geometry: string>> {
 
-    # Floating windows must come first because WaySip picks the first matching
-    # rectangle, and a floating window can overlap a tiled one.
-    # #WORKAROUND: List floating windows first because WaySip selects the first overlapping region.
-    # Date: 2026-12-18
-    # Status: https://github.com/waycrate/waysip/blob/b234585439de04d762ad93018088629f91bdb665/libwaysip/src/dispatch.rs Pinned 0.7.0 selected the first overlapping rectangle in both orders in a private headless Sway test. Keep floating-first until the selector receives stacking information.
-    # Remove the ordering when WaySip can select the intended overlapping window itself.
-    let floating = try { $node.floating_nodes } catch { [] }
+    # WaySip's region input is ordered by selection priority: it selects the
+    # first rectangle containing the pointer.
+    # https://github.com/waycrate/waysip/blob/b234585439de04d762ad93018088629f91bdb665/libwaysip/src/dispatch.rs#L418-L429
+    # Sway raises a floating container by moving it to the end of its floating
+    # list, so visit that list from frontmost to backmost.
+    # https://github.com/swaywm/sway/blob/88869399f421d9180dd8b6ed0b5a1f4a3585d252/sway/tree/container.c#L1625-L1637
+    let floating = try {
+        $node.floating_nodes | reverse
+    } catch {
+        []
+    }
     let tiled = try { $node.nodes } catch { [] }
     let own = try {
         if $node.visible and $node.pid != null and $node.rect.width > 0 and $node.rect.height > 0 {
             [
-                $"($node.rect.x),($node.rect.y) ($node.rect.width)x($node.rect.height)"
+                {
+                    floating: $is_floating
+                    geometry: $"($node.rect.x),($node.rect.y) ($node.rect.width)x($node.rect.height)"
+                }
             ]
         } else {
             []
@@ -22,9 +29,8 @@ def visible-window-boxes [node: record] {
         []
     }
 
-    $floating
-    | append $tiled
-    | reduce --fold $own {|child, boxes| $boxes | append (visible-window-boxes $child) }
+    let floating_boxes = $floating | reduce --fold [] {|child, boxes| $boxes | append (visible-window-boxes $child true) }
+    $tiled | reduce --fold ($own | append $floating_boxes) {|child, boxes| $boxes | append (visible-window-boxes $child $is_floating) }
 }
 
 def main [
@@ -52,7 +58,13 @@ def main [
         let geometry = try {
             if $window {
                 let tree = ^swaymsg -t get_tree -r | from json
-                let boxes = visible-window-boxes $tree
+                let regions = visible-window-boxes $tree
+                # Floating regions precede tiled ones, even across output
+                # workspaces, while retaining Sway's order within each list.
+                let boxes = $regions
+                | where floating
+                | append ($regions | where not floating)
+                | get geometry
                 if ($boxes | is-empty) {
                     exit 0
                 }

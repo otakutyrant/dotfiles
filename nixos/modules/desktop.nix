@@ -25,14 +25,14 @@ in
   # The ReGreet module enables AccountsService for login account details.
   services.displayManager.regreet = {
     enable = true;
-    # #WORKAROUND: Patch ReGreet's GTK layout because its settings and CSS cannot move widgets.
+    # #WORKAROUND: Patch ReGreet's GTK layout because its settings do not support a shared left column.
     # Date: 2026-12-18
-    # Status: https://github.com/rharish101/ReGreet/issues/180 New feature request for an optional left-aligned composition. Pinned 0.5.0 and current main lack the option; the patched demo mapped on private headless Sway. Keep the patch until an equivalent layout ships.
-    # Keep the patch until an upstream layout option can produce the same left column.
-    # ReGreet's settings and CSS can style widgets but cannot move them. This
-    # patch changes only the GTK widget layout: it places the clock, login form,
-    # and power actions in one transparent left column without changing login
-    # or authentication behavior.
+    # Status: https://github.com/rharish101/ReGreet/issues/180 Open, no feedback; 0.5.0 and main 3190584 lack the layout option.
+    # ReGreet uses independent centered overlay children. GTK 4.24.1 accepts
+    # CSS margins and transforms, but rejects halign, valign, display, order,
+    # flex-direction and grid-row as unknown properties; styling cannot
+    # reparent those widgets into a shared column. The patched demo mapped on
+    # private headless Sway. Keep the patch until equivalent layout support ships.
     package = pkgs.regreet.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [ ../files/greetd/regreet-layout.patch ];
     });
